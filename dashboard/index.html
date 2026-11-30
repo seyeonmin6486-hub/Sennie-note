@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFF3EB">
+<meta name="description" content="센니의 케어 대시보드 — 자동 케어, 일정, 혜택, 노트를 한눈에.">
+<title>🌸 센니의 케어 대시보드</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="센니케어">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --bg:#FFF6F0;
+  --bg-a:#FDEBE3;
+  --bg-b:#F3E9FB;
+  --card:#FFFFFF;
+  --card-soft:#FFF9F5;
+  --line:#F5DFD4;
+  --txt:#4A3A36;
+  --muted:#A38D86;
+  --peach:#F8C3B2;
+  --peach-deep:#EE9C86;
+  --pink:#F7BFD0;
+  --mint:#CFE8DC;
+  --butter:#FBE7B4;
+  --shadow:0 10px 28px rgba(203,140,118,.12);
+  --shadow-sm:0 4px 14px rgba(203,140,118,.10);
+  --radius:24px;
+}
+html[data-theme="dark"]{
+  --bg:#231D1C;
+  --bg-a:#2E2523;
+  --bg-b:#2A2330;
+  --card:#332A28;
+  --card-soft:#392F2C;
+  --line:#4B3C37;
+  --txt:#F7ECE6;
+  --muted:#B9A49D;
+  --peach:#E8A793;
+  --peach-deep:#F0B09A;
+  --pink:#DA9CB0;
+  --mint:#9BC9B6;
+  --butter:#DCC58A;
+  --shadow:0 10px 28px rgba(0,0,0,.28);
+  --shadow-sm:0 4px 14px rgba(0,0,0,.22);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+  background:
+    radial-gradient(120% 60% at 15% -5%, var(--bg-b) 0%, transparent 55%),
+    radial-gradient(110% 55% at 88% 0%, var(--bg-a) 0%, transparent 60%),
+    var(--bg);
+  color:var(--txt);
+  -webkit-font-smoothing:antialiased;
+  line-height:1.5;
+  padding:calc(env(safe-area-inset-top) + 18px) 16px calc(env(safe-area-inset-bottom) + 34px);
+  min-height:100dvh;
+}
+.wrap{max-width:460px;margin:0 auto}
+
+/* ---------- header ---------- */
+.head{display:flex;align-items:flex-start;gap:10px;margin-bottom:14px}
+.head .titles{flex:1;min-width:0}
+h1{
+  font-size:19px;line-height:1.3;margin:0 0 4px;letter-spacing:-.4px;font-weight:800;
+  display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+}
+h1 .flower{font-size:18px}
+.stamp{
+  display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--muted);font-weight:600;
+}
+.stamp .dot{width:5px;height:5px;border-radius:50%;background:var(--peach-deep);display:inline-block}
+.theme{
+  border:1px solid var(--line);background:var(--card);color:var(--muted);
+  width:38px;height:38px;border-radius:14px;font-size:16px;display:grid;place-items:center;
+  box-shadow:var(--shadow-sm);cursor:pointer;flex:0 0 auto;
+}
+.theme:active{transform:scale(.95)}
+
+/* ---------- greeting ---------- */
+.hello{
+  background:linear-gradient(135deg,var(--card) 0%,var(--card-soft) 100%);
+  border:1px solid var(--line);border-radius:var(--radius);padding:13px 16px;margin-bottom:12px;
+  box-shadow:var(--shadow-sm);font-size:12.5px;color:var(--muted);line-height:1.6;
+}
+.hello b{color:var(--txt);font-weight:700}
+
+/* ---------- stat cards ---------- */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.stat{
+  position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);
+  border-radius:20px;padding:13px 13px 12px;box-shadow:var(--shadow-sm);
+  min-height:112px;display:flex;flex-direction:column;
+}
+.stat::after{
+  content:"";position:absolute;right:-26px;top:-30px;width:78px;height:78px;border-radius:50%;
+  background:var(--glow,#FDE7DF);opacity:.75;
+}
+.stat .ic{font-size:15px;line-height:1;margin-bottom:7px}
+.stat .num{font-size:22px;font-weight:800;letter-spacing:-.6px;margin-bottom:3px}
+.stat .cap{font-size:11px;color:var(--muted);font-weight:600;margin-bottom:auto}
+.stat .sub{font-size:10.5px;color:var(--muted);line-height:1.45;margin-top:6px}
+.stat.a{--glow:#FDE3DA}
+.stat.b{--glow:#FBE0EA}
+.stat.c{--glow:#FBF0D2}
+.stat.d{--glow:#E3F0EA}
+
+/* ---------- room card ---------- */
+.room-card{
+  position:relative;overflow:hidden;border-radius:26px;border:1px solid var(--line);
+  background:linear-gradient(160deg,#FFF7F1 0%,#FDEDE4 55%,#FBE6DF 100%);
+  box-shadow:var(--shadow);margin-bottom:12px;padding:14px 12px 12px;
+}
+html[data-theme="dark"] .room-card{background:linear-gradient(160deg,#3A302D 0%,#352B29 60%,#302724 100%)}
+.room-card .rc-head{display:flex;align-items:center;justify-content:space-between;padding:0 4px 8px}
+.room-card h2{font-size:13px;margin:0;font-weight:800;letter-spacing:-.2px}
+.room-card .hint{font-size:9.5px;color:var(--muted);font-weight:600}
+.room{width:100%;height:auto;display:block;overflow:visible;touch-action:manipulation}
+.spot{cursor:pointer;outline:none}
+.spot .hit{fill:transparent}
+.spot .glow{opacity:0;transition:opacity .25s ease}
+.spot:hover .glow,.spot:focus-visible .glow{opacity:.55}
+.spot .lift{transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
+.spot:hover .lift{transform:translateY(-3px)}
+.spot:active .lift{transform:translateY(0) scale(.985)}
+.spot.sel .glow{opacity:.7}
+.badge text{font-family:inherit;font-weight:800;font-size:10px;fill:#fff}
+.pulse{animation:pulse 3.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.95}50%{transform:scale(1.09);opacity:1}}
+.catbreathe{animation:breathe 4.5s ease-in-out infinite;transform-origin:150px 130px}
+@keyframes breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.4px)}}
+.tail{animation:tail 3.6s ease-in-out infinite;transform-origin:160px 138px}
+@keyframes tail{0%,100%{transform:rotate(0)}50%{transform:rotate(9deg)}}
+.legend{font-size:9.5px;color:var(--muted);text-align:center;margin:2px 0 0;font-weight:600}
+
+/* ---------- chips ---------- */
+.chips{display:flex;gap:7px;overflow-x:auto;padding:10px 2px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--muted);
+  font-family:inherit;font-size:11.5px;font-weight:700;padding:8px 13px;border-radius:999px;
+  cursor:pointer;transition:all .18s ease;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
+}
+.chip .cnt{font-size:9.5px;opacity:.7;font-weight:800}
+.chip.active{background:linear-gradient(135deg,#F9C6B4,#F6B4C6);border-color:transparent;color:#5A3730;box-shadow:0 6px 14px rgba(238,156,134,.28)}
+html[data-theme="dark"] .chip.active{color:#3A2622}
+.chip:active{transform:scale(.96)}
+
+/* ---------- list ---------- */
+.list-head{display:flex;align-items:baseline;justify-content:space-between;padding:10px 4px 8px}
+.list-head h2{font-size:13px;margin:0;font-weight:800;letter-spacing:-.2px}
+.list-head .n{font-size:10.5px;color:var(--muted);font-weight:700}
+.list{display:flex;flex-direction:column;gap:8px}
+.item{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  box-shadow:var(--shadow-sm);overflow:hidden;transition:border-color .2s ease,transform .2s ease;
+}
+.item.open{border-color:var(--peach)}
+.item>button{
+  width:100%;display:flex;align-items:center;gap:10px;background:none;border:0;
+  font-family:inherit;color:inherit;text-align:left;padding:12px 13px;cursor:pointer;
+}
+.item .em{font-size:17px;line-height:1;flex:0 0 auto;width:22px;text-align:center}
+.item .mid{flex:1;min-width:0}
+.item .ttl{font-size:12.5px;font-weight:750;letter-spacing:-.2px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.item .mt{font-size:10.5px;color:var(--muted);margin-top:2px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item .chev{flex:0 0 auto;color:var(--muted);font-size:10px;transition:transform .25s ease;opacity:.8}
+.item.open .chev{transform:rotate(180deg)}
+.pill{
+  font-size:9px;font-weight:800;padding:2.5px 6px;border-radius:999px;background:#FDE3DB;color:#C4654C;letter-spacing:-.1px;
+}
+.pill.soon{background:#FBEBD1;color:#A97B2E}
+.pill.done{background:#E2F1EA;color:#4E8C71}
+.pill.wait{background:#EDE7F6;color:#7A6BA8}
+html[data-theme="dark"] .pill{background:#4A322B;color:#F2B39D}
+html[data-theme="dark"] .pill.soon{background:#463A26;color:#E6C587}
+html[data-theme="dark"] .pill.done{background:#294036;color:#9FD3BB}
+html[data-theme="dark"] .pill.wait{background:#352F47;color:#BFB2E6}
+.body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s cubic-bezier(.3,.9,.3,1)}
+.item.open .body{grid-template-rows:1fr}
+.body>div{overflow:hidden}
+.detail{padding:0 14px 13px 45px;font-size:11.5px;color:var(--muted);line-height:1.65}
+.detail ul{margin:0;padding:0;list-style:none}
+.detail li{position:relative;padding-left:13px;margin-bottom:4px}
+.detail li::before{
+  content:"";position:absolute;left:0;top:7px;width:5px;height:5px;border-radius:50%;
+  background:var(--peach);opacity:.9;
+}
+.detail li:last-child{margin-bottom:0}
+.detail .link{
+  display:inline-flex;align-items:center;gap:5px;margin-top:9px;text-decoration:none;
+  font-size:11px;font-weight:800;color:#5A3730;background:linear-gradient(135deg,#F9C6B4,#F6B9C8);
+  padding:7px 12px;border-radius:999px;
+}
+html[data-theme="dark"] .detail .link{color:#3A2622}
+
+.empty{text-align:center;font-size:11.5px;color:var(--muted);padding:26px 0}
+
+footer{margin:22px 4px 0;font-size:10px;color:var(--muted);text-align:center;line-height:1.7}
+footer .heart{color:var(--peach-deep)}
+@media (prefers-reduced-motion: reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="head">
+    <div class="titles">
+      <h1><span class="flower">🌸</span> 센니의 케어 대시보드</h1>
+      <div class="stamp"><span class="dot"></span> 2026년 11월 30일 월요일 · 15:10 기준</div>
+    </div>
+    <button class="theme" id="themeBtn" aria-label="다크 모드 전환" title="다크/라이트">🌙</button>
+  </header>
+
+  <div class="hello">
+    오늘 챙길 건 <b>마감 2건</b>이에요. 스포츠패스 · 약국 이벤트 둘 다 오늘까지!<br>
+    나머지는 제가 알아서 보고 있어요. 방 안의 물건을 눌러도 돼요 🐾
+  </div>
+
+  <section class="stats" aria-label="요약">
+    <div class="stat a">
+      <div class="ic">⏰</div>
+      <div class="num">4<span style="font-size:13px;font-weight:700">건</span></div>
+      <div class="cap">지금 돌고 있는 자동 케어</div>
+      <div class="sub">매일 1 · 한 번 3</div>
+    </div>
+    <div class="stat b">
+      <div class="ic">📅</div>
+      <div class="num">6<span style="font-size:13px;font-weight:700">건</span></div>
+      <div class="cap">오늘부터 12/31까지 일정</div>
+      <div class="sub">오늘 마감 2건</div>
+    </div>
+    <div class="stat c">
+      <div class="ic">💳</div>
+      <div class="num">21만 원</div>
+      <div class="cap">현대카드 조건 충족 · 1월 지급</div>
+      <div class="sub">스포츠패스 37,000원 심사 중</div>
+    </div>
+    <div class="stat d">
+      <div class="ic">📝</div>
+      <div class="num">36<span style="font-size:13px;font-weight:700">건</span></div>
+      <div class="cap">센니 노트에 쌓인 기록</div>
+      <div class="sub">일본 2박 항공권 선택 대기</div>
+    </div>
+  </section>
+
+  <section class="room-card">
+    <div class="rc-head">
+      <h2>🏠 센니의 방</h2>
+      <span class="hint">물건을 눌러보면 아래 목록이 바뀌어요</span>
+    </div>
+
+    <svg class="room" viewBox="0 0 420 356" role="group" aria-label="센니의 방 일러스트">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#B9E4F7"/><stop offset=".55" stop-color="#DCF1FB"/><stop offset="1" stop-color="#FFF1E3"/>
+        </linearGradient>
+        <linearGradient id="wallL" x1="0" y1="0" x2="0.4" y2="1">
+          <stop offset="0" stop-color="#FFF4EC"/><stop offset="1" stop-color="#FBE7DC"/>
+        </linearGradient>
+        <linearGradient id="wallR" x1="0" y1="0" x2="0.5" y2="1">
+          <stop offset="0" stop-color="#FDEADF"/><stop offset="1" stop-color="#F6DACD"/>
+        </linearGradient>
+        <linearGradient id="floorG" x1="0.15" y1="0" x2="0.85" y2="1">
+          <stop offset="0" stop-color="#FFF9F3"/><stop offset="1" stop-color="#FAEBDF"/>
+        </linearGradient>
+        <linearGradient id="deskG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#FFF6EE"/><stop offset="1" stop-color="#F4DCCB"/>
+        </linearGradient>
+        <linearGradient id="screenG" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#FBE0E8"/><stop offset="1" stop-color="#F7C9D8"/>
+        </linearGradient>
+        <radialGradient id="lampG" cx=".5" cy=".5" r=".5">
+          <stop offset="0" stop-color="#FFE9B8" stop-opacity=".95"/><stop offset="1" stop-color="#FFE9B8" stop-opacity="0"/>
+        </radialGradient>
+        <clipPath id="winClip">
+          <polygon points="287,193 333,220 333,126 287,99"/>
+        </clipPath>
+        <filter id="blur6"><feGaussianBlur stdDeviation="6"/></filter>
+      </defs>
+
+      <!-- floor shadow under room -->
+      <ellipse cx="210" cy="300" rx="150" ry="26" fill="#E9C9BA" opacity=".18" filter="url(#blur6)"/>
+
+      <!-- walls -->
+      <polygon points="60,235 210,160 210,30 60,105" fill="url(#wallL)"/>
+      <polygon points="210,160 360,235 360,105 210,30" fill="url(#wallR)"/>
+      <!-- soft wall texture lines -->
+      <g opacity=".35" stroke="#F1D3C4" stroke-width="1">
+        <line x1="72" y1="229" x2="72" y2="99"/><line x1="96" y1="217" x2="96" y2="87"/>
+        <line x1="324" y1="217" x2="324" y2="87"/><line x1="348" y1="229" x2="348" y2="99"/>
+      </g>
+      <!-- floor -->
+      <polygon points="210,160 360,235 210,310 60,235" fill="url(#floorG)"/>
+      <!-- floor boards -->
+      <g stroke="#F3DFD2" stroke-width="1" opacity=".7">
+        <line x1="210" y1="160" x2="210" y2="310"/>
+        <line x1="135" y1="197.5" x2="135" y2="272.5"/>
+        <line x1="285" y1="197.5" x2="285" y2="272.5"/>
+        <line x1="60" y1="235" x2="210" y2="310"/>
+        <line x1="360" y1="235" x2="210" y2="310"/>
+      </g>
+      <!-- baseboards -->
+      <polygon points="60,235 210,160 210,151 60,226" fill="#F7DBCE"/>
+      <polygon points="210,160 360,235 360,226 210,151" fill="#F2D2C3"/>
+
+      <!-- ================= WINDOW (trip) ================= -->
+      <g class="spot" data-cat="trip" tabindex="0" role="button" aria-label="창문 — 여행·노트 3건 보기">
+        <polygon class="hit" points="272,193 348,232 348,110 272,72"/>
+        <polygon class="glow" points="272,193 348,232 348,110 272,72" fill="#BEE3F5"/>
+        <g class="lift">
+          <polygon points="278,196 342,227 342,116 278,84" fill="#FFFDFB" stroke="#EDCDBD" stroke-width="1.4"/>
+          <g clip-path="url(#winClip)">
+            <polygon points="287,193 333,220 333,126 287,99" fill="url(#sky)"/>
+            <!-- sun -->
+            <circle cx="318" cy="132" r="9" fill="#FFE3A8" opacity=".9"/>
+            <!-- clouds -->
+            <g fill="#FFFFFF" opacity=".92">
+              <ellipse cx="301" cy="160" rx="12" ry="5"/>
+              <ellipse cx="307" cy="156" rx="7" ry="5"/>
+              <ellipse cx="319" cy="185" rx="10" ry="4"/>
+            </g>
+            <!-- distant hills -->
+            <path d="M287 205 L303 188 L316 200 L330 186 L333 192 L333 220 L287 193 Z" fill="#CFE7D8" opacity=".85"/>
+            <!-- tiny plane -->
+            <g transform="translate(310,175) rotate(-12)">
+              <path d="M0 0 L9 3 L0 5 L2 2 Z" fill="#FFF" opacity=".95"/>
+            </g>
+          </g>
+          <!-- window mullions -->
+          <g stroke="#FFFDFB" stroke-width="2.4" opacity=".95">
+            <line x1="310" y1="181" x2="310" y2="106"/>
+            <line x1="286" y1="150" x2="334" y2="174"/>
+          </g>
+          <!-- sill -->
+          <polygon points="278,196 342,227 342,232 278,201" fill="#F7DCCE"/>
+          <polygon points="278,201 342,232 338,236 276,206" fill="#EDC9B7"/>
+          <!-- curtain -->
+          <path d="M274 78 C266 108 268 150 264 196 L276 200 C280 156 279 114 286 84 Z" fill="#F9C9D6" opacity=".9"/>
+          <path d="M344 112 C352 140 352 178 352 226 L344 230 C346 186 345 148 338 118 Z" fill="#F9C9D6" opacity=".9"/>
+        </g>
+        <g class="badge pulse">
+          <circle cx="349" cy="106" r="11" fill="#EE9C86"/>
+          <text x="349" y="109.6" text-anchor="middle">3</text>
+        </g>
+      </g>
+
+      <!-- ================= WALL CALENDAR (admin) ================= -->
+      <g class="spot" data-cat="admin" tabindex="0" role="button" aria-label="벽면 캘린더 — 행정·일정 6건 보기">
+        <polygon class="hit" points="108,154 190,113 190,52 108,93"/>
+        <polygon class="glow" points="108,154 190,113 190,52 108,93" fill="#F9C6B4"/>
+        <g class="lift">
+          <polygon points="185,122.5 115,157.5 115,97.5 185,62.5" fill="#FFFDFB" stroke="#EFD2C3" stroke-width="1.3"/>
+          <polygon points="185,122.5 115,157.5 115,150 185,115" fill="#F8C3B4"/>
+          <g stroke="#F0D9CD" stroke-width="1">
+            <line x1="168" y1="131" x2="168" y2="71"/>
+            <line x1="150" y1="140" x2="150" y2="80"/>
+            <line x1="132" y1="149" x2="132" y2="89"/>
+            <line x1="185" y1="102.5" x2="115" y2="137.5"/>
+            <line x1="185" y1="84.5" x2="115" y2="119.5"/>
+          </g>
+          <!-- 12/07 marked -->
+          <circle cx="159" cy="107" r="3.4" fill="#F2789A"/>
+          <circle cx="141" cy="98" r="2" fill="#F6C6B5"/>
+          <circle cx="177" cy="92" r="2" fill="#F6C6B5"/>
+          <!-- pin -->
+          <circle cx="150" cy="70" r="2.6" fill="#EE9C86"/>
+        </g>
+        <g class="badge pulse">
+          <circle cx="106" cy="96" r="11" fill="#EE9C86"/>
+          <text x="106" y="99.6" text-anchor="middle">6</text>
+        </g>
+      </g>
+
+      <!-- ================= CAT TOWER + CAT (all) ================= -->
+      <g class="spot" data-cat="all" tabindex="0" role="button" aria-label="고양이 꼬미 — 전체 보기">
+        <ellipse class="hit" cx="150" cy="215" rx="42" ry="42"/>
+        <ellipse class="glow" cx="150" cy="215" rx="40" ry="40" fill="#F7BFD0"/>
+        <g class="lift">
+          <!-- base -->
+          <polygon points="150,215 176,228 150,241 124,228" fill="#F6D9C6"/>
+          <polygon points="124,228 150,241 150,246 124,233" fill="#E9C3AC"/>
+          <polygon points="150,241 176,228 176,233 150,246" fill="#DDB49B"/>
+          <!-- pole -->
+          <rect x="146.5" y="120" width="7" height="105" rx="3.5" fill="#EFCDB6"/>
+          <!-- platform 2 -->
+          <polygon points="150,147 176,160 150,173 124,160" fill="#FCE7DA"/>
+          <polygon points="124,160 150,173 150,178 124,165" fill="#EBC7B2"/>
+          <polygon points="150,173 176,160 176,165 150,178" fill="#E0B79F"/>
+          <!-- little basket -->
+          <ellipse cx="150" cy="160" rx="12" ry="5.5" fill="#F9CFC0"/>
+          <!-- cat -->
+          <g class="catbreathe">
+            <ellipse cx="150" cy="136" rx="13" ry="11" fill="#FBE3C2"/>
+            <ellipse cx="150" cy="146" rx="10.5" ry="7" fill="#FDEED6"/>
+            <path class="tail" d="M161 144 C170 142 170 132 165 128" stroke="#FBE3C2" stroke-width="4.2" fill="none" stroke-linecap="round"/>
+            <circle cx="150" cy="123" r="11" fill="#FCE9CC"/>
+            <path d="M140 116 L138 105 L147 112 Z" fill="#FCE9CC"/>
+            <path d="M160 116 L162 105 L153 112 Z" fill="#FCE9CC"/>
+            <path d="M141 114 L140 108 L145 112 Z" fill="#F6BFC6"/>
+            <path d="M159 114 L160 108 L155 112 Z" fill="#F6BFC6"/>
+            <g fill="#7C5A4A">
+              <ellipse cx="145.5" cy="122" rx="1.5" ry="1.9"/>
+              <ellipse cx="154.5" cy="122" rx="1.5" ry="1.9"/>
+            </g>
+            <path d="M148.6 126.5 Q150 128 151.4 126.5" stroke="#C98C7C" stroke-width="1" fill="none" stroke-linecap="round"/>
+            <g stroke="#E9C7A8" stroke-width=".9" opacity=".9">
+              <line x1="136" y1="124" x2="141" y2="125"/><line x1="136" y1="128" x2="141" y2="127.5"/>
+              <line x1="164" y1="124" x2="159" y2="125"/><line x1="164" y1="128" x2="159" y2="127.5"/>
+            </g>
+            <circle cx="141" cy="128" r="2.2" fill="#F7BFD0" opacity=".55"/>
+            <circle cx="159" cy="128" r="2.2" fill="#F7BFD0" opacity=".55"/>
+          </g>
+          <!-- top platform -->
+          <polygon points="150,178 176,191 150,204 124,191" fill="#FCE7DA"/>
+          <polygon points="124,191 150,204 150,209 124,196" fill="#EBC7B2"/>
+          <polygon points="150,204 176,191 176,196 150,209" fill="#E0B79F"/>
+        </g>
+        <g class="badge">
+          <circle cx="176" cy="103" r="11" fill="#C98EA5"/>
+          <text x="176" y="106.6" text-anchor="middle">21</text>
+        </g>
+      </g>
+
+      <!-- ================= SHELF with plant (decor) ================= -->
+      <g opacity=".95">
+        <polygon points="86,206 118,222 118,229 86,213" fill="#F4D3BF"/>
+        <polygon points="86,213 118,229 118,233 86,217" fill="#E7BEA6"/>
+        <!-- plant pot -->
+        <polygon points="100,206 112,212 100,218 88,212" fill="#F8CFC1"/>
+        <path d="M100 206 C94 193 100 187 100 187 C100 187 106 193 100 206" fill="#B9DCC6"/>
+        <path d="M100 206 C107 197 113 199 113 199 C113 199 108 206 100 206" fill="#A8D2B8"/>
+        <path d="M100 206 C93 198 87 200 87 200 C87 200 92 207 100 206" fill="#C6E4D0"/>
+      </g>
+
+      <!-- ================= BOXES (shop) ================= -->
+      <g class="spot" data-cat="shop" tabindex="0" role="button" aria-label="택배 박스 — 쇼핑·알림 4건 보기">
+        <ellipse class="hit" cx="118" cy="232" rx="46" ry="36"/>
+        <ellipse class="glow" cx="118" cy="234" rx="42" ry="26" fill="#FBE7B4"/>
+        <g class="lift">
+          <!-- big box -->
+          <polygon points="118,206 140,217 118,228 96,217" fill="#F6DCC6"/>
+          <polygon points="96,217 118,228 118,252 96,241" fill="#E7C3A9"/>
+          <polygon points="118,228 140,217 140,241 118,252" fill="#DCB195"/>
+          <polygon points="110,213 124,220 117,224 103,217" fill="#FBEEDF" opacity=".85"/>
+          <polygon points="124,220 132,216 125,212 117,216" fill="#F7C6B5"/>
+          <!-- small box on top -->
+          <polygon points="114,192 130,200 114,208 98,200" fill="#FBEDE0"/>
+          <polygon points="98,200 114,208 114,220 98,212" fill="#F0D3BE"/>
+          <polygon points="114,208 130,200 130,212 114,220" fill="#E7C2A8"/>
+          <line x1="114" y1="208" x2="114" y2="196" stroke="#F3C9B4" stroke-width="1.6"/>
+        </g>
+        <g class="badge pulse">
+          <circle cx="88" cy="188" r="11" fill="#EE9C86"/>
+          <text x="88" y="191.6" text-anchor="middle">4</text>
+        </g>
+      </g>
+
+      <!-- ================= RUG + SHOES (health) ================= -->
+      <g class="spot" data-cat="health" tabindex="0" role="button" aria-label="러닝화 — 건강·러닝 4건 보기">
+        <ellipse class="hit" cx="206" cy="254" rx="66" ry="34"/>
+        <ellipse class="glow" cx="206" cy="254" rx="60" ry="28" fill="#CFE8DC"/>
+        <g class="lift">
+          <ellipse cx="206" cy="252" rx="60" ry="27" fill="#FBE4D4"/>
+          <ellipse cx="206" cy="252" rx="52" ry="22" fill="#FFF4EA"/>
+          <ellipse cx="206" cy="252" rx="44" ry="17" fill="none" stroke="#F7D6C3" stroke-width="1.2" stroke-dasharray="4 5"/>
+          <!-- shoe pair -->
+          <g>
+            <ellipse cx="190" cy="252" rx="15" ry="6.5" fill="#F8D3DD"/>
+            <path d="M177 250 C177 244 184 241 191 243 L203 248 C205 249 205 252 202 253 L180 254 C178 254 177 252 177 250 Z" fill="#FBE3E9" stroke="#F0BCCB" stroke-width="1"/>
+            <path d="M177 251.5 C185 254 198 254.5 203 252.5" stroke="#FFF" stroke-width="1.6" fill="none"/>
+            <ellipse cx="190" cy="253.4" rx="13" ry="3.2" fill="#F2AFC0" opacity=".75"/>
+          </g>
+          <g transform="translate(22,-3)">
+            <ellipse cx="190" cy="252" rx="15" ry="6.5" fill="#CDE6DC"/>
+            <path d="M177 250 C177 244 184 241 191 243 L203 248 C205 249 205 252 202 253 L180 254 C178 254 177 252 177 250 Z" fill="#E5F3EC" stroke="#B7D8C8" stroke-width="1"/>
+            <path d="M177 251.5 C185 254 198 254.5 203 252.5" stroke="#FFF" stroke-width="1.6" fill="none"/>
+            <ellipse cx="190" cy="253.4" rx="13" ry="3.2" fill="#A9CDBB" opacity=".7"/>
+          </g>
+          <!-- water bottle -->
+          <g transform="translate(168,228)">
+            <ellipse cx="0" cy="10" rx="6" ry="3" fill="#F3D4C4"/>
+            <rect x="-5" y="-2" width="10" height="12" rx="4" fill="#D9ECE4"/>
+            <rect x="-2.5" y="-6" width="5" height="5" rx="2" fill="#F7C6B5"/>
+          </g>
+        </g>
+        <g class="badge pulse">
+          <circle cx="252" cy="228" r="11" fill="#EE9C86"/>
+          <text x="252" y="231.6" text-anchor="middle">4</text>
+        </g>
+      </g>
+
+      <!-- ================= DESK + LAPTOP (auto) ================= -->
+      <g class="spot" data-cat="auto" tabindex="0" role="button" aria-label="노트북 책상 — 자동케어 4건 보기">
+        <ellipse class="hit" cx="300" cy="232" rx="52" ry="34"/>
+        <ellipse class="glow" cx="300" cy="236" rx="48" ry="24" fill="#F7BFD0"/>
+        <g class="lift">
+          <!-- desk shadow -->
+          <ellipse cx="300" cy="250" rx="34" ry="11" fill="#E6C3B2" opacity=".35"/>
+          <!-- legs -->
+          <rect x="271" y="212" width="4" height="34" fill="#E7BEA9"/>
+          <rect x="325" y="230" width="4" height="26" fill="#DDB29C"/>
+          <rect x="303" y="226" width="4" height="30" fill="#E7BEA9"/>
+          <!-- desk top -->
+          <polygon points="300,179 334,196 300,213 266,196" fill="url(#deskG)" stroke="#E9C6B2" stroke-width="1"/>
+          <polygon points="266,196 300,213 300,220 266,203" fill="#E9C4AF"/>
+          <polygon points="300,213 334,196 334,203 300,220" fill="#DDB49D"/>
+          <!-- lamp light -->
+          <ellipse cx="316" cy="188" rx="26" ry="14" fill="url(#lampG)"/>
+          <!-- laptop -->
+          <g>
+            <polygon points="300,190 314,197 300,204 286,197" fill="#F6E6DC" stroke="#EBCDBB" stroke-width="1"/>
+            <!-- screen -->
+            <polygon points="300,190 314,197 312,181 298,174" fill="#FFFDFB" stroke="#E7C7B5" stroke-width="1"/>
+            <polygon points="300.5,189 312.2,195 310.6,182.6 299,176.6" fill="url(#screenG)"/>
+            <g stroke="#FFFDFB" stroke-width="1" opacity=".85">
+              <line x1="301" y1="182" x2="308" y2="185.5"/>
+              <line x1="301" y1="185" x2="306" y2="187"/>
+              <line x1="301" y1="188" x2="309" y2="192"/>
+            </g>
+            <!-- keyboard -->
+            <g stroke="#E3C2AE" stroke-width=".8" opacity=".8">
+              <line x1="290" y1="197" x2="298" y2="201"/>
+              <line x1="292" y1="199" x2="300" y2="203"/>
+            </g>
+          </g>
+          <!-- mug -->
+          <g transform="translate(322,205)">
+            <ellipse cx="0" cy="0" rx="6" ry="2.6" fill="#F6D8C8"/>
+            <path d="M-5 -6 L5 -6 L4 0 L-4 0 Z" fill="#F9C6D2"/>
+            <path d="M5 -5 q3 1 2 3" stroke="#F9C6D2" stroke-width="1.2" fill="none"/>
+            <path d="M-1 -10 q2 -2 0 -4" stroke="#EBD6CB" stroke-width="1" fill="none" opacity=".9"/>
+          </g>
+          <!-- books -->
+          <g>
+            <polygon points="276,205 288,211 276,217 264,211" fill="#CFE8DC"/>
+            <polygon points="264,211 276,217 276,222 264,216" fill="#B9D9C9"/>
+            <polygon points="276,217 288,211 288,216 276,222" fill="#A9CBB9"/>
+          </g>
+        </g>
+        <g class="badge pulse">
+          <circle cx="330" cy="168" r="11" fill="#EE9C86"/>
+          <text x="330" y="171.6" text-anchor="middle">4</text>
+        </g>
+      </g>
+
+      <!-- string lights -->
+      <g opacity=".9">
+        <path d="M66 150 C110 132 160 122 208 116" stroke="#F0D3C4" stroke-width="1.2" fill="none"/>
+        <circle cx="96" cy="141" r="2.6" fill="#FFE3A8"/><circle cx="130" cy="130" r="2.6" fill="#F9C6D2"/>
+        <circle cx="166" cy="122" r="2.6" fill="#CFE8DC"/><circle cx="200" cy="116" r="2.6" fill="#FFE3A8"/>
+      </g>
+    </svg>
+
+    <p class="legend">🐱 꼬미 = 전체 · 📅 캘린더 · 💻 책상 · 👟 러닝화 · 📦 택배 · 🪟 창문</p>
+
+    <div class="chips" id="chips" role="tablist" aria-label="카테고리 필터">
+      <button class="chip active" data-cat="all" role="tab" aria-selected="true">🏠 전체 <span class="cnt">21</span></button>
+      <button class="chip" data-cat="auto" role="tab" aria-selected="false">⏰ 자동케어 <span class="cnt">4</span></button>
+      <button class="chip" data-cat="admin" role="tab" aria-selected="false">📋 행정·일정 <span class="cnt">6</span></button>
+      <button class="chip" data-cat="health" role="tab" aria-selected="false">💊 건강·러닝 <span class="cnt">4</span></button>
+      <button class="chip" data-cat="shop" role="tab" aria-selected="false">📦 쇼핑·알림 <span class="cnt">4</span></button>
+      <button class="chip" data-cat="trip" role="tab" aria-selected="false">✈️ 여행·노트 <span class="cnt">3</span></button>
+    </div>
+  </section>
+
+  <div class="list-head">
+    <h2 id="listTitle">🏠 전체 케어</h2>
+    <span class="n" id="listCount">21건</span>
+  </div>
+  <div class="list" id="list"></div>
+
+  <footer>
+    <span class="heart">♥</span> 센니를 위한 케어 보드 · 2026.11.30 정리<br>
+    자동 케어는 정해진 시각에 알아서 확인하고, 새 소식이 있을 때만 알려드려요.
+  </footer>
+</div>
+
+<script>
+const CATS = {
+  all:    {label:'🏠 전체',       title:'🏠 전체 케어'},
+  auto:   {label:'⏰ 자동케어',   title:'⏰ 자동케어'},
+  admin:  {label:'📋 행정·일정',  title:'📋 행정·일정'},
+  health: {label:'💊 건강·러닝',  title:'💊 건강·러닝'},
+  shop:   {label:'📦 쇼핑·알림',  title:'📦 쇼핑·알림'},
+  trip:   {label:'✈️ 여행·노트',  title:'✈️ 여행·노트'}
+};
+
+const ITEMS = [
+  /* ---------- 자동케어 ---------- */
+  {cat:'auto', em:'🧴', title:'나푸키아 할인 체크', meta:'매일 10:30', pill:['상시','done'],
+   desc:'헤어 트리트먼트가 싸지면 그때만 알려드려요',
+   details:['매일 오전 10:30에 스마트스토어·공식몰 가격을 확인해요.','1+1 · 30~50% 세일 · 150ml 13,000원 이하일 때만 알림.','이미 알려드린 행사는 다시 보내지 않아요.']},
+  {cat:'auto', em:'🏕️', title:'별난숲 산림휴양관 추첨', meta:'12/02 (수) 10:00', pill:['접수','soon'],
+   desc:'중구민 우선 접수 · 6인실 복층',
+   details:['접수 12/02 10:00 ~ 12/03 23:59, 추첨 발표 12/04 10:00.','희망일 2027-01-03(일) · 01-17(일), 6인실 복층 우선.','당첨되면 12/04 12:00 ~ 12/05 23:59 사이 결제예요.']},
+  {cat:'auto', em:'🤍', title:'유니클로 감사제 2탄 확인', meta:'12/04 (금) 10:00', pill:['예정','soon'],
+   desc:'C 스웨트 셋업 할인 들어갔는지',
+   details:['12.04~12.10 감사제 2탄 시작일에 바로 확인해요.','스웨트하프집풀오버 · 스웨트스트레이트팬츠 30 NATURAL.','할인가·재고 확인해서 링크와 함께 알려드려요. (결제는 직접!)']},
+  {cat:'auto', em:'⚽', title:'스포츠+문화패스 지급 확인', meta:'12/07 · 12/15 10:00', pill:['심사중','wait'],
+   desc:'37,000원 환급이 들어왔는지 두 번 확인',
+   details:['12/07: 지급완료·보완 요청이면 바로 알려드려요.','12/15: 최종 상태를 정리해서 보고해요.','지급은 본인 명의 울산페이로 들어와요.']},
+
+  /* ---------- 행정·일정 ---------- */
+  {cat:'admin', em:'⚽', title:'스포츠+문화패스 환급 마감', meta:'11/30 (오늘) · 신청번호 …4582', pill:['오늘 마감','soon'],
+   desc:'37,000원으로 다시 신청 완료 · 심사 대기',
+   details:['예매수수료 포함 37,000원으로 재접수 완료했어요.','신청번호 SCPS_…4582 · 지금은 심사 대기 상태.','오늘 자정이 마감이라 오늘 안에 확인만 해두면 돼요.']},
+  {cat:'admin', em:'😊', title:'페이스사인 10% 이벤트 종료', meta:'11/30 (오늘)', pill:['오늘 마감','soon'],
+   desc:'약국 결제 전에 페이스사인으로',
+   details:['Npay 페이스사인으로 결제하면 10% 포인트 적립.','월 적립 한도 5만 원, 매월 1일에 초기화돼요.','Npay 단말기 있는 매장만 가능 — 방문 전 매장 확인!']},
+  {cat:'admin', em:'💐', title:'결혼식 2건 (서울)', meta:'12/12 (토) · 12/19 (토)', pill:['12월',''],
+   desc:'두 결혼식 사이가 여행 구간',
+   details:['12/12 오후, 12/19 낮 — 두 번 서울 상경이에요.','사이 12/13~18이 여행 구간으로 비어 있어요.','복장·선물 준비는 12월 첫 주에 체크할게요.']},
+  {cat:'admin', em:'🚗', title:'운전면허 갱신', meta:'12/31 (목) 까지', pill:['연말',''],
+   desc:'온라인 갱신 · 사진만 준비하면 끝',
+   details:['갱신 기한 2026-12-31, 미납 과태료·범칙금은 0건이에요.','사진 파일 준비되면 온라인으로 같이 진행해요.','1종은 건강검진 기록 연동 시 신체검사비 면제.']},
+  {cat:'admin', em:'🏦', title:'국민연금 추납 납부', meta:'12/31 까지 (고지서 12/11~15)', pill:['납부 대기','wait'],
+   desc:'12월 고지서 나오면 한 번에 납부',
+   details:['추납 65개월 · 월 96,230원 기준이에요.','12/11~15경 전자고지서가 나오면 금액 확인.','12/31까지 일시납(수수료 0원) 예정이에요.']},
+  {cat:'admin', em:'💍', title:'혼인신고 증인·서류 준비', meta:'증인 1명 수락 · 1명 더 필요', pill:['준비중','wait'],
+   desc:'서명 받고 접수만 남았어요',
+   details:['공식 신고서 양식은 이미 준비돼 있어요.','증인 한 분은 수락, 한 분은 더 부탁할 예정.','증인란 정보·서명 모이면 접수 안내드릴게요.']},
+
+  /* ---------- 건강·러닝 ---------- */
+  {cat:'health', em:'💊', title:'오메가3·유비퀴놀 잠시 쉬기', meta:'11/30 ~ 12/07', pill:['오늘부터','soon'],
+   desc:'시술 전 1주 중단 · 나머지는 계속',
+   details:['시술 1주 전부터 오메가3·유비퀴놀은 중단해요.','엽산·이노시톨·비타민D는 그대로 챙겨요.','재개 시점은 시술 후 병원 안내에 맞춰요.']},
+  {cat:'health', em:'🏃', title:'어울런 10km', meta:'12/05 (토)', pill:['확인 필요','soon'],
+   desc:'컨디션·의사 확인 후 펀런으로',
+   details:['태화강 남구 둔치 10km, 이미 신청한 대회예요.','지금은 러닝을 쉬고 있어서 참가 여부를 상의 중.','괜찮다면 기록보다 완주 위주로 뛰어요.']},
+  {cat:'health', em:'🩺', title:'12/07 시술 추천일', meta:'12/07 (월)', pill:['디데이','soon'],
+   desc:'검사 + 시술 하루에 · 회복 계획까지',
+   details:['12/07을 추천일정으로 달력에 저장해 뒀어요.','예약은 직접 진행 · 낮병동 6시간 기준은 미리 확인.','회복 1주 안정, 3~4주 뒤 운동 복귀가 목표예요.']},
+  {cat:'health', em:'🏋️', title:'운동 지원금 알아보기', meta:'이번 주', pill:['문의 대기','wait'],
+   desc:'청년 신체건강증진서비스 모집 여부',
+   details:['만 19~34세 · BMI 기준 해당 시 신청 가능해요.','월 24만 원 지원 중 본인부담 10% 수준이에요.','모집 중인지 확인만 남았어요 — 전화는 허락받고 걸게요.']},
+
+  /* ---------- 쇼핑·알림 ---------- */
+  {cat:'shop', em:'🤍', title:'유니클로 C 스웨트 셋업', meta:'정가 각 49,900원', pill:['지켜보는 중','wait'],
+   desc:'30 NATURAL · 감사제 2탄 기다리는 중',
+   details:['상의 스웨트하프집풀오버 + 하의 스웨트스트레이트팬츠.','30 NATURAL 색, 사이즈 재고는 그날 확인해야 해요.','12/04 감사제 2탄에 들어가면 바로 알려드려요.']},
+  {cat:'shop', em:'📱', title:'아이폰 18 Pro 256GB', meta:'알림 종료 11/30 · 결정 대기', pill:['결정만','wait'],
+   desc:'최저 1,911,200원 확인했어요',
+   details:['에누리 최저 1,911,200원은 매장 픽업 6곳 전용(울산 없음).','쿠팡·더현대 1,940,250원 / G마켓·11번가 1,950,200원.','블프 알림은 오늘로 끝 — 살지 말지는 센니 님이 정해요.']},
+  {cat:'shop', em:'🛒', title:'서빙카트 리뷰', meta:'작성 완료 · 등록만', pill:['완료','done'],
+   desc:'블랙 서빙카트 후기 초안 끝',
+   details:['바퀴·내하중 위주로 솔직하게 썼어요.','사진만 붙여서 올리면 마무리예요.','등록은 센니 님이 직접 — 초안은 전달 완료.']},
+  {cat:'shop', em:'🧴', title:'나푸키아 트리트먼트', meta:'150ml 기준 16,000원대', pill:['감시중','wait'],
+   desc:'1+1 나오면 바로 알려드려요',
+   details:['파우치형 15ml×10포와 본품 둘 다 보고 있어요.','13,000원 이하 특가면 알림 대상이에요.','가격은 상세 페이지에서 직접 확인한 것만 알려드려요.']},
+
+  /* ---------- 여행·노트 ---------- */
+  {cat:'trip', em:'✈️', title:'12월 일본 2박 항공권', meta:'12/13~18 사이 · 2인 왕복', pill:['선택 대기','wait'],
+   desc:'사가 497,580원이 지금 최저',
+   details:['사가 497,580 · 오사카 509,188 · 도쿄 560,600원(2인).','3~4박은 오히려 더 비싸요 — 2박이 제일 싸요.','저가항공은 위탁수하물 포함 총액으로 다시 봐야 해요.','시술 7~11일 뒤 출발이라 회복 상태 보고 결정!']},
+  {cat:'trip', em:'📔', title:'센니 노트 36건', meta:'레시피·미용·살림·인스타', pill:['아카이브','done'],
+   desc:'그동안 정리한 기록이 쌓여 있어요',
+   details:['요리 11 · 미용 7 · 살림·쇼핑 · 인스타 소재까지 36건.','새 노트는 그때그때 사이트에 올려두고 있어요.','아래 버튼으로 바로 열 수 있어요.'],
+   link:{href:'https://seyeonmin6486-hub.github.io/Sennie-note/', label:'센니 노트 열기'}},
+  {cat:'trip', em:'🧳', title:'서울 상경 구간 정리', meta:'12/12 ~ 12/19', pill:['12월',''],
+   desc:'결혼식 두 건 사이 6일',
+   details:['12/12 올라가서 12/19 내려오는 일정이에요.','사이 6일은 여행이나 휴식으로 쓸 수 있어요.','자차가 KTX보다 짐·아울렛 동선에 유리했어요.']}
+];
+
+const listEl = document.getElementById('list');
+const listTitle = document.getElementById('listTitle');
+const listCount = document.getElementById('listCount');
+const chips = [...document.querySelectorAll('.chip')];
+let current = 'all';
+
+function pillHTML(p){
+  if(!p) return '';
+  return `<span class="pill ${p[1]||''}">${p[0]}</span>`;
+}
+
+function render(cat){
+  const rows = cat==='all' ? ITEMS : ITEMS.filter(i=>i.cat===cat);
+  listTitle.textContent = CATS[cat].title;
+  listCount.textContent = rows.length + '건';
+  if(!rows.length){ listEl.innerHTML = '<div class="empty">여긴 아직 비어 있어요 🌿</div>'; return; }
+  listEl.innerHTML = rows.map((it,idx)=>`
+    <div class="item" data-idx="${ITEMS.indexOf(it)}">
+      <button aria-expanded="false">
+        <span class="em">${it.em}</span>
+        <span class="mid">
+          <span class="ttl">${it.title}${pillHTML(it.pill)}</span>
+          <span class="mt">${it.meta} · ${it.desc}</span>
+        </span>
+        <span class="chev">▼</span>
+      </button>
+      <div class="body"><div><div class="detail">
+        <ul>${it.details.map(d=>`<li>${d}</li>`).join('')}</ul>
+        ${it.link?`<a class="link" href="${it.link.href}" target="_blank" rel="noopener">${it.link.label} ↗</a>`:''}
+      </div></div></div>
+    </div>`).join('');
+}
+
+listEl.addEventListener('click', e=>{
+  const btn = e.target.closest('.item > button');
+  if(!btn) return;
+  const item = btn.parentElement;
+  const open = item.classList.toggle('open');
+  btn.setAttribute('aria-expanded', open ? 'true':'false');
+});
+
+function setCat(cat, scroll){
+  current = cat;
+  chips.forEach(c=>{
+    const on = c.dataset.cat===cat;
+    c.classList.toggle('active', on);
+    c.setAttribute('aria-selected', on?'true':'false');
+  });
+  document.querySelectorAll('.spot').forEach(s=>s.classList.toggle('sel', s.dataset.cat===cat));
+  render(cat);
+  if(scroll && window.matchMedia('(max-width:520px)').matches){
+    document.getElementById('listTitle').scrollIntoView({behavior:'smooth', block:'start'});
+  }
+}
+
+chips.forEach(c=>c.addEventListener('click', ()=>setCat(c.dataset.cat, false)));
+
+document.querySelectorAll('.spot').forEach(s=>{
+  s.addEventListener('click', ()=>setCat(s.dataset.cat, true));
+  s.addEventListener('keydown', e=>{
+    if(e.key==='Enter'||e.key===' '){ e.preventDefault(); setCat(s.dataset.cat, true); }
+  });
+});
+
+/* theme */
+const btn = document.getElementById('themeBtn');
+const saved = localStorage.getItem('senni-theme');
+if(saved){ document.documentElement.dataset.theme = saved; btn.textContent = saved==='dark'?'☀️':'🌙'; }
+btn.addEventListener('click', ()=>{
+  const next = document.documentElement.dataset.theme==='dark' ? 'light':'dark';
+  document.documentElement.dataset.theme = next;
+  localStorage.setItem('senni-theme', next);
+  btn.textContent = next==='dark'?'☀️':'🌙';
+  document.querySelector('meta[name="theme-color"]').setAttribute('content', next==='dark'?'#231D1C':'#FFF3EB');
+});
+
+render('all');
+
+/* PWA — 자기 앱 루트에서 열렸을 때만 등록 (공유 사이트 하위 경로 배포 시 충돌 방지) */
+if('serviceWorker' in navigator && !/\/dashboard\/?$/.test(location.pathname.replace(/index\.html$/, ''))){
+  window.addEventListener('load', ()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
