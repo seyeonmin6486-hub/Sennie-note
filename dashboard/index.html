@@ -167,9 +167,9 @@ html[data-theme="dark"] .chip.active{color:#3A2622}
   font-family:inherit;color:inherit;text-align:left;padding:12px 13px;cursor:pointer;
 }
 .item .em{font-size:17px;line-height:1;flex:0 0 auto;width:22px;text-align:center}
-.item .mid{flex:1;min-width:0}
-.item .ttl{font-size:12.5px;font-weight:750;letter-spacing:-.2px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.item .mt{font-size:10.5px;color:var(--muted);margin-top:2px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item .mid{flex:1;min-width:0;display:block;overflow:hidden}
+.item .ttl{font-size:12.5px;font-weight:750;letter-spacing:-.2px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;max-width:100%}
+.item .mt{display:block;font-size:10.5px;color:var(--muted);margin-top:2px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .item .chev{flex:0 0 auto;color:var(--muted);font-size:10px;transition:transform .25s ease;opacity:.8}
 .item.open .chev{transform:rotate(180deg)}
 .pill{
