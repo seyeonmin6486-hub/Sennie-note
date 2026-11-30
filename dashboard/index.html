@@ -141,12 +141,11 @@ html[data-theme="dark"] .room-card{background:linear-gradient(160deg,#3A302D 0%,
 .legend{font-size:9.5px;color:var(--muted);text-align:center;margin:2px 0 0;font-weight:600}
 
 /* ---------- chips ---------- */
-.chips{display:flex;gap:7px;overflow-x:auto;padding:10px 2px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.chips::-webkit-scrollbar{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 2px 2px}
 .chip{
-  flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--muted);
-  font-family:inherit;font-size:11.5px;font-weight:700;padding:8px 13px;border-radius:999px;
-  cursor:pointer;transition:all .18s ease;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
+  border:1px solid var(--line);background:var(--card);color:var(--muted);
+  font-family:inherit;font-size:11px;font-weight:700;padding:7px 11px;border-radius:999px;
+  cursor:pointer;transition:all .18s ease;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;
 }
 .chip .cnt{font-size:9.5px;opacity:.7;font-weight:800}
 .chip.active{background:linear-gradient(135deg,#F9C6B4,#F6B4C6);border-color:transparent;color:#5A3730;box-shadow:0 6px 14px rgba(238,156,134,.28)}
@@ -259,327 +258,330 @@ footer .heart{color:var(--peach-deep)}
       <span class="hint">물건을 눌러보면 아래 목록이 바뀌어요</span>
     </div>
 
-    <svg class="room" viewBox="18 6 404 326" role="group" aria-label="센니의 방 일러스트">
+    <svg class="room" viewBox="0 0 420 330" role="group" aria-label="센니의 방 일러스트">
       <defs>
-        <linearGradient id="sky" x1="0" y1="0" x2="0.2" y2="1">
-          <stop offset="0" stop-color="#A9DCF2"/><stop offset=".55" stop-color="#CFEBF8"/><stop offset="1" stop-color="#FFF0DF"/>
+        <linearGradient id="sky" x1="0" y1="0" x2="0.15" y2="1">
+          <stop offset="0" stop-color="#9FD6F2"/><stop offset=".5" stop-color="#C2E7F7"/><stop offset="1" stop-color="#FFEEDC"/>
         </linearGradient>
-        <linearGradient id="wallL" x1="0" y1="0" x2="0.5" y2="1">
-          <stop offset="0" stop-color="#FFF6EE"/><stop offset="1" stop-color="#FBE7DA"/>
+        <linearGradient id="wallL" x1="0" y1="0" x2="0.55" y2="1">
+          <stop offset="0" stop-color="#FFF6EE"/><stop offset="1" stop-color="#F9E3D5"/>
         </linearGradient>
-        <linearGradient id="wallR" x1="0" y1="0" x2="0.4" y2="1">
-          <stop offset="0" stop-color="#FAE8DC"/><stop offset="1" stop-color="#F3D6C6"/>
+        <linearGradient id="wallR" x1="0" y1="0" x2="0.35" y2="1">
+          <stop offset="0" stop-color="#F9E4D6"/><stop offset="1" stop-color="#EDC9B3"/>
         </linearGradient>
-        <linearGradient id="floorG" x1="0.2" y1="0" x2="0.8" y2="1">
-          <stop offset="0" stop-color="#FFF8F1"/><stop offset=".6" stop-color="#FCEEE2"/><stop offset="1" stop-color="#F7E1D2"/>
+        <linearGradient id="floorG" x1="0.25" y1="0" x2="0.75" y2="1">
+          <stop offset="0" stop-color="#FFF3E8"/><stop offset=".55" stop-color="#FBE6D6"/><stop offset="1" stop-color="#F0CBB2"/>
         </linearGradient>
         <linearGradient id="deskTop" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#FFF7EF"/><stop offset="1" stop-color="#F4DCC9"/>
+          <stop offset="0" stop-color="#FFF8F0"/><stop offset="1" stop-color="#F2D8C3"/>
         </linearGradient>
-        <radialGradient id="glow" cx=".5" cy=".5" r=".5">
-          <stop offset="0" stop-color="#FFF0C9" stop-opacity=".95"/><stop offset="1" stop-color="#FFF0C9" stop-opacity="0"/>
+        <radialGradient id="lampG" cx=".5" cy=".5" r=".5">
+          <stop offset="0" stop-color="#FFEDC4" stop-opacity=".9"/><stop offset="1" stop-color="#FFEDC4" stop-opacity="0"/>
         </radialGradient>
-        <clipPath id="winClip"><polygon points="292.00,60.00 358.00,93.00 358.00,165.00 292.00,132.00"/></clipPath>
-        <filter id="soft"><feGaussianBlur stdDeviation="5"/></filter>
-        <filter id="soft2"><feGaussianBlur stdDeviation="2"/></filter>
+        <clipPath id="winClip"><polygon points="268.00,59.00 328.00,89.00 328.00,161.00 268.00,131.00"/></clipPath>
+        <filter id="soft2"><feGaussianBlur stdDeviation="2.6"/></filter>
+        <filter id="soft6"><feGaussianBlur stdDeviation="7"/></filter>
       </defs>
 
-      <!-- 바닥 그림자 -->
-      <ellipse cx="220" cy="300" rx="168" ry="24" fill="#E2B7A4" opacity=".22" filter="url(#soft)"/>
+      <ellipse cx="210" cy="292" rx="146" ry="20" fill="#D8A88E" opacity=".20" filter="url(#soft6)"/>
 
       <!-- 벽 -->
-      <polygon points="220.00,10.00 50.00,95.00 50.00,235.00 220.00,150.00" fill="url(#wallL)"/>
-      <polygon points="220.00,10.00 390.00,95.00 390.00,235.00 220.00,150.00" fill="url(#wallR)"/>
+      <polygon points="210.00,18.00 70.00,88.00 70.00,220.00 210.00,150.00" fill="url(#wallL)" stroke="#EFCDB9" stroke-width="1.2"/>
+      <polygon points="210.00,18.00 350.00,88.00 350.00,220.00 210.00,150.00" fill="url(#wallR)" stroke="#DDB096" stroke-width="1.2"/>
 
-      <!-- 벽지 결 -->
-      <g stroke="#F3D6C5" stroke-width="1" opacity=".5">
-        <line x1="180" y1="30.0" x2="180" y2="170.0"/>
-        <line x1="125" y1="57.5" x2="125" y2="197.5"/>
-        <line x1="70" y1="85.0" x2="70" y2="225.0"/>
-        <line x1="265" y1="32.5" x2="265" y2="172.5"/>
-        <line x1="320" y1="60.0" x2="320" y2="200.0"/>
+      <!-- 벽 결 -->
+      <g stroke="#F2D4C1" stroke-width="1" opacity=".55">
+        <line x1="175.0" y1="35.5" x2="175.0" y2="167.5"/>
+        <line x1="105.0" y1="70.5" x2="105.0" y2="202.5"/>
+        <line x1="245.0" y1="35.5" x2="245.0" y2="167.5"/>
+        <line x1="315.0" y1="70.5" x2="315.0" y2="202.5"/>
       </g>
 
       <!-- 바닥 -->
-      <polygon points="220.00,150.00 390.00,235.00 220.00,320.00 50.00,235.00" fill="url(#floorG)"/>
-      <g stroke="#F1DBCB" stroke-width="1" opacity=".75">
-        <line x1="220" y1="150.0" x2="220" y2="320.0"/>
-        <line x1="390" y1="235.0" x2="50" y2="235.0"/>
-        <line x1="135.0" y1="192.5" x2="305.0" y2="192.5"/>
+      <polygon points="210.00,150.00 350.00,220.00 210.00,290.00 70.00,220.00" fill="url(#floorG)" stroke="#EBC7B0" stroke-width="1.2"/>
+      <g stroke="#F0D6C4" stroke-width="1" opacity=".8">
+        <line x1="70.0" y1="220.0" x2="350.0" y2="220.0"/>
+        <line x1="140.0" y1="185.0" x2="280.0" y2="185.0"/>
       </g>
+
+      <!-- 창으로 든 햇살 -->
+      <polygon points="226.00,160.00 266.00,180.00 218.00,250.00 138.00,226.00" fill="#FFF6E4" opacity=".55"/>
+      <polygon points="238.00,166.00 260.00,177.00 216.00,243.00 168.00,229.00" fill="#FFFDF5" opacity=".45"/>
 
       <!-- 걸레받이 -->
-      <polygon points="220.00,141.00 50.00,226.00 50.00,235.00 220.00,150.00" fill="#F9E1D3"/>
-      <polygon points="220.00,141.00 390.00,226.00 390.00,235.00 220.00,150.00" fill="#F2D2C0"/>
-
-      <!-- 벽-바닥 경계 그림자 -->
-      <polygon points="220.00,150.00 50.00,235.00 50.00,241.00 220.00,156.00" fill="#E9C3AF" opacity=".28"/>
-      <polygon points="220.00,150.00 390.00,235.00 390.00,241.00 220.00,156.00" fill="#E0B49F" opacity=".28"/>
+      <polygon points="210.00,140.00 70.00,210.00 70.00,220.00 210.00,150.00" fill="#F8E0D0" stroke="#EBC7B0" stroke-width=".9"/>
+      <polygon points="210.00,140.00 350.00,210.00 350.00,220.00 210.00,150.00" fill="#F0CEB9" stroke="#DDB096" stroke-width=".9"/>
+      <polygon points="210.00,150.00 70.00,220.00 70.00,227.00 210.00,157.00" fill="#DCAB92" opacity=".22"/>
+      <polygon points="210.00,150.00 350.00,220.00 350.00,227.00 210.00,157.00" fill="#D2A189" opacity=".22"/>
 
 
-      <!-- ===== 창문 · 여행 (trip) ===== -->
+      <!-- ===== 창문 · 여행 ===== -->
       <g class="spot" data-cat="trip" tabindex="0" role="button" aria-label="창문 — 여행·노트 3건 보기">
-        <polygon class="hit" points="282.00,49.00 366.00,91.00 366.00,179.00 282.00,137.00"/>
-        <polygon class="glow" points="282.00,49.00 366.00,91.00 366.00,179.00 282.00,137.00" fill="#A9DCF2"/>
+        <polygon class="hit" points="262.00,48.00 334.00,84.00 334.00,172.00 262.00,136.00"/>
+        <polygon class="glow" points="262.00,48.00 334.00,84.00 334.00,172.00 262.00,136.00" fill="#9FD6F2"/>
         <g class="lift">
-          <polygon points="288.00,56.00 360.00,92.00 360.00,170.00 288.00,134.00" fill="#FFFCFA" stroke="#EBC9B7" stroke-width="1.6" />
-          <polygon points="292.00,60.00 358.00,93.00 358.00,165.00 292.00,132.00" fill="url(#sky)"/>
+          <polygon points="264.00,51.00 332.00,85.00 332.00,165.00 264.00,131.00" fill="#FFFDFB" stroke="#E2B79E" stroke-width="2.2" />
+          <polygon points="269.00,58.50 327.00,87.50 327.00,157.50 269.00,128.50" fill="url(#sky)"/>
           <g clip-path="url(#winClip)">
-            <circle cx="330" cy="120" r="12" fill="#FFE0A3" opacity=".95"/>
-            <circle cx="330" cy="120" r="20" fill="#FFE0A3" opacity=".28"/>
-            <g fill="#FFFFFF" opacity=".9">
-              <ellipse cx="305" cy="150" rx="15" ry="6"/>
-              <ellipse cx="313" cy="145" rx="9" ry="6"/>
-              <ellipse cx="325" cy="176" rx="12" ry="5"/>
+            <circle cx="300" cy="112" r="13" fill="#FFDE9E"/>
+            <circle cx="300" cy="112" r="22" fill="#FFDE9E" opacity=".3"/>
+            <g fill="#FFFFFF" opacity=".92">
+              <ellipse cx="278" cy="140" rx="16" ry="6.4"/><ellipse cx="287" cy="135" rx="10" ry="6"/>
+              <ellipse cx="292" cy="166" rx="13" ry="5"/>
             </g>
-            <path d="M292.0 124.0 L300 186 L318 196 L340 180 L358.0 157.0 L358.0 165.0 L292.0 132.0 Z" fill="#C9E5D6" opacity=".9"/>
-            <path d="M300 186 L312 175 L330 190 L358.0 159.0 L358.0 165.0 Z" fill="#B5DAC7" opacity=".9"/>
-            <g transform="translate(312,166) rotate(-14)">
-              <path d="M0 0 L11 3.4 L0 6 L2.4 2.4 Z" fill="#FFFFFF" opacity=".95"/>
-            </g>
+            <path d="M269.0 121.5 L282 172 L300 182 L322 166 L327.0 150.5 L327.0 157.5 L269.0 128.5 Z" fill="#BFDDCB"/>
+            <path d="M282 172 L296 160 L316 176 L327.0 150.5 L327.0 157.5 Z" fill="#A9CFB8"/>
+            <g transform="translate(286,152) rotate(-14)"><path d="M0 0 L11 3.4 L0 6 L2.4 2.4 Z" fill="#FFFFFF"/></g>
           </g>
-          <g stroke="#FFFCFA" stroke-width="2.6" opacity=".95">
-            <line x1="325" y1="76.5" x2="325" y2="148.5"/>
-            <line x1="291" y1="89.5" x2="359" y2="123.5"/>
+          <g stroke="#FFFDFB" stroke-width="2.8">
+            <line x1="298.0" y1="73.0" x2="298.0" y2="143.0"/>
+            <line x1="268.0" y1="87.0" x2="328.0" y2="117.0"/>
           </g>
-          <!-- 창틀 아래 선반 -->
-          <polygon points="286.00,133.00 362.00,171.00 362.00,177.00 286.00,139.00" fill="#F8DFD0" stroke="#E7C3AF" stroke-width="1" />
-          <!-- 커튼 -->
-          <path d="M286.0 51.0 C278.0 59.0 282.0 101.0 284.0 140.0 L290.0 143.0 C290.0 105.0 292.0 66.0 292.0 54.0 Z" fill="#F9C6D3" opacity=".92"/>
-          <path d="M360.0 92.0 C368.0 112.0 366.0 147.0 364.0 178.0 L358.0 175.0 C359.0 143.5 359.0 107.5 358.0 91.0 Z" fill="#F9C6D3" opacity=".92"/>
+          <polygon points="262.00,129.00 334.00,165.00 334.00,172.00 262.00,136.00" fill="#F7DCCB" stroke="#DDAF94" stroke-width="1.4" />
+          <path d="M264.0 51.0 C255.0 60.5 260.0 101.0 262.0 137.0 L270.0 141.0 C270.0 106.0 270.0 68.0 270.0 54.0 Z" fill="#F8C2D1" stroke="#F0AEC1" stroke-width="1"/>
+          <path d="M332.0 87.0 C341.0 107.5 338.0 142.0 336.0 172.0 L328.0 168.0 C329.0 137.5 330.0 102.0 328.0 85.0 Z" fill="#F8C2D1" stroke="#F0AEC1" stroke-width="1"/>
         </g>
-        <g class="badge pulse"><circle cx="370.0" cy="105.0" r="10.5" fill="#EE9C86"/><text x="370.0" y="108.5" text-anchor="middle">3</text></g>
+        <g class="badge pulse"><circle cx="338.0" cy="96.0" r="10.5" fill="#E98C74"/><text x="338.0" y="99.6" text-anchor="middle">3</text></g>
       </g>
 
 
-      <!-- ===== 벽면 캘린더 · 행정 (admin) ===== -->
+      <!-- ===== 캘린더 · 행정 ===== -->
       <g class="spot" data-cat="admin" tabindex="0" role="button" aria-label="벽면 캘린더 — 행정·일정 6건 보기">
-        <polygon class="hit" points="130.00,63.00 58.00,99.00 58.00,177.00 130.00,141.00"/>
-        <polygon class="glow" points="130.00,63.00 58.00,99.00 58.00,177.00 130.00,141.00" fill="#F9C6B4"/>
+        <polygon class="hit" points="130.00,64.00 56.00,101.00 56.00,181.00 130.00,144.00"/>
+        <polygon class="glow" points="130.00,64.00 56.00,101.00 56.00,181.00 130.00,144.00" fill="#F8B9A6"/>
         <g class="lift">
-          <polygon points="124.00,74.00 64.00,104.00 64.00,166.00 124.00,136.00" fill="#FFFDFB" stroke="#EBC9B7" stroke-width="1.4" />
-          <polygon points="124.00,74.00 64.00,104.00 64.00,118.00 124.00,88.00" fill="#F6BFC6" stroke="#F0B3BC" stroke-width="0.8" />
-          <g stroke="#F1DACD" stroke-width=".9">
-            <line x1="102" y1="147.0" x2="102" y2="99.0"/>
-            <line x1="84" y1="156.0" x2="84" y2="108.0"/>
-            <line x1="124" y1="112.0" x2="64" y2="142.0"/>
-            <line x1="124" y1="102.0" x2="64" y2="132.0"/>
+          <polygon points="122.00,76.00 64.00,105.00 64.00,167.00 122.00,138.00" fill="#FFFDFB" stroke="#E2B79E" stroke-width="1.5" />
+          <polygon points="122.00,76.00 64.00,105.00 64.00,118.00 122.00,89.00" fill="#F7BCC8" stroke="#EFAFC0" stroke-width="0.9" />
+          <g stroke="#EFD6C8" stroke-width=".9">
+            <line x1="102.0" y1="148.0" x2="102.0" y2="99.0"/>
+            <line x1="84.0" y1="157.0" x2="84.0" y2="108.0"/>
+            <line x1="122.0" y1="96.0" x2="64.0" y2="125.0"/>
+            <line x1="122.0" y1="114.0" x2="64.0" y2="143.0"/>
           </g>
-          <circle cx="92" cy="140.0" r="3.4" fill="#F2789A"/>
-          <circle cx="108" cy="120.0" r="1.9" fill="#F5C2B0"/>
-          <circle cx="74" cy="137.0" r="1.9" fill="#F5C2B0"/>
-          <circle cx="94" cy="97.0" r="2.4" fill="#EE9C86"/>
+          <circle cx="92.0" cy="102.0" r="4" fill="#EE7C9C"/>
+          <circle cx="113.0" cy="110.5" r="2" fill="#F4C3B0"/>
+          <circle cx="73.0" cy="130.5" r="2" fill="#F4C3B0"/>
+          <circle cx="82.0" cy="143.0" r="2.2" fill="#E98C74"/>
         </g>
-        <g class="badge pulse"><circle cx="124.0" cy="68.0" r="10.5" fill="#EE9C86"/><text x="124.0" y="71.5" text-anchor="middle">6</text></g>
+        <g class="badge pulse"><circle cx="122.0" cy="71.0" r="10.5" fill="#E98C74"/><text x="122.0" y="74.6" text-anchor="middle">6</text></g>
       </g>
 
 
-      <!-- ===== 책상 + 노트북 · 자동케어 (auto) ===== -->
+      <!-- ===== 책상 + 노트북 · 자동케어 ===== -->
       <g class="spot" data-cat="auto" tabindex="0" role="button" aria-label="노트북 책상 — 자동케어 4건 보기">
-        <polygon class="hit" points="206.00,99.00 260.00,126.00 212.00,216.00 158.00,189.00"/>
-        <polygon class="glow" points="206.00,99.00 260.00,126.00 212.00,216.00 158.00,189.00" fill="#F7BFD0"/>
+        <polygon class="hit" points="198.00,88.00 256.00,117.00 204.00,211.00 146.00,182.00"/>
+        <polygon class="glow" points="198.00,88.00 256.00,117.00 204.00,211.00 146.00,182.00" fill="#F5B6C8"/>
         <g class="lift">
-          <ellipse cx="210.0" cy="201.0" rx="44" ry="13" fill="#DEB49F" opacity="0.26" filter="url(#soft2)"/>
+          <ellipse cx="202.0" cy="190.0" rx="38" ry="11" fill="#D9A98F" opacity="0.26" filter="url(#soft2)"/>
           <!-- 다리 -->
-          <rect x="166.0" y="148.0" width="4.4" height="40" rx="1.6" fill="#E7BDA6"/>
-          <rect x="210.0" y="170.0" width="4.4" height="40" rx="1.6" fill="#DFB29A"/>
-          <rect x="250.0" y="150.0" width="4.4" height="38" rx="1.6" fill="#E7BDA6"/>
+          <rect x="157.8" y="143.0" width="4.6" height="38" rx="1.8" fill="#E8C0A8" stroke="#D9A98E" stroke-width=".7"/>
+          <rect x="201.8" y="165.0" width="4.6" height="38" rx="1.8" fill="#DCAF94" stroke="#CF9E82" stroke-width=".7"/>
+          <rect x="241.8" y="145.0" width="4.6" height="36" rx="1.8" fill="#E8C0A8" stroke="#D9A98E" stroke-width=".7"/>
           <!-- 상판 -->
-          <polygon points="208.00,128.00 252.00,150.00 212.00,170.00 168.00,148.00" fill="url(#deskTop)" stroke="#E8C4AF" stroke-width="1.1"/>
-          <polygon points="168.00,148.00 212.00,170.00 212.00,177.00 168.00,155.00" fill="#EFCFB9" stroke="#E2B79E" stroke-width="1"/>
-          <polygon points="252.00,150.00 212.00,170.00 212.00,177.00 252.00,157.00" fill="#E4B79C" stroke="#DCAA8F" stroke-width="1"/>
+          <polygon points="200.00,123.00 244.00,145.00 204.00,165.00 160.00,143.00" fill="url(#deskTop)" stroke="#DCAA8E" stroke-width="1.2" stroke-linejoin="round"/>
+          <polygon points="160.00,143.00 204.00,165.00 204.00,173.00 160.00,151.00" fill="#EDCBB3" stroke="#DBA98D" stroke-width="1"/>
+          <polygon points="244.00,145.00 204.00,165.00 204.00,173.00 244.00,153.00" fill="#E0B096" stroke="#D3A284" stroke-width="1"/>
           <!-- 노트북 -->
           <g>
-            <polygon points="210.00,140.50 228.00,149.50 214.00,156.50 196.00,147.50" fill="#F7EAE1" stroke="#E6C6B2" stroke-width="1"/>
-            <polygon points="196.00,147.50 214.00,156.50 214.00,133.00 196.00,124.00" fill="#FFFDFB" stroke="#E6C6B2" stroke-width="1"/>
-            <polygon points="197.50,146.15 212.50,153.65 212.50,133.85 197.50,126.35" fill="#F9CFDA"/>
-            <polygon points="197.50,128.25 212.50,135.75 212.50,133.85 197.50,126.35" fill="#F5B9C9"/>
-            <g stroke="#FFFDFB" stroke-width="1.1" opacity=".9">
-              <line x1="199" y1="131.5" x2="208" y2="136.0"/>
-              <line x1="199" y1="135.5" x2="211" y2="141.5"/>
-              <line x1="199" y1="139.5" x2="205" y2="142.5"/>
+            <polygon points="198.00,135.60 218.00,145.60 202.00,153.60 182.00,143.60" fill="#F8ECE3" stroke="#DBAA8E" stroke-width="1"/>
+            <polygon points="182.00,143.60 202.00,153.60 202.00,130.00 182.00,120.00" fill="#FFFDFB" stroke="#DBAA8E" stroke-width="1"/>
+            <polygon points="183.60,142.60 200.40,151.00 200.40,131.00 183.60,122.60" fill="#F7C9D7"/>
+            <polygon points="183.60,126.20 200.40,134.60 200.40,131.00 183.60,122.60" fill="#F2B2C4"/>
+            <g stroke="#FFFDFB" stroke-width="1.2" opacity=".95">
+              <line x1="185.5" y1="126.75" x2="195.0" y2="131.5"/>
+              <line x1="185.5" y1="130.75" x2="198.5" y2="137.25"/>
+              <line x1="185.5" y1="134.75" x2="192.0" y2="138.0"/>
             </g>
-            <g stroke="#EAD2C2" stroke-width=".9" opacity=".9">
-              <line x1="209" y1="143.9" x2="221" y2="149.9"/>
-              <line x1="204" y1="146.4" x2="216" y2="152.4"/>
+            <g stroke="#EBD5C6" stroke-width=".9">
+              <line x1="197.0" y1="139.0" x2="211.0" y2="146.0"/>
+              <line x1="191.0" y1="142.0" x2="205.0" y2="149.0"/>
             </g>
           </g>
-          <!-- 머그컵 -->
+          <!-- 머그 -->
           <g>
-            <ellipse cx="240" cy="150.0" rx="6.2" ry="3" fill="#F7DCCB"/>
-            <path d="M237 148.5 L243 151.5 L242.4 145.2 L237.6 142.8 Z" fill="#F9C6D2" stroke="#EFB3C2" stroke-width=".8"/>
-            <ellipse cx="240" cy="144.0" rx="4.6" ry="1.9" fill="#FBE0E6"/>
+            <ellipse cx="232.0" cy="146.6" rx="6.4" ry="3" fill="#F6D8C6" stroke="#E3B69A" stroke-width=".8"/>
+            <path d="M229.0 145.1 L235.0 148.1 L234.4 141.2 L229.6 138.8 Z" fill="#F8C0CE" stroke="#EDAEC0" stroke-width=".8"/>
+            <ellipse cx="232.0" cy="140.0" rx="4.8" ry="2" fill="#FBDDE5"/>
           </g>
           <!-- 책 두 권 -->
           <g>
-            <polygon points="206.00,124.40 218.00,130.40 210.00,134.40 198.00,128.40" fill="#CFE8DC" stroke="#AECFBF" stroke-width=".8"/>
-            <polygon points="198.00,128.40 210.00,134.40 210.00,138.40 198.00,132.40" fill="#B4D5C4" stroke="#A3C4B2" stroke-width=".8"/>
-            <polygon points="207.00,120.90 217.00,125.90 210.00,129.40 200.00,124.40" fill="#FBD9E1" stroke="#EFC0CB" stroke-width=".8"/>
-            <polygon points="200.00,124.40 210.00,129.40 210.00,133.40 200.00,128.40" fill="#F2C3CE" stroke="#E9B2BF" stroke-width=".8"/>
+            <polygon points="197.00,117.90 209.00,123.90 200.00,128.40 188.00,122.40" fill="#C6E4D6" stroke="#A9CDBB" stroke-width=".9"/>
+            <polygon points="188.00,122.40 200.00,128.40 200.00,132.60 188.00,126.60" fill="#AFD3C2" stroke="#9CC2AE" stroke-width=".9"/>
+            <polygon points="198.00,113.60 208.00,118.60 200.00,122.60 190.00,117.60" fill="#FAD2DC" stroke="#ECAFBE" stroke-width=".9"/>
+            <polygon points="190.00,117.60 200.00,122.60 200.00,127.40 190.00,122.40" fill="#F1BCC9" stroke="#E5A6B6" stroke-width=".9"/>
           </g>
         </g>
-        <g class="badge pulse"><circle cx="232.0" cy="150.0" r="10.5" fill="#EE9C86"/><text x="232.0" y="153.5" text-anchor="middle">4</text></g>
+        <g class="badge pulse"><circle cx="164.0" cy="117.0" r="10.5" fill="#E98C74"/><text x="164.0" y="120.6" text-anchor="middle">4</text></g>
       </g>
 
 
-      <!-- ===== 택배 박스 · 쇼핑 (shop) ===== -->
+      <!-- ===== 택배 박스 · 쇼핑 ===== -->
       <g class="spot" data-cat="shop" tabindex="0" role="button" aria-label="택배 박스 — 쇼핑·알림 4건 보기">
-        <polygon class="hit" points="118.00,157.00 160.00,178.00 120.00,258.00 78.00,237.00"/>
-        <polygon class="glow" points="118.00,157.00 160.00,178.00 120.00,258.00 78.00,237.00" fill="#FBE7B4"/>
+        <polygon class="hit" points="122.00,132.00 170.00,156.00 124.00,249.00 76.00,225.00"/>
+        <polygon class="glow" points="122.00,132.00 170.00,156.00 124.00,249.00 76.00,225.00" fill="#FBE3AE"/>
         <g class="lift">
-          <ellipse cx="119" cy="241.5" rx="32" ry="12" fill="#DEB49F" opacity="0.3" filter="url(#soft2)"/>
-          <polygon points="120.00,192.00 150.00,207.00 120.00,222.00 90.00,207.00" fill="#F8E1CB" stroke="#DFB79C" stroke-width="1"/>
-      <polygon points="90.00,207.00 120.00,222.00 120.00,252.00 90.00,237.00" fill="#E9C4A8" stroke="#DFB79C" stroke-width="1"/>
-      <polygon points="150.00,207.00 120.00,222.00 120.00,252.00 150.00,237.00" fill="#DCB093" stroke="#DFB79C" stroke-width="1"/>
-          <!-- 테이프 -->
-          <polygon points="135.00,199.30 105.00,214.30 105.00,214.30" fill="none"/>
-          <line x1="135" y1="199.3" x2="105" y2="214.3" stroke="#F7C6B5" stroke-width="4"/>
-          <line x1="105" y1="214.3" x2="105" y2="244.5" stroke="#F0B9A6" stroke-width="3.4"/>
-          <!-- 라벨 -->
-          <polygon points="113.00,228.50 118.00,231.00 118.00,239.00 113.00,236.50" fill="#FFFDFB" stroke="#E9C8B4" stroke-width=".7"/>
-          <!-- 위에 작은 상자 -->
-          <polygon points="122.00,181.00 140.00,190.00 118.00,201.00 100.00,192.00" fill="#FDF1E4" stroke="#E4BFA4" stroke-width="1"/>
-      <polygon points="100.00,192.00 118.00,201.00 118.00,217.00 100.00,208.00" fill="#F1D5BF" stroke="#E4BFA4" stroke-width="1"/>
-      <polygon points="140.00,190.00 118.00,201.00 118.00,217.00 140.00,206.00" fill="#E7C3A9" stroke="#E4BFA4" stroke-width="1"/>
-          <line x1="131" y1="185.5" x2="109" y2="196.5" stroke="#F4C4B1" stroke-width="3"/>
-          <!-- 옆에 작은 택배 -->
-          <polygon points="138.00,225.00 150.00,231.00 136.00,238.00 124.00,232.00" fill="#FBEFE3" stroke="#E2BCA0" stroke-width="0.9"/>
-      <polygon points="124.00,232.00 136.00,238.00 136.00,254.00 124.00,248.00" fill="#EFD3BC" stroke="#E2BCA0" stroke-width="0.9"/>
-      <polygon points="150.00,231.00 136.00,238.00 136.00,254.00 150.00,247.00" fill="#E5C1A6" stroke="#E2BCA0" stroke-width="0.9"/>
+          <ellipse cx="114.0" cy="227.0" rx="32" ry="11" fill="#D9A98F" opacity="0.34" filter="url(#soft2)"/>
+          <polygon points="110.00,178.00 142.00,194.00 116.00,207.00 84.00,191.00" fill="#FADFC6" stroke="#D8A98A" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="84.00,191.00 116.00,207.00 116.00,237.00 84.00,221.00" fill="#E9C1A2" stroke="#D8A98A" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="142.00,194.00 116.00,207.00 116.00,237.00 142.00,224.00" fill="#DBB08E" stroke="#D8A98A" stroke-width="1.1" stroke-linejoin="round"/>
+          <line x1="126.0" y1="185.7" x2="100.0" y2="198.7" stroke="#F6C0AC" stroke-width="4.4"/>
+          <line x1="100.0" y1="198.7" x2="100.0" y2="229.0" stroke="#EDA991" stroke-width="3.6"/>
+          <polygon points="109.00,215.50 115.00,218.50 115.00,226.50 109.00,223.50" fill="#FFFDFB" stroke="#E2B79E" stroke-width=".8"/>
+          <polygon points="110.00,165.00 132.00,176.00 115.00,184.50 93.00,173.50" fill="#FDF0E1" stroke="#DFB597" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="93.00,173.50 115.00,184.50 115.00,202.50 93.00,191.50" fill="#F0D2BA" stroke="#DFB597" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="132.00,176.00 115.00,184.50 115.00,202.50 132.00,194.00" fill="#E4BD9F" stroke="#DFB597" stroke-width="1.1" stroke-linejoin="round"/>
+          <line x1="121.0" y1="170.5" x2="104.0" y2="179.0" stroke="#F3C0AC" stroke-width="3.4"/>
+          <polygon points="130.00,215.00 144.00,222.00 132.00,228.00 118.00,221.00" fill="#FBEEE0" stroke="#E0B99C" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="118.00,221.00 132.00,228.00 132.00,243.00 118.00,236.00" fill="#EFD4BC" stroke="#E0B99C" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="144.00,222.00 132.00,228.00 132.00,243.00 144.00,237.00" fill="#E3BFA2" stroke="#E0B99C" stroke-width="1" stroke-linejoin="round"/>
         </g>
-        <g class="badge pulse"><circle cx="118.0" cy="161.0" r="10.5" fill="#EE9C86"/><text x="118.0" y="164.5" text-anchor="middle">4</text></g>
+        <g class="badge pulse"><circle cx="106.0" cy="140.0" r="10.5" fill="#E98C74"/><text x="106.0" y="143.6" text-anchor="middle">4</text></g>
       </g>
 
 
-      <!-- ===== 러그 + 러닝화 · 건강 (health) ===== -->
+      <!-- ===== 러그 + 러닝화 · 건강 ===== -->
       <g class="spot" data-cat="health" tabindex="0" role="button" aria-label="러닝화 — 건강·러닝 4건 보기">
-        <ellipse class="hit" cx="220" cy="246.0" rx="64" ry="30"/>
-        <ellipse class="glow" cx="220" cy="246.0" rx="58" ry="27" fill="#CFE8DC"/>
+        <ellipse class="hit" cx="180.0" cy="231.0" rx="60" ry="27"/>
+        <ellipse class="glow" cx="180.0" cy="231.0" rx="55" ry="25" fill="#BEE0CF"/>
         <g class="lift">
-          <ellipse cx="220" cy="244.0" rx="62" ry="29" fill="#F8DCC9" opacity=".9"/>
-          <ellipse cx="220" cy="244.0" rx="55" ry="24" fill="#FFF6ED"/>
-          <ellipse cx="220" cy="244.0" rx="45" ry="18.5" fill="none" stroke="#F3CBB6" stroke-width="1.3" stroke-dasharray="5 6"/>
+          <ellipse cx="180.0" cy="230.0" rx="50" ry="23" fill="#F6CBB4"/>
+          <ellipse cx="180.0" cy="230.0" rx="43" ry="19" fill="#FFF2E7"/>
+          <ellipse cx="180.0" cy="230.0" rx="35" ry="14" fill="none" stroke="#EFC3AC" stroke-width="1.3" stroke-dasharray="5 6"/>
           <!-- 러닝화 한 켤레 -->
-          <g>
-            <ellipse cx="200" cy="243" rx="16" ry="7" fill="#F6C6D2" opacity=".95"/>
-            <path d="M186 241 C186 234 194 230 202 233 L215 239 C218 241 217 245 213 246 L189 247 C187 247 186 244 186 241 Z" fill="#FBE4EA" stroke="#EDB6C4" stroke-width="1"/>
-            <path d="M187 244 C196 247 208 247 214 244" stroke="#FFFFFF" stroke-width="1.8" fill="none"/>
-            <path d="M201 234 L207 236.5" stroke="#F0AEC0" stroke-width="1.6"/>
-            <ellipse cx="200" cy="245" rx="14" ry="3.4" fill="#F0A9BC" opacity=".8"/>
+          <g transform="translate(168.0,221.0) rotate(24) scale(.82)">
+            <ellipse cx="0" cy="6" rx="26" ry="5.4" fill="#D9A98F" opacity=".28"/>
+            <rect x="-23" y="-3" width="46" height="8" rx="4" fill="#EF9FB2"/>
+            <path d="M-22 -2 C-22 -12 -15 -18 -6 -17 L3 -16 C8 -15 11 -12 14 -9 L19 -6 C22 -5 22 -2 18 -2 L-18 -2 C-20 -2 -22 -2 -22 -2 Z" fill="#FCE7ED" stroke="#E5A2B4" stroke-width="1.2"/>
+            <path d="M8 -15 C12 -13 15 -11 17 -8 L22 -5 C23 -4 23 -2 20 -2 L10 -2 Z" fill="#F7C2D0"/>
+            <path d="M-18 -1 C-10 3 4 3 14 0" stroke="#FFF" stroke-width="2.2" fill="none" opacity=".9"/>
+            <g stroke="#E9A3B4" stroke-width="1.3" stroke-linecap="round">
+              <line x1="-8" y1="-13" x2="-1" y2="-11"/>
+              <line x1="-8" y1="-10" x2="-1" y2="-8"/>
+              <line x1="-8" y1="-7" x2="-1" y2="-5"/>
+            </g>
+            <rect x="-23" y="-9" width="4" height="7" rx="2" fill="#F6B7C6"/>
           </g>
-          <g transform="translate(26,-4)">
-            <ellipse cx="200" cy="243" rx="16" ry="7" fill="#C9E4D8" opacity=".95"/>
-            <path d="M186 241 C186 234 194 230 202 233 L215 239 C218 241 217 245 213 246 L189 247 C187 247 186 244 186 241 Z" fill="#E8F4EE" stroke="#B3D5C5" stroke-width="1"/>
-            <path d="M187 244 C196 247 208 247 214 244" stroke="#FFFFFF" stroke-width="1.8" fill="none"/>
-            <path d="M201 234 L207 236.5" stroke="#A9CDBA" stroke-width="1.6"/>
-            <ellipse cx="200" cy="245" rx="14" ry="3.4" fill="#A6CBB8" opacity=".8"/>
+          <g transform="translate(204.0,223.0) rotate(38) scale(.82)">
+            <ellipse cx="0" cy="6" rx="26" ry="5.4" fill="#D9A98F" opacity=".26"/>
+            <rect x="-23" y="-3" width="46" height="8" rx="4" fill="#9CC6B2"/>
+            <path d="M-22 -2 C-22 -12 -15 -18 -6 -17 L3 -16 C8 -15 11 -12 14 -9 L19 -6 C22 -5 22 -2 18 -2 L-18 -2 C-20 -2 -22 -2 -22 -2 Z" fill="#EBF6F0" stroke="#A6C9B6" stroke-width="1.2"/>
+            <path d="M8 -15 C12 -13 15 -11 17 -8 L22 -5 C23 -4 23 -2 20 -2 L10 -2 Z" fill="#CBE6D9"/>
+            <path d="M-18 -1 C-10 3 4 3 14 0" stroke="#FFF" stroke-width="2.2" fill="none" opacity=".9"/>
+            <g stroke="#9FC7B3" stroke-width="1.3" stroke-linecap="round">
+              <line x1="-8" y1="-13" x2="-1" y2="-11"/>
+              <line x1="-8" y1="-10" x2="-1" y2="-8"/>
+              <line x1="-8" y1="-7" x2="-1" y2="-5"/>
+            </g>
+            <rect x="-23" y="-9" width="4" height="7" rx="2" fill="#B6D8C6"/>
           </g>
           <!-- 물병 -->
-          <g>
-            <ellipse cx="190" cy="240.0" rx="6" ry="2.8" fill="#EBCFBD"/>
-            <rect x="184.8" y="227.0" width="10.4" height="13" rx="4" fill="#D7EBE3" stroke="#B9D8CB" stroke-width=".8"/>
-            <rect x="187.4" y="223.4" width="5.2" height="4.4" rx="2" fill="#F7C6B5"/>
+          <g transform="translate(164.0,209.0)">
+            <ellipse cx="0" cy="8" rx="6" ry="2.8" fill="#E7C3AC"/>
+            <rect x="-5.4" y="-5" width="10.8" height="13.4" rx="4" fill="#D3EAE1" stroke="#AECFBF" stroke-width=".9"/>
+            <rect x="-2.6" y="-8.6" width="5.2" height="4.4" rx="2" fill="#F6BFAE"/>
           </g>
-          <!-- 작은 손목밴드 -->
-          <ellipse cx="242" cy="242.0" rx="5.4" ry="2.6" fill="#F9C6D3" opacity=".9"/>
+          <!-- 손목 밴드 -->
+          <g transform="translate(162.0,210.0) scale(0.866,0.5) rotate(45)">
+            <rect x="-7" y="-3.6" width="14" height="7.2" rx="3.4" fill="#F9C6D3" stroke="#EDAEC0" stroke-width="1"/>
+          </g>
         </g>
-        <g class="badge pulse"><circle cx="282" cy="226.0" r="10.5" fill="#EE9C86"/><text x="282" y="229.5" text-anchor="middle">4</text></g>
+        <g class="badge pulse"><circle cx="138.0" cy="237.0" r="10.5" fill="#E98C74"/><text x="138.0" y="240.6" text-anchor="middle">4</text></g>
       </g>
 
 
-      <!-- ===== 캣타워 + 고양이 꼬미 (all) ===== -->
+      <!-- ===== 캣타워 + 꼬미 (전체) ===== -->
       <g class="spot" data-cat="all" tabindex="0" role="button" aria-label="고양이 꼬미 — 전체 보기">
-        <polygon class="hit" points="228.00,100.00 272.00,122.00 228.00,296.00 180.00,272.00"/>
-        <polygon class="glow" points="228.00,100.00 272.00,122.00 228.00,296.00 180.00,272.00" fill="#F7BFD0"/>
+        <polygon class="hit" points="224.00,90.00 276.00,116.00 224.00,284.00 168.00,256.00"/>
+        <polygon class="glow" points="224.00,90.00 276.00,116.00 224.00,284.00 168.00,256.00" fill="#F5B6C8"/>
         <g class="lift">
-          <ellipse cx="228.0" cy="274.0" rx="30" ry="11" fill="#DEB49F" opacity="0.32" filter="url(#soft2)"/>
-          <!-- 기둥 -->
-          <polygon points="228.00,155.00 238.00,160.00 228.00,165.00 218.00,160.00" fill="#F3D3BC" stroke="#E2B99D" stroke-width="0.9"/>
-      <polygon points="218.00,160.00 228.00,165.00 228.00,271.00 218.00,266.00" fill="#E8C3A9" stroke="#E2B99D" stroke-width="0.9"/>
-      <polygon points="238.00,160.00 228.00,165.00 228.00,271.00 238.00,266.00" fill="#DCB195" stroke="#E2B99D" stroke-width="0.9"/>
-          <!-- 아래 단 -->
-          <polygon points="228.00,250.00 256.00,264.00 228.00,278.00 200.00,264.00" fill="#FCE9DC" stroke="#E3BCA2" stroke-width="1"/>
-      <polygon points="200.00,264.00 228.00,278.00 228.00,286.00 200.00,272.00" fill="#EDCBB4" stroke="#E3BCA2" stroke-width="1"/>
-      <polygon points="256.00,264.00 228.00,278.00 228.00,286.00 256.00,272.00" fill="#DFB69C" stroke="#E3BCA2" stroke-width="1"/>
-          <!-- 중간 단 -->
-          <polygon points="232.00,186.00 260.00,200.00 232.00,214.00 204.00,200.00" fill="#FCE9DC" stroke="#E3BCA2" stroke-width="1"/>
-      <polygon points="204.00,200.00 232.00,214.00 232.00,222.00 204.00,208.00" fill="#EDCBB4" stroke="#E3BCA2" stroke-width="1"/>
-      <polygon points="260.00,200.00 232.00,214.00 232.00,222.00 260.00,208.00" fill="#DFB69C" stroke="#E3BCA2" stroke-width="1"/>
-          <!-- 위 단 -->
-          <polygon points="228.00,154.00 256.00,168.00 228.00,182.00 200.00,168.00" fill="#FCE9DC" stroke="#E3BCA2" stroke-width="1"/>
-      <polygon points="200.00,168.00 228.00,182.00 228.00,190.00 200.00,176.00" fill="#EDCBB4" stroke="#E3BCA2" stroke-width="1"/>
-      <polygon points="256.00,168.00 228.00,182.00 228.00,190.00 256.00,176.00" fill="#DFB69C" stroke="#E3BCA2" stroke-width="1"/>
-          <!-- 둥근 바구니 -->
-          <ellipse cx="228" cy="168.0" rx="15" ry="6.6" fill="#F8D2C3" stroke="#EFC1AE" stroke-width="1"/>
-          <ellipse cx="228" cy="166.6" rx="11.5" ry="4.6" fill="#FBE3D7"/>
-          <!-- 고양이 -->
-          <g class="catbreathe" style="transform-origin:228.0px 172.0px">
-            <!-- 꼬리 -->
-            <path class="tail" d="M234 165 C250 171 252 164 243 156"
-                  stroke="#F6DDB6" stroke-width="4.6" fill="none" stroke-linecap="round"/>
-            <!-- 몸 -->
-            <ellipse cx="227" cy="160.5" rx="14" ry="12.5" fill="#FBE6C4"/>
-            <ellipse cx="227" cy="165.5" rx="9.5" ry="8" fill="#FDF0D8"/>
-            <!-- 머리 -->
-            <circle cx="228.0" cy="142.0" r="13" fill="#FCEACB"/>
-            <path d="M215.0 136.0 L213.0 122.0 L224.0 130.0 Z" fill="#FCEACB"/>
-            <path d="M241.0 136.0 L243.0 122.0 L232.0 130.0 Z" fill="#FCEACB"/>
-            <path d="M217.0 133.0 L215.4 125.0 L222.5 130.0 Z" fill="#F6BFC6"/>
-            <path d="M239.0 133.0 L240.6 125.0 L233.5 130.0 Z" fill="#F6BFC6"/>
-            <!-- 이마 줄무늬 -->
-            <g stroke="#F0CE9F" stroke-width="1.6" stroke-linecap="round" opacity=".95">
-              <line x1="224.0" y1="133.0" x2="224.0" y2="137.0"/>
-              <line x1="232.0" y1="133.0" x2="232.0" y2="137.0"/>
+          <ellipse cx="224.0" cy="260.0" rx="30" ry="11" fill="#D9A98F" opacity="0.34" filter="url(#soft2)"/>
+          <!-- 받침 -->
+          <polygon points="224.00,231.00 254.00,246.00 224.00,261.00 194.00,246.00" fill="#FCE9DA" stroke="#D5A384" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="194.00,246.00 224.00,261.00 224.00,271.00 194.00,256.00" fill="#E9C3A7" stroke="#D5A384" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="254.00,246.00 224.00,261.00 224.00,271.00 254.00,256.00" fill="#D9A98B" stroke="#D5A384" stroke-width="1.1" stroke-linejoin="round"/>
+          <!-- 하우스 몸통 -->
+          <polygon points="224.00,182.00 248.00,194.00 224.00,206.00 200.00,194.00" fill="#FDF0E3" stroke="#DCAF92" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="200.00,194.00 224.00,206.00 224.00,258.00 200.00,246.00" fill="#F0D3BA" stroke="#DCAF92" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="248.00,194.00 224.00,206.00 224.00,258.00 248.00,246.00" fill="#E2BB9E" stroke="#DCAF92" stroke-width="1.2" stroke-linejoin="round"/>
+          <!-- 둥근 입구 -->
+          <ellipse cx="212.0" cy="226.0" rx="6.4" ry="7.6" fill="#B98A72" opacity=".55"/>
+          <ellipse cx="212.0" cy="225.4" rx="5.4" ry="6.4" fill="#8E6857" opacity=".55"/>
+          <!-- 위 발판 -->
+          <polygon points="224.00,170.00 256.00,186.00 224.00,202.00 192.00,186.00" fill="#FDF3E8" stroke="#D9AC8E" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="192.00,186.00 224.00,202.00 224.00,210.00 192.00,194.00" fill="#EFD2B8" stroke="#D9AC8E" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="256.00,186.00 224.00,202.00 224.00,210.00 256.00,194.00" fill="#DFB699" stroke="#D9AC8E" stroke-width="1.2" stroke-linejoin="round"/>
+          <!-- 발판 쿠션 -->
+          <polygon points="224.00,177.40 238.00,184.40 224.00,191.40 210.00,184.40" fill="#F9C6D3" stroke="#EFB0C0" stroke-width="1"/>
+          <polygon points="210.00,184.40 224.00,191.40 224.00,192.60 210.00,185.60" fill="#F2B2C4"/>
+          <!-- 꼬미 -->
+          <g class="catbreathe" style="transform-origin:224.0px 189.0px">
+            <path class="tail" d="M236.0 177.0 C251.0 179.0 255.0 163.0 245.0 158.0"
+                  stroke="#F6D8AC" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <ellipse cx="224.0" cy="171.0" rx="15" ry="13" fill="#FBE3B8"/>
+            <ellipse cx="224.0" cy="174.4" rx="10" ry="8.6" fill="#FDF1D9"/>
+            <circle cx="224.0" cy="145.0" r="14.5" fill="#FCEBCB" stroke="#EBCB9B" stroke-width="1"/>
+            <path d="M209.5 139.0 L207.0 123.0 L220.0 132.0 Z" fill="#FCEBCB" stroke="#EBCB9B" stroke-width="1"/>
+            <path d="M238.5 139.0 L241.0 123.0 L228.0 132.0 Z" fill="#FCEBCB" stroke="#EBCB9B" stroke-width="1"/>
+            <path d="M212.0 135.4 L210.2 126.6 L218.2 132.2 Z" fill="#F6BCC6"/>
+            <path d="M236.0 135.4 L237.8 126.6 L229.8 132.2 Z" fill="#F6BCC6"/>
+            <g stroke="#EFC48C" stroke-width="1.8" stroke-linecap="round">
+              <line x1="219.4" y1="134.6" x2="219.4" y2="139.4"/>
+              <line x1="228.6" y1="134.6" x2="228.6" y2="139.4"/>
             </g>
-            <!-- 눈 -->
-            <g fill="#6E4B3E">
-              <ellipse cx="222.8" cy="141.0" rx="1.8" ry="2.3"/>
-              <ellipse cx="233.2" cy="141.0" rx="1.8" ry="2.3"/>
+            <g fill="#6B4739">
+              <ellipse cx="218.0" cy="144.0" rx="2.1" ry="2.6"/>
+              <ellipse cx="230.0" cy="144.0" rx="2.1" ry="2.6"/>
             </g>
-            <circle cx="223.6" cy="140.2" r=".7" fill="#FFF"/>
-            <circle cx="234.0" cy="140.2" r=".7" fill="#FFF"/>
-            <!-- 코·입 -->
-            <path d="M226.2 146.0 L229.8 146.0 L228.0 147.8 Z" fill="#E79B93"/>
-            <path d="M225.4 149.0 Q228.0 151.0 230.6 149.0" stroke="#C98C7C" stroke-width="1" fill="none" stroke-linecap="round"/>
-            <!-- 볼 -->
-            <circle cx="219.6" cy="146.4" r="2.6" fill="#F7BFD0" opacity=".55"/>
-            <circle cx="236.4" cy="146.4" r="2.6" fill="#F7BFD0" opacity=".55"/>
-            <!-- 수염 -->
-            <g stroke="#E6C7A4" stroke-width=".9" opacity=".9">
-              <line x1="217.0" y1="146.0" x2="209.0" y2="144.0"/>
-              <line x1="217.0" y1="148.0" x2="209.0" y2="149.0"/>
-              <line x1="239.0" y1="146.0" x2="247.0" y2="144.0"/>
-              <line x1="239.0" y1="148.0" x2="247.0" y2="149.0"/>
+            <circle cx="218.8" cy="143.0" r=".85" fill="#FFF"/>
+            <circle cx="230.8" cy="143.0" r=".85" fill="#FFF"/>
+            <path d="M221.9 149.6 L226.1 149.6 L224.0 151.7 Z" fill="#E3938C"/>
+            <path d="M221.0 153.0 Q224.0 155.4 227.0 153.0" stroke="#C08070" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+            <circle cx="214.6" cy="149.8" r="3" fill="#F6AFBE" opacity=".5"/>
+            <circle cx="233.4" cy="149.8" r="3" fill="#F6AFBE" opacity=".5"/>
+            <g stroke="#E2BE94" stroke-width="1">
+              <line x1="212.0" y1="149.0" x2="203.0" y2="147.0"/>
+              <line x1="212.0" y1="151.6" x2="203.0" y2="152.6"/>
+              <line x1="236.0" y1="149.0" x2="245.0" y2="147.0"/>
+              <line x1="236.0" y1="151.6" x2="245.0" y2="152.6"/>
             </g>
           </g>
         </g>
-        <g class="badge"><circle cx="252.0" cy="120.0" r="10.5" fill="#C98EA5"/><text x="252.0" y="123.5" text-anchor="middle">21</text></g>
+        <g class="badge"><circle cx="251.0" cy="119.0" r="10.5" fill="#C4869C"/><text x="251.0" y="122.6" text-anchor="middle">21</text></g>
       </g>
 
 
       <!-- 화분 -->
       <g>
-        <ellipse cx="364" cy="238.0" rx="16" ry="6" fill="#DEB49F" opacity="0.28" filter="url(#soft2)"/>
-        <path d="M364 218.0 C360 194.0 366 189.0 368 194.0" fill="none" stroke="#A9D2B9" stroke-width="5" stroke-linecap="round"/>
-        <path d="M368 218.0 C376 202.0 378 207.0 372 214.0" fill="none" stroke="#94C4A9" stroke-width="5" stroke-linecap="round"/>
-        <path d="M364 214.0 C356 202.0 348 206.0 348 214.0" fill="none" stroke="#B9DCC6" stroke-width="4.4" stroke-linecap="round"/>
-        <ellipse cx="364" cy="236.0" rx="11" ry="4.8" fill="#F8D3C4"/>
-        <path d="M353.0 236.0 L375.0 236.0 L371.5 250.0 L356.5 250.0 Z" fill="#F9C9BA" stroke="#EFBBA9" stroke-width=".9"/>
+        <ellipse cx="322.0" cy="224.0" rx="14" ry="5.4" fill="#D9A98F" opacity="0.26" filter="url(#soft2)"/>
+        <g stroke="#8FBE9F" stroke-width="1.6">
+          <line x1="322.0" y1="214.0" x2="322.0" y2="192.0"/>
+          <line x1="322.0" y1="214.0" x2="330.0" y2="202.0"/>
+          <line x1="322.0" y1="214.0" x2="306.0" y2="196.0"/>
+        </g>
+        <g>
+          <ellipse cx="320.0" cy="187.0" rx="6.4" ry="9" transform="rotate(-14 320.0 187.0)" fill="#9DCBAF" stroke="#7FB492" stroke-width="1"/>
+          <ellipse cx="328.0" cy="194.0" rx="5.6" ry="8.4" transform="rotate(26 328.0 194.0)" fill="#B5DCC4" stroke="#8FBE9F" stroke-width="1"/>
+          <ellipse cx="310.0" cy="192.0" rx="5.4" ry="8" transform="rotate(-40 310.0 192.0)" fill="#C6E4D2" stroke="#98C6A8" stroke-width="1"/>
+          <ellipse cx="331.0" cy="205.5" rx="4.8" ry="7.2" transform="rotate(52 331.0 205.5)" fill="#9DCBAF" stroke="#7FB492" stroke-width="1"/>
+        </g>
+        <path d="M311.0 222.0 L333.0 222.0 L329.6 235.0 L314.4 235.0 Z" fill="#F6C2B0" stroke="#E5A992" stroke-width="1"/>
+        <ellipse cx="322.0" cy="222.0" rx="11" ry="4.6" fill="#FBD9CB" stroke="#EBBBA6" stroke-width=".9"/>
       </g>
-
-
       <!-- 스트링 라이트 -->
       <g>
-        <path d="200 28 Q140 44 220 18" stroke="#EBC9B7" stroke-width="1.1" fill="none"/>
-        <circle cx="182" cy="35" r="2.6" fill="#FFE3A8"/>
-        <circle cx="158" cy="45" r="2.6" fill="#F9C6D2"/>
-        <circle cx="136" cy="54" r="2.6" fill="#CFE8DC"/>
+        <path d="M200 31 Q158 36 210 26" stroke="#E4BFA8" stroke-width="1.2" fill="none"/>
+        <circle cx="188" cy="35" r="2.8" fill="#FFDE9E"/>
+        <circle cx="174" cy="39" r="2.8" fill="#F8BCC8"/>
+        <circle cx="162" cy="43" r="2.8" fill="#BEE0CF"/>
       </g>
       <!-- 벽 액자 -->
-      <g opacity=".95">
-        <polygon points="208.00,28.00 168.00,48.00 168.00,80.00 208.00,60.00" fill="#FFFDFB" stroke="#EBC9B7" stroke-width="1.2" />
-        <path d="M200 40.0 L188 54.0 L176 52.0 L188 62.0 Z" fill="#CFE7DA"/>
-        <circle cx="182" cy="59.0" r="2.6" fill="#F9C6D2"/>
+      <g>
+        <polygon points="202.00,32.00 166.00,50.00 166.00,80.00 202.00,62.00" fill="#FFFDFB" stroke="#E2B79E" stroke-width="1.4" />
+        <polygon points="195.00,41.50 173.00,52.50 173.00,69.50 195.00,58.50" fill="#CDE7F5"/>
+        <polygon points="195.00,54.50 184.00,63.40 180.00,63.00 173.00,69.10 173.00,69.50 195.00,58.50" fill="#BFDDCB"/>
+        <polygon points="184.00,62.40 179.00,66.10 173.00,68.70 173.00,69.50 188.00,62.00" fill="#A9CFB8"/>
+        <circle cx="179.0" cy="54.5" r="3.4" fill="#FFDE9E"/>
+        <circle cx="178.0" cy="62.0" r="2.6" fill="#F8BCC8"/>
       </g>
 
     </svg>
