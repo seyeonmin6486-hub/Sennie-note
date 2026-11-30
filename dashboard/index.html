@@ -125,12 +125,12 @@ html[data-theme="dark"] .room-card{background:linear-gradient(160deg,#3A302D 0%,
 .room{width:100%;height:auto;display:block;overflow:visible;touch-action:manipulation}
 .spot{cursor:pointer;outline:none}
 .spot .hit{fill:transparent}
-.spot .glow{opacity:0;transition:opacity .25s ease}
-.spot:hover .glow,.spot:focus-visible .glow{opacity:.55}
-.spot .lift{transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
-.spot:hover .lift{transform:translateY(-3px)}
+.spot .glow{display:none}
+.spot .lift{transition:transform .25s cubic-bezier(.3,1.4,.5,1),filter .25s ease}
+.spot:hover .lift{transform:translateY(-3px);filter:drop-shadow(0 6px 7px rgba(206,140,118,.35))}
 .spot:active .lift{transform:translateY(0) scale(.985)}
-.spot.sel .glow{opacity:.7}
+.spot:focus-visible .lift{filter:drop-shadow(0 0 5px rgba(233,140,116,.9))}
+.spot.sel .lift{filter:drop-shadow(0 0 4px rgba(233,140,116,.85))}
 .badge text{font-family:inherit;font-weight:800;font-size:10px;fill:#fff}
 .pulse{animation:pulse 3.4s ease-in-out infinite}
 @keyframes pulse{0%,100%{transform:scale(1);opacity:.95}50%{transform:scale(1.09);opacity:1}}
@@ -318,8 +318,7 @@ footer .heart{color:var(--peach-deep)}
       <!-- ===== 창문 · 여행 ===== -->
       <g class="spot" data-cat="trip" tabindex="0" role="button" aria-label="창문 — 여행·노트 3건 보기">
         <polygon class="hit" points="262.00,48.00 334.00,84.00 334.00,172.00 262.00,136.00"/>
-        <polygon class="glow" points="262.00,48.00 334.00,84.00 334.00,172.00 262.00,136.00" fill="#9FD6F2"/>
-        <g class="lift">
+                <g class="lift">
           <polygon points="264.00,51.00 332.00,85.00 332.00,165.00 264.00,131.00" fill="#FFFDFB" stroke="#E2B79E" stroke-width="2.2" />
           <polygon points="269.00,58.50 327.00,87.50 327.00,157.50 269.00,128.50" fill="url(#sky)"/>
           <g clip-path="url(#winClip)">
@@ -348,8 +347,7 @@ footer .heart{color:var(--peach-deep)}
       <!-- ===== 캘린더 · 행정 ===== -->
       <g class="spot" data-cat="admin" tabindex="0" role="button" aria-label="벽면 캘린더 — 행정·일정 6건 보기">
         <polygon class="hit" points="130.00,64.00 56.00,101.00 56.00,181.00 130.00,144.00"/>
-        <polygon class="glow" points="130.00,64.00 56.00,101.00 56.00,181.00 130.00,144.00" fill="#F8B9A6"/>
-        <g class="lift">
+                <g class="lift">
           <polygon points="122.00,76.00 64.00,105.00 64.00,167.00 122.00,138.00" fill="#FFFDFB" stroke="#E2B79E" stroke-width="1.5" />
           <polygon points="122.00,76.00 64.00,105.00 64.00,118.00 122.00,89.00" fill="#F7BCC8" stroke="#EFAFC0" stroke-width="0.9" />
           <g stroke="#EFD6C8" stroke-width=".9">
@@ -370,8 +368,7 @@ footer .heart{color:var(--peach-deep)}
       <!-- ===== 책상 + 노트북 · 자동케어 ===== -->
       <g class="spot" data-cat="auto" tabindex="0" role="button" aria-label="노트북 책상 — 자동케어 4건 보기">
         <polygon class="hit" points="198.00,88.00 256.00,117.00 204.00,211.00 146.00,182.00"/>
-        <polygon class="glow" points="198.00,88.00 256.00,117.00 204.00,211.00 146.00,182.00" fill="#F5B6C8"/>
-        <g class="lift">
+                <g class="lift">
           <ellipse cx="202.0" cy="190.0" rx="38" ry="11" fill="#D9A98F" opacity="0.26" filter="url(#soft2)"/>
           <!-- 다리 -->
           <rect x="157.8" y="143.0" width="4.6" height="38" rx="1.8" fill="#E8C0A8" stroke="#D9A98E" stroke-width=".7"/>
@@ -418,8 +415,7 @@ footer .heart{color:var(--peach-deep)}
       <!-- ===== 택배 박스 · 쇼핑 ===== -->
       <g class="spot" data-cat="shop" tabindex="0" role="button" aria-label="택배 박스 — 쇼핑·알림 4건 보기">
         <polygon class="hit" points="122.00,132.00 170.00,156.00 124.00,249.00 76.00,225.00"/>
-        <polygon class="glow" points="122.00,132.00 170.00,156.00 124.00,249.00 76.00,225.00" fill="#FBE3AE"/>
-        <g class="lift">
+                <g class="lift">
           <ellipse cx="114.0" cy="227.0" rx="32" ry="11" fill="#D9A98F" opacity="0.34" filter="url(#soft2)"/>
           <polygon points="110.00,178.00 142.00,194.00 116.00,207.00 84.00,191.00" fill="#FADFC6" stroke="#D8A98A" stroke-width="1.1" stroke-linejoin="round"/>
 <polygon points="84.00,191.00 116.00,207.00 116.00,237.00 84.00,221.00" fill="#E9C1A2" stroke="#D8A98A" stroke-width="1.1" stroke-linejoin="round"/>
@@ -442,8 +438,7 @@ footer .heart{color:var(--peach-deep)}
       <!-- ===== 러그 + 러닝화 · 건강 ===== -->
       <g class="spot" data-cat="health" tabindex="0" role="button" aria-label="러닝화 — 건강·러닝 4건 보기">
         <ellipse class="hit" cx="180.0" cy="231.0" rx="60" ry="27"/>
-        <ellipse class="glow" cx="180.0" cy="231.0" rx="55" ry="25" fill="#BEE0CF"/>
-        <g class="lift">
+                <g class="lift">
           <ellipse cx="180.0" cy="230.0" rx="50" ry="23" fill="#F6CBB4"/>
           <ellipse cx="180.0" cy="230.0" rx="43" ry="19" fill="#FFF2E7"/>
           <ellipse cx="180.0" cy="230.0" rx="35" ry="14" fill="none" stroke="#EFC3AC" stroke-width="1.3" stroke-dasharray="5 6"/>
@@ -492,8 +487,7 @@ footer .heart{color:var(--peach-deep)}
       <!-- ===== 캣타워 + 꼬미 (전체) ===== -->
       <g class="spot" data-cat="all" tabindex="0" role="button" aria-label="고양이 꼬미 — 전체 보기">
         <polygon class="hit" points="224.00,90.00 276.00,116.00 224.00,284.00 168.00,256.00"/>
-        <polygon class="glow" points="224.00,90.00 276.00,116.00 224.00,284.00 168.00,256.00" fill="#F5B6C8"/>
-        <g class="lift">
+                <g class="lift">
           <ellipse cx="224.0" cy="260.0" rx="30" ry="11" fill="#D9A98F" opacity="0.34" filter="url(#soft2)"/>
           <!-- 받침 -->
           <polygon points="224.00,231.00 254.00,246.00 224.00,261.00 194.00,246.00" fill="#FCE9DA" stroke="#D5A384" stroke-width="1.1" stroke-linejoin="round"/>
