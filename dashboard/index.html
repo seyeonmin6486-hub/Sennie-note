@@ -172,14 +172,21 @@ h1 .star{color:var(--orange);font-weight:900}
 .room-hint b{color:#4E8C5C;font-weight:800}
 .hs{
   position:absolute;display:block;appearance:none;-webkit-appearance:none;padding:0;margin:0;font-family:inherit;
-  background:transparent;border:2px dashed rgba(143,191,126,.34);border-radius:11px;cursor:pointer;
+  background:transparent;border:2px dashed rgba(143,191,126,.5);border-radius:11px;cursor:pointer;
   transition:background .16s ease, border-color .16s ease, box-shadow .16s ease, transform .12s ease;
 }
+.hs::after{
+  content:attr(data-badge);position:absolute;left:-7px;top:-9px;width:20px;height:20px;border-radius:50%;
+  display:grid;place-items:center;font-size:10.5px;line-height:1;background:#fff;border:1.5px solid #B9D9AC;
+  box-shadow:0 2px 7px rgba(103,159,95,.28);animation:hsBob 2.8s ease-in-out infinite;
+}
+@keyframes hsBob{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
 .hs:hover,.hs:focus-visible{
-  outline:none;border-color:#7FB56E;background:rgba(255,255,255,.34);
+  outline:none;border-color:#5F9E58;border-style:solid;background:rgba(255,255,255,.34);
   box-shadow:0 0 0 3px rgba(143,191,126,.22), 0 6px 16px rgba(103,159,95,.18);
 }
-.hs:active{transform:scale(.985)}
+.hs:hover::after,.hs:focus-visible::after{transform:scale(1.18);animation:none;border-color:#5F9E58}
+.hs:active{transform:scale(.96)}
 .hs .tip{
   position:absolute;left:50%;top:calc(100% + 5px);transform:translateX(-50%);white-space:nowrap;
   background:rgba(47,122,71,.95);color:#fff;font-size:10px;font-weight:800;letter-spacing:-.2px;
@@ -203,7 +210,7 @@ h1 .star{color:var(--orange);font-weight:900}
   30%{opacity:1}
   100%{opacity:0;transform:translate(-50%,-165%) scale(1.3)}
 }
-@media (prefers-reduced-motion: reduce){.hs.ping{animation:none}.spark{display:none}}
+@media (prefers-reduced-motion: reduce){.hs.ping{animation:none}.hs::after{animation:none}.spark{display:none}}
 
 /* chat */
 .chat{
@@ -373,19 +380,19 @@ footer{margin:14px 4px 0;text-align:center;font-size:9.5px;color:#9BB09E;line-he
           <div class="bubble">따뜻한 겨울 비서실이에요! ❄️</div>
           <div class="room-stage">
             <img src="miniroom.png?v=6" alt="해줭의 겨울 비서실 미니룸" loading="lazy" width="1000" height="1000">
-            <button type="button" class="hs hs-cal" data-go="plan" aria-label="벽걸이 달력 — 일정 탭으로 이동" title="📅 달력 · 일정 보기">
+            <button type="button" class="hs hs-cal" data-go="plan" data-badge="📅" aria-label="벽걸이 달력 — 일정 탭으로 이동" title="📅 달력 · 일정 보기">
               <span class="tip">📅 일정</span>
             </button>
-            <button type="button" class="hs hs-pig" data-go="money" aria-label="황금 돼지저금통 — 재테크 탭으로 이동" title="🐷 돼지저금통 · 재테크 보기">
+            <button type="button" class="hs hs-pig" data-go="money" data-badge="💰" aria-label="황금 돼지저금통 — 재테크 탭으로 이동" title="🐷 돼지저금통 · 재테크 보기">
               <span class="tip">💰 재테크</span>
             </button>
-            <button type="button" class="hs hs-bottle" data-go="baby" aria-label="아기 젖병 — 임신준비 탭으로 이동" title="🍼 젖병 · 임신준비 보기">
+            <button type="button" class="hs hs-bottle" data-go="baby" data-badge="🍼" aria-label="아기 젖병 — 임신준비 탭으로 이동" title="🍼 젖병 · 임신준비 보기">
               <span class="tip">🍼 임신준비</span>
             </button>
-            <button type="button" class="hs hs-plane" data-go="shop" aria-label="미니 비행기 모형 — 쇼핑·여행 탭으로 이동" title="✈️ 비행기 · 쇼핑·여행 보기">
+            <button type="button" class="hs hs-plane" data-go="shop" data-badge="✈️" aria-label="미니 비행기 모형 — 쇼핑·여행 탭으로 이동" title="✈️ 비행기 · 쇼핑·여행 보기">
               <span class="tip">🛍️ 쇼핑·여행</span>
             </button>
-            <a class="hs hs-book" href="https://seyeonmin6486-hub.github.io/Sennie-note/" target="_blank" rel="noopener" aria-label="펼쳐진 레시피북 — 센니 노트로 이동" title="🍳 레시피북 · 센니 노트 열기">
+            <a class="hs hs-book" data-badge="🍳" href="https://seyeonmin6486-hub.github.io/Sennie-note/" target="_blank" rel="noopener" aria-label="펼쳐진 레시피북 — 센니 노트로 이동" title="🍳 레시피북 · 센니 노트 열기">
               <span class="tip">🍳 센니 노트</span>
             </a>
           </div>
