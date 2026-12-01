@@ -1,10 +1,10 @@
 /* 센니 비서실 미니홈피 — offline shell cache */
-const CACHE = 'senni-care-v14';
+const CACHE = 'senni-care-v15';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './miniroom.png?v=12',
+  './miniroom.png?v=15',
   './icons/icon-192.png?v=14',
   './icons/icon-512.png?v=14',
   './icons/apple-touch-icon.png?v=14'
