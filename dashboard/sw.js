@@ -4,7 +4,7 @@ const ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './miniroom.png?v=7',
+  './miniroom.png?v=8',
   './icons/icon-192.png?v=8',
   './icons/icon-512.png?v=8',
   './icons/apple-touch-icon.png?v=8'
