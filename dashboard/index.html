@@ -7,8 +7,8 @@
 <meta name="description" content="해줭의 센니 비서실 미니홈피 — 일정·재테크·임신준비·쇼핑을 한 화면에서.">
 <title>🏠 해줭의 센니 비서실 미니홈피*</title>
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=5">
-<link rel="icon" type="image/png" href="icons/icon-192.png?v=5">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=6">
+<link rel="icon" type="image/png" href="icons/icon-192.png?v=6">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="센니 비서실">
@@ -149,6 +149,61 @@ h1 .star{color:var(--orange);font-weight:900}
 .btn:active{transform:scale(.97)}
 .btn.solid{background:linear-gradient(135deg,#8FBF7E,#679F5F);border-color:transparent;color:#fff;box-shadow:0 3px 9px rgba(103,159,95,.28)}
 .btn.wide{padding:7px 16px}
+
+/* note shortcut */
+.note-link{
+  display:flex;align-items:center;gap:11px;margin-top:10px;text-decoration:none;
+  background:linear-gradient(135deg,#F4FBF0,#E6F3DE);border:2px solid #BFDDB3;border-radius:15px;
+  padding:12px 13px;box-shadow:0 3px 12px rgba(120,160,110,.15);
+  transition:transform .14s ease, box-shadow .14s ease, background .14s ease;
+}
+.note-link:hover,.note-link:focus-visible{transform:translateY(-1px);background:linear-gradient(135deg,#F8FDF6,#EAF6E3);box-shadow:0 6px 16px rgba(120,160,110,.22)}
+.note-link:active{transform:scale(.985)}
+.note-link .bul{font-size:21px;line-height:1}
+.note-link .txt{flex:1;min-width:0}
+.note-link .t1{display:block;font-size:13px;font-weight:800;color:#2F6E45;letter-spacing:-.3px}
+.note-link .t2{display:block;font-size:10.5px;color:#7E9682;font-weight:600;margin-top:2px}
+.note-link .arw{font-size:13px;color:#6DA268;font-weight:800}
+
+/* miniroom hotspots */
+.room-stage{position:relative;margin:9px auto 0}
+.room-stage img{margin:0;border-radius:12px}
+.room-hint{margin:7px 2px 0;font-size:10.5px;font-weight:700;color:#7E9682;text-align:center;letter-spacing:-.1px}
+.room-hint b{color:#4E8C5C;font-weight:800}
+.hs{
+  position:absolute;display:block;appearance:none;-webkit-appearance:none;padding:0;margin:0;font-family:inherit;
+  background:transparent;border:2px dashed rgba(143,191,126,.34);border-radius:11px;cursor:pointer;
+  transition:background .16s ease, border-color .16s ease, box-shadow .16s ease, transform .12s ease;
+}
+.hs:hover,.hs:focus-visible{
+  outline:none;border-color:#7FB56E;background:rgba(255,255,255,.34);
+  box-shadow:0 0 0 3px rgba(143,191,126,.22), 0 6px 16px rgba(103,159,95,.18);
+}
+.hs:active{transform:scale(.985)}
+.hs .tip{
+  position:absolute;left:50%;top:calc(100% + 5px);transform:translateX(-50%);white-space:nowrap;
+  background:rgba(47,122,71,.95);color:#fff;font-size:10px;font-weight:800;letter-spacing:-.2px;
+  padding:4px 9px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .15s ease;
+  box-shadow:0 3px 8px rgba(47,122,71,.25);z-index:3;
+}
+.hs:hover .tip,.hs:focus-visible .tip{opacity:1}
+.hs-cal{left:47.5%;top:18%;width:12%;height:14.5%}
+.hs-pig{left:12%;top:49.5%;width:12%;height:13.5%}
+.hs-bottle{left:51%;top:43%;width:9.5%;height:12.5%}
+.hs-plane{left:66%;top:74.5%;width:14.5%;height:11.5%}
+.hs-book{left:40.5%;top:62%;width:17%;height:11.5%}
+.hs.ping{border-color:#7FB56E;animation:hsPing .52s ease-out}
+@keyframes hsPing{
+  0%{box-shadow:0 0 0 0 rgba(143,191,126,.8);background:rgba(255,255,255,.6)}
+  100%{box-shadow:0 0 0 18px rgba(143,191,126,0);background:rgba(255,255,255,0)}
+}
+.spark{position:absolute;transform:translate(-50%,-50%);font-size:20px;pointer-events:none;animation:sparkUp .68s ease-out forwards}
+@keyframes sparkUp{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}
+  30%{opacity:1}
+  100%{opacity:0;transform:translate(-50%,-165%) scale(1.3)}
+}
+@media (prefers-reduced-motion: reduce){.hs.ping{animation:none}.spark{display:none}}
 
 /* chat */
 .chat{
@@ -316,11 +371,29 @@ footer{margin:14px 4px 0;text-align:center;font-size:9.5px;color:#9BB09E;line-he
 
         <div class="room">
           <div class="bubble">따뜻한 겨울 비서실이에요! ❄️</div>
-          <img src="miniroom.png?v=5" alt="해줭의 겨울 비서실 미니룸" loading="lazy" width="900" height="900">
+          <div class="room-stage">
+            <img src="miniroom.png?v=6" alt="해줭의 겨울 비서실 미니룸" loading="lazy" width="1000" height="1000">
+            <button type="button" class="hs hs-cal" data-go="plan" aria-label="벽걸이 달력 — 일정 탭으로 이동" title="📅 달력 · 일정 보기">
+              <span class="tip">📅 일정</span>
+            </button>
+            <button type="button" class="hs hs-pig" data-go="money" aria-label="황금 돼지저금통 — 재테크 탭으로 이동" title="🐷 돼지저금통 · 재테크 보기">
+              <span class="tip">💰 재테크</span>
+            </button>
+            <button type="button" class="hs hs-bottle" data-go="baby" aria-label="아기 젖병 — 임신준비 탭으로 이동" title="🍼 젖병 · 임신준비 보기">
+              <span class="tip">🍼 임신준비</span>
+            </button>
+            <button type="button" class="hs hs-plane" data-go="shop" aria-label="미니 비행기 모형 — 쇼핑·여행 탭으로 이동" title="✈️ 비행기 · 쇼핑·여행 보기">
+              <span class="tip">🛍️ 쇼핑·여행</span>
+            </button>
+            <a class="hs hs-book" href="https://seyeonmin6486-hub.github.io/Sennie-note/" target="_blank" rel="noopener" aria-label="펼쳐진 레시피북 — 센니 노트로 이동" title="🍳 레시피북 · 센니 노트 열기">
+              <span class="tip">🍳 센니 노트</span>
+            </a>
+          </div>
           <div class="room-cap">
             <span class="who">[비서] 해줭 (ㅊ)</span>
             <span id="workStatus">☀️ 점심 근무중</span>
           </div>
+          <p class="room-hint">💡 방 안의 <b>달력</b>·<b>저금통</b>·<b>젖병</b>·<b>비행기</b>·<b>레시피북</b>을 눌러보세요!</p>
         </div>
 
         <p class="summary">
@@ -340,6 +413,15 @@ footer{margin:14px 4px 0;text-align:center;font-size:9.5px;color:#9BB09E;line-he
             <button class="btn" id="timerReset" aria-label="타이머 리셋">■</button>
           </div>
         </div>
+
+        <a class="note-link" href="https://seyeonmin6486-hub.github.io/Sennie-note/" target="_blank" rel="noopener">
+          <span class="bul">🍳</span>
+          <span class="txt">
+            <span class="t1">센니 요리·꿀팁 노트 (36건)</span>
+            <span class="t2">저장해 둔 레시피 · 살림 · 미용 노트로 바로가기</span>
+          </span>
+          <span class="arw">↗</span>
+        </a>
 
         <button class="chat" id="chatBox">
           <span class="bul">💬</span>
@@ -694,6 +776,33 @@ tabs.forEach((t, i) => {
   let saved = null;
   try { saved = localStorage.getItem('senni-tab'); } catch(e){}
   if (saved && tabs.some(t => t.dataset.view === saved)) show(saved);
+})();
+
+/* ---------- 미니룸 오브제 누르면 해당 탭으로 / 레시피북은 센니 노트로 ---------- */
+(function roomObjects(){
+  const stage = document.querySelector('.room-stage');
+  if (!stage) return;
+  function sparkle(el){
+    const s = document.createElement('span');
+    s.className = 'spark';
+    s.textContent = '✨';
+    const r = el.getBoundingClientRect(), sr = stage.getBoundingClientRect();
+    s.style.left = (r.left - sr.left + r.width / 2) + 'px';
+    s.style.top  = (r.top - sr.top + r.height / 2) + 'px';
+    stage.appendChild(s);
+    setTimeout(() => s.remove(), 700);
+  }
+  stage.querySelectorAll('.hs').forEach(el => {
+    el.addEventListener('click', () => {
+      el.classList.remove('ping');
+      void el.offsetWidth;
+      el.classList.add('ping');
+      sparkle(el);
+      const go = el.dataset.go;
+      const tab = go && document.getElementById('tab-' + go);
+      if (tab) setTimeout(() => tab.click(), 270);
+    });
+  });
 })();
 
 /* ---------- D-day 계산 ---------- */
