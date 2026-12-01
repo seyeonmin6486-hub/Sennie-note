@@ -1,13 +1,13 @@
 /* 센니 비서실 미니홈피 — offline shell cache */
-const CACHE = 'senni-care-v13';
+const CACHE = 'senni-care-v14';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './miniroom.png?v=12',
-  './icons/icon-192.png?v=13',
-  './icons/icon-512.png?v=13',
-  './icons/apple-touch-icon.png?v=13'
+  './icons/icon-192.png?v=14',
+  './icons/icon-512.png?v=14',
+  './icons/apple-touch-icon.png?v=14'
 ];
 
 self.addEventListener('install', e => {
