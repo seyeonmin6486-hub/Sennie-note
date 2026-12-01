@@ -172,20 +172,23 @@ h1 .star{color:var(--orange);font-weight:900}
 .room-hint b{color:#4E8C5C;font-weight:800}
 .hs{
   position:absolute;display:block;appearance:none;-webkit-appearance:none;padding:0;margin:0;font-family:inherit;
-  background:transparent;border:2px dashed rgba(143,191,126,.5);border-radius:11px;cursor:pointer;
+  background:transparent;border:2px dashed rgba(143,191,126,.42);border-radius:11px;cursor:pointer;
   transition:background .16s ease, border-color .16s ease, box-shadow .16s ease, transform .12s ease;
 }
 .hs::after{
-  content:attr(data-badge);position:absolute;left:-7px;top:-9px;width:20px;height:20px;border-radius:50%;
-  display:grid;place-items:center;font-size:10.5px;line-height:1;background:#fff;border:1.5px solid #B9D9AC;
-  box-shadow:0 2px 7px rgba(103,159,95,.28);animation:hsBob 2.8s ease-in-out infinite;
+  content:attr(data-badge);position:absolute;left:50%;top:-11px;width:22px;height:22px;border-radius:50%;
+  display:grid;place-items:center;font-size:11.5px;line-height:1;background:#fff;border:1.5px solid #B9D9AC;
+  box-shadow:0 2px 7px rgba(103,159,95,.28);transform:translateX(-50%);animation:hsBob 2.8s ease-in-out infinite;
 }
-@keyframes hsBob{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@keyframes hsBob{
+  0%,100%{transform:translateX(-50%) scale(1)}
+  50%{transform:translateX(-50%) scale(1.1)}
+}
 .hs:hover,.hs:focus-visible{
   outline:none;border-color:#5F9E58;border-style:solid;background:rgba(255,255,255,.34);
   box-shadow:0 0 0 3px rgba(143,191,126,.22), 0 6px 16px rgba(103,159,95,.18);
 }
-.hs:hover::after,.hs:focus-visible::after{transform:scale(1.18);animation:none;border-color:#5F9E58}
+.hs:hover::after,.hs:focus-visible::after{transform:translateX(-50%) scale(1.16);animation:none;border-color:#5F9E58}
 .hs:active{transform:scale(.96)}
 .hs .tip{
   position:absolute;left:50%;top:calc(100% + 5px);transform:translateX(-50%);white-space:nowrap;
