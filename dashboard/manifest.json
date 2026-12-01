@@ -1,13 +1,13 @@
 {
-  "name": "센니 케어",
-  "short_name": "센니케어",
-  "description": "자동 케어·일정·혜택·노트를 한눈에 보는 센니의 케어 대시보드",
+  "name": "해줭의 센니 비서실",
+  "short_name": "센니 비서실",
+  "description": "일정·재테크·임신준비·쇼핑을 한 화면에서 보는 센니의 비서실 미니홈피",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#FFF6F0",
-  "theme_color": "#FFF3EB",
+  "background_color": "#F2F8EC",
+  "theme_color": "#A9CD9B",
   "lang": "ko",
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },

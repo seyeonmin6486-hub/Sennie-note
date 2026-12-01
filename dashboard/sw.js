@@ -1,9 +1,10 @@
-/* 센니 케어 — offline shell cache */
-const CACHE = 'senni-care-v1';
+/* 센니 비서실 미니홈피 — offline shell cache */
+const CACHE = 'senni-care-v2';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
+  './miniroom.png',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/apple-touch-icon.png'
