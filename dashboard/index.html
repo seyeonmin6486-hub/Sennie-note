@@ -81,13 +81,13 @@ h1 .star{color:var(--orange);font-weight:900}
 /* ---------- tabs ---------- */
 .tabs{display:flex;gap:5px;margin:0 0 11px}
 .tab{
-  flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:2px;
-  font-family:inherit;font-size:10.5px;font-weight:800;letter-spacing:-.4px;white-space:nowrap;
-  padding:9px 1px;border-radius:11px;cursor:pointer;
+  flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  font-family:inherit;font-size:10px;font-weight:800;letter-spacing:-.4px;white-space:nowrap;line-height:1.15;
+  padding:7px 1px 8px;border-radius:11px;cursor:pointer;
   background:#fff;border:1px solid #CFE1C6;color:#5C7B62;
   transition:background .16s ease,color .16s ease,box-shadow .16s ease,transform .1s ease;
 }
-.tab .ic{font-size:11.5px;line-height:1}
+.tab .ic{font-size:14px;line-height:1}
 .tab:active{transform:scale(.97)}
 .tab[aria-selected="true"]{
   background:linear-gradient(135deg,#8FBF7E,#679F5F);
