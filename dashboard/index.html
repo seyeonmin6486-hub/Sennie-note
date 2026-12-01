@@ -7,8 +7,8 @@
 <meta name="description" content="해줭의 센니 비서실 미니홈피 — 일정·재테크·임신준비·쇼핑을 한 화면에서.">
 <title>🏠 해줭의 센니 비서실 미니홈피*</title>
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=9">
-<link rel="icon" type="image/png" href="icons/icon-192.png?v=9">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=10">
+<link rel="icon" type="image/png" href="icons/icon-192.png?v=10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="센니 비서실">
@@ -172,23 +172,13 @@ h1 .star{color:var(--orange);font-weight:900}
 .room-hint b{color:#4E8C5C;font-weight:800}
 .hs{
   position:absolute;display:block;appearance:none;-webkit-appearance:none;padding:0;margin:0;font-family:inherit;
-  background:transparent;border:2px dashed rgba(143,191,126,.42);border-radius:11px;cursor:pointer;
+  background:transparent;border:2px dashed rgba(90,110,95,.26);border-radius:11px;cursor:pointer;
   transition:background .16s ease, border-color .16s ease, box-shadow .16s ease, transform .12s ease;
-}
-.hs::after{
-  content:attr(data-badge);position:absolute;left:50%;top:-11px;width:22px;height:22px;border-radius:50%;
-  display:grid;place-items:center;font-size:11.5px;line-height:1;background:#fff;border:1.5px solid #B9D9AC;
-  box-shadow:0 2px 7px rgba(103,159,95,.28);transform:translateX(-50%);animation:hsBob 2.8s ease-in-out infinite;
-}
-@keyframes hsBob{
-  0%,100%{transform:translateX(-50%) scale(1)}
-  50%{transform:translateX(-50%) scale(1.1)}
 }
 .hs:hover,.hs:focus-visible{
   outline:none;border-color:#5F9E58;border-style:solid;background:rgba(255,255,255,.34);
   box-shadow:0 0 0 3px rgba(143,191,126,.22), 0 6px 16px rgba(103,159,95,.18);
 }
-.hs:hover::after,.hs:focus-visible::after{transform:translateX(-50%) scale(1.16);animation:none;border-color:#5F9E58}
 .hs:active{transform:scale(.96)}
 .hs .tip{
   position:absolute;left:50%;top:calc(100% + 5px);transform:translateX(-50%);white-space:nowrap;
@@ -197,11 +187,11 @@ h1 .star{color:var(--orange);font-weight:900}
   box-shadow:0 3px 8px rgba(47,122,71,.25);z-index:3;
 }
 .hs:hover .tip,.hs:focus-visible .tip{opacity:1}
-.hs-cal{left:47.5%;top:18%;width:12%;height:14.5%}
-.hs-pig{left:12%;top:49.5%;width:12%;height:13.5%}
-.hs-bottle{left:51%;top:43%;width:9.5%;height:12.5%}
-.hs-plane{left:66%;top:74.5%;width:14.5%;height:11.5%}
-.hs-book{left:40.5%;top:62%;width:17%;height:11.5%}
+.hs-cal{left:83.8%;top:25.8%;width:10.2%;height:19.4%}
+.hs-pig{left:11.8%;top:25.0%;width:11.8%;height:10.8%}
+.hs-bottle{left:70.0%;top:48.3%;width:10.0%;height:14.0%}
+.hs-plane{left:60.6%;top:73.0%;width:16.0%;height:12.2%}
+.hs-book{left:41.2%;top:57.2%;width:17.2%;height:10.0%}
 .hs.ping{border-color:#7FB56E;animation:hsPing .52s ease-out}
 @keyframes hsPing{
   0%{box-shadow:0 0 0 0 rgba(143,191,126,.8);background:rgba(255,255,255,.6)}
@@ -213,7 +203,7 @@ h1 .star{color:var(--orange);font-weight:900}
   30%{opacity:1}
   100%{opacity:0;transform:translate(-50%,-165%) scale(1.3)}
 }
-@media (prefers-reduced-motion: reduce){.hs.ping{animation:none}.hs::after{animation:none}.spark{display:none}}
+@media (prefers-reduced-motion: reduce){.hs.ping{animation:none}.spark{display:none}}
 
 /* chat */
 .chat{
@@ -380,22 +370,22 @@ footer{margin:14px 4px 0;text-align:center;font-size:9.5px;color:#9BB09E;line-he
         <div class="statusbar">TODAY IS.. <span>💛 열일중</span></div>
 
         <div class="room">
-          <div class="bubble">따뜻한 겨울 비서실이에요! ❄️</div>
+          <div class="bubble">모던 긱시크 겨울 비서실이에요! ❄️</div>
           <div class="room-stage">
-            <img src="miniroom.png?v=9" alt="해줭의 겨울 비서실 미니룸" loading="lazy" width="1000" height="1000">
-            <button type="button" class="hs hs-cal" data-go="plan" data-badge="📅" aria-label="벽걸이 달력 — 일정 탭으로 이동">
+            <img src="miniroom.png?v=10" alt="해줭의 긱시크 겨울 비서실 미니룸" loading="lazy" width="1000" height="1000">
+            <button type="button" class="hs hs-cal" data-go="plan" aria-label="벽걸이 달력 — 일정 탭으로 이동">
               <span class="tip">📅 일정</span>
             </button>
-            <button type="button" class="hs hs-pig" data-go="money" data-badge="💰" aria-label="황금 돼지저금통 — 재테크 탭으로 이동">
+            <button type="button" class="hs hs-pig" data-go="money" aria-label="황금 돼지저금통 — 재테크 탭으로 이동">
               <span class="tip">💰 재테크</span>
             </button>
-            <button type="button" class="hs hs-bottle" data-go="baby" data-badge="🍼" aria-label="아기 젖병 — 임신준비 탭으로 이동">
+            <button type="button" class="hs hs-bottle" data-go="baby" aria-label="아기 젖병 — 임신준비 탭으로 이동">
               <span class="tip">🍼 임신준비</span>
             </button>
-            <button type="button" class="hs hs-plane" data-go="shop" data-badge="✈️" aria-label="미니 비행기 모형 — 쇼핑·여행 탭으로 이동">
+            <button type="button" class="hs hs-plane" data-go="shop" aria-label="미니 비행기 모형 — 쇼핑·여행 탭으로 이동">
               <span class="tip">🛍️ 쇼핑·여행</span>
             </button>
-            <a class="hs hs-book" data-badge="🍳" href="https://seyeonmin6486-hub.github.io/Sennie-note/" target="_blank" rel="noopener" aria-label="펼쳐진 레시피북 — 센니 노트로 이동">
+            <a class="hs hs-book" href="https://seyeonmin6486-hub.github.io/Sennie-note/" target="_blank" rel="noopener" aria-label="펼쳐진 레시피북 — 센니 노트로 이동">
               <span class="tip">🍳 센니 노트</span>
             </a>
           </div>
