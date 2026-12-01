@@ -797,6 +797,7 @@ tabs.forEach((t, i) => {
       el.classList.remove('ping');
       void el.offsetWidth;
       el.classList.add('ping');
+      setTimeout(() => el.classList.remove('ping'), 620);
       sparkle(el);
       const go = el.dataset.go;
       const tab = go && document.getElementById('tab-' + go);
