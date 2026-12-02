@@ -935,6 +935,10 @@ function defaultMethods(){
     {id:"hyundai", name:"현대카드 ZERO Ed3", short:"현대 ZERO", color:"#5B5BD6", kind:"card", owner:"me",
      target:0, limit:1000000, payDay:12, type:"rate", rate:0.8, fixedAmount:0, cap:0,
      badge:"네이버페이 21만 원 이벤트 충족 완료 ✅ (2027.01 중순 지급 대기 · 올리브영팩 2027.02.17 해지 체크)"},
+    {id:"mg_deonaeun", name:"MG 더나은 체크 (2939)", short:"더나은", color:"#10B981", kind:"card", owner:"husband",
+     target:0, limit:0, payDay:0, type:"rate", rate:0, fixedAmount:0, cap:0, badge:""},
+    {id:"woori_super", name:"우리 카드의정석2 수퍼 (6162)", short:"수퍼", color:"#64748B", kind:"card", owner:"husband",
+     target:0, limit:0, payDay:0, type:"rate", rate:0, fixedAmount:0, cap:0, badge:""},
     {id:"ulsanpay", name:"울산페이", short:"울산페이", color:"#F59E0B", kind:"account", owner:"me"},
     {id:"check", name:"체크·계좌", short:"체크·계좌", color:"#0EA5E9", kind:"account", owner:"me"},
     {id:"cash", name:"현금", short:"현금", color:"#94A3B8", kind:"cash", owner:"me"}
@@ -1048,6 +1052,38 @@ function ensureUlsanPay(){
   state.methods.splice(at, 0, normMethod(ULSANPAY));
   return true;
 }
+/* ================= 남편(쿵야) 주력 카드 =================
+   쿵야가 보통 쓰는 두 장(더나은 체크 · 카드의정석2 수퍼)을 남편 카드로 한 번만 넣는다.
+   넣은 흔적을 seededIds에 남기므로, 센니 님이 나중에 지운 카드는 다시 되살아나지 않는다. */
+var HUSBAND_CARDS = [
+  {id:"mg_deonaeun", name:"MG 더나은 체크 (2939)", short:"더나은", color:"#10B981", kind:"card", owner:"husband",
+   target:0, limit:0, payDay:0, type:"rate", rate:0, fixedAmount:0, cap:0, badge:""},
+  {id:"woori_super", name:"우리 카드의정석2 수퍼 (6162)", short:"수퍼", color:"#64748B", kind:"card", owner:"husband",
+   target:0, limit:0, payDay:0, type:"rate", rate:0, fixedAmount:0, cap:0, badge:""}
+];
+function husbandCardSlot(){
+  var lastCard = -1, firstPay = -1;
+  state.methods.forEach(function(m, i){
+    if(m.kind === "card") lastCard = i;
+    if(firstPay < 0 && (m.kind === "account" || m.kind === "cash")) firstPay = i;
+  });
+  if(lastCard >= 0) return lastCard + 1;
+  return firstPay >= 0 ? firstPay : state.methods.length;
+}
+function addHusbandCards(){
+  if(!Array.isArray(state.seededIds)) state.seededIds = [];
+  var seeded = state.seededIds, changed = false;
+  HUSBAND_CARDS.forEach(function(c){
+    var key = "method:" + c.id;
+    if(seeded.indexOf(key) >= 0) return;   // 한 번 넣었으면 지워도 다시 넣지 않는다
+    seeded.push(key);
+    changed = true;
+    var exists = state.methods.some(function(m){ return m.id === c.id; });
+    if(exists) return;                      // 기본값으로 이미 들어 있으면 중복 추가하지 않는다
+    state.methods.splice(husbandCardSlot(), 0, normMethod(c));
+  });
+  return changed;
+}
 function markSeeded(){
   state.seedVersion = SEED_VERSION;
   if(!Array.isArray(state.seededIds)) state.seededIds = [];
@@ -1083,6 +1119,7 @@ function dropExpiredThemore(){
 }
 function applySeed(){
   var changed = false;
+  if(addHusbandCards()) changed = true;
   var version = typeof state.seedVersion === "number" ? state.seedVersion : 0;
   if(!Array.isArray(state.seededIds)) state.seededIds = [];
   var seeded = state.seededIds;
@@ -2001,7 +2038,11 @@ function cardCalc(m, ym){
   return {list:list, usage:usage, benefit:benefit, raw:raw, count:list.length};
 }
 
+function cardTermsUnset(m){
+  return !m.target && !m.limit && !m.rate && !m.fixedAmount && !m.cap;
+}
 function cardRuleText(m){
+  if(cardTermsUnset(m)) return "미설정";
   if(m.type === "round") return "5천원↑ 잔돈 적립";
   if(m.type === "fixed") return "고정 혜택" + (m.fixedAmount ? " " + fmt(m.fixedAmount) + "원" : "");
   return (m.rate || 0) + "% 청구할인";
@@ -2058,8 +2099,11 @@ function cardItemHTML(m, s){
     barCls = pct >= 90 ? "warn" : "";
   }
   var rows = [];
+  var unset = cardTermsUnset(m);
   rows.push('<div class="cc-row"><span>혜택</span><b>' + esc(cardRuleText(m)) + '</b></div>');
-  if(hasTarget){
+  if(unset){
+    rows.push('<div class="cc-row"><span>실적</span><b>실적·혜택은 카드 눌러서 넣어줘</b></div>');
+  }else if(hasTarget){
     rows.push('<div class="cc-row"><span>실적</span><b' + (s.usage >= m.target ? ' class="ok"' : '') + '>' +
       (s.usage >= m.target ? "목표 " + fmt(m.target) + "원 · ✅ 달성!" : "목표 " + fmt(m.target) + "원 · 남은 " + fmt(m.target - s.usage) + "원") + '</b></div>');
   }else{
