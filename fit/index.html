@@ -1373,7 +1373,7 @@ function runCoachBrief(){
 
   const weightTip = lw
     ? '체중 ' + Number(lw.kg).toFixed(1) + 'kg 기준 — 무릎 부담을 줄이려면 쿠션 좋은 신발과 트레드밀을 섞고, 러닝 후 하체 스트레칭 10분.'
-    : '다이어트 탭에 체중을 기록하면 무릎 부하·칼로리까지 반영해 드려요.';
+    : '';
   const wk = weekKm();
   const nextWk = Math.round(wk * 1.1 * 10) / 10;
   const wkNote = wk > 0 ? ' 이번 주 ' + fmtKm(wk) + 'km · 다음 주는 ' + fmtKm(nextWk) + 'km까지(+10%)가 안전해요.' : '';
@@ -1384,7 +1384,7 @@ function runCoachBrief(){
     rx.title = '오늘은 러닝 쉬고 컨디션 체크';
     rx.pace = '';
     rx.why = fmtMDD(b.date) + ' ' + fmtKm(b.km) + 'km 러닝에 부정출혈(' + BLEED_LABEL[b.bleeding] + ') 기록이 있어요. 증량보다 회복이 먼저예요.';
-    rx.tip = '출혈이 멈추고 2~3일 안정되면 걷기부터. 기록과 진료 메모는 임신준비 탭에 모아뒀어요.' + (nv ? ' (' + fmtMDD(nv.date) + ' ' + esc(nv.content) + ')' : '');
+    rx.tip = '출혈이 멈추고 2~3일 안정되면 걷기부터. 기록과 진료 메모는 임신준비 탭에 모아뒀어요.';
   }else if(!lr){
     rx.title = '가벼운 조깅 3~5km';
     rx.pace = paceFor('easy');
@@ -1415,6 +1415,7 @@ function runCoachBrief(){
   }
 
   const notes = [];
+  if(!lw) notes.push({ ic:'⚖️', text:'다이어트 탭에 체중을 기록하면 무릎 부하·칼로리까지 반영해 드려요.' });
   const noGel = state.runs.filter(r => Number(r.km) >= 10 && gelOf(r) === 0);
   if(noGel.length){
     notes.push({ ic:'⚡', text:'10km 이상 러닝 ' + noGel.length + '회가 젤 0개였어요. 하프 전엔 10km 넘길 때 젤 1~2개를 미리 먹어보며 위장을 적응시켜요.' });
