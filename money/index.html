@@ -193,15 +193,16 @@ main{
 }
 .payRow{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .pay{
-  position:relative;flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:4px;
+  position:relative;flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:4px;
   height:34px;padding:0 8px;min-width:104px;border-radius:11px;border:1px solid var(--line);background:var(--card2);
-  font-size:11px;font-weight:700;color:var(--ink2);white-space:nowrap;overflow:hidden;min-width:0;
+  font-size:11px;font-weight:700;color:var(--ink2);white-space:nowrap;overflow:hidden;
   transition:background .15s,border-color .15s,color .15s,transform .1s;
 }
 .pay:active{transform:scale(.97)}
 .pay i{width:7px;height:7px;border-radius:50%;flex:none;background:var(--pc,#94A3B8)}
 .pay.on{border-color:var(--brand);background:var(--brand-soft);color:var(--brand-ink);font-weight:800}
-.pay.addPay{flex:0 0 auto;color:var(--brand-ink);background:var(--brand-soft);border-color:transparent;font-weight:800}
+.pay .pn{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.pay.addPay{flex:0 0 auto;min-width:0;color:var(--brand-ink);background:var(--brand-soft);border-color:transparent;font-weight:800}
 .pay.addPay i.plus{width:auto;height:auto;background:none;border-radius:0;font-size:12px;font-style:normal;font-weight:800}
 .own{
   font-style:normal;font-size:9.5px;font-weight:800;line-height:1.5;letter-spacing:-.02em;
@@ -1110,7 +1111,7 @@ function renderChips(){
   }).join("");
   $("#payRow").innerHTML = visibleMethods().map(function(p){
     return '<button class="pay' + (p.id === state.lastPay ? " on" : "") + '" type="button" data-pay="' + p.id + '" style="--pc:' + p.color + '">' +
-      '<i></i>' + esc(p.short || p.name) +
+      '<i></i><span class="pn">' + esc(p.short || p.name) + '</span>' +
       (p.kind === "card" ? '<em class="own ' + p.owner + '">' + PAY_OWNERS[p.owner].label + '</em>' : '') +
     '</button>';
   }).join("") +
