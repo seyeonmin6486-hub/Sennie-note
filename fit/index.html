@@ -186,6 +186,15 @@ main{max-width:480px;margin:0 auto;padding:10px 16px calc(88px + env(safe-area-i
 .hsum-bar-top{display:flex;justify-content:space-between;font-size:9.5px;font-weight:800;color:#8A7566;margin-bottom:4px}
 .hsum-bar .gauge{margin-top:0;height:7px}
 .hsum-bar:nth-child(2) .gauge i{background:linear-gradient(90deg,#F9C5D6,#EF8FAE)}
+/* 홈 모드 전환 탭 */
+.hseg{position:relative;display:grid;grid-template-columns:1fr 1fr;background:#FBF1E5;border:1px solid #F5E6D4;border-radius:17px;padding:4px;margin:6px 0 2px;box-shadow:inset 0 1px 2px rgba(168,110,58,.05)}
+.hseg-pill{position:absolute;top:4px;left:4px;width:calc(50% - 4px);height:calc(100% - 8px);border-radius:13px;background:#fff;box-shadow:0 2px 7px rgba(168,110,58,.14);transition:transform .24s cubic-bezier(.22,.8,.25,1)}
+.hseg.preg .hseg-pill{transform:translateX(100%)}
+.hseg button{position:relative;z-index:1;border:0;background:none;font-size:12.5px;font-weight:800;color:#A9917B;letter-spacing:-.03em;padding:9px 4px;border-radius:13px;transition:color .18s;white-space:nowrap}
+.hseg button.on{color:#B0641A}
+.hseg.preg button.on{color:#C64E79}
+.hseg button span{font-size:13px;margin-right:3px}
+.hbody{animation:fadeUp .22s ease}
 /* ---------- coach ---------- */
 .coach{
   margin-top:12px;background:linear-gradient(160deg,#FFFDF8,#FFF6E9);
@@ -843,7 +852,7 @@ const SEED = {
   cycleLog: {},
   checks: {},
   hSupp: {},
-  ui: { installHidden:false, monthRange:'6' }
+  ui: { installHidden:false, monthRange:'6', homeMode:'fit' }
 };
 
 function load(){
@@ -1190,14 +1199,19 @@ function homePregCard(){
     '<div class="hsum-sub" style="margin-top:7px">오늘 영양제 ' + sc + '/' + SUPPS.length + ' 체크 · 병원 기록 ' + state.visits.length + '건</div>' +
   '</div>';
 }
-function renderHome(){
+function homeModeHTML(mode){
+  const fit = mode !== 'preg';
+  return '<div class="hseg' + (fit ? '' : ' preg') + '">' +
+    '<span class="hseg-pill"></span>' +
+    '<button class="' + (fit ? 'on' : '') + '" data-act="home-mode" data-mode="fit" aria-pressed="' + (fit ? 'true' : 'false') + '"><span>🏃‍♀️</span>운동 · 다이어트</button>' +
+    '<button class="' + (fit ? '' : 'on') + '" data-act="home-mode" data-mode="preg" aria-pressed="' + (fit ? 'false' : 'true') + '"><span>🍼</span>임신준비</button>' +
+  '</div>';
+}
+/* 홈 · 운동 모드 */
+function homeFitHTML(){
   const d = marathonDays();
-  const t = todayStr();
   const lw = latestWeight();
-  const nv = nextVisit();
-
-  $('#page-home').innerHTML =
-    '<div class="sec" style="margin-top:4px"><h2>🏃‍♀️ 운동 · 다이어트</h2><button class="link" data-act="tab" data-to="run">러닝 ›</button></div>' +
+  return '<div class="sec" style="margin-top:12px"><h2>🏃‍♀️ 운동 · 다이어트</h2><button class="link" data-act="tab" data-to="run">러닝 ›</button></div>' +
     homeExerciseCard() +
     '<div class="hero" style="margin-top:12px">' +
       '<div class="kicker">🏃‍♀️ ' + esc(MARATHON.name) + '</div>' +
@@ -1215,8 +1229,13 @@ function renderHome(){
     '<div style="display:flex;gap:8px;margin-top:10px">' +
       '<button class="btn ghost" style="flex:1" data-act="add-run">👟 러닝 기록</button>' +
       '<button class="btn ghost" style="flex:1" data-act="add-weight">⚖️ 체중 기록</button>' +
-    '</div>' +
-    '<div class="sec"><h2>🍼 임신준비</h2><button class="link" data-act="tab" data-to="preg">임신준비 ›</button></div>' +
+    '</div>';
+}
+/* 홈 · 임신준비 모드 */
+function homePregHTML(){
+  const t = todayStr();
+  const nv = nextVisit();
+  return '<div class="sec" style="margin-top:12px"><h2>🍼 임신준비</h2><button class="link" data-act="tab" data-to="preg">임신준비 ›</button></div>' +
     homePregCard() +
     (nv ? '<div class="card" style="margin-top:10px;padding:13px 14px" data-act="tab" data-to="preg">' +
       '<div style="display:flex;align-items:center;gap:10px">' +
@@ -1226,9 +1245,38 @@ function renderHome(){
         '<div class="tiny">' + fmtMDD(nv.date) + ' (' + wdOf(nv.date) + ') · ' + esc(nv.hospital) + '</div></div>' +
         '<span class="chip">' + (diffDays(t, nv.date) === 0 ? '오늘' : 'D-' + diffDays(t, nv.date)) + '</span>' +
       '</div></div>' : '') +
-    warnHTML(true) +
+    warnHTML(true);
+}
+function renderHome(){
+  const mode = state.ui.homeMode === 'preg' ? 'preg' : 'fit';
+  $('#page-home').innerHTML =
+    homeModeHTML(mode) +
+    '<div class="hbody" id="home-body">' + homeBodyHTML(mode) + '</div>' +
     installHTML() +
     footHTML();
+}
+function homeBodyHTML(mode){
+  return mode === 'preg' ? homePregHTML() : homeFitHTML();
+}
+function setHomeMode(m){
+  m = m === 'preg' ? 'preg' : 'fit';
+  if(state.ui.homeMode === m) return;
+  state.ui.homeMode = m;
+  save();
+  const seg = document.querySelector('#page-home .hseg');
+  const body = document.getElementById('home-body');
+  if(!seg || !body){ renderHome(); return; }
+  seg.classList.toggle('preg', m === 'preg');
+  seg.querySelectorAll('button').forEach(b => {
+    const on = b.dataset.mode === m;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  body.innerHTML = homeBodyHTML(m);
+  body.classList.remove('hbody');
+  void body.offsetWidth;
+  body.classList.add('hbody');
+  window.scrollTo({ top:0, behavior:'smooth' });
 }
 
 /* ---------- run: monthly mileage ---------- */
@@ -2351,6 +2399,7 @@ document.addEventListener('click', e => {
     case 'day': openDay(day); break;
     case 'run-filter': state.ui.runFilter = el.dataset.fenv; save(); renderRun(); break;
     case 'month-range': state.ui.monthRange = el.dataset.range === 'all' ? 'all' : '6'; save(); renderRun(); break;
+    case 'home-mode': setHomeMode(el.dataset.mode); break;
     case 'check': {
       const k = el.dataset.k;
       if(state.checks[k]) delete state.checks[k]; else state.checks[k] = true;
