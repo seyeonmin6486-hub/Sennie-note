@@ -938,6 +938,7 @@ function defaultMethods(){
     {id:"shinhan", name:"신한 더모아", short:"더모아", color:"#F43F5E", kind:"card", owner:"me",
      target:0, limit:0, payDay:0, type:"round", rate:0, fixedAmount:0, cap:0,
      badge:"11월 말 만료 · 2027.02.15 연 800만 10% 정산 계좌 유지"},
+    {id:"ulsanpay", name:"울산페이", short:"울산페이", color:"#F59E0B", kind:"account", owner:"me"},
     {id:"check", name:"체크·계좌", short:"체크·계좌", color:"#0EA5E9", kind:"account", owner:"me"},
     {id:"cash", name:"현금", short:"현금", color:"#94A3B8", kind:"cash", owner:"me"}
   ];
@@ -1003,6 +1004,8 @@ function normalize(d){
     fixed: Array.isArray(d.fixed) ? d.fixed.filter(validFixed) : [],
     methods: methods,
     dining: dining,
+    seedVersion: typeof d.seedVersion === "number" ? d.seedVersion : 0,
+    seededIds: Array.isArray(d.seededIds) ? d.seededIds.filter(function(x){ return typeof x === "string"; }) : [],
     lastCat: CATMAP[d.lastCat] ? d.lastCat : base.lastCat,
     lastPay: methods.some(function(m){ return m.id === d.lastPay && !m.hidden; }) ? d.lastPay : (methods[0] ? methods[0].id : "cash")
   };
@@ -1019,6 +1022,74 @@ function validFixed(f){
 function save(){
   try{ localStorage.setItem(STORE, JSON.stringify(state)); }
   catch(e){ toast("저장 공간이 부족해 😿"); }
+}
+
+/* ================= 한 번만 넣는 기본 기록 (seed) =================
+   · 이미 들어간 건 다시 넣지 않고, 센니 님이 지운 건 되살리지 않는다.
+   · 넣은 항목 id는 seededIds에 남겨서 다음 실행에서 또 들어오지 않게 한다. */
+var SEED_VERSION = 1;
+var ULSANPAY = {id:"ulsanpay", name:"울산페이", short:"울산페이", color:"#F59E0B", kind:"account", owner:"me"};
+var SEED_EXPENSES = [
+  {id:"up_20261202_1636", date:"2026-12-02", time:"16:36", amount:20700, cat:"food", memo:"교촌치킨우정점", dining:true},
+  {id:"up_20261202_1626", date:"2026-12-02", time:"16:26", amount:13000, cat:"food", memo:"맘스터치성남점", dining:true},
+  {id:"up_20261201_2131", date:"2026-12-01", time:"21:31", amount:75000, cat:"car",  memo:"성내삼거리주유소", dining:false},
+  {id:"up_20261201_2058", date:"2026-12-01", time:"20:58", amount:25000, cat:"food", memo:"대왕초장", dining:true},
+  {id:"up_20261201_1919", date:"2026-12-01", time:"19:19", amount:90000, cat:"food", memo:"남재네_울산", dining:true},
+  {id:"up_20261201_1731", date:"2026-12-01", time:"17:31", amount:30000, cat:"shop", memo:"울산꽃시장", dining:false},
+  {id:"up_20261201_1557", date:"2026-12-01", time:"15:57", amount:4000,  cat:"cafe", memo:"로우냅커피하우스", dining:false}
+];
+function seedTs(s){
+  var d = s.date.split("-").map(Number), t = String(s.time || "12:00").split(":").map(Number);
+  return new Date(d[0], d[1] - 1, d[2], t[0] || 0, t[1] || 0).getTime();
+}
+function ensureUlsanPay(){
+  if(state.methods.some(function(m){ return m.id === "ulsanpay"; })) return false;
+  var at = state.methods.length;
+  for(var i = 0; i < state.methods.length; i++){
+    if(state.methods[i].id === "check" || state.methods[i].id === "cash"){ at = i; break; }
+  }
+  state.methods.splice(at, 0, normMethod(ULSANPAY));
+  return true;
+}
+function markSeeded(){
+  state.seedVersion = SEED_VERSION;
+  if(!Array.isArray(state.seededIds)) state.seededIds = [];
+  if(state.seededIds.indexOf("method:ulsanpay") < 0) state.seededIds.push("method:ulsanpay");
+  SEED_EXPENSES.forEach(function(s){ if(state.seededIds.indexOf(s.id) < 0) state.seededIds.push(s.id); });
+}
+function applySeed(){
+  var changed = false;
+  var version = typeof state.seedVersion === "number" ? state.seedVersion : 0;
+  if(!Array.isArray(state.seededIds)) state.seededIds = [];
+  var seeded = state.seededIds;
+  var done = {};
+  seeded.forEach(function(id){ done[id] = 1; });
+  var have = {};
+  state.expenses.forEach(function(e){ if(e && e.id) have[e.id] = 1; });
+
+  if(version < 1 && seeded.indexOf("method:ulsanpay") < 0){
+    if(ensureUlsanPay()) changed = true;
+    seeded.push("method:ulsanpay");
+    changed = true;
+  }
+  SEED_EXPENSES.forEach(function(s){
+    if(done[s.id] || have[s.id]) return;
+    // 센니 님이 직접 같은 내역을 이미 적어둔 경우엔 두 번 넣지 않는다.
+    var same = state.expenses.some(function(e){
+      return e && e.date === s.date && e.amount === s.amount &&
+        String(e.memo || "").trim().toLowerCase() === s.memo.toLowerCase();
+    });
+    if(same){ seeded.push(s.id); changed = true; return; }
+    state.expenses.push({
+      id: s.id, date: s.date, amount: s.amount, cat: s.cat, pay: "ulsanpay",
+      memo: s.memo, dining: s.dining, ts: seedTs(s)
+    });
+    seeded.push(s.id);
+    changed = true;
+  });
+  if(version < SEED_VERSION){ state.seedVersion = SEED_VERSION; changed = true; }
+  if(changed) save();
+  return changed;
 }
 function methodOf(id){
   var m = state.methods.filter(function(x){ return x.id === id; })[0];
@@ -1614,6 +1685,8 @@ function confirmRestore(clean){
   $("#restoreNo").addEventListener("click", sheetClose);
   $("#restoreGo").addEventListener("click", function(){
     state = clean;
+    ensureUlsanPay();
+    markSeeded();
     donutSel = null;
     listDay = null;
     listQuery = "";
@@ -2477,6 +2550,7 @@ function renderInstallTip(){
 }
 
 /* ================= init ================= */
+applySeed();
 renderChips();
 refreshDateBtn();
 setAmount(0);
