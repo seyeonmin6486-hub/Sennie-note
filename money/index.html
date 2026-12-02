@@ -447,10 +447,10 @@ main{
   border-top:1px solid var(--line);
 }
 .tab{
-  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
   color:var(--ink3);font-size:10px;font-weight:800;letter-spacing:-.01em;
 }
-.tab svg{width:22px;height:22px;stroke-width:1.9}
+.tab svg{width:21px;height:21px;stroke-width:1.9}
 .tab.on{color:var(--brand-ink)}
 .tab:active{opacity:.7}
 
@@ -1640,7 +1640,7 @@ function openDiningSheet(date){
     var menu = inp.value.trim();
     if(!Array.isArray(state.dining.days)) state.dining.days = [];
     if(!state.dining.notes) state.dining.notes = {};
-    if(state.dining.days.indexOf(date) < 0) state.dining.days.push(date);
+    if(!hasExpense && state.dining.days.indexOf(date) < 0) state.dining.days.push(date);
     if(menu) state.dining.notes[date] = menu.slice(0, 24);
     else delete state.dining.notes[date];
     save();
