@@ -452,7 +452,7 @@ main{
 .dn-nav button{width:23px;height:23px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--ink2);font-size:14px;font-weight:800;line-height:1}
 .dn-nav button:active{background:var(--card)}
 .dn-nav button:disabled{opacity:.28}
-.dn-nav b{font-size:11px;font-weight:800;color:var(--ink);padding:0 3px;white-space:nowrap;min-width:70px;text-align:center;letter-spacing:-.02em}
+.dn-nav b{font-size:11px;font-weight:800;color:var(--ink);padding:0 2px;white-space:nowrap;min-width:88px;text-align:center;letter-spacing:-.03em}
 .dn-sum{display:flex;align-items:baseline;gap:6px;margin-top:10px}
 .dn-sum span{font-size:11px;font-weight:700;color:var(--ink3)}
 .dn-sum b{font-size:25px;font-weight:800;letter-spacing:-.045em;line-height:1.1}
@@ -481,7 +481,7 @@ main{
 .dn-bars-lab{display:flex;justify-content:space-between;font-size:9.5px;font-weight:700;color:var(--ink3)}
 .bars{display:flex;align-items:flex-end;gap:5px;height:56px;margin-top:7px}
 .barCol{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
-.barCol i{display:block;width:100%;max-width:28px;border-radius:5px 5px 2px 2px;background:var(--line2);min-height:3px;transition:height .35s ease,border-radius .15s}
+.barCol i{display:block;width:100%;max-width:28px;border-radius:5px 5px 2px 2px;background:var(--line2);min-height:3px;flex:none;transition:height .35s ease,border-radius .15s}
 .barCol.on i{background:var(--brand)}
 .barCol span{font-size:9px;font-weight:700;color:var(--ink3);white-space:nowrap}
 .barCol.on span{color:var(--brand-ink);font-weight:800}
@@ -1056,6 +1056,10 @@ function fmtShort(n){
   if(n >= 10000 && n % 1000 === 0) return (n/10000).toFixed(1).replace(/\.0$/,"") + "만";
   return fmt(n);
 }
+function ymLabelFull(ym){
+  var p = parseYM(ym);
+  return p.y + "년 " + p.m + "월";
+}
 function monthLabel(ym){
   var p = parseYM(ym);
   var now = new Date();
@@ -1232,7 +1236,7 @@ function pctText(p){
 function renderDonut(t){
   var ringEl = $("#dnRing"), midEl = $("#dnMid"), rowsEl = $("#dnRows"), emptyEl = $("#dnEmpty");
   if(!ringEl) return;
-  $("#dnMonth").textContent = monthLabel(viewYM);
+  $("#dnMonth").textContent = ymLabelFull(viewYM);
   $("#dnNext").disabled = viewYM === ymKey(new Date());
   $("#dnTotal").textContent = fmt(t.sum) + "원";
   renderBars();
@@ -1420,7 +1424,7 @@ function renderFullList(){
   var list = filterExpenses(t.list);
   var sum = list.reduce(function(s,e){ return s + e.amount; }, 0);
   var filtered = !!(listQuery.trim() || listDay || listType !== "all");
-  $("#listMonth").textContent = monthLabel(viewYM);
+  $("#listMonth").textContent = ymLabelFull(viewYM);
   $("#listSum").textContent = fmt(sum) + "원 · " + list.length + "건";
   renderDayFilter(sum, list.length);
   if(!t.list.length){
