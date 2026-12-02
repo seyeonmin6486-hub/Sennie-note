@@ -935,9 +935,6 @@ function defaultMethods(){
     {id:"hyundai", name:"현대카드 ZERO Ed3", short:"현대 ZERO", color:"#5B5BD6", kind:"card", owner:"me",
      target:0, limit:1000000, payDay:12, type:"rate", rate:0.8, fixedAmount:0, cap:0,
      badge:"네이버페이 21만 원 이벤트 충족 완료 ✅ (2027.01 중순 지급 대기 · 올리브영팩 2027.02.17 해지 체크)"},
-    {id:"shinhan", name:"신한 더모아", short:"더모아", color:"#F43F5E", kind:"card", owner:"me",
-     target:0, limit:0, payDay:0, type:"round", rate:0, fixedAmount:0, cap:0,
-     badge:"11월 말 만료 · 2027.02.15 연 800만 10% 정산 계좌 유지"},
     {id:"ulsanpay", name:"울산페이", short:"울산페이", color:"#F59E0B", kind:"account", owner:"me"},
     {id:"check", name:"체크·계좌", short:"체크·계좌", color:"#0EA5E9", kind:"account", owner:"me"},
     {id:"cash", name:"현금", short:"현금", color:"#94A3B8", kind:"cash", owner:"me"}
@@ -1056,6 +1053,33 @@ function markSeeded(){
   if(!Array.isArray(state.seededIds)) state.seededIds = [];
   if(state.seededIds.indexOf("method:ulsanpay") < 0) state.seededIds.push("method:ulsanpay");
   SEED_EXPENSES.forEach(function(s){ if(state.seededIds.indexOf(s.id) < 0) state.seededIds.push(s.id); });
+}
+/* ================= 만료 카드 정리 =================
+   신한 더모아는 2026년 11월 말 만료되어 기본 카드에서 뺐다.
+   예전에 저장된 기기에 남아 있는 기본 더모아는 기록이 없으면 지우고,
+   더모아로 적어둔 내역이 있으면 카드 삭제와 같은 방식으로 목록에서만 숨긴다.
+   (숨겨도 그 기록의 결제수단 이름은 그대로 나오니 지난 내역은 깨지지 않는다.) */
+function dropExpiredThemore(){
+  var idx = -1;
+  for(var i = 0; i < state.methods.length; i++){
+    var m = state.methods[i];
+    if(m.id === "shinhan" && (/더모아|더 모아/.test(m.name) || /더모아/.test(m.short))){ idx = i; break; }
+  }
+  if(idx < 0 || state.methods[idx].hidden) return false;
+  var used = state.expenses.some(function(e){ return e.pay === "shinhan"; }) ||
+             state.fixed.some(function(f){ return f.pay === "shinhan"; });
+  if(used){
+    state.methods[idx].hidden = true;
+  }else{
+    state.methods.splice(idx, 1);
+    if(!state.methods.length) state.methods = defaultMethods();
+  }
+  if(state.lastPay === "shinhan"){
+    var vis = visibleMethods();
+    state.lastPay = vis.length ? vis[0].id : "cash";
+  }
+  save();
+  return true;
 }
 function applySeed(){
   var changed = false;
@@ -2550,6 +2574,7 @@ function renderInstallTip(){
 }
 
 /* ================= init ================= */
+dropExpiredThemore();
 applySeed();
 renderChips();
 refreshDateBtn();
