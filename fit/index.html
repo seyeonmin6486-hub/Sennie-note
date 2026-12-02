@@ -629,7 +629,7 @@ pre.doctor-note{margin:10px 0 0}
         </div>
       </div>
       <div class="field">
-        <label>기존 누적 거리 (km, 선택)</label>
+        <label>기존 신발 누적 거리 (km, 선택)</label>
         <input type="number" id="s-base" inputmode="decimal" step="0.1" min="0" placeholder="0">
         <div class="help">앱에 기록하기 전에 이미 달린 거리가 있으면 입력해 주세요.</div>
       </div>
@@ -902,22 +902,30 @@ function envBadge(env){
   const k = env === 'in' ? 'in' : 'out';
   return '<span class="env-badge ' + k + '">' + ENV_DEF[k].emoji + ' ' + ENV_DEF[k].label + '</span>';
 }
-function envStats(){
+function envStatsOf(runs){
   const sum = a => a.reduce((x,r) => x + Number(r.km||0), 0);
-  const out = state.runs.filter(r => envOf(r) === 'out');
-  const ind = state.runs.filter(r => envOf(r) === 'in');
+  const out = runs.filter(r => envOf(r) === 'out');
+  const ind = runs.filter(r => envOf(r) === 'in');
   return {
-    all: state.runs.length,
+    all: runs.length,
     out: { km: sum(out), n: out.length, gel: out.reduce((a,r) => a + (Number(r.gel)||0), 0) },
     in:  { km: sum(ind), n: ind.length, gel: ind.reduce((a,r) => a + (Number(r.gel)||0), 0) }
   };
 }
 function gelOf(r){ return Math.max(0, Number(r && r.gel) || 0); }
 function sortedRuns(){ return [...state.runs].sort((a,b) => (b.date.localeCompare(a.date)) || (String(b.id).localeCompare(String(a.id)))); }
-function totalKm(){ return state.runs.reduce((a,r) => a + Number(r.km||0), 0); }
+function envStats(){ return envStatsOf(state.runs); }
+function monthEnvStats(){
+  const m = todayStr().slice(0,7);
+  return envStatsOf(state.runs.filter(r => String(r.date || '').slice(0,7) === m));
+}
 function monthKm(){
   const m = todayStr().slice(0,7);
   return state.runs.filter(r => String(r.date).slice(0,7) === m).reduce((a,r) => a + Number(r.km||0), 0);
+}
+function monthRunCount(){
+  const m = todayStr().slice(0,7);
+  return state.runs.filter(r => String(r.date || '').slice(0,7) === m).length;
 }
 function weekStart(){
   const d = new Date();
@@ -1172,7 +1180,7 @@ function homeExerciseCard(){
   const cm = trainCoachMsg();
   return '<div class="card hsum" data-act="tab" data-to="run">' +
     '<div class="hsum-top">' +
-      '<div class="hsum-cell"><div class="hsum-lab">이번 달 러닝</div><div class="hsum-big">' + fmtKm(monthKm()) + '<span>km</span></div></div>' +
+      '<div class="hsum-cell"><div class="hsum-lab">이번 달 마일리지</div><div class="hsum-big">' + fmtKm(monthKm()) + '<span>km</span></div></div>' +
       '<div class="hsum-cell"><div class="hsum-lab">최근 체중</div><div class="hsum-big">' + (lw ? Number(lw.kg).toFixed(1) : '—') + '<span>' + (lw ? 'kg' : '') + '</span></div></div>' +
       '<div class="hsum-cell"><div class="hsum-lab">하프까지</div><div class="hsum-big">' + (d > 0 ? 'D-' + d : (d === 0 ? 'D-DAY' : 'D+' + (-d))) + '</div></div>' +
     '</div>' +
@@ -1210,7 +1218,6 @@ function homeModeHTML(mode){
 /* 홈 · 운동 모드 */
 function homeFitHTML(){
   const d = marathonDays();
-  const lw = latestWeight();
   return '<div class="sec" style="margin-top:12px"><h2>🏃‍♀️ 운동 · 다이어트</h2><button class="link" data-act="tab" data-to="run">러닝 ›</button></div>' +
     homeExerciseCard() +
     '<div class="hero" style="margin-top:12px">' +
@@ -1218,13 +1225,12 @@ function homeFitHTML(){
       '<div class="dday">' + fmtDday(d) + '<small>' + esc(MARATHON.dist) + '</small></div>' +
       '<div class="race">2027. 03. 27 (토) 08:30</div>' +
       '<div class="meta">하프 21.0975km · 목표는 완주! 🧡</div>' +
-      '<div class="hero-bar"><span>이번 주 ' + fmtKm(weekKm()) + 'km</span><span>누적 ' + fmtKm(totalKm()) + 'km</span></div>' +
       '<div class="paw">🐾</div>' +
     '</div>' +
     '<div class="grid3">' +
-      '<div class="stat"><b>' + fmtKm(weekKm()) + 'km</b><span>이번 주 러닝</span></div>' +
-      '<div class="stat"><b>' + fmtKm(totalKm()) + 'km</b><span>누적 거리</span></div>' +
-      '<div class="stat"><b>' + (lw ? Number(lw.kg).toFixed(1) : '—') + (lw ? 'kg' : '') + '</b><span>최근 체중</span></div>' +
+      '<div class="stat"><b>' + fmtKm(weekKm()) + 'km</b><span>이번 주 마일리지</span></div>' +
+      '<div class="stat"><b>' + monthRunCount() + '회</b><span>이번 달 러닝</span></div>' +
+      '<div class="stat"><b>' + fmtPace(avgPace()) + '</b><span>평균 페이스</span></div>' +
     '</div>' +
     '<div style="display:flex;gap:8px;margin-top:10px">' +
       '<button class="btn ghost" style="flex:1" data-act="add-run">👟 러닝 기록</button>' +
@@ -1606,6 +1612,7 @@ function weekBarsHTML(){
 }
 function renderRun(){
   const es = envStats();
+  const mes = monthEnvStats();
   const filter = (state.ui.runFilter === 'in' || state.ui.runFilter === 'out') ? state.ui.runFilter : 'all';
   const runs = sortedRuns().filter(r => filter === 'all' ? true : envOf(r) === filter);
   const shoes = [...state.shoes].sort((a,b) => shoeKm(b.id) - shoeKm(a.id));
@@ -1615,25 +1622,25 @@ function renderRun(){
   $('#page-run').innerHTML =
     '<div class="card" style="padding:15px">' +
       '<div style="display:flex;align-items:center;justify-content:space-between">' +
-        '<div><div class="lab" style="font-size:10.5px;font-weight:800;color:#B7A392">누적 러닝</div>' +
-        '<div style="font-size:26px;font-weight:800;letter-spacing:-.04em;line-height:1.15">' + fmtKm(totalKm()) + '<span style="font-size:12px;font-weight:700;color:#8A7566"> km</span></div></div>' +
+        '<div><div class="lab" style="font-size:10.5px;font-weight:800;color:#B7A392">이번 달 마일리지</div>' +
+        '<div style="font-size:26px;font-weight:800;letter-spacing:-.04em;line-height:1.15">' + fmtKm(monthKm()) + '<span style="font-size:12px;font-weight:700;color:#8A7566"> km</span></div></div>' +
         '<button class="btn primary small" data-act="add-run">＋ 러닝 기록</button>' +
       '</div>' +
       '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:11px">' +
-        '<div class="env-stat out"><div class="es-lab">🌳 실외</div><div class="es-km">' + fmtKm(es.out.km) + '<span>km</span></div><div class="es-n">' + es.out.n + '회 · ⚡ 젤 ' + es.out.gel + '개</div></div>' +
-        '<div class="env-stat in"><div class="es-lab">🏃‍♀️ 실내</div><div class="es-km">' + fmtKm(es.in.km) + '<span>km</span></div><div class="es-n">' + es.in.n + '회 · ⚡ 젤 ' + es.in.gel + '개</div></div>' +
+        '<div class="env-stat out"><div class="es-lab">🌳 실외 · 이번 달</div><div class="es-km">' + fmtKm(mes.out.km) + '<span>km</span></div><div class="es-n">' + mes.out.n + '회 · ⚡ 젤 ' + mes.out.gel + '개</div></div>' +
+        '<div class="env-stat in"><div class="es-lab">🏃‍♀️ 실내 · 이번 달</div><div class="es-km">' + fmtKm(mes.in.km) + '<span>km</span></div><div class="es-n">' + mes.in.n + '회 · ⚡ 젤 ' + mes.in.gel + '개</div></div>' +
       '</div>' +
       '<div class="grid3" style="margin-top:8px">' +
-        '<div class="stat" style="box-shadow:none;background:#FFFBF6"><b>' + fmtKm(monthKm()) + 'km</b><span>이번 달</span></div>' +
-        '<div class="stat" style="box-shadow:none;background:#FFFBF6"><b>' + fmtKm(weekKm()) + 'km</b><span>이번 주</span></div>' +
+        '<div class="stat" style="box-shadow:none;background:#FFFBF6"><b>' + fmtKm(weekKm()) + 'km</b><span>이번 주 마일리지</span></div>' +
+        '<div class="stat" style="box-shadow:none;background:#FFFBF6"><b>' + monthRunCount() + '회</b><span>이번 달 러닝</span></div>' +
         '<div class="stat" style="box-shadow:none;background:#FFFBF6"><b>' + fmtPace(avgPace()) + '</b><span>평균 페이스</span></div>' +
       '</div>' +
       '<div class="tiny" style="margin-top:10px;font-weight:700;color:#B7A392">최근 2주</div>' + weekBarsHTML() +
     '</div>' +
+    monthMileageHTML() +
     coachBriefHTML() +
     quoteHTML() +
-    monthMileageHTML() +
-    '<div class="sec"><h2>👟 신발별 누적 마일리지</h2><button class="link" data-act="add-shoe">＋ 추가</button></div>' +
+    '<div class="sec"><h2>👟 러닝화별 마일리지</h2><button class="link" data-act="add-shoe">＋ 추가</button></div>' +
     (shoes.length ? shoes.map(shoeCardHTML).join('') : '<div class="empty"><span class="em">👟</span><b>등록된 러닝화가 없어요</b>러닝화를 추가해 마일리지를 관리해 보세요</div>') +
     '<div class="sec"><h2>📝 러닝 일지</h2><span class="hint">' + runs.length + '건' + (filter === 'all' ? '' : ' · ' + ENV_DEF[filter].label + '만') + '</span></div>' +
     '<div class="chips" style="margin:-4px 0 10px">' +
