@@ -109,6 +109,25 @@ main{max-width:480px;margin:0 auto;padding:10px 16px calc(88px + env(safe-area-i
 .chip.green{background:var(--green-soft);color:#3F7A45}
 .chip.coral{background:var(--coral-soft);color:#C43D3D}
 .chip.gray{background:#F4EFEA;color:#927E6E}
+.env-badge{display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:800;border-radius:999px;padding:3px 8px;white-space:nowrap;border:1px solid transparent}
+.env-badge.out{background:#EAF7E7;color:#3F7A45;border-color:#D7EBD1}
+.env-badge.in{background:#EDF2FC;color:#42679F;border-color:#DCE6F8}
+.env-badge.gel{background:#FFF6DA;color:#9A6B05;border-color:#F6E3A8}
+.env-stat{border-radius:13px;padding:9px 11px;border:1px solid var(--line);background:#FFFBF6}
+.env-stat.out{background:linear-gradient(160deg,#F6FBF3,#EAF7E5);border-color:#DDEFD6}
+.env-stat.in{background:linear-gradient(160deg,#F4F7FD,#EAF0FA);border-color:#DCE6F5}
+.env-stat .es-lab{font-size:10.5px;font-weight:800;color:#8A7566}
+.env-stat.out .es-lab{color:#4E7A48}
+.env-stat.in .es-lab{color:#43689E}
+.env-stat .es-km{font-size:18px;font-weight:800;letter-spacing:-.03em;margin-top:1px;line-height:1.2}
+.env-stat .es-km span{font-size:10px;font-weight:700;color:#8A7566;margin-left:2px;letter-spacing:0}
+.env-stat .es-n{font-size:10px;color:#8A7566;font-weight:700;margin-top:1px}
+.gel-row{display:flex;align-items:center;gap:9px}
+.gel-row .gel-btn{width:46px;height:44px;border-radius:12px;border:1.5px solid var(--line2);background:#FFFDFB;font-size:20px;font-weight:800;color:#A2611E;line-height:1;flex:none}
+.gel-row .gel-btn:active{transform:scale(.96)}
+.gel-row .gel-val{flex:1;height:44px;border-radius:12px;border:1.5px solid #F5DFA6;background:linear-gradient(160deg,#FFFBEF,#FFF3D2);display:flex;align-items:center;justify-content:center;gap:3px}
+.gel-row .gel-val b{font-size:19px;font-weight:800;letter-spacing:-.03em;color:#8A5A0A}
+.gel-row .gel-val span{font-size:11px;font-weight:700;color:#A98B45}
 .empty{
   border:1.5px dashed var(--line2);border-radius:16px;background:#FFFCF8;
   padding:22px 16px;text-align:center;color:var(--ink2);font-size:13px;
@@ -417,6 +436,29 @@ pre.doctor-note{margin:10px 0 0}
         <label>날짜</label>
         <input type="date" id="r-date">
       </div>
+      <div class="field">
+        <label>러닝 환경</label>
+        <div class="seg tight" id="r-env">
+          <button type="button" data-env="out" class="on">🌳 실외<small style="display:block;font-weight:600;font-size:9px">로드 · 트랙</small></button>
+          <button type="button" data-env="in">🏃‍♀️ 실내<small style="display:block;font-weight:600;font-size:9px">트레드밀</small></button>
+        </div>
+      </div>
+      <div class="field">
+        <label>에너지젤</label>
+        <div class="gel-row">
+          <button type="button" class="gel-btn" data-gel-step="-1" aria-label="젤 하나 줄이기">−</button>
+          <div class="gel-val"><b id="r-gel-val">0</b><span>개</span></div>
+          <button type="button" class="gel-btn" data-gel-step="1" aria-label="젤 하나 더하기">＋</button>
+        </div>
+        <div class="chips" style="margin-top:7px" id="r-gel-chips">
+          <button type="button" data-gel-set="0" class="on">0개</button>
+          <button type="button" data-gel-set="1">1개</button>
+          <button type="button" data-gel-set="2">2개</button>
+          <button type="button" data-gel-set="3">3개</button>
+          <button type="button" data-gel-set="4">4개＋</button>
+        </div>
+        <div class="help">뛰면서 챙겨 먹은 젤 개수를 기록해 두면 보급 계획 세우기 쉬워요.</div>
+      </div>
       <div class="two">
         <div class="field">
           <label>달린 거리 (km)</label>
@@ -683,8 +725,8 @@ const SEED = {
     { id:'sh-tread', name:'트레드밀용', purchased:'', price:null, baseKm:0, note:'' }
   ],
   runs: [
-    { id:'run-20261101', date:'2026-11-01', km:10, duration:3921, shoeId:'sh-daily', bleeding:'unknown', memo:'26 인권 마라톤 10K' },
-    { id:'run-20261018', date:'2026-10-18', km:10.7, duration:4395, shoeId:'sh-daily', bleeding:'unknown', memo:'아시아오픈마라톤 10K — 공식 기록 01:08:47 / GPS 10.7km 01:13:15' }
+    { id:'run-20261101', date:'2026-11-01', km:10, duration:3921, shoeId:'sh-daily', bleeding:'unknown', env:'out', gel:0, memo:'26 인권 마라톤 10K' },
+    { id:'run-20261018', date:'2026-10-18', km:10.7, duration:4395, shoeId:'sh-daily', bleeding:'unknown', env:'out', gel:0, memo:'아시아오픈마라톤 10K — 공식 기록 01:08:47 / GPS 10.7km 01:13:15' }
   ],
   weights: [],
   cycle: { lmp:'', cycleLen:30, periodLen:5 },
@@ -706,7 +748,7 @@ function load(){
       ...structuredClone(SEED),
       ...p,
       shoes: Array.isArray(p.shoes) ? p.shoes : structuredClone(SEED.shoes),
-      runs: Array.isArray(p.runs) ? p.runs : structuredClone(SEED.runs),
+      runs: Array.isArray(p.runs) ? p.runs.map(r => ({ ...r, env: r.env === 'in' ? 'in' : 'out', gel: Math.max(0, Number(r.gel) || 0) })) : structuredClone(SEED.runs),
       weights: Array.isArray(p.weights) ? p.weights : [],
       periodStarts: Array.isArray(p.periodStarts) ? p.periodStarts : [],
       visits: Array.isArray(p.visits) ? p.visits : structuredClone(SEED.visits),
@@ -733,6 +775,23 @@ function shoeKm(id){
   return state.runs.reduce((a,r) => a + (r.shoeId === id ? Number(r.km||0) : 0), base || 0);
 }
 function runPace(r){ return Number(r.km) > 0 ? Number(r.duration) / Number(r.km) : 0; }
+const ENV_DEF = { out:{ emoji:'🌳', label:'실외' }, in:{ emoji:'🏃‍♀️', label:'실내' } };
+function envOf(r){ return (r && r.env === 'in') ? 'in' : 'out'; }
+function envBadge(env){
+  const k = env === 'in' ? 'in' : 'out';
+  return '<span class="env-badge ' + k + '">' + ENV_DEF[k].emoji + ' ' + ENV_DEF[k].label + '</span>';
+}
+function envStats(){
+  const sum = a => a.reduce((x,r) => x + Number(r.km||0), 0);
+  const out = state.runs.filter(r => envOf(r) === 'out');
+  const ind = state.runs.filter(r => envOf(r) === 'in');
+  return {
+    all: state.runs.length,
+    out: { km: sum(out), n: out.length, gel: out.reduce((a,r) => a + (Number(r.gel)||0), 0) },
+    in:  { km: sum(ind), n: ind.length, gel: ind.reduce((a,r) => a + (Number(r.gel)||0), 0) }
+  };
+}
+function gelOf(r){ return Math.max(0, Number(r && r.gel) || 0); }
 function sortedRuns(){ return [...state.runs].sort((a,b) => (b.date.localeCompare(a.date)) || (String(b.id).localeCompare(String(a.id)))); }
 function totalKm(){ return state.runs.reduce((a,r) => a + Number(r.km||0), 0); }
 function monthKm(){
@@ -1058,8 +1117,12 @@ function renderHome(){
 function runCardHTML(r){
   const shoe = shoeById(r.shoeId);
   const pace = runPace(r);
+  const gel = gelOf(r);
   return '<div class="run-card">' +
-    '<div class="run-top"><span class="date">' + fmtMDD(r.date) + ' (' + wdOf(r.date) + ')</span>' + bleedBadge(r.bleeding) + '</div>' +
+    '<div class="run-top"><span class="date">' + fmtMDD(r.date) + ' (' + wdOf(r.date) + ')</span>' +
+      '<span style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end">' +
+        envBadge(envOf(r)) + (gel > 0 ? '<span class="env-badge gel">⚡ 젤 ' + gel + '개</span>' : '') + bleedBadge(r.bleeding) +
+      '</span></div>' +
     '<div class="run-main"><span class="km">' + fmtKm(r.km) + '</span><span class="unit">km</span>' +
       '<span class="pace">' + fmtPace(pace) + ' /km</span></div>' +
     '<div class="run-meta"><span>⏱ ' + fmtDur(r.duration) + '</span><span>👟 ' + esc(shoe ? shoe.name : '신발 미지정') + '</span></div>' +
@@ -1099,8 +1162,13 @@ function weekBarsHTML(){
 }
 function renderRun(){
   const st = bleedingStats();
-  const runs = sortedRuns();
+  const es = envStats();
+  const filter = (state.ui.runFilter === 'in' || state.ui.runFilter === 'out') ? state.ui.runFilter : 'all';
+  const runs = sortedRuns().filter(r => filter === 'all' ? true : envOf(r) === filter);
   const shoes = [...state.shoes].sort((a,b) => shoeKm(b.id) - shoeKm(a.id));
+  const emptyByEnv = filter === 'in'
+    ? '<div class="empty"><span class="em">🏃‍♀️</span><b>실내(트레드밀) 기록이 아직 없어요</b>러닝 환경을 ‘실내’로 골라 기록해 보세요</div>'
+    : '<div class="empty"><span class="em">🏃‍♀️</span><b>아직 러닝 기록이 없어요</b>오늘 달린 거리를 남겨 보세요</div>';
   $('#page-run').innerHTML =
     '<div class="card" style="padding:15px">' +
       '<div style="display:flex;align-items:center;justify-content:space-between">' +
@@ -1108,7 +1176,11 @@ function renderRun(){
         '<div style="font-size:26px;font-weight:800;letter-spacing:-.04em;line-height:1.15">' + fmtKm(totalKm()) + '<span style="font-size:12px;font-weight:700;color:#8A7566"> km</span></div></div>' +
         '<button class="btn primary small" data-act="add-run">＋ 러닝 기록</button>' +
       '</div>' +
-      '<div class="grid3" style="margin-top:12px">' +
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:11px">' +
+        '<div class="env-stat out"><div class="es-lab">🌳 실외</div><div class="es-km">' + fmtKm(es.out.km) + '<span>km</span></div><div class="es-n">' + es.out.n + '회 · ⚡ 젤 ' + es.out.gel + '개</div></div>' +
+        '<div class="env-stat in"><div class="es-lab">🏃‍♀️ 실내</div><div class="es-km">' + fmtKm(es.in.km) + '<span>km</span></div><div class="es-n">' + es.in.n + '회 · ⚡ 젤 ' + es.in.gel + '개</div></div>' +
+      '</div>' +
+      '<div class="grid3" style="margin-top:8px">' +
         '<div class="stat" style="box-shadow:none;background:#FFFBF6"><b>' + fmtKm(monthKm()) + 'km</b><span>이번 달</span></div>' +
         '<div class="stat" style="box-shadow:none;background:#FFFBF6"><b>' + fmtKm(weekKm()) + 'km</b><span>이번 주</span></div>' +
         '<div class="stat" style="box-shadow:none;background:#FFFBF6"><b>' + fmtPace(avgPace()) + '</b><span>평균 페이스</span></div>' +
@@ -1121,9 +1193,13 @@ function renderRun(){
       '<span class="chip coral">›</span></div></div>' : '') +
     '<div class="sec"><h2>👟 신발별 누적 마일리지</h2><button class="link" data-act="add-shoe">＋ 추가</button></div>' +
     (shoes.length ? shoes.map(shoeCardHTML).join('') : '<div class="empty"><span class="em">👟</span><b>등록된 러닝화가 없어요</b>러닝화를 추가해 마일리지를 관리해 보세요</div>') +
-    '<div class="sec"><h2>📝 러닝 일지</h2><span class="hint">' + runs.length + '건</span></div>' +
-    (runs.length ? runs.map(runCardHTML).join('') :
-      '<div class="empty"><span class="em">🏃‍♀️</span><b>아직 러닝 기록이 없어요</b>오늘 달린 거리를 남겨 보세요</div>') +
+    '<div class="sec"><h2>📝 러닝 일지</h2><span class="hint">' + runs.length + '건' + (filter === 'all' ? '' : ' · ' + ENV_DEF[filter].label + '만') + '</span></div>' +
+    '<div class="chips" style="margin:-4px 0 10px">' +
+      '<button data-act="run-filter" data-fenv="all" class="' + (filter === 'all' ? 'on' : '') + '">전체 ' + es.all + '</button>' +
+      '<button data-act="run-filter" data-fenv="out" class="' + (filter === 'out' ? 'on' : '') + '">🌳 실외 ' + es.out.n + '</button>' +
+      '<button data-act="run-filter" data-fenv="in" class="' + (filter === 'in' ? 'on' : '') + '">🏃‍♀️ 실내 ' + es.in.n + '</button>' +
+    '</div>' +
+    (runs.length ? runs.map(runCardHTML).join('') : emptyByEnv) +
     '<div style="margin-top:14px">' + warnHTML(true) + '</div>';
 }
 
@@ -1401,8 +1477,23 @@ function toast(msg){
 /* ---------- run form ---------- */
 let editingRunId = null;
 let runBleed = 'none';
+let runEnv = 'out';
+let runGel = 0;
 let editingBleed = null;
 let bleedTouched = false;
+function setEnv(v){
+  runEnv = (v === 'in') ? 'in' : 'out';
+  $$('#r-env button').forEach(b => b.classList.toggle('on', b.dataset.env === runEnv));
+}
+function setGel(n){
+  runGel = Math.max(0, Math.min(20, Math.round(Number(n) || 0)));
+  const val = $('#r-gel-val');
+  if(val) val.textContent = runGel;
+  $$('#r-gel-chips button').forEach(b => {
+    const k = Number(b.dataset.gelSet);
+    b.classList.toggle('on', k >= 4 ? runGel >= 4 : runGel === k);
+  });
+}
 function fillShoeSelect(sel){
   const el = $('#r-shoe');
   el.innerHTML = state.shoes.map(s => '<option value="' + esc(s.id) + '">' + esc(s.name) + '</option>').join('') +
@@ -1428,6 +1519,8 @@ function openRun(id, date){
   $('#r-time').value = r ? fmtDur(r.duration) : '';
   $('#r-memo').value = r ? (r.memo || '') : '';
   fillShoeSelect(r ? (r.shoeId || '') : (state.shoes[0] ? state.shoes[0].id : ''));
+  setEnv(r ? envOf(r) : 'out');
+  setGel(r ? gelOf(r) : 0);
   editingBleed = r ? r.bleeding : null;
   bleedTouched = false;
   setBleed(r ? (r.bleeding === 'unknown' ? 'none' : r.bleeding) : 'none');
@@ -1448,11 +1541,14 @@ function saveRun(){
   if(!(km > 0)){ toast('달린 거리를 입력해 주세요'); return; }
   if(!dur){ toast('시간을 1:05:21 또는 32:10 형식으로 입력해 주세요'); return; }
   const bleeding = (editingRunId && !bleedTouched && editingBleed) ? editingBleed : runBleed;
+  const env = runEnv;
+  const gel = runGel;
   if(editingRunId){
     const r = state.runs.find(x => x.id === editingRunId);
-    if(r){ Object.assign(r, { date, km, duration: dur, shoeId, memo, bleeding }); }
+    if(r){ Object.assign(r, { date, km, duration: dur, shoeId, memo, bleeding, env, gel }); }
   }else{
-    state.runs.push({ id:'run-' + Date.now(), date, km, duration: dur, shoeId, memo, bleeding });
+    state.runs.push({ id:'run-' + Date.now(), date, km, duration: dur, shoeId, memo, bleeding, env, gel });
+    state.ui.runFilter = env;
   }
   save();
   closeSheets();
@@ -1612,7 +1708,7 @@ function openDay(ds){
       (ci ? '<br><span class="tiny">이번 주기: 생리 ' + fmtMD(ci.cycleStart) + ' 시작 · 배란 ' + fmtMD(ci.ovu) + '</span>' : '') +
     '</div>' +
     (runs.length ? '<div class="day-runs" style="margin-bottom:10px">' + runs.map(r =>
-      '<div class="dc"><span>👟 ' + fmtKm(r.km) + 'km · ' + fmtDur(r.duration) + '</span><span>' + (r.bleeding === 'light' || r.bleeding === 'heavy' ? '🩸 ' + BLEED_LABEL[r.bleeding] : (r.bleeding === 'none' ? '출혈 없음' : '출혈 미확인')) + '</span></div>'
+      '<div class="dc"><span>' + (envOf(r) === 'in' ? '🏃‍♀️ 실내' : '🌳 실외') + ' ' + fmtKm(r.km) + 'km · ' + fmtDur(r.duration) + (gelOf(r) > 0 ? ' · ⚡' + gelOf(r) : '') + '</span><span>' + (r.bleeding === 'light' || r.bleeding === 'heavy' ? '🩸 ' + BLEED_LABEL[r.bleeding] : (r.bleeding === 'none' ? '출혈 없음' : '출혈 미확인')) + '</span></div>'
     ).join('') + '</div>' : '') +
     (visits.length ? '<div class="day-runs" style="margin-bottom:10px">' + visits.map(v =>
       '<div class="dc"><span>🏥 ' + esc(v.hospital || '병원') + ' · ' + esc(v.type || '진료') + '</span><span>' + esc(v.content || '') + '</span></div>'
@@ -1697,6 +1793,7 @@ document.addEventListener('click', e => {
       break;
     }
     case 'day': openDay(day); break;
+    case 'run-filter': state.ui.runFilter = el.dataset.fenv; save(); renderRun(); break;
     case 'cal-prev': calCursor = new Date(calCursor.getFullYear(), calCursor.getMonth()-1, 1); renderPreg(); break;
     case 'cal-next': calCursor = new Date(calCursor.getFullYear(), calCursor.getMonth()+1, 1); renderPreg(); break;
     case 'cal-today': { const d = new Date(); calCursor = new Date(d.getFullYear(), d.getMonth(), 1); renderPreg(); break; }
@@ -1721,6 +1818,12 @@ document.addEventListener('click', e => {
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-bleed]');
   if(b) setBleed(b.dataset.bleed, true);
+  const en = e.target.closest('[data-env]');
+  if(en) setEnv(en.dataset.env);
+  const gs = e.target.closest('[data-gel-step]');
+  if(gs) setGel(runGel + Number(gs.dataset.gelStep));
+  const gv = e.target.closest('[data-gel-set]');
+  if(gv) setGel(Number(gv.dataset.gelSet));
   const v = e.target.closest('[data-vtype]');
   if(v) setVisitType(v.dataset.vtype);
   const c = e.target.closest('[data-cyclen]');
