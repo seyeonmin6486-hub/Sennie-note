@@ -1,5 +1,5 @@
 /* 센니 핏 & 케어 service worker */
-const CACHE = 'senni-fit-v6';
+const CACHE = 'senni-fit-v7';
 const ASSETS = [
   './',
   './index.html',

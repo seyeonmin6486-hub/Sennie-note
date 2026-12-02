@@ -261,6 +261,21 @@ main{max-width:480px;margin:0 auto;padding:10px 16px calc(88px + env(safe-area-i
 .run-tag{display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:800;border-radius:999px;padding:3px 8px;background:#FBF3E8;color:#8A6440;border:1px solid #F4E6D5;white-space:nowrap}
 .run-tag.mate{background:#FFF3F6;border-color:#F6DDE5;color:#B9587A}
 .run-tag.place{background:#F3F8F0;border-color:#DEEED8;color:#4E7A48}
+/* 대회 일정 */
+.hero .r-memo{position:relative;margin-top:8px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.7);border-radius:11px;padding:6px 42px 6px 10px;font-size:10.5px;font-weight:700;color:#8A4E1A;line-height:1.45;white-space:pre-wrap;word-break:break-word}
+.hero-empty{background:linear-gradient(150deg,#FFFBF4,#FFF1DE);border:1px dashed #F0D6B4}
+.race-card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:12px 13px;box-shadow:var(--shadow);margin-bottom:9px}
+.race-card.next{background:linear-gradient(160deg,#FFFDF8,#FFF6E8);border-color:#F5D8AC}
+.race-card.past{opacity:.62}
+.race-top{display:flex;align-items:center;gap:7px}
+.race-dday{font-size:10.5px;font-weight:800;color:#B0631A;background:#FFF0D8;border-radius:999px;padding:3px 8px;flex:none;white-space:nowrap}
+.race-card.next .race-dday{background:#F7A93F;color:#fff}
+.race-name{flex:1;min-width:0;font-size:12.5px;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+.race-acts{display:flex;gap:4px;flex:none}
+.race-acts button{border:0;background:#FFF7EE;color:#9A6A33;font-size:10px;font-weight:700;border-radius:8px;padding:4px 7px}
+.race-meta{display:flex;flex-wrap:wrap;gap:3px 10px;font-size:10.5px;color:var(--ink2);font-weight:700;margin-top:5px}
+.race-memo{font-size:10.5px;color:#8A6440;background:#FFFBF6;border:1px solid #F6E7D5;border-radius:9px;padding:6px 8px;margin-top:7px;line-height:1.45;white-space:pre-wrap;word-break:break-word}
+.race-past-lab{font-size:10px;font-weight:800;color:var(--ink3);letter-spacing:.02em;margin:12px 0 6px}
 /* 월별 마일리지 */
 .mm-card{margin-top:12px;padding:14px 15px 12px}
 .mm-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -732,6 +747,48 @@ pre.doctor-note{margin:10px 0 0}
   </div>
 </div>
 
+<!-- ============ 대회 일정 시트 ============ -->
+<div class="sheet-wrap" id="sheet-race">
+  <div class="sheet-bg" data-close></div>
+  <div class="sheet">
+    <div class="grab"></div>
+    <div class="sheet-head"><h3 id="race-title">대회 추가</h3><button class="x" data-close>✕</button></div>
+    <div class="form">
+      <div class="field">
+        <label>대회 이름</label>
+        <input type="text" id="k-name" placeholder="예: 2026 울산 어울런">
+      </div>
+      <div class="field">
+        <label>날짜</label>
+        <input type="date" id="k-date">
+      </div>
+      <div class="field">
+        <label>거리</label>
+        <div class="chips" id="k-dist-chips" style="margin-bottom:7px">
+          <button type="button" data-dist="5km">5km</button>
+          <button type="button" data-dist="10km">10km</button>
+          <button type="button" data-dist="하프 21.0975km">하프</button>
+          <button type="button" data-dist="풀 42.195km">풀</button>
+        </div>
+        <input type="text" id="k-dist" placeholder="예: 10km / 하프 21.0975km">
+      </div>
+      <div class="field">
+        <label>장소</label>
+        <input type="text" id="k-place" placeholder="예: 울산 태화강 남구 둔치">
+      </div>
+      <div class="field">
+        <label>메모</label>
+        <textarea id="k-memo" rows="2" placeholder="집결 시각, 접수 일정, 준비물 등"></textarea>
+      </div>
+    </div>
+    <div class="sheet-actions">
+      <button class="btn ghost" data-close>취소</button>
+      <button class="btn primary" id="race-save">저장</button>
+    </div>
+    <div style="text-align:center"><button class="del-link" id="race-del" style="display:none">이 대회 삭제</button></div>
+  </div>
+</div>
+
 <!-- ============ 생리 주기 설정 시트 ============ -->
 <div class="sheet-wrap" id="sheet-cycle">
   <div class="sheet-bg" data-close></div>
@@ -785,7 +842,6 @@ pre.doctor-note{margin:10px 0 0}
    ========================================================= */
 const KEY = 'senniFit.v1';
 const TAB_KEY = 'senniFit.tab';
-const MARATHON = { date:'2027-03-27', time:'08:30', name:'제24회 태화강 국제마라톤', dist:'하프 21.0975km' };
 const SHOE_LIFE = 500;
 
 const $ = s => document.querySelector(s);
@@ -847,6 +903,10 @@ const SEED = {
   ],
   supp: {},
   bleedingMemo: '',
+  races: [
+    { id:'race-20261205', date:'2026-12-05', name:'2026 울산 어울런', dist:'10km', place:'울산 태화강 남구 둔치', memo:'08:00 집결 · 09:30 출발 · 신분증/텀블러 지참' },
+    { id:'race-20270327', date:'2027-03-27', name:'제24회 태화강 국제마라톤대회', dist:'하프 21.0975km', place:'울산 태화강국가정원 야외공연장', memo:'08:30 하프 출발 · 2027.01.01 접수 시작' }
+  ],
   companions: [],
   places: [],
   cycleLog: {},
@@ -871,6 +931,7 @@ function load(){
       cycle: { ...SEED.cycle, ...(p.cycle || {}) },
       supp: p.supp || {},
       companions: Array.isArray(p.companions) ? p.companions : [],
+      races: Array.isArray(p.races) ? p.races : structuredClone(SEED.races),
       places: Array.isArray(p.places) ? p.places : [],
       cycleLog: (p.cycleLog && typeof p.cycleLog === 'object') ? p.cycleLog : {},
       checks: (p.checks && typeof p.checks === 'object') ? p.checks : {},
@@ -886,7 +947,17 @@ function save(){
 }
 
 /* ---------- computed ---------- */
-function marathonDays(){ return diffDays(todayStr(), MARATHON.date); }
+function raceList(){ return [...(state.races || [])].filter(r => r && r.date).sort((a,b) => a.date.localeCompare(b.date)); }
+function raceDays(r){ return r ? diffDays(todayStr(), r.date) : null; }
+function upcomingRaces(){ return raceList().filter(r => raceDays(r) >= 0); }
+function nextRace(){ return upcomingRaces()[0] || null; }
+function halfRace(){ return raceList().filter(r => raceDays(r) >= 0 && /하프/.test(r.dist || ''))[0] || null; }
+function shortRaceName(n){ return String(n || '').replace(/^제?\s*\d+회\s*/, '').replace(/\s*대회$/, '').trim(); }
+function fmtYMDw(s){
+  const d = parseYMD(s);
+  return d.getFullYear() + '. ' + pad2(d.getMonth()+1) + '. ' + pad2(d.getDate()) + ' (' + wdOf(s) + ')';
+}
+function marathonDays(){ const r = nextRace(); return r ? raceDays(r) : null; }
 function fmtDday(n){ return n > 0 ? 'D-' + n : (n === 0 ? 'D-DAY' : 'D+' + (-n)); }
 
 function shoeById(id){ return state.shoes.find(s => s.id === id); }
@@ -1136,8 +1207,9 @@ function coachMsg(){
   const ci = cycleInfo();
   if(ci && ci.phase === 'fertile') return { title:'꼬미 코치', text:'가임기야. 컨디션 좋은 날엔 가볍게 달려보자구 🐾' };
   if(ci && ci.phase === 'period') return { title:'꼬미 코치', text:'생리 중엔 무리 금지! 산책 정도로 가볍게 쉬어가자 🐾' };
+  const nr0 = nextRace();
   const d = marathonDays();
-  if(d > 0) return { title:'꼬미 코치', text:'태화강 하프까지 D-' + d + '. 오늘도 가볍게 달려보자구 🐾' };
+  if(nr0 && d > 0) return { title:'꼬미 코치', text: shortRaceName(nr0.name) + ' ' + fmtDday(d) + '. 오늘도 가볍게 달려보자구 🐾' };
   return { title:'꼬미 코치', text: COACH_EXTRA[coachIdx % COACH_EXTRA.length] };
 }
 
@@ -1176,13 +1248,14 @@ function footHTML(){
 /* ---------- home ---------- */
 function homeExerciseCard(){
   const lw = latestWeight();
-  const d = marathonDays();
+  const hr = halfRace();
+  const hd = hr ? raceDays(hr) : null;
   const cm = trainCoachMsg();
   return '<div class="card hsum" data-act="tab" data-to="run">' +
     '<div class="hsum-top">' +
       '<div class="hsum-cell"><div class="hsum-lab">이번 달 마일리지</div><div class="hsum-big">' + fmtKm(monthKm()) + '<span>km</span></div></div>' +
       '<div class="hsum-cell"><div class="hsum-lab">최근 체중</div><div class="hsum-big">' + (lw ? Number(lw.kg).toFixed(1) : '—') + '<span>' + (lw ? 'kg' : '') + '</span></div></div>' +
-      '<div class="hsum-cell"><div class="hsum-lab">하프까지</div><div class="hsum-big">' + (d > 0 ? 'D-' + d : (d === 0 ? 'D-DAY' : 'D+' + (-d))) + '</div></div>' +
+      '<div class="hsum-cell"><div class="hsum-lab">하프까지</div><div class="hsum-big">' + (hd === null ? '—' : fmtDday(hd)) + '</div></div>' +
     '</div>' +
     '<div class="hsum-coach"><img src="icons/icon-192.png" alt=""><span>' + esc(cm.text) + '</span></div>' +
   '</div>';
@@ -1217,14 +1290,20 @@ function homeModeHTML(mode){
 }
 /* 홈 · 운동 모드 */
 function homeFitHTML(){
-  const d = marathonDays();
+  const nr = nextRace();
+  const d = nr ? raceDays(nr) : null;
   return '<div class="sec" style="margin-top:12px"><h2>🏃‍♀️ 운동 · 다이어트</h2><button class="link" data-act="tab" data-to="run">러닝 ›</button></div>' +
     homeExerciseCard() +
-    '<div class="hero" style="margin-top:12px">' +
-      '<div class="kicker">🏃‍♀️ ' + esc(MARATHON.name) + '</div>' +
-      '<div class="dday">' + fmtDday(d) + '<small>' + esc(MARATHON.dist) + '</small></div>' +
-      '<div class="race">2027. 03. 27 (토) 08:30</div>' +
-      '<div class="meta">하프 21.0975km · 목표는 완주! 🧡</div>' +
+    '<div class="hero' + (nr ? '' : ' hero-empty') + '" style="margin-top:12px"' + (nr ? ' data-act="tab" data-to="run"' : '') + '>' +
+      '<div class="kicker">🏁 ' + (nr ? '다음 대회 · ' + esc(nr.name) : '다음 대회') + '</div>' +
+      (nr
+        ? '<div class="dday">' + fmtDday(d) + '<small>' + esc(nr.dist || '') + '</small></div>' +
+          '<div class="race">' + fmtYMDw(nr.date) + '</div>' +
+          (nr.place ? '<div class="meta">📍 ' + esc(nr.place) + '</div>' : '') +
+          (nr.memo ? '<div class="r-memo">' + esc(nr.memo) + '</div>' : '')
+        : '<div class="race" style="margin-top:4px">예정된 대회가 없어요</div>' +
+          '<div class="meta">대회를 등록하면 여기에 D-day가 떠요</div>' +
+          '<button class="btn ghost small" style="margin-top:10px" data-act="add-race">＋ 대회 추가</button>') +
       '<div class="paw">🐾</div>' +
     '</div>' +
     '<div class="grid3">' +
@@ -1340,6 +1419,37 @@ function monthMileageHTML(){
   '</div>';
 }
 
+/* ---------- run: races ---------- */
+function raceCardHTML(r, isNext){
+  const d = raceDays(r);
+  const past = d < 0;
+  return '<div class="race-card' + (isNext ? ' next' : '') + (past ? ' past' : '') + '">' +
+    '<div class="race-top">' +
+      '<span class="race-dday">' + (past ? '종료' : fmtDday(d)) + '</span>' +
+      '<b class="race-name">' + esc(r.name) + '</b>' +
+      '<span class="race-acts">' +
+        '<button data-act="edit-race" data-id="' + esc(r.id) + '">수정</button>' +
+        '<button data-act="del-race" data-id="' + esc(r.id) + '">삭제</button>' +
+      '</span>' +
+    '</div>' +
+    '<div class="race-meta"><span>📅 ' + fmtYMDw(r.date) + '</span>' + (r.dist ? '<span>🏃 ' + esc(r.dist) + '</span>' : '') + '</div>' +
+    (r.place ? '<div class="race-meta"><span>📍 ' + esc(r.place) + '</span></div>' : '') +
+    (r.memo ? '<div class="race-memo">' + esc(r.memo) + '</div>' : '') +
+  '</div>';
+}
+function racesHTML(){
+  const list = raceList();
+  const up = list.filter(r => raceDays(r) >= 0);
+  const past = list.filter(r => raceDays(r) < 0).reverse();
+  let out = up.length
+    ? up.map((r, i) => raceCardHTML(r, i === 0)).join('')
+    : '<div class="empty" style="margin-bottom:9px"><span class="em">🏁</span><b>예정된 대회가 없어요</b>다음 대회를 추가하면 D-day를 세어드려요</div>';
+  if(past.length){
+    out += '<div class="race-past-lab">지난 대회 ' + past.length + '건</div>' + past.map(r => raceCardHTML(r, false)).join('');
+  }
+  return out;
+}
+
 /* ---------- run: companion & place ---------- */
 const COMP_PRESETS = ['혼자','남편','친구·크루'];
 const PLACE_PRESETS = ['태화강','십리대밭','울산종합운동장','트레드밀'];
@@ -1397,6 +1507,7 @@ function paceFor(kind){
 function runCoachBrief(){
   const t = todayStr();
   const dday = marathonDays();
+  const nr0 = nextRace();
   const lr = lastRun();
   const ago = lr ? diffDays(lr.date, t) : null;
   const lw = latestWeight();
@@ -1423,7 +1534,7 @@ function runCoachBrief(){
   }else{
     summary += ' 체중 기록은 아직 없어요.';
   }
-  summary += ' 하프까지 ' + (dday > 0 ? 'D-' + dday : (dday === 0 ? 'D-DAY' : 'D+' + (-dday))) + '.';
+  summary += nr0 ? (' 다음 대회 ' + shortRaceName(nr0.name) + ' ' + fmtDday(dday) + '.') : '';
 
   const weightTip = lw
     ? '체중 ' + Number(lw.kg).toFixed(1) + 'kg 기준 — 무릎 부담을 줄이려면 쿠션 좋은 신발과 트레드밀을 섞고, 러닝 후 하체 스트레칭 10분.'
@@ -1483,14 +1594,23 @@ function runCoachBrief(){
 
   return { chips, summary, rx, notes, base, margin };
 }
+function coachTargetRace(){ return halfRace() || nextRace(); }
+function coachGoalLine(){
+  const hr = halfRace();
+  if(hr) return fmtMDD(hr.date) + ' ' + esc(shortRaceName(hr.name)) + ' ' + esc(hr.dist || '하프') + ' · 제한 3시간';
+  const nr = nextRace();
+  if(nr) return fmtMDD(nr.date) + ' ' + esc(shortRaceName(nr.name)) + (nr.dist ? ' ' + esc(nr.dist) : '');
+  return '예정된 대회 없음 · 훈련은 계속';
+}
 function coachBriefHTML(){
   const b = runCoachBrief();
-  const d = marathonDays();
+  const tr = coachTargetRace();
+  const d = tr ? raceDays(tr) : null;
   return '<div class="rcoach">' +
     '<div class="rc-head">' +
       '<div class="rc-medal">🏅</div>' +
-      '<div class="rc-ht"><b>오늘의 코치 브리핑</b><span>2027.03.27 태화강 하프 21.1km · 제한 3시간</span></div>' +
-      '<span class="rc-dday">' + (d > 0 ? 'D-' + d : (d === 0 ? 'D-DAY' : 'D+' + (-d))) + '</span>' +
+      '<div class="rc-ht"><b>오늘의 코치 브리핑</b><span>' + coachGoalLine() + '</span></div>' +
+      '<span class="rc-dday">' + (d === null ? '—' : fmtDday(d)) + '</span>' +
     '</div>' +
     '<div class="rc-chips">' + b.chips.map(c => '<span class="rc-chip' + (c.warn ? ' warn' : '') + '">' + c.t + '</span>').join('') + '</div>' +
     '<div class="rc-brief">' + b.summary + '</div>' +
@@ -1558,8 +1678,12 @@ function trainCoachMsg(){
   const t = todayStr();
   const recentBleed = bleedRuns().filter(r => { const g = diffDays(r.date, t); return g >= 0 && g <= 7; });
   if(recentBleed.length) return { text:'최근 출혈 기록이 있어. 오늘은 강도를 낮추고 회복부터 🐾' };
-  const d = marathonDays();
-  if(d > 0) return { text:'태화강 하프 D-' + d + '. 오늘은 몸에 맞는 페이스로 🐾' };
+  const nr = nextRace();
+  if(nr){
+    const dd = raceDays(nr);
+    if(dd > 0) return { text: shortRaceName(nr.name) + ' ' + fmtDday(dd) + '. 오늘은 몸에 맞는 페이스로 🐾' };
+    if(dd === 0) return { text: shortRaceName(nr.name) + ' D-DAY! 가볍게 몸만 풀고 출발해 🐾' };
+  }
   return { text: COACH_EXTRA[coachIdx % COACH_EXTRA.length] };
 }
 
@@ -1638,6 +1762,8 @@ function renderRun(){
       '<div class="tiny" style="margin-top:10px;font-weight:700;color:#B7A392">최근 2주</div>' + weekBarsHTML() +
     '</div>' +
     monthMileageHTML() +
+    '<div class="sec"><h2>🏁 예정된 대회</h2><button class="link" data-act="add-race">＋ 대회 추가</button></div>' +
+    racesHTML() +
     coachBriefHTML() +
     quoteHTML() +
     '<div class="sec"><h2>👟 러닝화별 마일리지</h2><button class="link" data-act="add-shoe">＋ 추가</button></div>' +
@@ -2235,6 +2361,49 @@ function addWater(ml){
   toast('물 ' + (ml > 0 ? '+' + ml : ml) + 'ml · 오늘 ' + w.water + 'ml');
 }
 
+/* ---------- race form ---------- */
+let editingRaceId = null;
+function syncRaceDistChips(){
+  const v = $('#k-dist').value.trim();
+  $$('#k-dist-chips button').forEach(b => b.classList.toggle('on', b.dataset.dist === v));
+}
+function openRace(id){
+  editingRaceId = id || null;
+  const r = id ? (state.races || []).find(x => x.id === id) : null;
+  $('#race-title').textContent = r ? '대회 수정' : '대회 추가';
+  $('#k-name').value = r ? (r.name || '') : '';
+  $('#k-date').value = r ? (r.date || '') : '';
+  $('#k-dist').value = r ? (r.dist || '') : '';
+  $('#k-place').value = r ? (r.place || '') : '';
+  $('#k-memo').value = r ? (r.memo || '') : '';
+  syncRaceDistChips();
+  $('#race-del').style.display = r ? 'inline-block' : 'none';
+  openSheet('sheet-race');
+  setTimeout(() => { if(!r) $('#k-name').focus(); }, 250);
+}
+function saveRace(){
+  const name = $('#k-name').value.trim();
+  const date = $('#k-date').value;
+  if(!name){ toast('대회 이름을 입력해 주세요'); return; }
+  if(!date){ toast('대회 날짜를 선택해 주세요'); return; }
+  const data = {
+    name, date,
+    dist: $('#k-dist').value.trim(),
+    place: $('#k-place').value.trim(),
+    memo: $('#k-memo').value.trim()
+  };
+  state.races = state.races || [];
+  if(editingRaceId){
+    const r = state.races.find(x => x.id === editingRaceId);
+    if(r) Object.assign(r, data);
+  }else{
+    state.races.push({ id:'race-' + Date.now(), ...data });
+  }
+  save(); closeSheets(); renderAll();
+  toast(editingRaceId ? '대회 일정을 수정했어요' : '대회 일정을 추가했어요 🏁');
+  editingRaceId = null;
+}
+
 /* ---------- visit ---------- */
 let editingVisitId = null;
 let visitType = '초진';
@@ -2389,6 +2558,16 @@ document.addEventListener('click', e => {
     }
     case 'add-shoe': openShoe(null); break;
     case 'edit-shoe': openShoe(id); break;
+    case 'add-race': openRace(null); break;
+    case 'edit-race': openRace(id); break;
+    case 'del-race': {
+      const r = (state.races || []).find(x => x.id === id);
+      if(r && confirm('‘' + r.name + '’ 대회 일정을 삭제할까요?')){
+        state.races = state.races.filter(x => x.id !== id);
+        save(); renderAll(); toast('대회 일정을 삭제했어요');
+      }
+      break;
+    }
     case 'add-weight': openWeight(null); break;
     case 'edit-weight': openWeight(el.dataset.date); break;
     case 'water': addWater(Number(el.dataset.ml)); break;
@@ -2472,6 +2651,8 @@ document.addEventListener('click', e => {
   if(rel){ rel.classList.toggle('on'); rel.textContent = rel.classList.contains('on') ? '❤️ 관계일 기록됨' : '❤️ 관계일 기록'; }
   const c = e.target.closest('[data-cyclen]');
   if(c){ $('#c-len').value = c.dataset.cyclen; syncCycleChips(); }
+  const dist = e.target.closest('[data-dist]');
+  if(dist){ $('#k-dist').value = dist.dataset.dist; syncRaceDistChips(); }
 });
 
 $('#r-km').addEventListener('input', updatePacePreview);
@@ -2482,9 +2663,11 @@ $('#r-time').addEventListener('blur', () => {
   updatePacePreview();
 });
 $('#c-len').addEventListener('input', syncCycleChips);
+$('#k-dist').addEventListener('input', syncRaceDistChips);
 
 $('#run-save').addEventListener('click', saveRun);
 $('#shoe-save').addEventListener('click', saveShoe);
+$('#race-save').addEventListener('click', saveRace);
 $('#weight-save').addEventListener('click', saveWeight);
 $('#visit-save').addEventListener('click', saveVisit);
 $('#cycle-save').addEventListener('click', saveCycle);
@@ -2506,6 +2689,16 @@ $('#visit-del').addEventListener('click', () => {
     state.visits = state.visits.filter(x => x.id !== editingVisitId);
     save(); closeSheets(); renderAll();
     toast('병원 기록을 삭제했어요'); editingVisitId = null;
+  }
+});
+$('#race-del').addEventListener('click', () => {
+  if(!editingRaceId) return;
+  const r = (state.races || []).find(x => x.id === editingRaceId);
+  if(!r) return;
+  if(confirm('‘' + r.name + '’ 대회 일정을 삭제할까요?')){
+    state.races = state.races.filter(x => x.id !== editingRaceId);
+    save(); closeSheets(); renderAll();
+    toast('대회 일정을 삭제했어요'); editingRaceId = null;
   }
 });
 
