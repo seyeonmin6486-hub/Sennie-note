@@ -273,6 +273,8 @@ main{
   display:flex;align-items:center;justify-content:center;color:var(--ink2);box-shadow:var(--shadow);flex:none;
 }
 .mnav:active{transform:scale(.94)}
+.mnav:disabled{opacity:.3;box-shadow:none;background:var(--card2);cursor:default}
+.mnav:disabled:active{transform:none}
 .mnav svg{width:15px;height:15px}
 .lh-mid{text-align:center;flex:1;min-width:0}
 .lh-mid b{display:block;font-size:17px;font-weight:800;letter-spacing:-.03em}
@@ -293,7 +295,7 @@ main{
 .frow{display:flex;align-items:center;gap:10px;padding:11px;border-bottom:1px solid var(--line);background:var(--card)}
 .frow:last-child{border-bottom:0}
 .frow .it-main b{font-size:13px}
-.fright{text-align:right;flex:none}
+.fright{text-align:right;flex:none;min-width:78px}
 .fright b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.03em}
 .dday{
   display:inline-block;font-size:10px;font-weight:800;color:var(--ink2);
@@ -521,7 +523,7 @@ main{
       <div class="fs-next" id="fixedNext">등록하면 다음 결제일을 알려줄게 🐾</div>
     </div>
     <div class="sec"><h2>고정지출 목록</h2><button type="button" id="addFixed">+ 추가</button></div>
-    <div class="hintline">오른쪽 <b>＋</b> 를 누르면 이번 달 지출로 바로 기록돼.</div>
+    <div class="hintline">오른쪽 <b>＋</b> 를 누르면 이번 달 지출로 바로 기록돼. <b>↺</b> 는 취소.</div>
     <div id="fixedList"></div>
   </section>
 </main>
@@ -689,6 +691,7 @@ $("#monthBtn").addEventListener("click", openMonthSheet);
 function renderHeader(){
   $("#monthLabel").textContent = monthLabel(viewYM);
   $("#heroMonth").textContent = monthLabel(viewYM);
+  $("#nextMonth").disabled = viewYM === ymKey(new Date());
 }
 
 /* ================= home render ================= */
@@ -1120,7 +1123,7 @@ function renderFixed(){
       '<span class="it-main"><b>' + esc(f.name) + '</b><span>' + p.name + ' · 매월 ' + f.day + '일</span></span>' +
       '<span class="fright"><b class="num">' + fmt(f.amount) + '원</b>' +
         '<span class="dday ' + cls + '">' + (paid ? "✓ 기록됨" : ddayText(due.days)) + '</span></span>' +
-      '<button class="frec' + (paid ? " rec" : "") + '" type="button" data-frec="' + f.id + '" aria-label="이번 달 기록">' + (paid ? "✓" : "＋") + '</button>' +
+      '<button class="frec' + (paid ? " rec" : "") + '" type="button" data-frec="' + f.id + '" aria-label="' + (paid ? "기록 취소" : "이번 달 기록") + '">' + (paid ? "↺" : "＋") + '</button>' +
     '</div>';
   }).join("") + '</div>';
 
@@ -1134,7 +1137,24 @@ function renderFixed(){
   document.querySelectorAll("[data-frec]").forEach(function(b){
     b.addEventListener("click", function(ev){
       ev.stopPropagation();
-      recordFixed(b.dataset.frec);
+      var id = b.dataset.frec;
+      var f = state.fixed.filter(function(x){ return x.id === id; })[0];
+      if(!f) return;
+      if(fixedPaidThisMonth(f)){
+        var ym = ymKey(new Date());
+        var idx = -1;
+        for(var i = 0; i < state.expenses.length; i++){
+          var e = state.expenses[i];
+          if(e.fixedId === id && ymOf(e.date) === ym){ idx = i; break; }
+        }
+        if(idx > -1){
+          state.expenses.splice(idx, 1);
+          save(); renderAll();
+          toast(f.name + " 이번 달 기록 취소했어");
+        }
+        return;
+      }
+      recordFixed(id);
     });
   });
 }
@@ -1143,12 +1163,9 @@ function recordFixed(id){
   var f = state.fixed.filter(function(x){ return x.id === id; })[0];
   if(!f) return;
   if(fixedPaidThisMonth(f)){ toast("이번 달은 이미 기록했어 🐾"); return; }
-  var now = new Date();
-  var dim = daysInMonth(now.getFullYear(), now.getMonth() + 1);
-  var d = new Date(now.getFullYear(), now.getMonth(), Math.min(f.day, dim));
   var e = {
     id: uid(),
-    date: todayStr(d),
+    date: todayStr(),
     amount: f.amount,
     cat: f.cat || "fixed",
     pay: f.pay || "hyundai",
