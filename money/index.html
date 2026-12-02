@@ -150,12 +150,6 @@ main{
 }
 .dateBtn b{color:var(--ink);font-weight:800}
 .amtRow{display:flex;align-items:center;gap:9px;margin-top:6px;position:relative}
-.amtHint{
-  position:absolute;left:1px;top:50%;transform:translateY(-50%);
-  font-size:12px;font-weight:700;color:var(--ink3);letter-spacing:-.02em;
-  pointer-events:none;transition:opacity .15s;
-}
-.amtHint.off{opacity:0}
 .amtField{flex:1;display:flex;align-items:baseline;gap:3px;min-width:0}
 .amtField input{
   flex:1 1 0;min-width:0;width:auto;border:0;background:none;outline:none;text-align:right;
@@ -481,7 +475,6 @@ main{
       </div>
 
       <div class="amtRow">
-        <span class="amtHint" id="amtHint">얼마 썼어? 탭해서 입력</span>
         <label class="amtField">
           <input id="amtInput" type="text" inputmode="numeric" autocomplete="off" placeholder="0" aria-label="금액">
           <span class="won">원</span>
@@ -929,7 +922,6 @@ function setAmount(n){
   curAmount = Math.max(0, Math.min(99999999, Math.round(n)));
   amt.value = curAmount ? fmt(curAmount) : "";
   $("#saveBtn").disabled = curAmount <= 0;
-  $("#amtHint").classList.toggle("off", curAmount > 0);
 }
 amt.addEventListener("input", function(){
   var digits = amt.value.replace(/[^\d]/g, "").slice(0, 8);
