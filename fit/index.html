@@ -1548,7 +1548,7 @@ function saveRun(){
     if(r){ Object.assign(r, { date, km, duration: dur, shoeId, memo, bleeding, env, gel }); }
   }else{
     state.runs.push({ id:'run-' + Date.now(), date, km, duration: dur, shoeId, memo, bleeding, env, gel });
-    state.ui.runFilter = env;
+    if(state.ui.runFilter === 'in' || state.ui.runFilter === 'out') state.ui.runFilter = env;
   }
   save();
   closeSheets();
