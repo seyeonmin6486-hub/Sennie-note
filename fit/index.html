@@ -1334,10 +1334,10 @@ function coachBasePace(){
 function paceFor(kind){
   const base = coachBasePace();
   if(!base) return '';
-  if(kind === 'recovery') return paceRange(base + 20, base + 35);
-  if(kind === 'easy') return paceRange(base - 5, base + 20);
-  if(kind === 'long') return paceRange(base + 15, base + 30);
-  if(kind === 'tempo') return paceRange(base - 25, base - 10);
+  if(kind === 'recovery') return paceRange(base + 23, base + 43);
+  if(kind === 'easy') return paceRange(base + 8, base + 28);
+  if(kind === 'long') return paceRange(base + 15, base + 35);
+  if(kind === 'tempo') return paceRange(base - 17, base - 7);
   return '';
 }
 function runCoachBrief(){
