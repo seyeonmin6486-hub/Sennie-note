@@ -1,12 +1,13 @@
 /* 센니 머니 service worker */
-const CACHE = 'senni-money-v14';
+const CACHE = 'senni-money-v15';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png',
-  './icons/apple-touch-icon.png'
+  './icons/apple-touch-icon.png',
+  './icons/icon-maskable-512.png'
 ];
 
 self.addEventListener('install', e => {
