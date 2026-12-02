@@ -204,8 +204,8 @@ main{
 .pay.addPay{flex:0 0 auto;color:var(--brand-ink);background:var(--brand-soft);border-color:transparent;font-weight:800}
 .pay.addPay i.plus{width:auto;height:auto;background:none;border-radius:0;font-size:12px;font-style:normal;font-weight:800}
 .own{
-  font-style:normal;font-size:9px;font-weight:800;line-height:1.5;letter-spacing:-.02em;
-  border-radius:5px;padding:1px 4px;flex:none;
+  font-style:normal;font-size:9.5px;font-weight:800;line-height:1.5;letter-spacing:-.02em;
+  border-radius:6px;padding:1px 4.5px;flex:none;
 }
 .own.me{background:#FCE4EF;color:#BE185D}
 .own.husband{background:#DFEBFF;color:#1D4ED8}
@@ -1226,7 +1226,7 @@ function saveExpense(){
   save();
   if(ymOf(e.date) !== viewYM) viewYM = ymOf(e.date);
   setAmount(0);
-  setDiningFlag(false);
+  setDiningFlag(state.lastCat === "food");
   $("#memoInput").value = "";
   if(document.activeElement === amt) amt.blur();
   renderAll();
