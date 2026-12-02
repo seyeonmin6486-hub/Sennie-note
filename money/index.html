@@ -314,7 +314,14 @@ main{
   font-size:16px;font-weight:800;line-height:1;
 }
 .frec:active{transform:scale(.92)}
-.frec.rec{background:var(--card2);color:var(--ink3);font-size:11px;border:1px solid var(--line)}
+.frec.rec{background:var(--card2);color:var(--ink2);font-size:13px;border:1px solid var(--line2)}
+.addFixedCard{
+  width:100%;margin-top:10px;height:52px;border-radius:16px;
+  border:1.5px dashed var(--line2);background:transparent;color:var(--ink2);
+  font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px;
+}
+.addFixedCard:active{background:var(--card2)}
+.addFixedCard span{color:var(--brand);font-size:15px;font-weight:800}
 .hintline{font-size:11px;color:var(--ink3);font-weight:600;padding:0 4px 9px;line-height:1.5}
 
 /* ---------- tabbar ---------- */
@@ -1104,8 +1111,7 @@ function renderFixed(){
 
   if(!list.length){
     $("#fixedList").innerHTML = '<div class="empty"><span class="em">🔁</span><b>고정지출이 없어</b>보험료·관리비·구독처럼 매달 나가는 돈을 등록해봐<br>결제일 D-day를 알려줄게 🐾</div>';
-    return;
-  }
+  }else{
   $("#fixedList").innerHTML = '<div class="items">' + list.map(function(f){
     var due = nextDue(f);
     var paid = fixedPaidThisMonth(f);
@@ -1151,6 +1157,14 @@ function renderFixed(){
       recordFixed(id);
     });
   });
+  }
+
+  var addCard = document.createElement("button");
+  addCard.type = "button";
+  addCard.className = "addFixedCard";
+  addCard.innerHTML = "<span>＋</span> 고정지출 추가하기";
+  addCard.addEventListener("click", function(){ openFixedSheet(null); });
+  $("#fixedList").appendChild(addCard);
 }
 
 function recordFixed(id){
