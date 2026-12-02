@@ -443,7 +443,7 @@ pre.doctor-note{margin:10px 0 0}
           <button type="button" data-bleed="light">경미<small style="display:block;font-weight:600;font-size:9px">라이너 묻음</small></button>
           <button type="button" data-bleed="heavy">있음<small style="display:block;font-weight:600;font-size:9px">선홍빛 출혈</small></button>
         </div>
-        <div class="help">러닝 뒤 상태를 기록해 두면 진료 때 그대로 보여줄 수 있어요.</div>
+        <div class="help" id="r-bleed-help">러닝 뒤 상태를 기록해 두면 진료 때 그대로 보여줄 수 있어요.</div>
       </div>
       <div class="field">
         <label>메모</label>
@@ -1022,7 +1022,7 @@ function renderHome(){
       '<div class="kicker">🏃‍♀️ ' + esc(MARATHON.name) + '</div>' +
       '<div class="dday">' + fmtDday(d) + '<small>' + esc(MARATHON.dist) + '</small></div>' +
       '<div class="race">2027. 03. 27 (토) 08:30</div>' +
-      '<div class="meta">태화강 남구 둔치 출발 · 목표는 완주!</div>' +
+      '<div class="meta">하프 21.0975km · 목표는 완주! 🧡</div>' +
       '<div class="hero-bar"><span>이번 주 ' + fmtKm(weekKm()) + 'km</span><span>누적 ' + fmtKm(totalKm()) + 'km</span></div>' +
       '<div class="paw">🐾</div>' +
     '</div>' +
@@ -1431,6 +1431,9 @@ function openRun(id, date){
   editingBleed = r ? r.bleeding : null;
   bleedTouched = false;
   setBleed(r ? (r.bleeding === 'unknown' ? 'none' : r.bleeding) : 'none');
+  $('#r-bleed-help').textContent = (r && r.bleeding === 'unknown')
+    ? '이 기록은 아직 \'출혈 미확인\'이에요. 고르면 그 값으로 저장됩니다.'
+    : '러닝 뒤 상태를 기록해 두면 진료 때 그대로 보여줄 수 있어요.';
   updatePacePreview();
   openSheet('sheet-run');
   setTimeout(() => { if(!r) $('#r-km').focus(); }, 250);
