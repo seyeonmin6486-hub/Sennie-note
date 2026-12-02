@@ -1,5 +1,5 @@
 /* 센니 머니 service worker */
-const CACHE = 'senni-money-v10';
+const CACHE = 'senni-money-v11';
 const ASSETS = [
   './',
   './index.html',

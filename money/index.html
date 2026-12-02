@@ -194,7 +194,7 @@ main{
 .payRow{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .pay{
   position:relative;flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:4px;
-  height:34px;padding:0 8px;border-radius:11px;border:1px solid var(--line);background:var(--card2);
+  height:34px;padding:0 8px;min-width:104px;border-radius:11px;border:1px solid var(--line);background:var(--card2);
   font-size:11px;font-weight:700;color:var(--ink2);white-space:nowrap;overflow:hidden;min-width:0;
   transition:background .15s,border-color .15s,color .15s,transform .1s;
 }
@@ -204,8 +204,8 @@ main{
 .pay.addPay{flex:0 0 auto;color:var(--brand-ink);background:var(--brand-soft);border-color:transparent;font-weight:800}
 .pay.addPay i.plus{width:auto;height:auto;background:none;border-radius:0;font-size:12px;font-style:normal;font-weight:800}
 .own{
-  font-style:normal;font-size:8.5px;font-weight:800;line-height:1.4;letter-spacing:-.02em;
-  border-radius:5px;padding:0 3px;flex:none;
+  font-style:normal;font-size:9px;font-weight:800;line-height:1.5;letter-spacing:-.02em;
+  border-radius:5px;padding:1px 4px;flex:none;
 }
 .own.me{background:#FCE4EF;color:#BE185D}
 .own.husband{background:#DFEBFF;color:#1D4ED8}
@@ -303,7 +303,14 @@ main{
 .din-count{font-size:11.5px;font-weight:700;color:var(--ink2)}
 .din-count b{font-size:21px;font-weight:800;color:#F97316;letter-spacing:-.03em;margin-right:2px}
 .din-days{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px;min-height:24px;align-items:center}
-.dchip{font-size:11px;font-weight:800;color:#C2410C;background:#FFF1E6;border-radius:8px;padding:3px 8px;line-height:1.35}
+.dchip{
+  display:inline-flex;align-items:center;gap:4px;max-width:100%;
+  font-size:11px;font-weight:700;color:#C2410C;background:#FFF1E6;border:1px solid #FFE3CC;
+  border-radius:8px;padding:3px 8px;line-height:1.35;
+}
+.dchip b{font-weight:800;font-size:10.5px;opacity:.75;flex:none}
+.dchip span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:120px}
+.dchip:active{transform:scale(.97)}
 @media (prefers-color-scheme: dark){ .dchip{background:#2C1A0E;color:#FDBA74} }
 .dempty{font-size:11.5px;color:var(--ink3);font-weight:600}
 .din-meta{font-size:11.5px;color:var(--ink2);font-weight:600;margin-top:9px}
@@ -757,7 +764,7 @@ function validMethod(m){
 var WD = ["일","월","화","수","목","금","토"];
 
 function defaults(){
-  return { budget:1500000, expenses:[], fixed:[], methods:defaultMethods(), dining:{goal:8, days:[]}, lastCat:"grocery", lastPay:"hyundai" };
+  return { budget:1500000, expenses:[], fixed:[], methods:defaultMethods(), dining:{goal:8, days:[], notes:{}}, lastCat:"grocery", lastPay:"hyundai" };
 }
 var state = load();
 var viewYM = ymKey(new Date());
@@ -774,10 +781,15 @@ function load(){
     ? d.methods.filter(validMethod).map(normMethod)
     : base.methods;
   if(!methods.length) methods = base.methods;
-  var dining = {goal:8, days:[]};
+  var dining = {goal:8, days:[], notes:{}};
   if(d.dining && typeof d.dining === "object"){
     dining.goal = (typeof d.dining.goal === "number" && d.dining.goal >= 1) ? Math.min(31, Math.round(d.dining.goal)) : 8;
     dining.days = Array.isArray(d.dining.days) ? d.dining.days.filter(function(x){ return typeof x === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x); }) : [];
+    if(d.dining.notes && typeof d.dining.notes === "object"){
+      Object.keys(d.dining.notes).forEach(function(k){
+        if(/^\d{4}-\d{2}-\d{2}$/.test(k) && typeof d.dining.notes[k] === "string") dining.notes[k] = d.dining.notes[k].slice(0, 24);
+      });
+    }
   }
   return {
     budget: typeof d.budget === "number" && d.budget > 0 ? d.budget : base.budget,
@@ -1557,6 +1569,16 @@ function setDiningFlag(on){
 }
 $("#dinToggle").addEventListener("click", function(){ setDiningFlag(!diningFlag); });
 
+function diningNoteFor(date){
+  var n = (state.dining.notes || {})[date];
+  if(n) return n;
+  var e = state.expenses.filter(function(x){ return x.date === date && x.cat === "food" && (x.memo || "").trim(); })[0];
+  return e ? e.memo.trim() : "";
+}
+function diningHasDay(date){
+  if((state.dining.days || []).indexOf(date) > -1) return true;
+  return state.expenses.some(function(e){ return e.date === date && (e.cat === "food" || e.dining); });
+}
 function diningInfo(ym){
   var set = {}, spend = 0;
   state.expenses.forEach(function(e){
@@ -1566,7 +1588,8 @@ function diningInfo(ym){
   });
   (state.dining.days || []).forEach(function(d){ if(ymOf(d) === ym) set[d] = true; });
   var dates = Object.keys(set).sort();
-  return {dates:dates, count:dates.length, spend:spend};
+  var items = dates.map(function(d){ return {date:d, label:diningNoteFor(d)}; });
+  return {dates:dates, items:items, count:dates.length, spend:spend};
 }
 
 function renderDining(){
@@ -1578,8 +1601,12 @@ function renderDining(){
   $("#dinCount").textContent = info.count;
   $("#dinGoal").textContent = goal;
 
-  $("#dinDays").innerHTML = info.dates.length
-    ? info.dates.map(function(d){ return '<span class="dchip">' + (+d.slice(8)) + '일</span>'; }).join("")
+  $("#dinDays").innerHTML = info.items.length
+    ? info.items.map(function(it){
+        var md = (+it.date.slice(5,7)) + "." + it.date.slice(8);
+        return '<button class="dchip" type="button" data-d="' + it.date + '"><b>' + md + '</b>' +
+          (it.label ? '<span>' + esc(it.label) + '</span>' : '') + '</button>';
+      }).join("")
     : '<span class="dempty">아직 외식한 날이 없어 🐾</span>';
 
   var left = goal - info.count;
@@ -1588,9 +1615,49 @@ function renderDining(){
 
   var btn = $("#dinCheck");
   var checked = info.dates.indexOf(todayStr()) > -1;
+  var todayNote = diningNoteFor(todayStr());
   btn.style.display = isCur ? "" : "none";
-  btn.disabled = checked;
-  btn.textContent = checked ? "✓ 오늘 외식 체크됨" : "🍽️ 오늘 외식 체크";
+  btn.disabled = false;
+  btn.textContent = checked ? ("✓ 오늘 외식" + (todayNote ? " · " + todayNote : "")) : "🍽️ 오늘 외식 체크";
+}
+
+function openDiningSheet(date){
+  var checked = diningHasDay(date);
+  var note = diningNoteFor(date);
+  var hasExpense = state.expenses.some(function(e){ return e.date === date && e.cat === "food"; });
+  sheetOpen(
+    '<h3>🍽️ ' + dayLabel(date).replace(/\s*요일$/, "") + '</h3>' +
+    '<p class="sub">뭐 먹었는지 한 줄만 적어두면 나중에 보기 좋아</p>' +
+    '<label class="field"><span>메뉴 · 가게</span><input id="dnMenu" type="text" maxlength="24" placeholder="예: 삼겹살, 스타벅스, 초밥" value="' + esc(note) + '"></label>' +
+    '<button class="primary" type="button" id="dnSave">' + (checked ? "저장하기" : "외식 체크하기") + '</button>' +
+    (!hasExpense && checked ? '<button class="ghost dangerbtn" type="button" id="dnOff">체크 해제</button>' : '') +
+    (hasExpense ? '<p class="tiny" style="margin-top:10px">이 날은 외식 지출이 이미 기록돼 있어서 체크가 유지돼. 지출을 지우면 풀려.</p>' : '')
+  );
+  var inp = $("#dnMenu");
+  setTimeout(function(){ if(inp) inp.focus(); }, 120);
+  $("#dnSave").addEventListener("click", function(){
+    var menu = inp.value.trim();
+    if(!Array.isArray(state.dining.days)) state.dining.days = [];
+    if(!state.dining.notes) state.dining.notes = {};
+    if(state.dining.days.indexOf(date) < 0) state.dining.days.push(date);
+    if(menu) state.dining.notes[date] = menu.slice(0, 24);
+    else delete state.dining.notes[date];
+    save();
+    sheetClose();
+    renderDining();
+    toast("🍽️ " + (menu || "외식") + " 체크했어");
+  });
+  var off = $("#dnOff");
+  if(off){
+    off.addEventListener("click", function(){
+      state.dining.days = (state.dining.days || []).filter(function(d){ return d !== date; });
+      if(state.dining.notes) delete state.dining.notes[date];
+      save();
+      sheetClose();
+      renderDining();
+      toast("외식 체크 해제했어");
+    });
+  }
 }
 
 $("#diningCard").addEventListener("click", function(ev){
@@ -1601,16 +1668,11 @@ $("#diningCard").addEventListener("click", function(ev){
   save();
   renderDining();
 });
-$("#dinCheck").addEventListener("click", function(){
-  var t = todayStr();
-  if(!Array.isArray(state.dining.days)) state.dining.days = [];
-  var i = state.dining.days.indexOf(t);
-  if(i > -1) state.dining.days.splice(i, 1);
-  else state.dining.days.push(t);
-  save();
-  renderDining();
-  toast(i > -1 ? "오늘 외식 체크 해제했어" : "오늘 외식 체크 🍽️");
+$("#dinDays").addEventListener("click", function(ev){
+  var b = ev.target.closest("[data-d]");
+  if(b) openDiningSheet(b.dataset.d);
 });
+$("#dinCheck").addEventListener("click", function(){ openDiningSheet(todayStr()); });
 
 /* ================= fixed expenses ================= */
 function nextDue(f){
