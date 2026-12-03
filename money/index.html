@@ -366,6 +366,7 @@ main{
 .it-main{flex:1;min-width:0}
 .it-main b{display:block;font-size:13px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .it-main span{display:block;font-size:11px;color:var(--ink3);font-weight:600;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it-main span.it-note{white-space:normal;line-height:1.35;margin-top:3px;font-size:10.5px;font-weight:600;color:var(--ink3);opacity:.9}
 .it-right{display:flex;align-items:center;gap:7px;flex:none}
 .it-amt{font-size:14px;font-weight:800;letter-spacing:-.03em;text-align:right}
 .del{
@@ -1188,6 +1189,37 @@ function addHusbandCards(){
 function applyCardSeed(){
   if(addHusbandCards()) save();
 }
+/* ================= 12-03 쿠팡 결제 (립밤) =================
+   주문상세 캡처 근거: 2026. 12. 3 주문 110467232221 · 상품가격 23,880 · 할인 11,600 · 배송비 0
+   → 총 결제 12,280원을 쿵야 쿠팡와우 카드(일시불)로 기록한다.
+   공유로 쓰는 폰에서도 들어가야 해서(그 폰은 applySeed를 건너뛴다) 카드 시드와 같은 방식으로
+   seededIds에 흔적을 남겨 딱 1회만 넣는다. 지운 뒤에는 되살아나지 않고, 같은 내역이 이미 있으면 두 번 넣지 않는다. */
+var SEED_ORDER_LIPBALM = {
+  id:"coupang_20261203_lipbalm", date:"2026-12-03", time:"12:00", amount:12280,
+  cat:"shop", pay:"coupang_wow", memo:"립밤 (쿠팡)",
+  note:"주문번호 110467232221 · 할인 11,600원 · 쿠팡캐시 430원 적립예정", dining:false
+};
+function addOrderSeed(){
+  if(!Array.isArray(state.seededIds)) state.seededIds = [];
+  var s = SEED_ORDER_LIPBALM, seeded = state.seededIds;
+  if(seeded.indexOf(s.id) >= 0) return false;   // 한 번 넣었으면 지워도 다시 넣지 않는다
+  seeded.push(s.id);
+  var have = state.expenses.some(function(e){ return e && e.id === s.id; });
+  if(have) return true;                          // 같은 id가 이미 있으면 중복 추가하지 않는다
+  // 센니 님이 직접 같은 내역을 이미 적어둔 경우엔 두 번 넣지 않는다.
+  var same = state.expenses.some(function(e){
+    return e && e.date === s.date && e.amount === s.amount && /립밤|쿠팡/.test(String(e.memo || ""));
+  });
+  if(same) return true;
+  state.expenses.push({
+    id:s.id, date:s.date, amount:s.amount, cat:s.cat, pay:s.pay,
+    memo:s.memo, note:s.note, dining:s.dining, ts:seedTs(s)
+  });
+  return true;
+}
+function applyOrderSeed(){
+  if(addOrderSeed()) save();
+}
 function markSeeded(){
   state.seedVersion = SEED_VERSION;
   if(!Array.isArray(state.seededIds)) state.seededIds = [];
@@ -1663,6 +1695,7 @@ function itemHTML(e){
   var c = catOf(e.cat);
   var p = methodOf(e.pay);
   var memo = (e.memo || "").trim();
+  var note = (e.note || "").trim();
   var sub = p.name + (memo ? " · " + memo : "");
   var bwBadge = (e.bw && e.bw !== (window.SM_WHO || "me") && PAY_OWNERS[e.bw])
     ? '<em class="syncbadge">' + PAY_OWNERS[e.bw].emoji + " " + PAY_OWNERS[e.bw].label + '</em>' : "";
@@ -1670,7 +1703,8 @@ function itemHTML(e){
   var badge = kind === "special" ? '<em class="fb sp">특별지출</em>' : (kind === "fixed" ? '<em class="fb">고정</em>' : '');
   return '<div class="item" data-id="' + e.id + '">' +
     '<span class="ico" style="--c:' + c.color + '">' + c.emoji + '</span>' +
-    '<span class="it-main"><b>' + c.name + badge + '</b><span>' + esc(sub) + bwBadge + '</span></span>' +
+    '<span class="it-main"><b>' + c.name + badge + '</b><span>' + esc(sub) + bwBadge + '</span>' +
+      (note ? '<span class="it-note">' + esc(note) + '</span>' : '') + '</span>' +
     '<span class="it-right"><span class="it-amt num">-' + fmt(e.amount) + '원</span>' +
       '<button class="del" type="button" data-del="' + e.id + '" aria-label="삭제">' +
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>' +
@@ -2848,6 +2882,7 @@ try{
 }catch(e){}
 if(!__sharedDevice) applySeed();
 applyCardSeed();
+applyOrderSeed();
 renderChips();
 refreshDateBtn();
 setAmount(0);
