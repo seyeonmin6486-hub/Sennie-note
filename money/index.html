@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>센니 머니 · 초간편 가계부</title>
+<title>센니&amp;쿵야 재무실 · 초간편 가계부</title>
 <meta name="description" content="1초 만에 툭 적는 초간편 가계부 — 이번 달 예산, 오늘 쓸 돈, 고정지출 D-day까지">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="센니머니">
+<meta name="apple-mobile-web-app-title" content="센니&amp;쿵야 재무실">
 <meta name="theme-color" content="#F2F6F4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#08110F" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -80,7 +80,7 @@ b,strong{font-weight:800}
   border:1px solid var(--line);box-shadow:0 3px 10px rgba(16,40,32,.12);
 }
 .brand .logo img{width:100%;height:100%;object-fit:cover}
-.brand b{display:block;font-size:16.5px;letter-spacing:-.03em;line-height:1.2}
+.brand b{display:block;font-size:16px;letter-spacing:-.035em;line-height:1.2;white-space:nowrap}
 .brand span{display:block;font-size:10.5px;color:var(--ink3);letter-spacing:.01em;margin-top:1px}
 .monthBtn{
   display:inline-flex;align-items:center;gap:5px;
@@ -742,8 +742,8 @@ main{
 <body>
 <header class="top">
   <div class="brand">
-    <span class="logo"><img src="icons/icon-192.png" alt="센니 머니"></span>
-    <div><b>센니 머니</b><button class="syncpill" id="syncPill" type="button" aria-label="부부 공유 설정"><i></i><span id="syncPillText">내 폰만</span></button></div>
+    <span class="logo"><img src="icons/icon-192.png" alt="센니&amp;쿵야 재무실"></span>
+    <div><b>센니&amp;쿵야 재무실</b><button class="syncpill" id="syncPill" type="button" aria-label="부부 공유 설정"><i></i><span id="syncPillText">내 폰만</span></button></div>
   </div>
   <button class="monthBtn" id="monthBtn" type="button">
     <span id="monthLabel">12월</span>
@@ -1969,7 +1969,7 @@ $("#bkFile").addEventListener("change", function(){
     try{ obj = JSON.parse(String(reader.result)); }
     catch(e){ toast("백업 파일을 읽을 수 없어 😿"); return; }
     var raw = (obj && obj.data && typeof obj.data === "object") ? obj.data : obj;
-    if(!raw || !Array.isArray(raw.expenses)){ toast("센니 머니 백업 파일이 아니야 😿"); return; }
+    if(!raw || !Array.isArray(raw.expenses)){ toast("센니&쿵야 재무실 백업 파일이 아니야 😿"); return; }
     confirmRestore(normalize(raw));
   };
   reader.onerror = function(){ toast("파일을 열 수 없어 😿"); };
