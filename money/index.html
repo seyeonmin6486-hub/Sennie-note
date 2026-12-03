@@ -697,13 +697,53 @@ main{
 }
 .install .em{font-size:16px}
 .install button{margin-left:auto;color:var(--ink3);font-size:15px;padding:2px 4px}
+
+/* ---------- 💑 부부 공유 ---------- */
+.syncpill{
+  display:inline-flex;align-items:center;gap:4px;margin-top:1px;
+  font-size:10.5px;font-weight:800;color:var(--ink3);letter-spacing:.01em;
+}
+.syncpill i{width:6px;height:6px;border-radius:50%;background:var(--ink3);display:inline-block;flex:none}
+.syncpill span{display:inline;margin:0;font-size:10.5px;color:inherit;font-weight:800}
+.syncpill.on{color:var(--brand-ink)}
+.syncpill.on i{background:var(--brand);box-shadow:0 0 0 3px rgba(16,185,129,.16)}
+.syncpill.wait i{background:#F59E0B}
+.couple{
+  margin-top:12px;padding:13px 14px;display:flex;align-items:center;gap:11px;
+  background:linear-gradient(122deg,var(--brand-soft) 0%,var(--card) 72%);
+  border:1px solid var(--line);
+}
+.couple[hidden]{display:none}
+.couple .em{font-size:21px;flex:none}
+.couple .tx{min-width:0}
+.couple b{display:block;font-size:13px;letter-spacing:-.02em}
+.couple span{display:block;font-size:10.5px;color:var(--ink2);margin-top:2px;font-weight:600;line-height:1.4}
+.couple .go{
+  margin-left:auto;flex:none;height:34px;padding:0 13px;border-radius:11px;
+  background:var(--brand);color:#fff;font-size:11.5px;font-weight:800;
+  box-shadow:0 6px 14px rgba(16,185,129,.25);
+}
+.couple .go:active{transform:scale(.96)}
+.synccard{border:1px solid var(--line);border-radius:14px;background:var(--card2);padding:4px 12px;margin-bottom:12px}
+.syncrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.syncrow:last-child{border-bottom:0}
+.syncrow span{font-size:11.5px;font-weight:700;color:var(--ink2)}
+.syncrow b{font-size:12px;font-weight:800;text-align:right}
+.syncrow b.ok{color:var(--brand-ink)}
+.swho{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:12px}
+.swho button{height:42px;border-radius:13px;border:1px solid var(--line);background:var(--card2);font-size:12.5px;font-weight:800;color:var(--ink2)}
+.swho button.on{border-color:var(--brand);background:var(--brand-soft);color:var(--brand-ink)}
+.syncnote{margin:9px 2px 0;font-size:10.5px;color:var(--ink3);font-weight:600;line-height:1.5}
+.synctip{margin-top:12px;font-size:10.5px;color:var(--ink3);font-weight:600;line-height:1.5}
+.synclink{margin-top:10px;font-size:11px;word-break:break-all;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:9px 10px;color:var(--ink2);font-weight:600}
+.syncbadge{font-style:normal;font-size:9.5px;font-weight:800;color:var(--brand-ink);background:var(--brand-soft);border-radius:6px;padding:1px 5px;margin-left:5px;white-space:nowrap}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="brand">
     <span class="logo"><img src="icons/icon-192.png" alt="센니 머니"></span>
-    <div><b>센니 머니</b><span>초간편 가계부</span></div>
+    <div><b>센니 머니</b><button class="syncpill" id="syncPill" type="button" aria-label="부부 공유 설정"><i></i><span id="syncPillText">내 폰만</span></button></div>
   </div>
   <button class="monthBtn" id="monthBtn" type="button">
     <span id="monthLabel">12월</span>
@@ -729,6 +769,12 @@ main{
         <div class="hero-cell"><span>오늘 쓸 수 있는 돈</span><b class="num" id="heroToday">—</b></div>
       </div>
       <div class="kkomi"><span class="kk">🐾</span><span id="kkomiLine">오늘도 알뜰살뜰하게!</span></div>
+    </div>
+
+    <div class="card couple" id="coupleBanner">
+      <span class="em">💑</span>
+      <div class="tx"><b>쿵야와 가계부 같이 쓰기</b><span>연결하면 두 폰 지출이 1초 만에 같이 맞춰져요</span></div>
+      <button class="go" type="button" id="coupleGo">연결</button>
     </div>
 
     <div class="card input" id="inputCard">
@@ -1061,6 +1107,7 @@ function validFixed(f){
 function save(){
   try{ localStorage.setItem(STORE, JSON.stringify(state)); }
   catch(e){ toast("저장 공간이 부족해 😿"); }
+  try{ if(window.SMNotify) window.SMNotify(); }catch(e){}
 }
 
 /* ================= 한 번만 넣는 기본 기록 (seed) =================
@@ -1603,11 +1650,13 @@ function itemHTML(e){
   var p = methodOf(e.pay);
   var memo = (e.memo || "").trim();
   var sub = p.name + (memo ? " · " + memo : "");
+  var bwBadge = (e.bw && e.bw !== (window.SM_WHO || "me") && PAY_OWNERS[e.bw])
+    ? '<em class="syncbadge">' + PAY_OWNERS[e.bw].emoji + " " + PAY_OWNERS[e.bw].label + '</em>' : "";
   var kind = expKindOf(e);
   var badge = kind === "special" ? '<em class="fb sp">특별지출</em>' : (kind === "fixed" ? '<em class="fb">고정</em>' : '');
   return '<div class="item" data-id="' + e.id + '">' +
     '<span class="ico" style="--c:' + c.color + '">' + c.emoji + '</span>' +
-    '<span class="it-main"><b>' + c.name + badge + '</b><span>' + esc(sub) + '</span></span>' +
+    '<span class="it-main"><b>' + c.name + badge + '</b><span>' + esc(sub) + bwBadge + '</span></span>' +
     '<span class="it-right"><span class="it-amt num">-' + fmt(e.amount) + '원</span>' +
       '<button class="del" type="button" data-del="' + e.id + '" aria-label="삭제">' +
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>' +
@@ -2777,7 +2826,13 @@ function renderInstallTip(){
 
 /* ================= init ================= */
 dropExpiredThemore();
-applySeed();
+/* 부부 공유로 연결된 폰(또는 초대 링크로 여는 폰)은 기본 기록을 새로 심지 않는다.
+   두 폰이 같은 기록을 쓰는데 한쪽에서 기본값이 되살아나면 안 되니까. */
+var __sharedDevice = false;
+try{
+  __sharedDevice = /(?:join|room|code)=/.test(location.hash) || !!localStorage.getItem("sennieMoney.sync.v2");
+}catch(e){}
+if(!__sharedDevice) applySeed();
 renderChips();
 refreshDateBtn();
 setAmount(0);
@@ -2795,7 +2850,19 @@ if("serviceWorker" in navigator && location.protocol === "https:"){
     navigator.serviceWorker.register("./sw.js").catch(function(){});
   });
 }
+
+/* ================= 부부 공유(sync.js)에 넘기는 손잡이 ================= */
+window.SM = {
+  state: function(){ return state; },
+  save: save,
+  render: renderAll,
+  toast: toast,
+  sheetOpen: sheetOpen,
+  sheetClose: sheetClose
+};
+window.SMNotify = null;
 })();
 </script>
+<script src="sync.js"></script>
 </body>
 </html>

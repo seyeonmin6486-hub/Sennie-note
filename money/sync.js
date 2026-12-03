@@ -1,0 +1,554 @@
+/* 센니 머니 · 💑 부부 실시간 공유
+   Firebase Realtime Database(무료 Spark)에 두 폰이 같은 방(room)으로 붙어서
+   지출·고정지출·카드·예산을 1초 안에 맞춘다.
+
+   · 부부 코드(passcode)는 index.html에도 이 파일에도 없다. 이 폰의 localStorage에만 있다.
+   · roomKey = SHA-256("senni-kungya-v1:" + 부부 코드) → 64자. 서버 규칙은 24자 이상만 허용하고
+     방 목록(루트)은 아예 읽을 수 없다.
+   · 인터넷이 없거나 Firebase를 못 불러오면 이 폰 저장(localStorage)만으로 그대로 동작한다.
+   · 지운 항목은 deleted:true 무덤(tombstone)으로 남겨서 두 폰에서 같이 지워진다. */
+(function(){
+"use strict";
+
+var CFG = {
+  apiKey: "AIzaSyCqH1RfUzt1MQdm78oMQl6lgjgMx-qzYw4",
+  authDomain: "sennie-money.firebaseapp.com",
+  databaseURL: "https://sennie-money-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "sennie-money",
+  storageBucket: "sennie-money.firebasestorage.app",
+  messagingSenderId: "688361231451",
+  appId: "1:688361231451:web:9bcaeb2e96215701971b7e"
+};
+var SALT = "senni-kungya-v1:";
+var LS = "sennieMoney.sync.v2";
+var SDK = "https://www.gstatic.com/firebasejs/10.12.5/";
+var WHO = { me:{label:"센니", emoji:"👩"}, husband:{label:"쿵야", emoji:"👨"} };
+
+var S = {
+  code: "", room: "", uid: "", who: "me",
+  ts: {exp:{}, fixed:{}, card:{}, meta:0},
+  pushed: {exp:{}, fixed:{}, card:{}, meta:""},
+  dead: {exp:{}, fixed:{}, card:{}},
+  members: {},
+  status: "local"   /* local | connecting | online | offline | error */
+};
+
+var db = null, roomRef = null, attached = false, ready = false, applying = false, connecting = false;
+var emptyRoom = true, firstFlush = true;
+
+function $(s){ return document.querySelector(s); }
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+function randId(){
+  return Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+}
+
+/* ================= 이 폰에 저장 ================= */
+function loadStore(){
+  var d = null;
+  try{ d = JSON.parse(localStorage.getItem(LS) || "null"); }catch(e){ d = null; }
+  if(!d || typeof d !== "object") return;
+  S.code = typeof d.code === "string" ? d.code : "";
+  S.room = typeof d.room === "string" ? d.room : "";
+  S.uid  = typeof d.uid  === "string" ? d.uid  : "";
+  S.who  = d.who === "husband" ? "husband" : "me";
+  ["exp","fixed","card"].forEach(function(k){
+    if(d.ts && d.ts[k] && typeof d.ts[k] === "object") S.ts[k] = d.ts[k];
+    if(d.pushed && d.pushed[k] && typeof d.pushed[k] === "object") S.pushed[k] = d.pushed[k];
+    if(d.dead && d.dead[k] && typeof d.dead[k] === "object") S.dead[k] = d.dead[k];
+  });
+  if(d.ts && typeof d.ts.meta === "number") S.ts.meta = d.ts.meta;
+  if(d.pushed && typeof d.pushed.meta === "string") S.pushed.meta = d.pushed.meta;
+}
+function saveStore(){
+  try{
+    localStorage.setItem(LS, JSON.stringify({
+      code: S.code, room: S.room, uid: S.uid, who: S.who,
+      ts: S.ts, pushed: S.pushed, dead: S.dead
+    }));
+  }catch(e){}
+}
+
+/* ================= 부부 코드 → 방 열쇠 ================= */
+function sha256hex(str){
+  if(!(window.crypto && window.crypto.subtle && window.TextEncoder)){
+    return Promise.reject(new Error("no-crypto"));
+  }
+  return window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(str)).then(function(buf){
+    var b = new Uint8Array(buf), out = "";
+    for(var i = 0; i < b.length; i++) out += ("0" + b[i].toString(16)).slice(-2);
+    return out;
+  });
+}
+function joinURL(who){
+  var base = location.origin + location.pathname;
+  return base + "#join=" + encodeURIComponent(S.code) + "&who=" + (who || "husband");
+}
+
+/* ================= 상태 표시 ================= */
+function renderPill(){
+  window.SM_WHO = S.who;
+  var pill = $("#syncPill"), txt = $("#syncPillText"), banner = $("#coupleBanner");
+  if(pill && txt){
+    var on = !!S.code && S.status === "online";
+    var wait = !!S.code && (S.status === "connecting" || S.status === "offline");
+    pill.classList.toggle("on", on);
+    pill.classList.toggle("wait", wait);
+    txt.textContent = !S.code ? "내 폰만"
+      : (S.status === "online" ? "부부 공유 중"
+      : (S.status === "connecting" ? "연결 중…"
+      : (S.status === "offline" ? "오프라인" : "공유 오류")));
+  }
+  if(banner) banner.hidden = !!S.code;
+}
+
+/* ================= 연결 ================= */
+function loadJS(src){
+  return new Promise(function(res, rej){
+    var s = document.createElement("script");
+    s.src = src; s.async = true;
+    s.onload = function(){ res(); };
+    s.onerror = function(){ rej(new Error("load " + src)); };
+    document.head.appendChild(s);
+  });
+}
+function ensureSDK(){
+  if(window.firebase && window.firebase.database) return Promise.resolve();
+  return loadJS(SDK + "firebase-app-compat.js").then(function(){
+    return loadJS(SDK + "firebase-database-compat.js");
+  });
+}
+
+function connect(){
+  if(!S.code || connecting) return;
+  connecting = true;
+  S.status = "connecting";
+  renderPill();
+  sha256hex(SALT + S.code).then(function(key){
+    S.room = key;
+    saveStore();
+    return ensureSDK();
+  }).then(function(){
+    if(!window.firebase || !window.firebase.database) throw new Error("sdk");
+    if(!window.firebase.apps || !window.firebase.apps.length) window.firebase.initializeApp(CFG);
+    db = window.firebase.database();
+    attach();
+  }).catch(function(e){
+    S.status = "error";
+    renderPill();
+    try{ window.SM.toast(localStorage.getItem(LS) ? "공유 연결 실패 · 이 폰에만 저장할게요" : "공유 연결 실패"); }catch(_){}
+  }).then(function(){ connecting = false; });
+}
+
+function attach(){
+  if(attached || !db) return;
+  attached = true;
+  roomRef = db.ref("rooms/" + S.room);
+  var need = 4;
+  ready = false;
+  emptyRoom = true;
+  firstFlush = true;
+  function saw(v){ if(v && typeof v === "object" && Object.keys(v).length) emptyRoom = false; }
+  function one(){
+    if(ready) return;
+    need--;
+    if(need <= 0){ ready = true; flush(); }
+  }
+  roomRef.child("tx").on("value", function(sn){ saw(sn.val()); applyList("exp", sn.val()); one(); });
+  roomRef.child("fixed").on("value", function(sn){ saw(sn.val()); applyList("fixed", sn.val()); one(); });
+  roomRef.child("cards").on("value", function(sn){ saw(sn.val()); applyList("card", sn.val()); one(); });
+  roomRef.child("meta").on("value", function(sn){ saw(sn.val()); applyMeta(sn.val()); one(); });
+  roomRef.child("members").on("value", function(sn){
+    S.members = sn.val() || {};
+    renderPill();
+    drawSheet();
+  });
+  db.ref(".info/connected").on("value", function(sn){
+    var on = !!sn.val();
+    S.status = on ? "online" : "offline";
+    renderPill();
+    drawSheet();
+    if(on) announce();
+  });
+}
+
+function announce(){
+  if(!roomRef || !window.firebase) return;
+  var ref = roomRef.child("members/" + S.uid);
+  ref.onDisconnect().remove();
+  ref.set({ who: S.who, at: window.firebase.database.ServerValue.TIMESTAMP });
+}
+
+/* ================= 올리기 ================= */
+function scheduleFlush(){
+  if(applying) return;
+  clearTimeout(scheduleFlush.t);
+  scheduleFlush.t = setTimeout(flush, 350);
+}
+function flush(){
+  if(!roomRef) return;
+  var st = window.SM.state();
+  var upd = {}, now = Date.now();
+  var touched = { exp:[], fixed:[], card:[], meta:false };
+  function stamp(prev){ return Math.max(now, (Number(prev) || 0) + 1); }
+
+  function pushList(kind, arr, path){
+    var live = {};
+    (arr || []).forEach(function(o){
+      if(!o || typeof o.id !== "string") return;
+      live[o.id] = 1;
+      var p = {}, k;
+      for(k in o) p[k] = o[k];
+      delete p.u;
+      if(kind === "exp" && !p.bw) p.bw = S.who;
+      var str = JSON.stringify(p);
+      if(S.pushed[kind][o.id] === str) return;
+      var u = stamp(S.ts[kind][o.id]);
+      p.id = o.id;
+      p.u = u;
+      upd[path + "/" + o.id] = p;
+      S.pushed[kind][o.id] = str;
+      S.ts[kind][o.id] = u;
+      delete S.dead[kind][o.id];
+      touched[kind].push(o.id);
+    });
+    Object.keys(S.pushed[kind]).forEach(function(id){
+      if(live[id] || S.dead[kind][id]) return;
+      var u = stamp(S.ts[kind][id]);
+      upd[path + "/" + id] = { id:id, deleted:true, u:u };
+      S.dead[kind][id] = u;
+      delete S.pushed[kind][id];
+      delete S.ts[kind][id];
+      touched[kind].push(id);
+    });
+  }
+
+  /* 방이 비어 있는데 이 폰에도 기록이 하나도 없으면(막 연결한 빈 폰),
+     기본 카드·예산으로 방을 채우지 않는다. 먼저 기록이 있는 폰이 올린다. */
+  var skipCardsMeta = firstFlush && emptyRoom && (st.expenses || []).length === 0;
+  firstFlush = false;
+
+  pushList("exp", st.expenses, "tx");
+  pushList("fixed", st.fixed, "fixed");
+  if(!skipCardsMeta) pushList("card", st.methods, "cards");
+
+  var m = { budget: st.budget, goal: (st.dining && st.dining.goal) || 8 };
+  var mstr = JSON.stringify(m);
+  if(!skipCardsMeta && S.pushed.meta !== mstr){
+    var u2 = stamp(S.ts.meta);
+    upd["meta"] = { budget:m.budget, goal:m.goal, u:u2 };
+    S.pushed.meta = mstr;
+    S.ts.meta = u2;
+    touched.meta = true;
+  }
+
+  if(!Object.keys(upd).length){ saveStore(); return; }
+  roomRef.update(upd, function(err){
+    if(!err) return;
+    /* 실패하면 다음 저장 때 다시 올릴 수 있게 되돌린다 */
+    S.pushed.meta = "";
+    touched.meta = false;
+    ["exp","fixed","card"].forEach(function(k){
+      touched[k].forEach(function(id){ delete S.pushed[k][id]; });
+    });
+    saveStore();
+  });
+  saveStore();
+}
+
+/* ================= 내려받기 ================= */
+function arrOf(kind){
+  var st = window.SM.state();
+  return kind === "exp" ? st.expenses : (kind === "fixed" ? st.fixed : st.methods);
+}
+function applyList(kind, val){
+  if(!val || typeof val !== "object") return;
+  var arr = arrOf(kind);
+  if(!Array.isArray(arr)) return;
+  var changed = false;
+
+  Object.keys(val).forEach(function(id){
+    var c = val[id];
+    if(!c || typeof c !== "object") return;
+    var cu = Number(c.u) || 0;
+    var lu = Number(S.ts[kind][id]) || 0;
+    var idx = -1;
+    for(var i = 0; i < arr.length; i++){ if(arr[i] && arr[i].id === id){ idx = i; break; } }
+
+    if(c.deleted){
+      if(idx >= 0){
+        if(lu > cu) return;                 /* 이 폰 기록이 더 최신이면 flush가 되살린다 */
+        arr.splice(idx, 1);
+        delete S.ts[kind][id];
+        delete S.pushed[kind][id];
+        S.dead[kind][id] = cu;
+        changed = true;
+      }else{
+        S.dead[kind][id] = cu;
+        delete S.ts[kind][id];
+        delete S.pushed[kind][id];
+      }
+      return;
+    }
+
+    var p = {}, k;
+    for(k in c) if(k !== "u") p[k] = c[k];
+    if(kind === "card" && !(typeof p.id === "string" && typeof p.name === "string")) return;
+    if(kind === "exp" && !(typeof p.id === "string" && typeof p.amount === "number")) return;
+    if(kind === "fixed" && !(typeof p.id === "string" && typeof p.name === "string")) return;
+    var str = JSON.stringify(p);
+
+    if(idx < 0){
+      arr.push(p);
+      S.ts[kind][id] = cu; S.pushed[kind][id] = str; delete S.dead[kind][id];
+      changed = true;
+    }else if(cu > lu){
+      arr[idx] = p;
+      S.ts[kind][id] = cu; S.pushed[kind][id] = str; delete S.dead[kind][id];
+      changed = true;
+    }else if(cu === lu){
+      S.pushed[kind][id] = str; delete S.dead[kind][id];
+    }
+  });
+
+  if(!changed) return;
+  if(kind === "card"){
+    var st = window.SM.state();
+    var vis = (st.methods || []).filter(function(m){ return m && !m.hidden; });
+    if(vis.length && !vis.some(function(m){ return m.id === st.lastPay; })) st.lastPay = vis[0].id;
+  }
+  applying = true;
+  try{ window.SM.save(); }catch(e){}
+  applying = false;
+  window.SM.render();
+  saveStore();
+}
+
+function applyMeta(v){
+  if(!v || typeof v !== "object") return;
+  var cu = Number(v.u) || 0;
+  if(cu <= (Number(S.ts.meta) || 0)) return;
+  var st = window.SM.state();
+  if(typeof v.budget === "number" && v.budget > 0) st.budget = v.budget;
+  if(typeof v.goal === "number" && v.goal >= 1){
+    if(!st.dining || typeof st.dining !== "object") st.dining = { goal:8, days:[], notes:{} };
+    st.dining.goal = Math.min(31, Math.round(v.goal));
+  }
+  S.ts.meta = cu;
+  S.pushed.meta = JSON.stringify({ budget: st.budget, goal: (st.dining && st.dining.goal) || 8 });
+  applying = true;
+  try{ window.SM.save(); }catch(e){}
+  applying = false;
+  window.SM.render();
+  saveStore();
+}
+
+/* ================= 시트 ================= */
+var showCode = false, showLink = "";
+
+function openSyncSheet(){
+  window.SM.sheetOpen('<div id="syncWrap"></div>');
+  drawSheet();
+}
+function closeSyncSheet(){
+  showCode = false; showLink = "";
+  window.SM.sheetClose();
+}
+function partner(){
+  var ids = Object.keys(S.members || {});
+  for(var i = 0; i < ids.length; i++){
+    if(ids[i] !== S.uid){
+      var m = S.members[ids[i]] || {};
+      return { uid:ids[i], who: m.who === "husband" ? "husband" : "me", at: Number(m.at) || 0 };
+    }
+  }
+  return null;
+}
+function agoText(at){
+  if(!at) return "";
+  var d = new Date(at);
+  return (d.getMonth() + 1) + "/" + d.getDate() + " " + ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2);
+}
+function statusText(){
+  if(!S.code) return "이 폰에만 저장 중";
+  if(S.status === "online") return "🟢 연결됨";
+  if(S.status === "connecting") return "🟡 연결 중…";
+  if(S.status === "offline") return "🟠 인터넷 끊김";
+  return "🔴 연결 실패";
+}
+function buildSheet(){
+  var st = window.SM.state();
+  if(!S.code){
+    return '<div id="syncWrap">' +
+      '<h3>💑 쿵야와 같이 쓰기</h3>' +
+      '<p class="sub">한 번 연결하면 두 폰의 지출이 1초 안에 같이 맞춰져요. 부부 코드는 두 폰에만 저장되고 서버 목록에는 안 남아요.</p>' +
+      '<label class="field"><span>부부 코드</span><input id="syncCodeInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="센니에게 온 코드"></label>' +
+      '<button class="primary" type="button" id="syncConnect">연결하기</button>' +
+      '<p class="synctip">초대 링크를 받았다면 링크를 그냥 눌러주세요 — 코드 입력 없이 바로 연결돼요.</p>' +
+      '</div>';
+  }
+  var p = partner();
+  var pText = p ? (WHO[p.who].emoji + " " + WHO[p.who].label + " · " + agoText(p.at) + " 접속")
+                : (S.status === "online" ? "아직 안 들어왔어" : "—");
+  var html = '<div id="syncWrap">' +
+    '<h3>💑 부부 공유</h3>' +
+    '<p class="sub">두 폰이 같은 가계부를 써요 · 지출·고정지출·카드·예산이 1초 안에 맞춰져요</p>' +
+    '<div class="synccard">' +
+      '<div class="syncrow"><span>연결 상태</span><b class="' + (S.status === "online" ? "ok" : "") + '">' + statusText() + '</b></div>' +
+      '<div class="syncrow"><span>이 폰</span><b>' + WHO[S.who].emoji + " " + WHO[S.who].label + '</b></div>' +
+      '<div class="syncrow"><span>같이 쓰는 폰</span><b>' + esc(pText) + '</b></div>' +
+      '<div class="syncrow"><span>함께 쓰는 기록</span><b>' + st.expenses.length + '건 · 고정 ' + st.fixed.length + '건 · 카드 ' + st.methods.filter(function(m){ return !m.hidden; }).length + '장</b></div>' +
+    '</div>' +
+    '<div class="swho">' +
+      '<button type="button" data-who="me" class="' + (S.who === "me" ? "on" : "") + '">👩 내가 센니</button>' +
+      '<button type="button" data-who="husband" class="' + (S.who === "husband" ? "on" : "") + '">👨 내가 쿵야</button>' +
+    '</div>' +
+    '<button class="primary" type="button" id="syncInvite">💑 남편 공유 링크 복사</button>' +
+    '<button class="ghost" type="button" id="syncCodeBtn">' + (showCode ? "부부 코드 숨기기" : "부부 코드 보기") + '</button>' +
+    (showCode ? '<div class="synclink">' + esc(S.code) + '</div>' : '') +
+    (showLink ? '<div class="synclink">' + esc(showLink) + '</div>' : '') +
+    '<button class="ghost dangerbtn" type="button" id="syncOff">연결 해제</button>' +
+    '<p class="syncnote">링크를 쿵야에게 카톡으로 보내면, 누르는 순간 그 폰도 같이 쓰게 돼요. 기록은 두 폰 모두 그대로 남아요.</p>' +
+    '</div>';
+  return html;
+}
+function drawSheet(){
+  var wrap = document.getElementById("syncWrap");
+  if(!wrap) return;
+  $("#sheetBody").innerHTML = buildSheet();
+  bindSheet();
+}
+function bindSheet(){
+  var el;
+  if((el = $("#syncConnect"))){
+    el.addEventListener("click", function(){
+      var inp = $("#syncCodeInput");
+      var code = (inp && inp.value || "").trim();
+      if(code.length < 6){ if(inp) inp.focus(); window.SM.toast("코드를 조금 더 길게 넣어줘"); return; }
+      S.code = code;
+      saveStore();
+      closeSyncSheet();
+      window.SM.toast("부부 공유 연결 중… 🐾");
+      connect();
+      renderPill();
+    });
+  }
+  document.querySelectorAll("#syncWrap [data-who]").forEach(function(b){
+    b.addEventListener("click", function(){
+      S.who = b.getAttribute("data-who") === "husband" ? "husband" : "me";
+      window.SM_WHO = S.who;
+      saveStore();
+      announce();
+      drawSheet();
+      renderPill();
+    });
+  });
+  if((el = $("#syncInvite"))){
+    el.addEventListener("click", function(){
+      var url = joinURL("husband");
+      copyText(url, "남편 공유 링크 복사했어 🐾", function(){ showLink = url; drawSheet(); });
+    });
+  }
+  if((el = $("#syncCodeBtn"))){
+    el.addEventListener("click", function(){ showCode = !showCode; drawSheet(); });
+  }
+  if((el = $("#syncOff"))){
+    el.addEventListener("click", function(){
+      S.code = ""; S.room = "";
+      saveStore();
+      detachAll();
+      S.members = {};
+      S.status = "local";
+      renderPill();
+      closeSyncSheet();
+      window.SM.toast("공유 끊었어 · 기록은 이 폰에 그대로 있어");
+    });
+  }
+}
+function copyText(text, okMsg, failCb){
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed"; ta.style.opacity = "0"; ta.style.top = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try{ ok = document.execCommand("copy"); }catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    if(ok){ window.SM.toast(okMsg); }
+    else if(failCb){ failCb(); }
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ window.SM.toast(okMsg); }, fallback);
+  }else{
+    fallback();
+  }
+}
+function detachAll(){
+  attached = false;
+  ready = false;
+  if(roomRef){
+    try{ roomRef.child("tx").off(); roomRef.child("fixed").off(); roomRef.child("cards").off(); roomRef.child("meta").off(); roomRef.child("members").off(); }catch(e){}
+    try{ roomRef.child("members/" + S.uid).remove(); }catch(e){}
+  }
+  roomRef = null;
+}
+
+/* ================= 초대 링크(#join=…) ================= */
+function joinFromHash(){
+  var h = location.hash || "";
+  if(h.length < 2) return false;
+  var obj = {};
+  h.slice(1).split("&").forEach(function(p){
+    var i = p.indexOf("=");
+    if(i < 0) return;
+    try{ obj[decodeURIComponent(p.slice(0, i))] = decodeURIComponent(p.slice(i + 1)); }catch(e){}
+  });
+  var code = obj.join || obj.room || obj.code || "";
+  code = String(code).trim();
+  if(!code) return false;
+  S.code = code;
+  S.room = "";
+  if(obj.who === "husband" || obj.who === "me") S.who = obj.who;
+  saveStore();
+  try{ window.SM_WHO = S.who; }catch(e){}
+  try{ history.replaceState(null, "", location.pathname + location.search); }catch(e){}
+  return true;
+}
+
+/* ================= 시작 ================= */
+function init(){
+  loadStore();
+  if(!S.uid){ S.uid = randId(); saveStore(); }
+  var joined = joinFromHash();
+  if(!S.code) S.room = "";
+  window.SMNotify = scheduleFlush;
+  renderPill();
+
+  var pill = $("#syncPill");
+  if(pill) pill.addEventListener("click", openSyncSheet);
+  var banner = $("#coupleBanner");
+  if(banner) banner.addEventListener("click", openSyncSheet);
+  var back = $("#backdrop");
+  if(back) back.addEventListener("click", function(){ showCode = false; showLink = ""; });
+
+  if(S.code) connect();
+  if(joined) setTimeout(function(){ window.SM.toast("부부 공유 연결 중… 🐾"); }, 700);
+
+  document.addEventListener("visibilitychange", function(){
+    if(!document.hidden && S.code && S.status === "online") announce();
+  });
+}
+
+if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+else init();
+
+/* 테스트·확인용 (읽기 전용) */
+window.SMSYNC = {
+  info: function(){ return { code:S.code, room:S.room, who:S.who, status:S.status, members:S.members, uid:S.uid }; }
+};
+})();

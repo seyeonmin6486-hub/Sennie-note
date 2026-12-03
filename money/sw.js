@@ -1,8 +1,9 @@
 /* 센니 머니 service worker */
-const CACHE = 'senni-money-v20';
+const CACHE = 'senni-money-v21';
 const ASSETS = [
   './',
   './index.html',
+  './sync.js',
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png',
