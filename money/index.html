@@ -1022,6 +1022,10 @@ function defaultMethods(){
      target:0, limit:0, payDay:0, type:"rate", rate:0, fixedAmount:0, cap:0, badge:""},
     {id:"woori_super", name:"우리 카드의정석2 수퍼 (6162)", short:"수퍼", color:"#64748B", kind:"card", owner:"husband",
      target:0, limit:0, payDay:0, type:"rate", rate:0, fixedAmount:0, cap:0, badge:""},
+    {id:"gudokae", name:"구독애카드", short:"구독애", color:"#F43F5E", kind:"card", owner:"husband",
+     target:0, limit:0, payDay:0, type:"rate", rate:0, fixedAmount:0, cap:0, badge:"관리비 납부용"},
+    {id:"coupang_wow", name:"쿠팡와우 카드", short:"쿠팡와우", color:"#8B5CF6", kind:"card", owner:"husband",
+     target:0, limit:0, payDay:0, type:"rate", rate:0, fixedAmount:0, cap:0, badge:""},
     {id:"ulsanpay", name:"울산페이", short:"울산페이", color:"#F59E0B", kind:"account", owner:"me"},
     {id:"check", name:"체크·계좌", short:"체크·계좌", color:"#0EA5E9", kind:"account", owner:"me"},
     {id:"cash", name:"현금", short:"현금", color:"#94A3B8", kind:"cash", owner:"me"}
@@ -1143,12 +1147,17 @@ function ensureUlsanPay(){
   return true;
 }
 /* ================= 남편(쿵야) 주력 카드 =================
-   쿵야가 보통 쓰는 두 장(더나은 체크 · 카드의정석2 수퍼)을 남편 카드로 한 번만 넣는다.
-   넣은 흔적을 seededIds에 남기므로, 센니 님이 나중에 지운 카드는 다시 되살아나지 않는다. */
+   쿵야가 보통 쓰는 카드(더나은 체크 · 카드의정석2 수퍼 · 구독애카드 · 쿠팡와우 카드)를
+   남편 카드로 한 번만 넣는다. 넣은 흔적을 seededIds에 남기므로, 센니 님이 나중에 지운 카드는
+   다시 되살아나지 않는다. 실적·혜택은 비워 두고 카드를 눌러 채울 수 있게 한다. */
 var HUSBAND_CARDS = [
   {id:"mg_deonaeun", name:"MG 더나은 체크 (2939)", short:"더나은", color:"#10B981", kind:"card", owner:"husband",
    target:0, limit:0, payDay:0, type:"rate", rate:0, fixedAmount:0, cap:0, badge:""},
   {id:"woori_super", name:"우리 카드의정석2 수퍼 (6162)", short:"수퍼", color:"#64748B", kind:"card", owner:"husband",
+   target:0, limit:0, payDay:0, type:"rate", rate:0, fixedAmount:0, cap:0, badge:""},
+  {id:"gudokae", name:"구독애카드", short:"구독애", color:"#F43F5E", kind:"card", owner:"husband",
+   target:0, limit:0, payDay:0, type:"rate", rate:0, fixedAmount:0, cap:0, badge:"관리비 납부용"},
+  {id:"coupang_wow", name:"쿠팡와우 카드", short:"쿠팡와우", color:"#8B5CF6", kind:"card", owner:"husband",
    target:0, limit:0, payDay:0, type:"rate", rate:0, fixedAmount:0, cap:0, badge:""}
 ];
 function husbandCardSlot(){
@@ -1173,6 +1182,11 @@ function addHusbandCards(){
     state.methods.splice(husbandCardSlot(), 0, normMethod(c));
   });
   return changed;
+}
+/* 카드만은 부부 공유로 쓰는 폰에서도 한 번 확인한다.
+   (그 폰은 applySeed를 건너뛰므로, 새 카드가 이 경로로 들어온다. 지운 카드는 seededIds 때문에 안 돌아온다.) */
+function applyCardSeed(){
+  if(addHusbandCards()) save();
 }
 function markSeeded(){
   state.seedVersion = SEED_VERSION;
@@ -2833,6 +2847,7 @@ try{
   __sharedDevice = /(?:join|room|code)=/.test(location.hash) || !!localStorage.getItem("sennieMoney.sync.v2");
 }catch(e){}
 if(!__sharedDevice) applySeed();
+applyCardSeed();
 renderChips();
 refreshDateBtn();
 setAmount(0);
