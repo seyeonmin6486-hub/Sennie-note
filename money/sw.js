@@ -1,5 +1,5 @@
-/* 센니&쿵야 재무실 service worker */
-const CACHE = 'senni-money-v22';
+/* 센니&쿵야 기획재정부 service worker */
+const CACHE = 'senni-money-v23';
 const ASSETS = [
   './',
   './index.html',
