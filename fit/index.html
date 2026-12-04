@@ -1063,6 +1063,7 @@ function save(){
    ========================================================= */
 const BK_SALTF = 'senni-fit-backup-v1:';
 const BK_SDK = 'https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js';
+const BK_SDK_DB = 'https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js';
 const BK_CFG = {
   apiKey: "AIzaSyCqH1RfUzt1MQdm78oMQl6lgjgMx-qzYw4",
   authDomain: "sennie-money.firebaseapp.com",
@@ -1118,16 +1119,21 @@ function bkSha256(str){
   });
 }
 let bkDb = null, bkSdkLoad = null;
+function bkInject(src){
+  return new Promise((res, rej) => {
+    const s = document.createElement('script');
+    s.src = src; s.async = true;
+    s.onload = () => res();
+    s.onerror = () => rej(new Error('sdk'));
+    document.head.appendChild(s);
+  });
+}
 function bkLoadSdk(){
   if(window.firebase && window.firebase.database) return Promise.resolve();
   if(bkSdkLoad) return bkSdkLoad;
-  bkSdkLoad = new Promise((res, rej) => {
-    const s = document.createElement('script');
-    s.src = BK_SDK; s.async = true;
-    s.onload = () => res();
-    s.onerror = () => { bkSdkLoad = null; rej(new Error('sdk')); };
-    document.head.appendChild(s);
-  });
+  bkSdkLoad = bkInject(BK_SDK)
+    .then(() => bkInject(BK_SDK_DB))
+    .catch(err => { bkSdkLoad = null; throw err; });
   return bkSdkLoad;
 }
 function bkRef(code){
