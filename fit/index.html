@@ -54,10 +54,31 @@ button{font:inherit;color:inherit;cursor:pointer}
 input,select,textarea{font:inherit;color:inherit}
 img{display:block}
 /* ---------- header ---------- */
+/* ── 앱 전환 슬림 바 (1탭) ── */
+.snav{
+  position:sticky;top:0;z-index:30;
+  padding:calc(env(safe-area-inset-top) + 7px) 14px 7px;
+  background:rgba(255,247,239,.95);
+  -webkit-backdrop-filter:saturate(180%) blur(12px);
+  backdrop-filter:saturate(180%) blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.snav-in{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:452px;margin:0 auto}
+.snav-a{
+  display:flex;align-items:center;justify-content:center;gap:4px;
+  height:32px;border-radius:999px;border:1px solid var(--line2);background:#fff;color:#8A7566;
+  font-size:11.5px;font-weight:800;letter-spacing:-.03em;
+  text-decoration:none;white-space:nowrap;overflow:hidden;min-width:0;
+  transition:transform .12s ease,background .16s ease,color .16s ease,border-color .16s ease;
+}
+.snav-a .e{font-size:12.5px;line-height:1;flex:none}
+.snav-a .l{overflow:hidden;text-overflow:ellipsis}
+.snav-a:active{transform:scale(.97)}
+.snav-a.on{background:linear-gradient(135deg,#F7A928,#EF8A1C);border-color:transparent;color:#fff;box-shadow:0 6px 14px -8px rgba(235,140,30,.95)}
 .top{
   max-width:480px;margin:0 auto;
   display:flex;align-items:center;justify-content:space-between;
-  padding:calc(env(safe-area-inset-top) + 16px) 18px 4px;
+  padding:16px 18px 4px;
 }
 .brand{display:flex;align-items:center;gap:10px}
 .brand .logo{
@@ -499,6 +520,27 @@ pre.doctor-note{margin:10px 0 0}
 .install .t{flex:1;font-size:11px;color:#5C7355;line-height:1.45}
 .install .t b{display:block;font-size:12px;color:#3F5A3A}
 .install button{border:0;background:#EAF4E3;color:#4E7A48;border-radius:9px;padding:6px 9px;font-size:10.5px;font-weight:800}
+/* ---------- 백업 · 복원 카드 ---------- */
+.bkcard{margin-top:12px;padding:14px}
+.bk-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.bk-head b{font-size:13.5px;letter-spacing:-.02em}
+.bk-dot{font-size:10px;font-weight:800;border-radius:999px;padding:3px 8px;background:#F4EFEA;color:#927E6E;white-space:nowrap;border:1px solid #EDE4DA}
+.bk-dot.on{background:var(--green-soft);color:#3F7A45;border-color:#D7EBD1}
+.bk-sub{font-size:10.5px;color:var(--ink3);margin-top:3px;line-height:1.45}
+.bk-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+.bk-btn{
+  display:flex;align-items:center;justify-content:center;gap:4px;height:40px;border-radius:12px;
+  border:1px solid var(--line2);background:#FFF8EF;color:#8A5A26;
+  font-size:11.5px;font-weight:800;letter-spacing:-.03em;white-space:nowrap;
+  transition:transform .12s ease,filter .12s ease;
+}
+.bk-btn:active{transform:scale(.98)}
+.bk-btn.b{background:linear-gradient(135deg,#F7A928,#EF8A1C);border-color:transparent;color:#fff;box-shadow:0 5px 12px -7px rgba(235,140,30,.6)}
+.bk-btn:disabled{opacity:.55}
+.bk-codebtn{display:block;width:100%;margin-top:8px;border:0;background:none;color:#A2611E;font-size:11px;font-weight:800;letter-spacing:-.02em;padding:3px 0;text-align:center}
+.bk-foot{margin-top:6px;font-size:10.5px;color:var(--ink3);text-align:center;line-height:1.5}
+.bk-note{font-size:11px;color:var(--ink2);line-height:1.55;background:#FFFBF5;border:1px solid var(--line);border-radius:12px;padding:10px 11px}
+.bk-note b{color:#8A5A26}
 @media (max-width:360px){
   .grid2{gap:8px}
   .mini{padding:11px}
@@ -508,6 +550,15 @@ pre.doctor-note{margin:10px 0 0}
 </style>
 </head>
 <body>
+
+<nav class="snav" aria-label="센니 앱 전환">
+  <div class="snav-in">
+    <a class="snav-a" href="/Sennie-note/"><span class="e">📝</span><span class="l">노트</span></a>
+    <a class="snav-a" href="/Sennie-note/dashboard/"><span class="e">🏠</span><span class="l">비서실</span></a>
+    <span class="snav-a on" aria-current="page"><span class="e">🏃‍♀️</span><span class="l">핏&amp;케어</span></span>
+    <a class="snav-a" href="/Sennie-note/money/"><span class="e">💰</span><span class="l">기재부</span></a>
+  </div>
+</nav>
 
 <header class="top">
   <div class="brand">
@@ -836,6 +887,54 @@ pre.doctor-note{margin:10px 0 0}
   </div>
 </div>
 
+<!-- ============ 백업 · 복원 시트 ============ -->
+<div class="sheet-wrap" id="sheet-bk">
+  <div class="sheet-bg" data-close></div>
+  <div class="sheet">
+    <div class="grab"></div>
+    <div class="sheet-head"><h3>☁️ 클라우드 백업</h3><button class="x" data-close>✕</button></div>
+    <div class="form">
+      <div class="field">
+        <label>내 백업 코드</label>
+        <div style="display:flex;gap:7px">
+          <input type="text" id="bk-code" readonly style="flex:1;font-weight:800;letter-spacing:.01em" placeholder="아직 없음">
+          <button class="btn ghost small" type="button" data-act="bk-copy-code" style="flex:none">복사</button>
+        </div>
+        <div class="help">이 코드(또는 아래 링크)만 있으면 다른 폰에서도 같은 기록을 불러올 수 있어요. 남에게 알려주지는 마세요.</div>
+      </div>
+
+      <div class="field">
+        <label>1탭 링크</label>
+        <button class="btn ghost wide" type="button" data-act="bk-copy-link">🔗 다른 폰에서 열 링크 복사</button>
+        <div class="help" id="bk-link" style="word-break:break-all"></div>
+      </div>
+
+      <div class="field">
+        <label>자동 백업</label>
+        <button class="btn ghost wide" type="button" id="bk-auto-btn" data-act="bk-auto-toggle">자동 백업 : 꺼짐</button>
+        <div class="help">켜 두면 기록을 저장할 때마다 5초 뒤에 조용히 클라우드로 올려요.</div>
+      </div>
+
+      <div class="field">
+        <label>다른 폰에서 코드로 불러오기</label>
+        <div style="display:flex;gap:7px">
+          <input type="text" id="bk-code-in" placeholder="sfit-xxxxxxxx" autocomplete="off" autocapitalize="none" spellcheck="false" style="flex:1">
+          <button class="btn primary small" type="button" data-act="bk-code-load" style="flex:none">불러오기</button>
+        </div>
+      </div>
+
+      <div class="bk-note">
+        <b>안전하게</b> — 불러오기 전에 지금 이 폰의 기록을 따로 보관해 두고, 확인을 받은 뒤에만 바꿔요. 파일 백업은 아이폰 <b>파일</b> 앱에 <b>.json</b>으로 저장돼요.
+      </div>
+    </div>
+    <div class="sheet-actions">
+      <button class="btn ghost" data-close>닫기</button>
+      <button class="btn primary" type="button" data-act="bk-cloud-save">☁️ 지금 백업</button>
+    </div>
+  </div>
+</div>
+<input type="file" id="bk-file" accept="application/json,.json" hidden>
+
 <script>
 /* =========================================================
    센니 핏 & 케어 — localStorage 단일 저장
@@ -843,6 +942,11 @@ pre.doctor-note{margin:10px 0 0}
 const KEY = 'senniFit.v1';
 const TAB_KEY = 'senniFit.tab';
 const SHOE_LIFE = 500;
+/* 백업 · 복원 상태(이 폰에만) */
+const BK_META_KEY = 'senniFit.cloud.v1';
+const BK_SAFE_KEY = 'senniFit.beforeRestore';
+let bkCloud = bkLoadMeta();
+let bkAutoTimer = null, bkRestoring = false;
 
 const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
@@ -915,35 +1019,277 @@ const SEED = {
   ui: { installHidden:false, monthRange:'6', homeMode:'fit' }
 };
 
+function normalize(p){
+  p = (p && typeof p === 'object' && !Array.isArray(p)) ? p : {};
+  return {
+    ...structuredClone(SEED),
+    ...p,
+    shoes: Array.isArray(p.shoes) ? p.shoes : structuredClone(SEED.shoes),
+    runs: Array.isArray(p.runs) ? p.runs.map(r => ({ ...r, env: r.env === 'in' ? 'in' : 'out', gel: Math.max(0, Number(r.gel) || 0), companion: typeof r.companion === 'string' ? r.companion : '', place: typeof r.place === 'string' ? r.place : '' })) : structuredClone(SEED.runs),
+    weights: Array.isArray(p.weights) ? p.weights : [],
+    periodStarts: Array.isArray(p.periodStarts) ? p.periodStarts : [],
+    visits: Array.isArray(p.visits) ? p.visits : structuredClone(SEED.visits),
+    cycle: { ...SEED.cycle, ...(p.cycle || {}) },
+    supp: p.supp || {},
+    companions: Array.isArray(p.companions) ? p.companions : [],
+    races: Array.isArray(p.races) ? p.races : structuredClone(SEED.races),
+    places: Array.isArray(p.places) ? p.places : [],
+    cycleLog: (p.cycleLog && typeof p.cycleLog === 'object') ? p.cycleLog : {},
+    checks: (p.checks && typeof p.checks === 'object') ? p.checks : {},
+    hSupp: (p.hSupp && typeof p.hSupp === 'object') ? p.hSupp : {},
+    ui: { ...SEED.ui, ...(p.ui || {}) }
+  };
+}
 function load(){
   try{
     const raw = localStorage.getItem(KEY);
     if(!raw) return structuredClone(SEED);
-    const p = JSON.parse(raw);
-    return {
-      ...structuredClone(SEED),
-      ...p,
-      shoes: Array.isArray(p.shoes) ? p.shoes : structuredClone(SEED.shoes),
-      runs: Array.isArray(p.runs) ? p.runs.map(r => ({ ...r, env: r.env === 'in' ? 'in' : 'out', gel: Math.max(0, Number(r.gel) || 0), companion: typeof r.companion === 'string' ? r.companion : '', place: typeof r.place === 'string' ? r.place : '' })) : structuredClone(SEED.runs),
-      weights: Array.isArray(p.weights) ? p.weights : [],
-      periodStarts: Array.isArray(p.periodStarts) ? p.periodStarts : [],
-      visits: Array.isArray(p.visits) ? p.visits : structuredClone(SEED.visits),
-      cycle: { ...SEED.cycle, ...(p.cycle || {}) },
-      supp: p.supp || {},
-      companions: Array.isArray(p.companions) ? p.companions : [],
-      races: Array.isArray(p.races) ? p.races : structuredClone(SEED.races),
-      places: Array.isArray(p.places) ? p.places : [],
-      cycleLog: (p.cycleLog && typeof p.cycleLog === 'object') ? p.cycleLog : {},
-      checks: (p.checks && typeof p.checks === 'object') ? p.checks : {},
-      hSupp: (p.hSupp && typeof p.hSupp === 'object') ? p.hSupp : {},
-      ui: { ...SEED.ui, ...(p.ui || {}) }
-    };
+    return normalize(JSON.parse(raw));
   }catch(e){ return structuredClone(SEED); }
 }
 let state = load();
 function save(){
   try{ localStorage.setItem(KEY, JSON.stringify(state)); }
   catch(e){ toast('저장 공간이 부족해요 😢'); }
+  bkQueueAuto();
+}
+
+/* =========================================================
+   기록 백업 · 복원
+   · 파일: JSON 한 장으로 내보내고 불러오기 (아이폰 파일 앱)
+   · 클라우드: Firebase RTDB 경로 rooms/<sha256('senni-fit-backup-v1:'+코드)>/fitbackup
+     — 가계부(money)의 방(rooms/<sha256('senni-kungya-v1:'+부부코드)>)과는 열쇠부터 완전히 다른 자리
+   · 이 폰의 localStorage(senniFit.v1)는 스스로 지우지 않는다. 복원 전 기록은 안전 백업에 보관
+   ========================================================= */
+const BK_SALTF = 'senni-fit-backup-v1:';
+const BK_SDK = 'https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js';
+const BK_CFG = {
+  apiKey: "AIzaSyCqH1RfUzt1MQdm78oMQl6lgjgMx-qzYw4",
+  authDomain: "sennie-money.firebaseapp.com",
+  databaseURL: "https://sennie-money-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "sennie-money",
+  storageBucket: "sennie-money.firebasestorage.app",
+  messagingSenderId: "688361231451",
+  appId: "1:688361231451:web:9bcaeb2e96215701971b7e"
+};
+
+function bkLoadMeta(){
+  try{
+    const d = JSON.parse(localStorage.getItem(BK_META_KEY) || 'null');
+    if(!d || typeof d !== 'object') return { code:'', auto:false, lastAt:'', lastKind:'' };
+    return {
+      code: typeof d.code === 'string' ? d.code : '',
+      auto: !!d.auto,
+      lastAt: typeof d.lastAt === 'string' ? d.lastAt : '',
+      lastKind: d.lastKind === 'cloud' ? 'cloud' : (d.lastKind === 'file' ? 'file' : '')
+    };
+  }catch(e){ return { code:'', auto:false, lastAt:'', lastKind:'' }; }
+}
+function bkSaveMeta(){ try{ localStorage.setItem(BK_META_KEY, JSON.stringify(bkCloud)); }catch(e){} }
+function bkNewCode(){
+  const A = 'abcdefghjkmnpqrstuvwxyz23456789';
+  let rnd = null;
+  try{ rnd = crypto.getRandomValues(new Uint8Array(10)); }catch(e){ rnd = null; }
+  let s = '';
+  for(let i = 0; i < 10; i++) s += A[(rnd ? rnd[i] : Math.floor(Math.random() * 256)) % A.length];
+  return 'sfit-' + s;
+}
+function bkEnsureCode(){
+  if(!bkCloud.code){ bkCloud.code = bkNewCode(); bkCloud.auto = true; bkSaveMeta(); }
+  return bkCloud.code;
+}
+function bkLink(){
+  if(!bkCloud.code) return '';
+  return location.href.split('#')[0] + '#fitbackup=' + encodeURIComponent(bkCloud.code);
+}
+function bkWhen(iso){
+  if(!iso) return '—';
+  const d = new Date(iso);
+  if(isNaN(d.getTime())) return '—';
+  return (d.getMonth()+1) + '/' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+}
+function bkSha256(str){
+  if(!(window.crypto && crypto.subtle && window.TextEncoder)) return Promise.reject(new Error('no-crypto'));
+  return crypto.subtle.digest('SHA-256', new TextEncoder().encode(str)).then(buf => {
+    const b = new Uint8Array(buf);
+    let out = '';
+    for(let i = 0; i < b.length; i++) out += ('0' + b[i].toString(16)).slice(-2);
+    return out;
+  });
+}
+let bkDb = null, bkSdkLoad = null;
+function bkLoadSdk(){
+  if(window.firebase && window.firebase.database) return Promise.resolve();
+  if(bkSdkLoad) return bkSdkLoad;
+  bkSdkLoad = new Promise((res, rej) => {
+    const s = document.createElement('script');
+    s.src = BK_SDK; s.async = true;
+    s.onload = () => res();
+    s.onerror = () => { bkSdkLoad = null; rej(new Error('sdk')); };
+    document.head.appendChild(s);
+  });
+  return bkSdkLoad;
+}
+function bkRef(code){
+  return bkLoadSdk().then(() => {
+    if(!window.firebase || !firebase.database) throw new Error('sdk');
+    if(!bkDb){
+      if(!firebase.apps || !firebase.apps.length) firebase.initializeApp(BK_CFG);
+      bkDb = firebase.database();
+    }
+    return bkSha256(BK_SALTF + code);
+  }).then(key => bkDb.ref('rooms/' + key + '/fitbackup'));
+}
+function bkPayload(){
+  return {
+    app: 'senni-fit', ver: 1,
+    savedAt: new Date().toISOString(),
+    counts: { runs: state.runs.length, weights: state.weights.length, visits: state.visits.length, races: (state.races || []).length },
+    state: JSON.parse(JSON.stringify(state))
+  };
+}
+function bkPush(silent){
+  const code = bkEnsureCode();
+  if(!silent) toast('☁️ 클라우드에 올리는 중…');
+  return bkRef(code).then(ref => ref.set(bkPayload())).then(() => {
+    bkCloud.lastAt = new Date().toISOString();
+    bkCloud.lastKind = 'cloud';
+    bkSaveMeta(); bkPaint();
+    if(!silent) toast('☁️ 클라우드 백업 완료');
+    return true;
+  }).catch(err => {
+    if(!silent) toast('클라우드 백업 실패 — 인터넷을 확인해 주세요');
+    throw err;
+  });
+}
+function bkPull(silent){
+  const code = bkCloud.code || bkEnsureCode();
+  bkPaint();
+  return bkRef(code).then(ref => ref.once('value')).then(sn => {
+    const v = sn.val();
+    if(!v || !v.state || typeof v.state !== 'object'){
+      if(!silent) toast('☁️ 클라우드에 저장된 백업이 아직 없어요');
+      return false;
+    }
+    const c = v.counts || {};
+    const lines = '☁️ 클라우드 백업 (' + bkWhen(v.savedAt) + ')\n' +
+      '러닝 ' + (c.runs == null ? '-' : c.runs) + '건 · 체중 ' + (c.weights == null ? '-' : c.weights) + '건 · 병원 ' + (c.visits == null ? '-' : c.visits) + '건\n\n' +
+      '이 폰의 기록을 이 백업으로 바꿀까요?\n(지금 기록은 안전 백업으로 따로 보관해요)';
+    if(!confirm(lines)) return false;
+    return bkApply(v.state, 'cloud');
+  }).catch(err => {
+    if(!silent) toast('클라우드에서 불러오지 못했어요');
+    return false;
+  });
+}
+function bkApply(st, kind){
+  try{ localStorage.setItem(BK_SAFE_KEY, localStorage.getItem(KEY) || JSON.stringify(state)); }catch(e){}
+  bkRestoring = true;
+  state = normalize(st);
+  try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){}
+  bkRestoring = false;
+  bkCloud.lastAt = new Date().toISOString();
+  bkCloud.lastKind = kind === 'file' ? 'file' : 'cloud';
+  bkSaveMeta();
+  renderAll(); bkPaint();
+  toast(kind === 'file' ? '📤 파일에서 기록을 복원했어요' : '☁️ 클라우드에서 기록을 복원했어요');
+  return true;
+}
+function bkQueueAuto(){
+  if(bkRestoring || !bkCloud.auto || !bkCloud.code) return;
+  clearTimeout(bkAutoTimer);
+  bkAutoTimer = setTimeout(() => { bkPush(true).catch(() => {}); }, 5000);
+}
+function copyText(text, msg){
+  if(!text) return;
+  const done = () => toast(msg || '복사했어요 📋');
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+  }else fallbackCopy(text, done);
+}
+function bkExportFile(){
+  try{
+    const data = bkPayload();
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'senni-fit-backup-' + todayStr() + '.json';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1500);
+    bkCloud.lastAt = new Date().toISOString();
+    bkCloud.lastKind = 'file';
+    bkSaveMeta(); bkPaint();
+    toast('📥 파일로 백업했어요 — 파일 앱에 저장돼요');
+  }catch(e){ toast('파일 백업을 만들지 못했어요'); }
+}
+function bkPickFile(){
+  const el = document.getElementById('bk-file');
+  if(!el) return;
+  el.value = '';
+  el.click();
+}
+function bkReadFile(file){
+  const r = new FileReader();
+  r.onload = () => {
+    let d = null;
+    try{ d = JSON.parse(String(r.result)); }catch(e){ toast('JSON 백업 파일이 아니에요'); return; }
+    const st = (d && d.state && typeof d.state === 'object') ? d.state
+      : ((d && typeof d === 'object' && (Array.isArray(d.runs) || Array.isArray(d.shoes))) ? d : null);
+    if(!st){ toast('백업 파일 형식이 아니에요'); return; }
+    const c = (d && d.counts) || { runs:(st.runs || []).length, weights:(st.weights || []).length, visits:(st.visits || []).length };
+    const when = (d && d.savedAt) ? bkWhen(d.savedAt) : '날짜 정보 없음';
+    if(!confirm('📤 백업 파일 (' + when + ')\n러닝 ' + (c.runs || 0) + '건 · 체중 ' + (c.weights || 0) + '건 · 병원 ' + (c.visits || 0) + '건\n\n' +
+      '이 폰의 기록을 이 파일로 바꿀까요?\n(지금 기록은 안전 백업으로 따로 보관해요)')) return;
+    bkApply(st, 'file');
+  };
+  r.onerror = () => toast('파일을 읽지 못했어요');
+  r.readAsText(file);
+}
+function bkCardHTML(){
+  return '<div class="card bkcard" id="bkCard">' +
+    '<div class="bk-head"><b>🗂 기록 백업 · 복원</b><span class="bk-dot" id="bkDot">내 폰만</span></div>' +
+    '<div class="bk-sub">폰을 바꾸거나 캐시를 지워도 기록이 남게</div>' +
+    '<div class="bk-grid">' +
+      '<button class="bk-btn" data-act="bk-file-save">📥 파일로 백업</button>' +
+      '<button class="bk-btn" data-act="bk-file-load">📤 파일 불러오기</button>' +
+      '<button class="bk-btn b" data-act="bk-cloud-save">☁️ 클라우드 백업</button>' +
+      '<button class="bk-btn" data-act="bk-cloud-load">☁️ 클라우드 복원</button>' +
+    '</div>' +
+    '<button class="bk-codebtn" data-act="bk-sheet">🔑 내 백업 코드 · 다른 폰에서 불러오기 ›</button>' +
+    '<div class="bk-foot" id="bkFoot">마지막 백업 기록 없음</div>' +
+  '</div>';
+}
+function bkPaint(){
+  const dot = document.getElementById('bkDot');
+  if(dot){
+    dot.className = 'bk-dot' + ((bkCloud.code) ? ' on' : '');
+    dot.textContent = !bkCloud.code ? '내 폰만' : (bkCloud.auto ? '자동 백업 켜짐' : '클라우드 연결');
+  }
+  const foot = document.getElementById('bkFoot');
+  if(foot) foot.textContent = bkCloud.lastAt
+    ? ('마지막 백업 ' + bkWhen(bkCloud.lastAt) + (bkCloud.lastKind === 'cloud' ? ' · 클라우드' : ' · 파일'))
+    : '마지막 백업 기록 없음';
+  const codeEl = document.getElementById('bk-code');
+  if(codeEl) codeEl.value = bkCloud.code || '';
+  const linkEl = document.getElementById('bk-link');
+  if(linkEl) linkEl.textContent = bkCloud.code ? bkLink() : '클라우드 백업을 한 번 하면 1탭 링크가 만들어져요';
+  const autoBtn = document.getElementById('bk-auto-btn');
+  if(autoBtn) autoBtn.textContent = '자동 백업 : ' + (bkCloud.auto ? '켜짐' : '꺼짐');
+}
+function bkHandleHash(){
+  const m = String(location.hash || '').match(/fitbackup=([A-Za-z0-9\-]+)/);
+  if(!m) return;
+  const code = decodeURIComponent(m[1]).trim().toLowerCase();
+  try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){}
+  if(!/^sfit-[a-z0-9]{6,20}$/.test(code)) return;
+  const same = bkCloud.code === code;
+  bkCloud.code = code; bkCloud.auto = true; bkSaveMeta(); bkPaint();
+  const hasData = (state.runs || []).length > 0 || (state.weights || []).length > 0;
+  if(same && hasData) return;
+  if(!confirm('🔑 백업 코드로 클라우드 기록을 불러올까요?\n이 폰에 있는 기록은 덮어써요. (지금 기록은 안전 백업으로 보관)')) return;
+  bkPull(false);
 }
 
 /* ---------- computed ---------- */
@@ -1338,7 +1684,9 @@ function renderHome(){
     homeModeHTML(mode) +
     '<div class="hbody" id="home-body">' + homeBodyHTML(mode) + '</div>' +
     installHTML() +
+    bkCardHTML() +
     footHTML();
+  bkPaint();
 }
 function homeBodyHTML(mode){
   return mode === 'preg' ? homePregHTML() : homeFitHTML();
@@ -2617,6 +2965,28 @@ document.addEventListener('click', e => {
       break;
     }
     case 'install-hide': state.ui.installHidden = true; save(); renderHome(); break;
+    case 'bk-sheet': openSheet('sheet-bk'); bkPaint(); break;
+    case 'bk-file-save': bkExportFile(); break;
+    case 'bk-file-load': bkPickFile(); break;
+    case 'bk-cloud-save': bkPush(false).catch(() => {}); break;
+    case 'bk-cloud-load': bkPull(false); break;
+    case 'bk-copy-code': copyText(bkEnsureCode(), '백업 코드를 복사했어요 📋'); bkPaint(); break;
+    case 'bk-copy-link': copyText(bkLink() || (bkEnsureCode(), bkLink()), '1탭 링크를 복사했어요 🔗'); bkPaint(); break;
+    case 'bk-auto-toggle': {
+      bkCloud.auto = !bkCloud.auto;
+      if(bkCloud.auto) bkEnsureCode();
+      bkSaveMeta(); bkPaint();
+      toast(bkCloud.auto ? '자동 백업을 켰어요 ☁️' : '자동 백업을 꺼어요');
+      break;
+    }
+    case 'bk-code-load': {
+      const inp = document.getElementById('bk-code-in');
+      const code = (inp ? inp.value : '').trim().toLowerCase();
+      if(!/^sfit-[a-z0-9]{6,20}$/.test(code)){ toast('백업 코드를 확인해 주세요 (sfit- 로 시작)'); break; }
+      bkCloud.code = code; bkCloud.auto = true; bkSaveMeta(); bkPaint();
+      bkPull(false);
+      break;
+    }
     case 'cycle-save': saveCycle(); break;
   }
 });
@@ -2671,6 +3041,13 @@ $('#race-save').addEventListener('click', saveRace);
 $('#weight-save').addEventListener('click', saveWeight);
 $('#visit-save').addEventListener('click', saveVisit);
 $('#cycle-save').addEventListener('click', saveCycle);
+
+/* 백업 파일 선택 */
+document.getElementById('bk-file').addEventListener('change', e => {
+  const f = e.target.files && e.target.files[0];
+  if(f) bkReadFile(f);
+  e.target.value = '';
+});
 
 $('#shoe-del').addEventListener('click', () => {
   if(!editingShoeId) return;
@@ -2727,6 +3104,7 @@ renderAll();
   try{ saved = localStorage.getItem(TAB_KEY) || 'home'; }catch(e){}
   if(['home','run','diet','preg'].includes(saved)) setTab(saved);
 })();
+bkHandleHash();
 </script>
 </body>
 </html>

@@ -40,9 +40,31 @@ body{
     linear-gradient(rgba(255,255,255,.5) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255,255,255,.5) 1px, transparent 1px);
   background-size:18px 18px;
-  padding:calc(env(safe-area-inset-top) + 12px) 10px calc(env(safe-area-inset-bottom) + 24px);
+  padding:0 10px calc(env(safe-area-inset-bottom) + 24px);
   min-height:100dvh;
 }
+/* ── 앱 전환 슬림 바 (1탭) ── */
+.snav{
+  position:sticky;top:0;z-index:20;
+  margin:0 -10px 0;
+  padding:calc(env(safe-area-inset-top) + 7px) 10px 7px;
+  background:rgba(220,235,210,.94);
+  -webkit-backdrop-filter:saturate(180%) blur(12px);
+  backdrop-filter:saturate(180%) blur(12px);
+  border-bottom:1px solid rgba(169,205,155,.55);
+}
+.snav-in{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:440px;margin:0 auto}
+.snav-a{
+  display:flex;align-items:center;justify-content:center;gap:4px;
+  height:32px;border-radius:999px;border:1px solid #D7E6CD;background:#fff;color:#456B4E;
+  font-size:11.5px;font-weight:800;letter-spacing:-.03em;
+  text-decoration:none;white-space:nowrap;overflow:hidden;min-width:0;
+  transition:transform .12s ease,background .16s ease,color .16s ease,border-color .16s ease;
+}
+.snav-a .e{font-size:12.5px;line-height:1;flex:none}
+.snav-a .l{overflow:hidden;text-overflow:ellipsis}
+.snav-a:active{transform:scale(.97)}
+.snav-a.on{background:#4E8C5C;border-color:#4E8C5C;color:#fff;box-shadow:0 6px 14px -8px rgba(78,140,92,.95)}
 .frame{
   max-width:440px;margin:0 auto;
   background:linear-gradient(180deg,#F7FBF2 0%,#F2F8EC 100%);
@@ -343,6 +365,14 @@ footer{margin:14px 4px 0;text-align:center;font-size:9.5px;color:#9BB09E;line-he
 </style>
 </head>
 <body>
+<nav class="snav" aria-label="센니 앱 전환">
+  <div class="snav-in">
+    <a class="snav-a" href="/Sennie-note/"><span class="e">📝</span><span class="l">노트</span></a>
+    <span class="snav-a on" aria-current="page"><span class="e">🏠</span><span class="l">비서실</span></span>
+    <a class="snav-a" href="/Sennie-note/fit/"><span class="e">🏃‍♀️</span><span class="l">핏&amp;케어</span></a>
+    <a class="snav-a" href="/Sennie-note/money/"><span class="e">💰</span><span class="l">기재부</span></a>
+  </div>
+</nav>
 <div class="frame">
   <div class="inner">
 
