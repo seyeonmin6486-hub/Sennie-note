@@ -1014,23 +1014,38 @@ var PAY_OWNERS = {
 };
 var CARD_COLORS = ["#5B5BD6","#F43F5E","#0EA5E9","#F59E0B","#10B981","#8B5CF6","#64748B"];
 var LEGACY_PAY = { naver:{name:"네이버페이", color:"#03C75A"} };
+/* ================= 남편(쿵야) 카드 4종 공식 조건 =================
+   센니 님이 카드사 공식 화면에서 확인한 실적·혜택 조건 그대로(2026-12-04).
+   · 새 폰은 defaultMethods()가 이 배열로 카드를 만들고,
+   · 이미 쓰던 폰(부부 공유 폰 포함)은 조건이 비어 있던 카드만 ensureHusbandTerms()가 1회 채운다.
+     센니 님이 직접 넣었거나 고친 값은 건드리지 않고, 채운 흔적은 카드마다 termsV에 남긴다. */
+var HUSBAND_CARDS = [
+  {id:"mg_deonaeun", name:"MG 더나은 체크 (2939)", short:"더나은", color:"#10B981", kind:"card", owner:"husband",
+   target:300000, limit:0, payDay:0, type:"rate", rate:20, rateLabel:"캐시백", fixedAmount:0, cap:18000, termsV:2,
+   badge:"체크카드 · 간편결제·온라인쇼핑·커피 20% 캐시백 · 영역별 월 6,000원 / 통합 18,000원"},
+  {id:"woori_super", name:"우리 카드의정석2 수퍼 (6162)", short:"수퍼", color:"#64748B", kind:"card", owner:"husband",
+   target:0, limit:0, payDay:0, type:"rate", rate:2, rateLabel:"청구할인", fixedAmount:0, cap:100000, termsV:2,
+   badge:"카드의정석2 SUPER · 국내외 전 가맹점 2% 청구할인 · 월 통합 한도 100,000원"},
+  {id:"gudokae", name:"구독애카드", short:"구독애", color:"#F43F5E", kind:"card", owner:"husband",
+   target:300000, limit:0, payDay:0, type:"fixed", rate:0, rateLabel:"", fixedAmount:10000, cap:10000, termsV:2,
+   badge:"관리비 납부용 · LG전자 구독애 GS칼텍스 신한카드 Shine · LG전자 구독료 월 10,000원 정액 할인 (실적 30만 원, 관리비·구독료 포함)"},
+  {id:"coupang_wow", name:"쿠팡와우 카드", short:"쿠팡와우", color:"#8B5CF6", kind:"card", owner:"husband",
+   target:0, limit:0, payDay:0, type:"rate", rate:3.5, rateLabel:"쿠팡캐시", fixedAmount:0, cap:75000, termsV:2,
+   badge:"KB국민 쿠팡 와우 카드 · 2026.11.1~2027.4.30 쿠팡·쿠팡이츠·쿠팡플레이 3.5% 쿠팡캐시 · 쿠팡 월 35,000원 / 기타 포함 통합 75,000원"}
+];
 function defaultMethods(){
-  return [
+  var list = [
     {id:"hyundai", name:"현대카드 ZERO Ed3", short:"현대 ZERO", color:"#5B5BD6", kind:"card", owner:"me",
      target:0, limit:1000000, payDay:12, type:"rate", rate:0.8, fixedAmount:0, cap:0,
-     badge:"네이버페이 21만 원 이벤트 충족 완료 ✅ (2027.01 중순 지급 대기 · 올리브영팩 2027.02.17 해지 체크)"},
-    {id:"mg_deonaeun", name:"MG 더나은 체크 (2939)", short:"더나은", color:"#10B981", kind:"card", owner:"husband",
-     target:0, limit:0, payDay:0, type:"rate", rate:0, fixedAmount:0, cap:0, badge:""},
-    {id:"woori_super", name:"우리 카드의정석2 수퍼 (6162)", short:"수퍼", color:"#64748B", kind:"card", owner:"husband",
-     target:0, limit:0, payDay:0, type:"rate", rate:0, fixedAmount:0, cap:0, badge:""},
-    {id:"gudokae", name:"구독애카드", short:"구독애", color:"#F43F5E", kind:"card", owner:"husband",
-     target:0, limit:0, payDay:0, type:"rate", rate:0, fixedAmount:0, cap:0, badge:"관리비 납부용"},
-    {id:"coupang_wow", name:"쿠팡와우 카드", short:"쿠팡와우", color:"#8B5CF6", kind:"card", owner:"husband",
-     target:0, limit:0, payDay:0, type:"rate", rate:0, fixedAmount:0, cap:0, badge:""},
+     badge:"네이버페이 21만 원 이벤트 충족 완료 ✅ (2027.01 중순 지급 대기 · 올리브영팩 2027.02.17 해지 체크)"}
+  ];
+  HUSBAND_CARDS.forEach(function(c){ list.push(normMethod(c)); });
+  list.push(
     {id:"ulsanpay", name:"울산페이", short:"울산페이", color:"#F59E0B", kind:"account", owner:"me"},
     {id:"check", name:"체크·계좌", short:"체크·계좌", color:"#0EA5E9", kind:"account", owner:"me"},
     {id:"cash", name:"현금", short:"현금", color:"#94A3B8", kind:"cash", owner:"me"}
-  ];
+  );
+  return list;
 }
 function num(v){ var n = Number(v); return isFinite(n) && n > 0 ? n : 0; }
 function normMethod(m){
@@ -1041,7 +1056,9 @@ function normMethod(m){
     owner: m.owner === "husband" ? "husband" : "me",
     target: num(m.target), limit: num(m.limit), payDay: num(m.payDay),
     type: (m.type === "round" || m.type === "fixed") ? m.type : "rate",
-    rate: num(m.rate), fixedAmount: num(m.fixedAmount), cap: num(m.cap),
+    rate: num(m.rate), rateLabel: typeof m.rateLabel === "string" ? m.rateLabel.slice(0, 8) : "",
+    fixedAmount: num(m.fixedAmount), cap: num(m.cap),
+    termsV: num(m.termsV),
     badge: typeof m.badge === "string" ? m.badge : "",
     hidden: !!m.hidden
   };
@@ -1148,19 +1165,9 @@ function ensureUlsanPay(){
   return true;
 }
 /* ================= 남편(쿵야) 주력 카드 =================
-   쿵야가 보통 쓰는 카드(더나은 체크 · 카드의정석2 수퍼 · 구독애카드 · 쿠팡와우 카드)를
+   쿵야가 보통 쓰는 카드(더나은 체크 · 카드의정석2 수퍼 · 구독애카드 · 쿠팡와우 카드 — 위 HUSBAND_CARDS)를
    남편 카드로 한 번만 넣는다. 넣은 흔적을 seededIds에 남기므로, 센니 님이 나중에 지운 카드는
-   다시 되살아나지 않는다. 실적·혜택은 비워 두고 카드를 눌러 채울 수 있게 한다. */
-var HUSBAND_CARDS = [
-  {id:"mg_deonaeun", name:"MG 더나은 체크 (2939)", short:"더나은", color:"#10B981", kind:"card", owner:"husband",
-   target:0, limit:0, payDay:0, type:"rate", rate:0, fixedAmount:0, cap:0, badge:""},
-  {id:"woori_super", name:"우리 카드의정석2 수퍼 (6162)", short:"수퍼", color:"#64748B", kind:"card", owner:"husband",
-   target:0, limit:0, payDay:0, type:"rate", rate:0, fixedAmount:0, cap:0, badge:""},
-  {id:"gudokae", name:"구독애카드", short:"구독애", color:"#F43F5E", kind:"card", owner:"husband",
-   target:0, limit:0, payDay:0, type:"rate", rate:0, fixedAmount:0, cap:0, badge:"관리비 납부용"},
-  {id:"coupang_wow", name:"쿠팡와우 카드", short:"쿠팡와우", color:"#8B5CF6", kind:"card", owner:"husband",
-   target:0, limit:0, payDay:0, type:"rate", rate:0, fixedAmount:0, cap:0, badge:""}
-];
+   다시 되살아나지 않는다. */
 function husbandCardSlot(){
   var lastCard = -1, firstPay = -1;
   state.methods.forEach(function(m, i){
@@ -1188,6 +1195,35 @@ function addHusbandCards(){
    (그 폰은 applySeed를 건너뛰므로, 새 카드가 이 경로로 들어온다. 지운 카드는 seededIds 때문에 안 돌아온다.) */
 function applyCardSeed(){
   if(addHusbandCards()) save();
+}
+/* ================= 남편 카드 조건 1회 채우기 =================
+   이미 남편 카드 4종이 들어 있던 폰(부부 공유 폰 포함)에 공식 실적·혜택 조건을 채운다.
+   · 조건이 전부 비어 있는 카드만 채운다 — 센니 님이 직접 넣거나 고친 값은 그대로 둔다.
+   · 채운 카드에는 termsV를 남겨서 딱 1회만 돈다. 나중에 일부러 지워도 다시 살아나지 않고,
+     부부 공유로 다른 폰에 이미 값이 있으면 그 값이 그대로 남는다. */
+var HUSBAND_TERMS_V = 2;
+function ensureHusbandTerms(){
+  var changed = false;
+  HUSBAND_CARDS.forEach(function(t){
+    var m = null;
+    for(var i = 0; i < state.methods.length; i++){
+      if(state.methods[i] && state.methods[i].id === t.id){ m = state.methods[i]; break; }
+    }
+    if(!m) return;                                  /* 지웠거나 숨긴 카드는 건드리지 않는다 */
+    if((Number(m.termsV) || 0) >= HUSBAND_TERMS_V) return;
+    var empty = !m.target && !m.limit && !m.rate && !m.fixedAmount && !m.cap;
+    if(empty){
+      m.target = t.target; m.limit = t.limit; m.type = t.type;
+      m.rate = t.rate; m.rateLabel = t.rateLabel || "";
+      m.fixedAmount = t.fixedAmount; m.cap = t.cap;
+      /* 실적·혜택을 채우는 카드면 상태 메모도 같이 채운다(센니 님이 적어 둔 메모는 남긴다). */
+      if(!m.badge || m.badge === "관리비 납부용") m.badge = t.badge;
+    }
+    m.termsV = HUSBAND_TERMS_V;
+    changed = true;
+  });
+  if(changed) save();
+  return changed;
 }
 /* ================= 12-03 쿠팡 결제 (립밤) =================
    주문상세 캡처 근거: 2026. 12. 3 주문 110467232221 · 상품가격 23,880 · 할인 11,600 · 배송비 0
@@ -1452,7 +1488,14 @@ function renderHeader(){
 }
 
 /* ================= home render ================= */
+var __termsBusy = false;
 function renderAll(){
+  /* 부부 공유로 다른 폰의 옛 카드 값이 잠깐 내려와도 조건이 비면 다시 채운다(1회성·멱등). */
+  if(!__termsBusy){
+    __termsBusy = true;
+    try{ ensureHusbandTerms(); }catch(e){}
+    __termsBusy = false;
+  }
   renderHeader();
   renderHome();
   renderFullList();
@@ -2266,16 +2309,18 @@ function cardCalc(m, ym){
   var usage = 0;
   list.forEach(function(e){ usage += e.amount; });
   var benefit = 0;
+  /* 실적(월 목표)이 있는 카드는 실적을 채우기 전엔 혜택이 0원이다. */
+  var met = !m.target || usage >= m.target;
   if(m.type === "rate"){
-    benefit = Math.floor(usage * (m.rate || 0) / 100);
+    if(met) benefit = Math.floor(usage * (m.rate || 0) / 100);
   }else if(m.type === "round"){
-    list.forEach(function(e){ if(e.amount >= 5000) benefit += e.amount % 1000; });
+    if(met) list.forEach(function(e){ if(e.amount >= 5000) benefit += e.amount % 1000; });
   }else if(m.type === "fixed"){
-    if(usage > 0 && (!m.target || usage >= m.target)) benefit = m.fixedAmount || 0;
+    if(usage > 0 && met) benefit = m.fixedAmount || 0;
   }
   var raw = benefit;
   if(m.cap > 0 && benefit > m.cap) benefit = m.cap;
-  return {list:list, usage:usage, benefit:benefit, raw:raw, count:list.length};
+  return {list:list, usage:usage, benefit:benefit, raw:raw, count:list.length, met:met};
 }
 
 function cardTermsUnset(m){
@@ -2284,8 +2329,8 @@ function cardTermsUnset(m){
 function cardRuleText(m){
   if(cardTermsUnset(m)) return "미설정";
   if(m.type === "round") return "5천원↑ 잔돈 적립";
-  if(m.type === "fixed") return "고정 혜택" + (m.fixedAmount ? " " + fmt(m.fixedAmount) + "원" : "");
-  return (m.rate || 0) + "% 청구할인";
+  if(m.type === "fixed") return m.fixedAmount ? "월 " + fmt(m.fixedAmount) + "원 정액 할인" : "고정 혜택";
+  return (m.rate || 0) + "% " + (m.rateLabel || "청구할인");
 }
 
 function renderCards(){
@@ -2475,7 +2520,9 @@ function openCardSheet(m){
     var obj = {
       id: isEdit ? m.id : uid(), name: name, short: short, color: color, kind: "card", owner: owner,
       target: target, limit: limit, payDay: payDay,
-      type: type, rate: rate, fixedAmount: fixedAmount, cap: cap, badge: badge, hidden: false
+      type: type, rate: rate, rateLabel: isEdit ? (m.rateLabel || "") : "",
+      fixedAmount: fixedAmount, cap: cap, badge: badge, hidden: false,
+      termsV: isEdit ? (m.termsV || 0) : 0
     };
     if(isEdit){
       var i = state.methods.findIndex(function(x){ return x.id === m.id; });
@@ -2883,6 +2930,7 @@ try{
 if(!__sharedDevice) applySeed();
 applyCardSeed();
 applyOrderSeed();
+ensureHusbandTerms();
 renderChips();
 refreshDateBtn();
 setAmount(0);
