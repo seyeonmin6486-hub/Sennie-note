@@ -1101,7 +1101,7 @@ function bkEnsureCode(){
 }
 function bkLink(){
   if(!bkCloud.code) return '';
-  return location.href.split('#')[0] + '#fitbackup=' + encodeURIComponent(bkCloud.code);
+  return location.origin + location.pathname + '#fitbackup=' + encodeURIComponent(bkCloud.code);
 }
 function bkWhen(iso){
   if(!iso) return '—';
