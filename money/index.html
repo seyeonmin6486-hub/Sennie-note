@@ -2606,7 +2606,7 @@ $("#inBackdrop").addEventListener("click", closeInputSheet);
    · 카드사 이름이 여러 개 걸리면 위 목록(PAY_ALIAS)에서 더 구체적인 이름이 이긴다. */
 var CARD_WORDS = ["쿠팡와우","와우카드","카드의정석","구독애","더나은","새마을","현대카드",
   "울산페이","네이버페이","KB국민","국민카드","신한카드","삼성카드","롯데카드","하나카드",
-  "BC카드","비씨카드","체크카드","토스뱅크","카카오뱅크"];
+  "BC카드","비씨카드","체크카드","토스","카카오페이","카카오뱅크","삼성페이","애플페이"];
 var PAY_ALIAS = [
   ["쿠팡와우","coupang_wow"], ["쿠팡 와우","coupang_wow"],
   ["카드의정석","woori_super"], ["수퍼","woori_super"], ["우리카드","woori_super"],
@@ -2733,7 +2733,7 @@ function fillDraft(d){
   setSpecialFlag(false);
   var memoEl = $("#memoInput");
   if(memoEl) memoEl.value = (d.memo || "").slice(0, 40);
-  var card = $("#inputCard");
+  var card = $("#inputCard .amtRow") || $("#inputCard");
   if(card && card.scrollIntoView) card.scrollIntoView({behavior:"smooth", block:"center"});
 }
 function addDrafts(list){
