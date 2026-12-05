@@ -11,6 +11,7 @@ window.SENNI_CATEGORIES = [
       { id: 'main',    name: '집밥·메인' },
       { id: 'snack',   name: '집밥·간식' },
       { id: 'ramen',   name: '라면·분식' },
+      { id: 'noodle',  name: '국수·면요리' },
       { id: 'sauce',   name: '소스·시즈닝' },
       { id: 'dessert', name: '디저트' },
       { id: 'storage', name: '보관법' }
@@ -1120,6 +1121,43 @@ window.SENNI_NOTES = [
       ] }
     ],
     links: []
+  },
+
+  /* ───────── 추가: 국수·면요리 ───────── */
+  {
+    id: 'n-bibim-guksu',
+    cat: 'cooking', sub: 'noodle',
+    title: '킴서울 비빔국수',
+    summary: '양념장 8가지 섞고 3분 삶은 소면에 버무리면 끝. 오이·상추·김은 기호대로.',
+    tags: ['비빔국수', '소면', '양념장', '킴서울', '면요리', '간단레시피'],
+    date: '2026-12-05',
+    blocks: [
+      { type: 'callout', tone: 'info', icon: '📌', text: '유튜브 <strong>킴서울 KIM SEOUL</strong>이 고정 댓글에 올린 레시피예요. 양념장만 미리 섞어 두면 소면 삶는 3분이면 완성.' },
+      { type: 'h', text: '양념장 재료' },
+      { type: 'table', head: ['재료', '양'], rows: [
+        ['고추장', '2스푼'],
+        ['식초', '2스푼'],
+        ['설탕', '1스푼'],
+        ['매실액', '1스푼'],
+        ['다진마늘', '1스푼'],
+        ['간장', '1스푼'],
+        ['참기름', '1스푼'],
+        ['물', '5스푼'],
+        ['통깨', '솔솔']
+      ] },
+      { type: 'h', text: '만드는 법' },
+      { type: 'ol', items: [
+        '고추장·식초·설탕·매실액·다진마늘·간장·참기름·물 5스푼에 통깨를 넣고 모두 잘 섞어 양념장을 만든다.',
+        '소면을 <strong>3분</strong> 삶아 찬물에 헹구고 물기를 뺀다.',
+        '삶은 소면에 양념장을 넣고 골고루 버무리면 끝.',
+        '오이·상추·김 등은 기호에 맞춰 올려 먹는다.'
+      ] },
+      { type: 'callout', tone: 'info', icon: '💡', text: '물 5스푼이 양념장 농도를 맞춰 줘요. 면은 얼음물에 헹구면 더 쫄깃하고, 버무린 뒤 10분쯤 두면 양념이 면에 배요.' },
+      { type: 'callout', tone: 'warn', icon: '⚠️', text: '매실액이 없으면 설탕이나 올리고당 1스푼으로 대신해도 돼요. 고추장이 단 제품이면 설탕은 반 스푼만 넣으세요.' }
+    ],
+    links: [
+      { label: '킴서울 KIM SEOUL 유튜브 (@kimseoul638)', url: 'https://www.youtube.com/@kimseoul638', note: 'youtube.com' }
+    ]
   }
 ];
 
