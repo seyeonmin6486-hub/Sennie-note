@@ -1046,8 +1046,6 @@ function normalize(p){
 const SEED_ONCE_KEY = 'senniFit.seed20261205';
 const SEED_ONCE_RUN = { id:'run-20261205', date:'2026-12-05', km:10, duration:4531, shoeId:'sh-mega', bleeding:'unknown', env:'out', gel:0, memo:'2026 어울런 10K 완주 (BIB 2075) — 5km 37:28 (7:29/km) · 10km 01:15:31 (평균 7:33/km, 8km/h)' };
 /* 2026-12-05 러닝화 정정 — 이미 위 병합이 끝난 폰에서도 오늘 기록의 신발만 한 번 에보 SL → 메가블라스트로 바꾼다
-   (사용자가 다른 신발로 골라둔 경우는 건드리지 않는다) */
-/* 2026-12-05 러닝화 정정 — 이미 위 병합이 끝난 폰에서도 오늘 기록의 신발만 한 번 에보 SL → 메가블라스트로 바꾼다
    (id가 run-20261205가 아니어도 날짜가 2026-12-05이고 신발이 sh-daily면 대상 · 사용자가 다른 신발로 골라둔 경우는 건드리지 않는다)
    · 키를 _shoe2 로 올렸다: id만 보던 첫 정정(v1)을 이미 한 번 지나간 폰에서도 날짜 기준 정정이 한 번은 돌게 하려고 */
 const SEED_SHOE_KEY = 'senniFit.seed20261205_shoe2';
