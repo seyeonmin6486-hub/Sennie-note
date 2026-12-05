@@ -1047,6 +1047,8 @@ const SEED_ONCE_KEY = 'senniFit.seed20261205';
 const SEED_ONCE_RUN = { id:'run-20261205', date:'2026-12-05', km:10, duration:4531, shoeId:'sh-mega', bleeding:'unknown', env:'out', gel:0, memo:'2026 어울런 10K 완주 (BIB 2075) — 5km 37:28 (7:29/km) · 10km 01:15:31 (평균 7:33/km, 8km/h)' };
 /* 2026-12-05 러닝화 정정 — 이미 위 병합이 끝난 폰에서도 오늘 기록의 신발만 한 번 에보 SL → 메가블라스트로 바꾼다
    (사용자가 다른 신발로 골라둔 경우는 건드리지 않는다) */
+/* 2026-12-05 러닝화 정정 — 이미 위 병합이 끝난 폰에서도 오늘 기록의 신발만 한 번 에보 SL → 메가블라스트로 바꾼다
+   (id가 run-20261205가 아니어도 날짜가 2026-12-05이고 신발이 sh-daily면 대상 · 사용자가 다른 신발로 골라둔 경우는 건드리지 않는다) */
 const SEED_SHOE_KEY = 'senniFit.seed20261205_shoe';
 function load(){
   try{
@@ -1068,7 +1070,7 @@ function load(){
     let shoeDone = false;
     try{ shoeDone = localStorage.getItem(SEED_SHOE_KEY) === '1'; }catch(e){}
     if(!shoeDone){
-      const r = st.runs.find(x => x.id === 'run-20261205' && x.shoeId === 'sh-daily');
+      const r = st.runs.find(x => x.shoeId === 'sh-daily' && (x.id === 'run-20261205' || x.date === '2026-12-05'));
       if(r) r.shoeId = 'sh-mega';
       try{
         if(r) localStorage.setItem(KEY, JSON.stringify(st));
