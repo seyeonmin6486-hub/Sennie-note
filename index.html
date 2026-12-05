@@ -43,6 +43,17 @@
 .snav-a.on{background:#C0714C;border-color:#C0714C;color:#fff;box-shadow:0 6px 14px -8px rgba(192,113,76,.95)}
 /* 바가 상단을 차지하니 노트 상단바는 그 아래에 붙인다 */
 .topbar{top:calc(env(safe-area-inset-top) + 46px);padding-top:14px}
+/* ── 아이폰 하단 홈 인디케이터 여백 보강 (12-06) ── */
+.app{padding-bottom:calc(116px + env(safe-area-inset-bottom, 0px))}
+.fab{bottom:calc(26px + env(safe-area-inset-bottom, 0px))}
+.toast{bottom:calc(102px + env(safe-area-inset-bottom, 0px))}
+.sheet{padding-bottom:calc(env(safe-area-inset-bottom, 0px) + 4px)}
+.sheet-foot{padding-bottom:8px}
+@media (min-width:700px){
+  .app{padding-bottom:104px}
+  .fab{bottom:20px}
+  .sheet{padding-bottom:0}
+}
 </style>
 </head>
 <body>
