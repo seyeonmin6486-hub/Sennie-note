@@ -996,6 +996,7 @@ const SEED = {
     { id:'sh-tread', name:'트레드밀용', purchased:'', price:null, baseKm:0, note:'' }
   ],
   runs: [
+    { id:'run-20261205', date:'2026-12-05', km:10, duration:4531, shoeId:'sh-daily', bleeding:'unknown', env:'out', gel:0, memo:'2026 어울런 10K 완주 (BIB 2075) — 5km 37:28 (7:29/km) · 10km 01:15:31 (평균 7:33/km, 8km/h)' },
     { id:'run-20261101', date:'2026-11-01', km:10, duration:3921, shoeId:'sh-daily', bleeding:'unknown', env:'out', gel:0, memo:'26 인권 마라톤 10K' },
     { id:'run-20261018', date:'2026-10-18', km:10.7, duration:4395, shoeId:'sh-daily', bleeding:'unknown', env:'out', gel:0, memo:'아시아오픈마라톤 10K — 공식 기록 01:08:47 / GPS 10.7km 01:13:15' }
   ],
@@ -1040,11 +1041,28 @@ function normalize(p){
     ui: { ...SEED.ui, ...(p.ui || {}) }
   };
 }
+/* 2026-12-05 어울런 10K — 이미 이 폰에 기록이 쌓여 있어도 오늘 기록이 한 번은 보이게 1회 병합
+   (한 번 병합한 뒤에는 사용자가 지우거나 고쳐도 다시 덮어쓰지 않는다) */
+const SEED_ONCE_KEY = 'senniFit.seed20261205';
+const SEED_ONCE_RUN = { id:'run-20261205', date:'2026-12-05', km:10, duration:4531, shoeId:'sh-daily', bleeding:'unknown', env:'out', gel:0, memo:'2026 어울런 10K 완주 (BIB 2075) — 5km 37:28 (7:29/km) · 10km 01:15:31 (평균 7:33/km, 8km/h)' };
 function load(){
   try{
     const raw = localStorage.getItem(KEY);
-    if(!raw) return structuredClone(SEED);
-    return normalize(JSON.parse(raw));
+    const st = raw ? normalize(JSON.parse(raw)) : structuredClone(SEED);
+    let done = false;
+    try{ done = localStorage.getItem(SEED_ONCE_KEY) === '1'; }catch(e){}
+    if(!done){
+      let merged = false;
+      if(!st.runs.some(r => r.id === SEED_ONCE_RUN.id)){
+        st.runs.unshift(structuredClone(SEED_ONCE_RUN));
+        merged = true;
+      }
+      try{
+        if(merged) localStorage.setItem(KEY, JSON.stringify(st));
+        localStorage.setItem(SEED_ONCE_KEY, '1');
+      }catch(e){}
+    }
+    return st;
   }catch(e){ return structuredClone(SEED); }
 }
 let state = load();
