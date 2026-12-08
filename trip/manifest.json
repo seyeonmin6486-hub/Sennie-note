@@ -1,0 +1,20 @@
+{
+  "name": "센니&쿵야 여행수첩 — 둘이 같이 쓰는 여행 노트",
+  "short_name": "센니&쿵야 여행",
+  "description": "일정·예산·숙소·혜택·맛집·준비물을 센니와 쿵야가 실시간으로 같이 쓰는 여행수첩",
+  "lang": "ko-KR",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F4F3EF",
+  "theme_color": "#0F6B5F",
+  "categories": ["travel", "productivity", "lifestyle"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
+  ]
+}
