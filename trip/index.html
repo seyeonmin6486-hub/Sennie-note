@@ -476,6 +476,8 @@ svg{display:block}
 .mrtop b{font-family:"JetBrains Mono",monospace;font-size:13.5px;font-weight:700;letter-spacing:-.04em}
 .pill{margin-left:auto;font-size:10px;font-weight:700;color:var(--sub);background:var(--bg);padding:2px 7px;border-radius:6px}
 .mrs{font-size:11px;color:var(--sub);margin-top:2px}
+.copyline{display:block;width:100%;text-align:left;border:0;background:none;padding:3px 0 0;
+  font-size:11px;font-weight:700;color:var(--accent);letter-spacing:-.01em}
 .mrow .mrsub{display:block;font-size:11px;color:var(--warn);font-weight:700;margin-top:2px}
 .mrow b+span{display:block}
 .mrow p{font-size:11.5px;color:var(--sub);line-height:1.7;margin-top:5px;white-space:pre-line;word-break:keep-all}
@@ -688,8 +690,20 @@ var JEJU_ROUTES=[
   "해비치 → 제주공항(셔틀 1시간) → 제주시내(택시 6~15분)"
 ];
 var JEJU_ALERTS=[
-  {d:"가는 날",t:"10:00·10:30 리무진 · 14:00 셔틀"},
-  {d:"오는 날",t:"11:30 셔틀 · 21:00~22:30 리무진"}
+  {d:"가는 날",t:"10:00 리무진 · 14:00 해비치 셔틀"},
+  {d:"오는 날",t:"11:30 해비치 셔틀 · 21:30 리무진"}
+];
+/* 2026-12-08 발권 확정 (아고라 복지몰 · 복지포인트 결제) */
+var JEJU_FLIGHTS=[
+  {date:"2027-01-31",from:"PUS",fromName:"김해",to:"CJU",toName:"제주",dep:"12:30",arr:"13:30",no:"7C505",air:"제주항공",booking:"GGZ86A",note:"할인석 2인 82,400원 · 기내용 캐리어만"},
+  {date:"2027-02-02",from:"CJU",fromName:"제주",to:"PUS",toName:"김해",dep:"20:10",arr:"21:10",no:"KE1558",air:"대한항공",booking:"5GLI4G",note:"특가석 2인 78,400원 · 기내용 캐리어만"}
+];
+var JEJU_FARE={main:"160,800원",sub:"2인 왕복 · 아고라 복지몰 복지포인트 결제",alt:"제주항공 82,400원 + 대한항공 78,400원"};
+var JEJU_NOTES=[
+  {title:"울산 ↔ 김해공항 리무진",sub:"태화공항버스 · 가는 날 10:00 / 오는 날 21:30",phone:"052-274-6100",
+   body:"성인 편도 8,800원 · 2인 왕복 35,200원 · 약 1시간 5분\n가는 날(1/31) 태화로터리 10:00 출발 → 11:05 김해공항 도착 · 12:30 7C505\n오는 날(2/2) 국내선 1층 4번 출구 밖 키오스크 발권 → 4번 승차장 21:30 (놓치면 22:00 · 막차 22:30)"},
+  {title:"해비치 무료 공항 셔틀",sub:"전날 064-780-8100 예약 필수 · 1번 게이트 밖 B구역",phone:"064-780-8100",
+   body:"공항 → 호텔 12:00 / 14:00 · 호텔 → 공항 10:00 / 11:30\n1/31은 13:30 도착 후 14:00편 (1번 게이트 밖 대형버스 주차장 B구역)\n2/2은 11:30편 타고 13:00 제주공항 도착"}
 ];
 
 /* ================= seed ================= */
@@ -702,24 +716,16 @@ var SEED=[{
     checkin:"15:00",checkout:"12:00",phone:"064-780-8100",
     booking:"현대차 복지 휴양소 당첨 · 0원 (휴포탈 당첨 내역 확인)",
     address:"서귀포시 표선면 민속해안로 537",
-    budgetNote:"기본 교통·숙박 약 19~20만 원대. 식비·사우나·택시는 별도.",
-    routes:JEJU_ROUTES,alerts:JEJU_ALERTS,
-    flights:[
-      {date:"2027-01-31",from:"PUS",fromName:"김해",to:"CJU",toName:"제주",dep:"12:50",arr:"13:55",no:"BX8763",note:"수하물 15kg 포함"},
-      {date:"2027-02-02",from:"CJU",fromName:"제주",to:"PUS",toName:"김해",dep:"19:40",arr:"20:45",no:"BX8968",note:"수하물 15kg 포함"}
-    ],
-    flightPrice:{main:"143,200원",sub:"2인 왕복 · 제주도닷컴 (26.12.08 조회)",alt:"와이페이모어 + KB국민 체크 캐시백 시 134,000원"},
-    notes:[
-      {title:"울산 ↔ 김해공항 리무진",sub:"태화공항버스 · 사전예약 없이 현장 탑승",phone:"052-274-6100",
-       body:"성인 편도 8,800원 · 2인 왕복 35,200원 · 약 1시간~1시간 10분\n가는 날(1/31) 태화강둔치 09:30 도착 → 10:00·10:30 출발편 탑승 · 10시 이후 차내 카드결제\n오는 날(2/2) 김해 국내선 1층 4번 출구 밖 키오스크 발권 → 4번 승차장 (21:00 / 21:30 / 22:00 / 22:30 막차)"},
-      {title:"해비치 무료 공항 셔틀",sub:"전날 전화 예약 필수",phone:"064-780-8100",
-       body:"공항 → 호텔 12:00 / 14:00 · 호텔 → 공항 10:00 / 11:30\n2/2은 11:30 셔틀로 공항에 간 뒤 짐 맡기고 제주시내 반나절"}
-    ]
+    budgetNote:"항공 160,800원(복지포인트) + 김해 리무진 35,200원 = 약 19.6만 원. 식비·사우나·택시는 별도.",
+    routes:JEJU_ROUTES,alerts:JEJU_ALERTS,frev:1,
+    flights:JEJU_FLIGHTS,
+    flightPrice:JEJU_FARE,
+    notes:JEJU_NOTES
   },
   sch:[
-    {d:0,t:"09:30",c:"🚌",title:"태화강둔치 → 김해공항 리무진",detail:"10:00·10:30 출발편 · 2인 17,600원 · 차내 카드결제",cost:"2인 17,600원"},
-    {d:0,t:"12:50",c:"✈️",title:"김해 → 제주 (BX8763)",detail:"13:55 제주 도착 · 수하물 15kg 포함 · 예매 전",cost:"1인 71,600원 예정"},
-    {d:0,t:"14:10",c:"🚌",title:"급행 121·122번 → 제주민속촌",detail:"1인 3,000원 · 제주민속촌 하차 후 도보 7분 · 약 1시간",cost:"2인 6,000원"},
+    {d:0,t:"10:00",c:"🚌",title:"태화로터리 → 김해공항 리무진",detail:"약 1시간 5분 · 11:05 김해공항 도착 · 2인 17,600원 · 차내 카드결제",cost:"2인 17,600원"},
+    {d:0,t:"12:30",c:"✈️",title:"김해 → 제주 (7C505 · 제주항공)",detail:"13:30 제주 도착 · 예약번호 GGZ86A · 기내용 캐리어만",cost:"2인 82,400원"},
+    {d:0,t:"14:00",c:"🚌",title:"제주공항 → 해비치 무료 셔틀",detail:"1번 게이트 밖 대형버스 주차장 B구역 · 전날 064-780-8100 예약",cost:"0원"},
     {d:0,t:"15:00",c:"🏨",title:"해비치 체크인",detail:"호텔 수페리어(빌리지뷰) · 공실 있으면 오션뷰 업그레이드 문의",cost:"0원 (복지 당첨)"},
     {d:0,t:"16:00",c:"♨️",title:"온수 트윈풀 · 자쿠지",detail:"실내 06:30~22:00 · 투숙객 무료 · 수영복·수모 필수",cost:"0원"},
     {d:0,t:"18:00",c:"🍽️",title:"칠돈가 표선점 저녁",detail:"일요일 영업(12:00~22:00) · 근고기 + 멜젓 · 흑돈세상수라간은 일요일 휴무",cost:"2인 66,000원대"},
@@ -732,29 +738,31 @@ var SEED=[{
     {d:1,t:"18:30",c:"🍽️",title:"표선 저녁",detail:"탐라간장게장 2인 35,000원 또는 표선 해녀의집\n표선갈치조림은 월요일 휴무",cost:"2인 35,000원~"},
     {d:2,t:"08:00",c:"🥐",title:"조식 (섬모라 or 마고)",detail:"섬모라 55,000원은 전날 프런트 결제 시 할인",cost:""},
     {d:2,t:"10:00",c:"♨️",title:"마지막 온수풀 · 사우나",detail:"체크아웃 12:00 · 라커룸 비치타월·탈수기 구비",cost:""},
-    {d:2,t:"11:30",c:"🚌",title:"해비치 → 제주공항 무료 셔틀",detail:"전날 예약 필수 · 약 1시간",cost:"0원"},
-    {d:2,t:"12:30",c:"🧳",title:"짐캐리 캐리어 보관",detail:"1층 5번 게이트 안쪽(06:00~21:30) · 현장 QR 접수 · 만석 적음",cost:"기내용 7,000원~"},
-    {d:2,t:"13:00",c:"🌊",title:"제주시내 반나절",detail:"코스 A 용두암·동문재래시장 / 코스 B 도두봉·이호테우\n공항에서 택시 6~15분",cost:"택시 5~7천 원대"},
-    {d:2,t:"18:15",c:"🧳",title:"짐 찾고 탑승 수속",detail:"짐캐리 수령 후 3층 출발장",cost:""},
-    {d:2,t:"19:40",c:"✈️",title:"제주 → 김해 (BX8968)",detail:"20:45 김해 도착 · 수하물 15kg",cost:"예매 전"},
-    {d:2,t:"21:00",c:"🚌",title:"김해공항 → 울산 리무진",detail:"4번 승차장 · 21:00 / 21:30 / 22:00 / 22:30 막차",cost:"2인 17,600원"}
+    {d:2,t:"11:30",c:"🚌",title:"해비치 → 제주공항 무료 셔틀",detail:"전날 예약 필수 · 13:00 제주공항 도착",cost:"0원"},
+    {d:2,t:"13:10",c:"🧳",title:"짐캐리 캐리어 보관",detail:"1층 5번 게이트 안쪽(06:00~21:30) · 현장 QR 접수 · 만석 적음",cost:"기내용 7,000원~"},
+    {d:2,t:"13:30",c:"🌊",title:"제주시내 반나절",detail:"코스 A 용두암·동문재래시장 / 코스 B 도두봉·이호테우\n공항에서 택시 6~15분",cost:"택시 5~7천 원대"},
+    {d:2,t:"18:40",c:"🧳",title:"짐 찾고 탑승 수속",detail:"짐캐리 수령 후 3층 출발장 · 20:10 KE1558",cost:""},
+    {d:2,t:"20:10",c:"✈️",title:"제주 → 김해 (KE1558 · 대한항공)",detail:"21:10 김해 도착 · 예약번호 5GLI4G · 기내용 캐리어만",cost:"2인 78,400원"},
+    {d:2,t:"21:30",c:"🚌",title:"김해공항 → 울산 리무진",detail:"21:10 도착 후 4번 승차장 · 21:30편 (놓치면 22:00 · 막차 22:30)",cost:"2인 17,600원"}
   ],
   chk:[
     {g:"예약·행정",text:"휴포탈 당첨 내역(룸타입·포함사항) 확인",done:0},
-    {g:"예약·행정",text:"에어부산 항공권 예매 (1/31 12:50 ↔ 2/2 19:40)",done:0},
+    {g:"예약·행정",text:"항공권 발권 완료 (1/31 7C505 12:30 · 2/2 KE1558 20:10 · 160,800원)",done:1},
+    {g:"예약·행정",text:"대한항공 KE1558 사전 좌석 지정 (예약번호 5GLI4G · 무료)",done:0},
+    {g:"예약·행정",text:"1/30 12:30 제주항공 모바일 체크인 — 좌석 무료 지정",done:0},
     {g:"예약·행정",text:"나우다(NOWDA) 앱 가입 & 포인트 적립 확인",done:0},
     {g:"예약·행정",text:"2027년 1월 탐나는전 공지 확인 & 충전",done:0},
     {g:"짐·준비물",text:"칫솔·치약·면도기 (호텔 미제공 · 유료 5,000원)",done:0},
     {g:"짐·준비물",text:"수영복·수모 (온수풀·자쿠지)",done:0},
     {g:"짐·준비물",text:"러닝복·러닝화 (표선 해안 러닝)",done:0},
     {g:"짐·준비물",text:"신분증 (모바일신분증) — 탑승 수속",done:0},
-    {g:"현장 미션",text:"2/1(월) 10:00 해비치 무료 셔틀 전화 예약 (064-780-8100)",done:0}
+    {g:"현장 미션",text:"2/1 10:00 해비치 셔틀 전화 예약 (2/2 11:30편 · 064-780-8100)",done:0}
   ],
   exp:[
     {title:"숙소 (해비치 2박)",amount:0,cat:"숙박",payer:"공용",done:1},
-    {title:"항공권 2인 왕복",amount:143200,cat:"교통",payer:"공용",done:0},
+    {title:"항공권 2인 왕복 (복지포인트)",amount:160800,cat:"교통",payer:"공용",done:1},
     {title:"김해공항 리무진 2인 왕복",amount:35200,cat:"교통",payer:"공용",done:0},
-    {title:"제주 급행버스 (121·122 · 101)",amount:6000,cat:"교통",payer:"공용",done:0},
+    {title:"제주 버스 (101번 성산)",amount:4000,cat:"교통",payer:"공용",done:0},
     {title:"짐캐리 캐리어 보관",amount:10000,cat:"기타",payer:"공용",done:0}
   ],
   plc:[
@@ -939,6 +947,67 @@ function upgradeTrip(m){
   if(!Array.isArray(m.alerts)){m.alerts=JEJU_ALERTS.slice();ch=true}
   if(!m.phone){m.phone="064-780-8100";ch=true}
   if(ch) setMeta(m);
+  upgradeJejuFlights();
+}
+/* ---- 2026-12-08 제주 항공권 발권 확정 → 이미 받아둔 폰·쿵야 폰에도 반영 ---- */
+function upgradeJejuFlights(){
+  var m=getMeta("jeju");
+  if(!m||Number(m.frev)>=1) return;
+  m.flights=JEJU_FLIGHTS.slice();
+  m.flightPrice=JEJU_FARE;
+  m.alerts=JEJU_ALERTS.slice();
+  m.notes=JEJU_NOTES.slice();
+  m.budgetNote="항공 160,800원(복지포인트) + 김해 리무진 35,200원 = 약 19.6만 원. 식비·사우나·택시는 별도.";
+  m.frev=1;
+  setMeta(m);
+
+  function one(type,test){
+    var hit=null;
+    all(type,"jeju").forEach(function(o){ if(!hit&&test(o)) hit=o });
+    return hit;
+  }
+  function patch(type,test,upd){
+    var o=one(type,test); if(!o) return;
+    var id=o._id; delete o._id;
+    for(var k in upd) o[k]=upd[k];
+    put(type,"jeju",id,o);
+  }
+  function has(type,test){ return !!one(type,test); }
+
+  patch("sch",function(o){return Number(o.d)===0&&/리무진/.test(o.title||"")},
+    {t:"10:00",c:"🚌",title:"태화로터리 → 김해공항 리무진",
+     detail:"약 1시간 5분 · 11:05 김해공항 도착 · 2인 17,600원 · 차내 카드결제",cost:"2인 17,600원"});
+  patch("sch",function(o){return Number(o.d)===0&&/김해\s*→\s*제주/.test(o.title||"")},
+    {t:"12:30",c:"✈️",title:"김해 → 제주 (7C505 · 제주항공)",
+     detail:"13:30 제주 도착 · 예약번호 GGZ86A · 기내용 캐리어만",cost:"2인 82,400원"});
+  patch("sch",function(o){return Number(o.d)===0&&/민속촌|121/.test(o.title||"")},
+    {t:"14:00",c:"🚌",title:"제주공항 → 해비치 무료 셔틀",
+     detail:"1번 게이트 밖 대형버스 주차장 B구역 · 전날 064-780-8100 예약",cost:"0원"});
+  patch("sch",function(o){return Number(o.d)===2&&/해비치\s*→\s*제주공항/.test(o.title||"")},
+    {t:"11:30",detail:"전날 예약 필수 · 13:00 제주공항 도착"});
+  patch("sch",function(o){return /짐캐리/.test(o.title||"")},{t:"13:10"});
+  patch("sch",function(o){return /제주시내 반나절/.test(o.title||"")},{t:"13:30"});
+  patch("sch",function(o){return /짐 찾고 탑승 수속/.test(o.title||"")},
+    {t:"18:40",detail:"짐캐리 수령 후 3층 출발장 · 20:10 KE1558"});
+  patch("sch",function(o){return Number(o.d)===2&&/제주\s*→\s*김해/.test(o.title||"")},
+    {t:"20:10",c:"✈️",title:"제주 → 김해 (KE1558 · 대한항공)",
+     detail:"21:10 김해 도착 · 예약번호 5GLI4G · 기내용 캐리어만",cost:"2인 78,400원"});
+  patch("sch",function(o){return /김해공항\s*→\s*울산 리무진/.test(o.title||"")},
+    {t:"21:30",detail:"21:10 도착 후 4번 승차장 · 21:30편 (놓치면 22:00 · 막차 22:30)",cost:"2인 17,600원"});
+
+  patch("chk",function(o){return /에어부산|항공권 예매/.test(o.text||"")},
+    {text:"항공권 발권 완료 (1/31 7C505 12:30 · 2/2 KE1558 20:10 · 160,800원)",done:1});
+  patch("chk",function(o){return /셔틀.{0,6}예약/.test(o.text||"")},
+    {text:"2/1 10:00 해비치 셔틀 전화 예약 (2/2 11:30편 · 064-780-8100)",done:0});
+  if(!has("chk",function(o){return /KE1558 사전 좌석/.test(o.text||"")}))
+    add("chk","jeju",{g:"예약·행정",text:"대한항공 KE1558 사전 좌석 지정 (예약번호 5GLI4G · 무료)",done:0});
+  if(!has("chk",function(o){return /제주항공 모바일 체크인/.test(o.text||"")}))
+    add("chk","jeju",{g:"예약·행정",text:"1/30 12:30 제주항공 모바일 체크인 — 좌석 무료 지정",done:0});
+
+  patch("exp",function(o){return /항공권/.test(o.title||"")},
+    {title:"항공권 2인 왕복 (복지포인트)",amount:160800,done:1});
+  patch("exp",function(o){return /급행버스/.test(o.title||"")},
+    {title:"제주 버스 (101번 성산)",amount:4000});
 }
 function migrateMemos(id){
   var v=lsGet("memo_"+id);
@@ -1615,12 +1684,14 @@ function openInfoModal(){
   var h='<div class="sheet-head"><h2>항공·이동</h2><button class="x" data-act="close" aria-label="닫기">'+ICO.x+'</button></div>';
   fl.forEach(function(f){
     h+='<div class="mrow"><div class="mrtop"><b>'+esc(f.from)+' '+esc(f.dep)+' → '+esc(f.to)+' '+esc(f.arr)+'</b><span class="pill">'+esc(f.no)+'</span></div>'+
-      '<div class="mrs">'+fmtYMD(f.date)+' ('+dow(f.date)+') · '+esc(f.note||"")+'</div></div>';
+      '<div class="mrs">'+(f.air?esc(f.air)+' · ':'')+fmtYMD(f.date)+' ('+dow(f.date)+')'+(f.note?' · '+esc(f.note):'')+'</div>'+
+      (f.booking?'<button class="copyline" data-act="copy" data-text="'+esc(f.booking)+'">예약번호 '+esc(f.booking)+' · 눌러서 복사</button>':'')+'</div>';
   });
   if(m.flightPrice){
     h+='<div class="fare"><b>'+esc(m.flightPrice.main)+'</b><small>'+esc(m.flightPrice.sub)+'</small>'+
       (m.flightPrice.alt?'<small>'+esc(m.flightPrice.alt)+'</small>':'')+'</div>';
-    h+='<button class="btn" data-act="ask" data-msg="'+esc("항공권 예매는 피클 앱에서 해줭에게 ‘예매 진행해줘’라고 하면 같이 봐줘")+'">항공권 예매 요청</button>';
+    if(!(fl[0]&&fl[0].booking))
+      h+='<button class="btn" data-act="ask" data-msg="'+esc("항공권 예매는 피클 앱에서 해줭에게 ‘예매 진행해줘’라고 하면 같이 봐줘")+'">항공권 예매 요청</button>';
   }
   ns.forEach(function(n){
     h+='<div class="mrow"><b>'+esc(n.title)+'</b>'+(n.sub?'<span class="mrsub">'+esc(n.sub)+'</span>':'')+
