@@ -1,0 +1,91 @@
+<!doctype html><meta charset="utf-8"><title>mtest</title>
+<pre id="out">running…</pre>
+<pre id="dump"></pre>
+<script>
+/* 임시 검증 페이지 — 발권 전 데이터를 심어 두고 마이그레이션이 제대로 도는지 확인한다 */
+function J(o){ return JSON.stringify(o); }
+var OLD_META={
+  id:"jeju",emoji:"🏝️",title:"제주 해비치 2박 3일",dest:"제주 서귀포 표선",start:"2027-01-31",end:"2027-02-02",
+  budget:400000,tags:["무렌트 호캉스","확정","부부 2인"],
+  hotel:"해비치 호텔앤드리조트 제주",room:"호텔 수페리어 (약 14평 · 빌리지뷰 · 더블/트윈)",
+  checkin:"15:00",checkout:"12:00",phone:"064-780-8100",
+  booking:"현대차 복지 휴양소 당첨 · 0원 (휴포탈 당첨 내역 확인)",
+  address:"서귀포시 표선면 민속해안로 537",
+  budgetNote:"기본 교통·숙박 약 19~20만 원대. 식비·사우나·택시는 별도.",
+  routes:["해비치 → 표선해변(도보)"],
+  alerts:[{d:"가는 날",t:"10:00·10:30 리무진 · 14:00 셔틀"},{d:"오는 날",t:"11:30 셔틀 · 21:00~22:30 리무진"}],
+  flights:[
+    {date:"2027-01-31",from:"PUS",fromName:"김해",to:"CJU",toName:"제주",dep:"12:50",arr:"13:55",no:"BX8763",note:"수하물 15kg 포함"},
+    {date:"2027-02-02",from:"CJU",fromName:"제주",to:"PUS",toName:"김해",dep:"19:40",arr:"20:45",no:"BX8968",note:"수하물 15kg 포함"}
+  ],
+  flightPrice:{main:"143,200원",sub:"2인 왕복 · 제주도닷컴 (26.12.08 조회)",alt:"와이페이모어 + KB국민 체크 캐시백 시 134,000원"},
+  notes:[
+    {title:"울산 ↔ 김해공항 리무진",sub:"태화공항버스 · 사전예약 없이 현장 탑승",phone:"052-274-6100",body:"옛 안내문"},
+    {title:"해비치 무료 공항 셔틀",sub:"전날 전화 예약 필수",phone:"064-780-8100",body:"옛 안내문"}
+  ]
+};
+var OLD_SCH=[
+  {d:0,t:"09:30",c:"🚌",title:"태화강둔치 → 김해공항 리무진",detail:"10:00·10:30 출발편",cost:"2인 17,600원"},
+  {d:0,t:"12:50",c:"✈️",title:"김해 → 제주 (BX8763)",detail:"13:55 제주 도착 · 수하물 15kg 포함 · 예매 전",cost:"1인 71,600원 예정"},
+  {d:0,t:"14:10",c:"🚌",title:"급행 121·122번 → 제주민속촌",detail:"1인 3,000원",cost:"2인 6,000원"},
+  {d:0,t:"15:00",c:"🏨",title:"해비치 체크인",detail:"호텔 수페리어",cost:"0원 (복지 당첨)"},
+  {d:2,t:"11:30",c:"🚌",title:"해비치 → 제주공항 무료 셔틀",detail:"전날 예약 필수 · 약 1시간",cost:"0원"},
+  {d:2,t:"12:30",c:"🧳",title:"짐캐리 캐리어 보관",detail:"1층 5번 게이트",cost:"기내용 7,000원~"},
+  {d:2,t:"13:00",c:"🌊",title:"제주시내 반나절",detail:"코스 A",cost:"택시 5~7천 원대"},
+  {d:2,t:"18:15",c:"🧳",title:"짐 찾고 탑승 수속",detail:"짐캐리 수령 후 3층 출발장",cost:""},
+  {d:2,t:"19:40",c:"✈️",title:"제주 → 김해 (BX8968)",detail:"20:45 김해 도착 · 수하물 15kg",cost:"예매 전"},
+  {d:2,t:"21:00",c:"🚌",title:"김해공항 → 울산 리무진",detail:"4번 승차장",cost:"2인 17,600원"}
+];
+var OLD_CHK=[
+  {g:"예약·행정",text:"에어부산 항공권 예매 (1/31 12:50 ↔ 2/2 19:40)",done:0},
+  {g:"짐·준비물",text:"칫솔·치약·면도기 (호텔 미제공 · 유료 5,000원)",done:0},
+  {g:"현장 미션",text:"2/1(월) 10:00 해비치 무료 셔틀 전화 예약 (064-780-8100)",done:0}
+];
+var OLD_EXP=[
+  {title:"숙소 (해비치 2박)",amount:0,cat:"숙박",payer:"공용",done:1},
+  {title:"항공권 2인 왕복",amount:143200,cat:"교통",payer:"공용",done:0},
+  {title:"제주 급행버스 (121·122 · 101)",amount:6000,cat:"교통",payer:"공용",done:0}
+];
+try{
+  localStorage.clear();
+  localStorage.setItem("trip_ids", J(["jeju"]));
+  localStorage.setItem("trip_current","jeju");
+  localStorage.setItem("trip_meta_jeju", J(OLD_META));
+  localStorage.setItem("memo_jeju","");
+  OLD_SCH.forEach(function(o,i){ o.at=i+1; localStorage.setItem("sch_jeju_"+(i+1), J(o)); });
+  OLD_CHK.forEach(function(o,i){ o.at=i+1; localStorage.setItem("chk_jeju_"+(i+1), J(o)); });
+  OLD_EXP.forEach(function(o,i){ o.at=i+1; localStorage.setItem("exp_jeju_"+(i+1), J(o)); });
+}catch(e){ document.getElementById("out").textContent="setup error "+e; }
+
+var fr=document.createElement("iframe");
+fr.style.width="420px"; fr.style.height="700px"; fr.src="./index.html";
+document.body.appendChild(fr);
+
+setTimeout(function(){
+  var m=JSON.parse(localStorage.getItem("trip_meta_jeju")||"null");
+  function list(pre){
+    var out=[];
+    for(var i=0;i<localStorage.length;i++){
+      var k=localStorage.key(i);
+      if(k&&k.indexOf(pre)===0){ var o=JSON.parse(localStorage.getItem(k)); o._id=k; out.push(o); }
+    }
+    return out;
+  }
+  var sch=list("sch_jeju_");
+  sch.sort(function(a,b){return (Number(a.d)-Number(b.d))||String(a.t).localeCompare(String(b.t))});
+  var chk=list("chk_jeju_"), exp=list("exp_jeju_");
+  var res={
+    meta_frev:m&&m.frev,
+    flights:(m&&m.flights||[]).map(function(f){return f.date+" "+f.no+" "+f.dep+"→"+f.arr+" "+f.booking+" / "+f.note}),
+    fare:m&&m.flightPrice,
+    alerts:m&&m.alerts,
+    notes:(m&&m.notes||[]).map(function(n){return n.title+" | "+n.sub}),
+    oldFlightLeft:sch.filter(function(o){return /BX8763|BX8968/.test(o.title)}).length,
+    sch:sch.map(function(o){return "D"+o.d+" "+o.t+" "+o.title+" | "+(o.detail||"")+" | "+(o.cost||"")}),
+    chk:chk.map(function(o){return (o.done?"[v] ":"[ ] ")+o.text}),
+    exp:exp.map(function(o){return o.title+" "+o.amount+" "+(o.done?"완료":"예정")}),
+    schCount:sch.length, chkCount:chk.length, expCount:exp.length
+  };
+  document.getElementById("out").textContent="RESULT\n"+JSON.stringify(res,null,1);
+},2500);
+</script>
