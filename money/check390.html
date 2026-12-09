@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>390x844 검증용 (임시)</title>
+<style>
+  html,body{margin:0;background:#1b1b1b;font-family:system-ui,sans-serif}
+  .wrap{display:flex;justify-content:center;padding:10px}
+  .ph{overflow:hidden;background:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+  iframe{border:0;display:block;background:#fff}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="ph"><iframe id="f" title="모바일 미리보기"></iframe></div></div>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var w = parseInt(q.get("w") || "390", 10);
+  var h = parseInt(q.get("h") || "844", 10);
+  var y = parseInt(q.get("y") || "0", 10);
+  var hash = q.get("hash") || "";
+  var f = document.getElementById("f");
+  var ph = document.querySelector(".ph");
+  f.style.width = w + "px"; f.style.height = h + "px";
+  ph.style.width = w + "px"; ph.style.height = h + "px";
+  // 매번 새 HTML을 받도록 캐시 버스터를 붙인다(서비스워커·HTTP 캐시 우회)
+  f.src = "./index.html?c=" + Date.now() + (hash ? "#" + hash : "");
+  function scrollIt(){ try{ f.contentWindow.scrollTo(0, y); }catch(e){} }
+  f.addEventListener("load", function(){ setTimeout(scrollIt, 500); setTimeout(scrollIt, 1500); });
+})();
+</script>
+</body>
+</html>
