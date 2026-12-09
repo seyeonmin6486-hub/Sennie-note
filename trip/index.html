@@ -696,7 +696,7 @@ var JEJU_ALERTS=[
 /* 2026-12-08 발권 확정 (아고라 복지몰 · 복지포인트 결제) */
 var JEJU_FLIGHTS=[
   {date:"2027-01-31",from:"PUS",fromName:"김해",to:"CJU",toName:"제주",dep:"12:30",arr:"13:30",no:"7C505",air:"제주항공",booking:"GGZ86A",note:"할인석 2인 82,400원 · 기내용 캐리어만"},
-  {date:"2027-02-02",from:"CJU",fromName:"제주",to:"PUS",toName:"김해",dep:"20:10",arr:"21:10",no:"KE1558",air:"대한항공",booking:"5GLI4G",note:"특가석 2인 78,400원 · 기내용 캐리어만"}
+  {date:"2027-02-02",from:"CJU",fromName:"제주",to:"PUS",toName:"김해",dep:"20:10",arr:"21:10",no:"KE1558",air:"대한항공",booking:"5GLI4G",note:"특가석 2인 78,400원 · 좌석 34A·34B · 오토체크인 신청 완료 · 기내용 캐리어만"}
 ];
 var JEJU_FARE={main:"160,800원",sub:"2인 왕복 · 아고라 복지몰 복지포인트 결제",alt:"제주항공 82,400원 + 대한항공 78,400원"};
 var JEJU_NOTES=[
@@ -717,7 +717,7 @@ var SEED=[{
     booking:"현대차 복지 휴양소 당첨 · 0원 (휴포탈 당첨 내역 확인)",
     address:"서귀포시 표선면 민속해안로 537",
     budgetNote:"항공 160,800원(복지포인트) + 김해 리무진 35,200원 = 약 19.6만 원. 식비·사우나·택시는 별도.",
-    routes:JEJU_ROUTES,alerts:JEJU_ALERTS,frev:1,
+    routes:JEJU_ROUTES,alerts:JEJU_ALERTS,frev:2,
     flights:JEJU_FLIGHTS,
     flightPrice:JEJU_FARE,
     notes:JEJU_NOTES
@@ -726,7 +726,7 @@ var SEED=[{
     {d:0,t:"10:00",c:"🚌",title:"태화로터리 → 김해공항 리무진",detail:"약 1시간 5분 · 11:05 김해공항 도착 · 2인 17,600원 · 차내 카드결제",cost:"2인 17,600원"},
     {d:0,t:"12:30",c:"✈️",title:"김해 → 제주 (7C505 · 제주항공)",detail:"13:30 제주 도착 · 예약번호 GGZ86A · 기내용 캐리어만",cost:"2인 82,400원"},
     {d:0,t:"14:00",c:"🚌",title:"제주공항 → 해비치 무료 셔틀",detail:"1번 게이트 밖 대형버스 주차장 B구역 · 전날 064-780-8100 예약",cost:"0원"},
-    {d:0,t:"15:00",c:"🏨",title:"해비치 체크인",detail:"호텔 수페리어(빌리지뷰) · 공실 있으면 오션뷰 업그레이드 문의",cost:"0원 (복지 당첨)"},
+    {d:0,t:"15:00",c:"🏨",title:"해비치 체크인",detail:"호텔 수페리어(빌리지뷰) · 공실 있으면 오션뷰 업그레이드 문의",cost:"0원 (복지 당첨)",rev:"사원증 → 조식 20% 52,000원"},
     {d:0,t:"16:00",c:"♨️",title:"온수 트윈풀 · 자쿠지",detail:"실내 06:30~22:00 · 투숙객 무료 · 수영복·수모 필수",cost:"0원"},
     {d:0,t:"18:00",c:"🍽️",title:"칠돈가 표선점 저녁",detail:"일요일 영업(12:00~22:00) · 근고기 + 멜젓 · 흑돈세상수라간은 일요일 휴무",cost:"2인 66,000원대"},
     {d:0,t:"20:20",c:"🎷",title:"바99 라이브 공연",detail:"18:20 / 19:20 / 20:20 / 21:20 · 월요일 휴무라 오늘 봐야 해",cost:"칵테일 별도"},
@@ -736,22 +736,23 @@ var SEED=[{
     {d:1,t:"11:00",c:"🚌",title:"표선 → 성산일출봉",detail:"급행 101번 34분 · 1인 2,000원\n대안: 제주민속촌 10,500원(투숙객 30%)·허브동산 택시 5분",cost:"2인 4,000원"},
     {d:1,t:"15:00",c:"♨️",title:"천연 암반수 사우나",detail:"투숙객 50% 할인 15,000원 · 06:30~22:00",cost:"1인 15,000원"},
     {d:1,t:"18:30",c:"🍽️",title:"표선 저녁",detail:"탐라간장게장 2인 35,000원 또는 표선 해녀의집\n표선갈치조림은 월요일 휴무",cost:"2인 35,000원~"},
-    {d:2,t:"08:00",c:"🥐",title:"조식 (섬모라 or 마고)",detail:"섬모라 55,000원은 전날 프런트 결제 시 할인",cost:""},
+    {d:2,t:"08:00",c:"🥐",title:"조식 (섬모라 or 마고)",detail:"섬모라 65,000원 → 임직원 20% 52,000원 (사원증) · 전날 결제 55,000원과 중복 불가",cost:"1인 52,000원"},
     {d:2,t:"10:00",c:"♨️",title:"마지막 온수풀 · 사우나",detail:"체크아웃 12:00 · 라커룸 비치타월·탈수기 구비",cost:""},
     {d:2,t:"11:30",c:"🚌",title:"해비치 → 제주공항 무료 셔틀",detail:"전날 예약 필수 · 13:00 제주공항 도착",cost:"0원"},
     {d:2,t:"13:10",c:"🧳",title:"짐캐리 캐리어 보관",detail:"1층 5번 게이트 안쪽(06:00~21:30) · 현장 QR 접수 · 만석 적음",cost:"기내용 7,000원~"},
     {d:2,t:"13:30",c:"🌊",title:"제주시내 반나절",detail:"코스 A 용두암·동문재래시장 / 코스 B 도두봉·이호테우\n공항에서 택시 6~15분",cost:"택시 5~7천 원대"},
     {d:2,t:"18:40",c:"🧳",title:"짐 찾고 탑승 수속",detail:"짐캐리 수령 후 3층 출발장 · 20:10 KE1558",cost:""},
-    {d:2,t:"20:10",c:"✈️",title:"제주 → 김해 (KE1558 · 대한항공)",detail:"21:10 김해 도착 · 예약번호 5GLI4G · 기내용 캐리어만",cost:"2인 78,400원"},
+    {d:2,t:"20:10",c:"✈️",title:"제주 → 김해 (KE1558 · 대한항공)",detail:"21:10 김해 도착 · 좌석 34A·34B · 오토체크인 신청 완료 · 예약번호 5GLI4G",cost:"2인 78,400원"},
     {d:2,t:"21:30",c:"🚌",title:"김해공항 → 울산 리무진",detail:"21:10 도착 후 4번 승차장 · 21:30편 (놓치면 22:00 · 막차 22:30)",cost:"2인 17,600원"}
   ],
   chk:[
     {g:"예약·행정",text:"휴포탈 당첨 내역(룸타입·포함사항) 확인",done:0},
     {g:"예약·행정",text:"항공권 발권 완료 (1/31 7C505 12:30 · 2/2 KE1558 20:10 · 160,800원)",done:1},
-    {g:"예약·행정",text:"대한항공 KE1558 사전 좌석 지정 (예약번호 5GLI4G · 무료)",done:0},
+    {g:"예약·행정",text:"대한항공 KE1558 좌석 34A·34B 사전 지정 · 오토체크인 신청 완료",done:1},
     {g:"예약·행정",text:"1/30 12:30 제주항공 모바일 체크인 — 좌석 무료 지정",done:0},
     {g:"예약·행정",text:"나우다(NOWDA) 앱 가입 & 포인트 적립 확인",done:0},
     {g:"예약·행정",text:"2027년 1월 탐나는전 공지 확인 & 충전",done:0},
+    {g:"짐·준비물",text:"송현 님 현대차 사원증 (모바일 사원증 포함) — 체크인 때 제시, 사우나 추가 할인도 문의",done:0},
     {g:"짐·준비물",text:"칫솔·치약·면도기 (호텔 미제공 · 유료 5,000원)",done:0},
     {g:"짐·준비물",text:"수영복·수모 (온수풀·자쿠지)",done:0},
     {g:"짐·준비물",text:"러닝복·러닝화 (표선 해안 러닝)",done:0},
@@ -785,9 +786,10 @@ var SEED=[{
   ben:[
     {k:"hotel",title:"실내·외 온수 트윈풀 + 자쿠지",note:"투숙객 무료 · 실내 06:30~22:00 / 야외 09:00~22:00",more:"0원"},
     {k:"hotel",title:"사우나 (천연 암반수)",note:"투숙객 50% 할인 · 06:30~22:00 · 냉·온·열탕, 건식·습식",more:"15,000원"},
-    {k:"hotel",title:"섬모라 조식",note:"전날 프런트 결제 시 1만 원 할인",more:"1인 55,000원"},
+    {k:"hotel",title:"섬모라 조식",note:"임직원 20% 52,000원 · 전날 결제 55,000원과 중복 불가",more:"1인 65,000원"},
     {k:"hotel",title:"피트니스 · 야외 테니스 · 게임존",note:"피트니스 무료 · 테니스 라켓 2대 5,000원 · B2 탁구·포켓볼",more:"0원"},
     {k:"hotel",title:"꼭 챙길 점",note:"칫솔·치약·면도기 미제공 (유료 5,000원) · B1 24시간 CU",more:"주의"},
+    {k:"deal",title:"현대차 임직원 할인 (송현 님 사원증)",note:"섬모라 조식 20% → 52,000원 · 식음 10~20% · 사원증 지참 · 사우나 추가 할인은 체크인 때 문의",more:"최대 20%"},
     {k:"deal",title:"탐나는전 (제주 지역화폐)",note:"연매출 10억 이하 가맹점 10% 적립 (26.12 기준) · 27.1 공지 재확인",more:"10% 적립"},
     {k:"deal",title:"나우다 NOWDA (무료 관광증)",note:"레벨2(2,000P) 시 공영관광지 17곳 무료 · 10곳 50% 할인 · 27.1 재확인",more:"무료"},
     {k:"deal",title:"제주패스 카페패스",note:"3시간마다 제휴 카페 1잔 · 같은 곳 1일 1회",more:"3일 13,900원 / 3잔 9,900원"},
@@ -948,6 +950,7 @@ function upgradeTrip(m){
   if(!m.phone){m.phone="064-780-8100";ch=true}
   if(ch) setMeta(m);
   upgradeJejuFlights();
+  upgradeJejuStaff();
 }
 /* ---- 2026-12-08 제주 항공권 발권 확정 → 이미 받아둔 폰·쿵야 폰에도 반영 ---- */
 function upgradeJejuFlights(){
@@ -1038,6 +1041,88 @@ function upgradeJejuFlights(){
     add("exp","jeju",{title:"항공권 2인 왕복 (복지포인트)",amount:160800,cat:"교통",payer:"공용",done:1});
   patch("exp",function(o){return /급행버스/.test(o.title||"")},
     {title:"제주 버스 (101번 성산)",amount:4000});
+}
+/* ---- 2026-12-09 현대차 임직원 할인 + KE1558 34A·34B 좌석지정·오토체크인 → 이미 받아둔 폰에도 반영 ---- */
+function upgradeJejuStaff(){
+  var m=getMeta("jeju");
+  if(!m||Number(m.frev)>=2) return;
+
+  function one(type,test){
+    var hit=null;
+    all(type,"jeju").forEach(function(o){ if(!hit&&test(o)) hit=o });
+    return hit;
+  }
+  function has(type,test){ return !!one(type,test); }
+  function patch(type,test,upd,only){
+    var o=one(type,test); if(!o) return;
+    if(only&&!only(o)) return;
+    var id=o._id; delete o._id;
+    for(var k in upd) o[k]=upd[k];
+    put(type,"jeju",id,o);
+  }
+
+  function addTop(type,obj,at){
+    var id=add(type,"jeju",obj);
+    try{ var o=JSON.parse(lsGet(PREFIX[type]+"_jeju_"+id)); o.at=at; put(type,"jeju",id,o); }catch(e){}
+    return id;
+  }
+
+  /* ① 혜택 탭 — 현대차 임직원 할인 카드 (할인 목록 맨 위) */
+  if(!has("ben",function(b){return /임직원\s*할인/.test(b.title||"")}))
+    addTop("ben",{k:"deal",title:"현대차 임직원 할인 (송현 님 사원증)",
+      note:"섬모라 조식 20% → 52,000원 · 식음 10~20% · 사원증 지참 · 사우나 추가 할인은 체크인 때 문의",more:"최대 20%"},0.4);
+  patch("ben",function(b){return /섬모라/.test(b.title||"")},
+    {note:"임직원 20% 52,000원 · 전날 결제 55,000원과 중복 불가",more:"1인 65,000원"},
+    function(b){return !/임직원/.test(b.note||"")});
+
+  /* ② 준비물 — 사원증 (짐 목록 맨 위) */
+  if(!has("chk",function(c){return /사원증/.test(c.text||"")}))
+    addTop("chk",{g:"짐·준비물",text:"송현 님 현대차 사원증 (모바일 사원증 포함) — 체크인 때 제시, 사우나 추가 할인도 문의",done:0},0.4);
+
+  /* ③ 대한항공 KE1558 좌석 34A·34B · 오토체크인 완료 */
+  if(!has("chk",function(c){return /KE1558/.test(c.text||"")&&/34A/.test(c.text||"")})){
+    var seat=one("chk",function(c){return /KE1558/.test(c.text||"")&&/좌석/.test(c.text||"")});
+    if(seat){
+      var sid=seat._id; delete seat._id;
+      seat.text="대한항공 KE1558 좌석 34A·34B 사전 지정 · 오토체크인 신청 완료";
+      seat.done=1; put("chk","jeju",sid,seat);
+    }else{
+      add("chk","jeju",{g:"예약·행정",text:"대한항공 KE1558 좌석 34A·34B 사전 지정 · 오토체크인 신청 완료",done:1});
+    }
+  }
+
+  /* ④ 1/31 체크인 행 메모 — 사원증·할인 안내 (사용자가 쓴 메모는 앞에 두고 덧붙임) */
+  var ckin=one("sch",function(o){return Number(o.d)===0&&/체크인/.test(o.title||"")});
+  var staffMemo="사원증 → 조식 20% 52,000원";
+  if(ckin){
+    var rev=String(ckin.rev||"").trim();
+    if(!/사원증|임직원/.test(rev)){
+      var rid=ckin._id; delete ckin._id;
+      ckin.rev=rev?rev+" · "+staffMemo:staffMemo;
+      put("sch","jeju",rid,ckin);
+    }
+  }else{
+    add("sch","jeju",{d:0,t:"15:00",c:"🏨",title:"해비치 체크인",
+      detail:"호텔 수페리어(빌리지뷰) · 공실 있으면 오션뷰 업그레이드 문의",cost:"0원 (복지 당첨)",rev:staffMemo});
+  }
+
+  /* ⑤ 2/2 조식 — 임직원가 */
+  patch("sch",function(o){return Number(o.d)===2&&/조식/.test(o.title||"")},
+    {cost:"1인 52,000원",
+     detail:"섬모라 65,000원 → 임직원 20% 52,000원 (사원증) · 전날 결제 55,000원과 중복 불가"},
+    function(o){return !/임직원|사원증/.test(o.detail||"")});
+
+  /* ⑥ 2/2 KE1558 — 좌석·오토체크인 */
+  patch("sch",function(o){return Number(o.d)===2&&/KE1558/.test(o.title||"")},
+    {detail:"21:10 김해 도착 · 좌석 34A·34B · 오토체크인 신청 완료 · 예약번호 5GLI4G"},
+    function(o){return !/34A/.test(o.detail||"")});
+  (m.flights||[]).forEach(function(f){
+    if(f&&f.no==="KE1558"&&!/34A/.test(f.note||""))
+      f.note="특가석 2인 78,400원 · 좌석 34A·34B · 오토체크인 신청 완료 · 기내용 캐리어만";
+  });
+
+  m.frev=2;
+  setMeta(m);
 }
 function migrateMemos(id){
   var v=lsGet("memo_"+id);
