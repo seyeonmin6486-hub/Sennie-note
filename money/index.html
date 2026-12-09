@@ -2517,7 +2517,7 @@ function filterExpenses(list){
   });
 }
 
-function renderDayFilter(sum, count){
+function renderDayFilter(sum, count, incSum){
   var el = $("#dayFilterWrap");
   if(!el) return;
   var html = "";
@@ -2526,7 +2526,8 @@ function renderDayFilter(sum, count){
     html += '<div class="dayFilter"><span>' + cc.emoji + ' ' + esc(cc.name) + ' · ' + fmt(sum) + '원 · ' + count + '건</span><button type="button" id="catFilterClear">해제 ×</button></div>';
   }
   if(listTag){
-    html += '<div class="dayFilter"><span>🏷 #' + esc(listTag) + ' 총합 ' + fmt(sum) + '원 (' + count + '건)</span><button type="button" id="tagFilterClear">해제 ×</button></div>';
+    html += '<div class="dayFilter"><span>🏷 #' + esc(listTag) + ' 총합 ' + fmt(sum) + '원 (' + count + '건)' +
+      (incSum > 0 ? ' · 입금 +' + fmt(incSum) : '') + '</span><button type="button" id="tagFilterClear">해제 ×</button></div>';
   }
   if(listPending){
     html += '<div class="dayFilter pr"><span>⏳ 미정산 대신결제 · ' + fmt(sum) + '원 · ' + count + '건</span><button type="button" id="pendingClear">해제 ×</button></div>';
@@ -2621,7 +2622,7 @@ function renderFullList(){
     if(t.incomeSum > 0) bits.push("💰 입금 " + fmt(t.incomeSum) + "원");
     extraEl.textContent = bits.join(" · ");
   }
-  renderDayFilter(sum + incSum, list.length);
+  renderDayFilter(sum, list.length, incSum);
   if(!t.list.length){
     renderListInto($("#fullList"), {list:[], sum:0, byCat:{}, byDay:{}}, 0, false);
     return;
@@ -3187,6 +3188,8 @@ function renderNbChips(){
 }
 function setNbFlag(on){
   nbFlag = !!on;
+  if(nbFlag && !proxyFlag && proxyWho === "mom") proxyWho = "etc";   /* N빵은 보통 친구·모임이라 기본은 기타 */
+  renderProxyChips();
   var b = $("#nbToggle");
   if(b){ b.classList.toggle("on", nbFlag); b.setAttribute("aria-pressed", nbFlag ? "true" : "false"); }
   syncFlagRows();
