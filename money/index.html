@@ -2160,9 +2160,10 @@ function renderTrend(){
     sums.push(totalsFor(ym).sum);            /* 순수 생활비만 */
   }
   var max = Math.max.apply(null, sums.concat([1]));
-  var avg = Math.round(sums.reduce(function(s, x){ return s + x; }, 0) / 6);
+  var spent = sums.filter(function(x){ return x > 0; });
+  var avg = spent.length ? Math.round(spent.reduce(function(s, x){ return s + x; }, 0) / spent.length) : 0;
   var avgEl = $("#trAvg");
-  if(avgEl) avgEl.textContent = "6개월 평균 " + (avg ? fmtCompact(avg) + "원" : "—");
+  if(avgEl) avgEl.textContent = spent.length ? ("6개월 평균 " + fmtCompact(avg) + "원") : "6개월 기록 없음";
   el.innerHTML = months.map(function(ym, i){
     var h = sums[i] ? Math.max(4, Math.round(sums[i] / max * 40)) : 3;
     var on = ym === viewYM;

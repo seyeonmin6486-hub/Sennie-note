@@ -5,12 +5,28 @@
 <title>390x844 검증용 (임시)</title>
 <style>
   html,body{margin:0;background:#1b1b1b;font-family:system-ui,sans-serif}
-  .wrap{display:flex;gap:16px;justify-content:center;padding:14px}
-  .ph{width:390px;height:844px;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.5)}
-  iframe{width:390px;height:844px;border:0;display:block}
+  .wrap{display:flex;justify-content:center;padding:10px}
+  .ph{overflow:hidden;background:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+  iframe{border:0;display:block;background:#fff}
 </style>
 </head>
 <body>
-<div class="wrap"><div class="ph"><iframe src="./index.html?check=390" title="모바일 미리보기"></iframe></div></div>
+<div class="wrap"><div class="ph"><iframe id="f" src="./index.html?check=390" title="모바일 미리보기"></iframe></div></div>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var w = parseInt(q.get("w") || "390", 10);
+  var h = parseInt(q.get("h") || "844", 10);
+  var y = parseInt(q.get("y") || "0", 10);
+  var f = document.getElementById("f");
+  f.style.width = w + "px";
+  f.style.height = h + "px";
+  document.querySelector(".ph").style.width = w + "px";
+  document.querySelector(".ph").style.height = h + "px";
+  function scrollIt(){ try{ f.contentWindow.scrollTo(0, y); }catch(e){} }
+  f.addEventListener("load", function(){ setTimeout(scrollIt, 400); setTimeout(scrollIt, 1200); });
+  window.addEventListener("load", function(){ setTimeout(scrollIt, 600); });
+})();
+</script>
 </body>
 </html>
