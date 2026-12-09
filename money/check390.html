@@ -11,7 +11,7 @@
 </style>
 </head>
 <body>
-<div class="wrap"><div class="ph"><iframe id="f" src="./index.html?check=390" title="모바일 미리보기"></iframe></div></div>
+<div class="wrap"><div class="ph"><iframe id="f" title="모바일 미리보기"></iframe></div></div>
 <script>
 (function(){
   var q = new URLSearchParams(location.search);
@@ -19,13 +19,13 @@
   var h = parseInt(q.get("h") || "844", 10);
   var y = parseInt(q.get("y") || "0", 10);
   var f = document.getElementById("f");
-  f.style.width = w + "px";
-  f.style.height = h + "px";
-  document.querySelector(".ph").style.width = w + "px";
-  document.querySelector(".ph").style.height = h + "px";
+  var ph = document.querySelector(".ph");
+  f.style.width = w + "px"; f.style.height = h + "px";
+  ph.style.width = w + "px"; ph.style.height = h + "px";
+  // 매번 새 HTML을 받도록 캐시 버스터를 붙인다(서비스워커·HTTP 캐시 우회)
+  f.src = "./index.html?c=" + Date.now();
   function scrollIt(){ try{ f.contentWindow.scrollTo(0, y); }catch(e){} }
-  f.addEventListener("load", function(){ setTimeout(scrollIt, 400); setTimeout(scrollIt, 1200); });
-  window.addEventListener("load", function(){ setTimeout(scrollIt, 600); });
+  f.addEventListener("load", function(){ setTimeout(scrollIt, 500); setTimeout(scrollIt, 1500); });
 })();
 </script>
 </body>
