@@ -941,6 +941,28 @@ main{
 .dayFilter.pr{background:#FEF3C7;color:#92400E}
 .dayFilter.pr button{color:#92400E}
 @media (prefers-color-scheme: dark){.dayFilter.pr{background:#33250B;color:#FCD34D}.dayFilter.pr button{color:#FCD34D}}
+/* 📊 이번 달 카테고리 TOP */
+.topcat{margin-top:10px;padding:13px 14px 11px}
+.tc-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tc-head b{font-size:12.5px;font-weight:800;letter-spacing:-.02em}
+.tc-head>span{font-size:10px;font-weight:800;color:var(--ink3);flex:none}
+.tc-sum{display:flex;align-items:baseline;gap:6px;margin-top:5px}
+.tc-sum b{font-size:20px;font-weight:800;letter-spacing:-.045em;line-height:1.15}
+.tc-sum .tc-lab{font-size:10.5px;font-weight:700;color:var(--ink3)}
+.tc-rows{margin-top:7px}
+.tc-row{display:block;width:100%;text-align:left;padding:4.5px 0}
+button.tc-row:active{opacity:.65}
+.tc-l1{display:flex;align-items:center;gap:6px}
+.tc-l1 .cdot{width:8px;height:8px;border-radius:50%;flex:none}
+.tc-l1 .cn{font-size:12px;font-weight:800;color:var(--ink2);letter-spacing:-.02em;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tc-l1 .ca{font-size:12.5px;font-weight:800;letter-spacing:-.03em;flex:none}
+.tc-l1 .cp{font-size:10.5px;font-weight:800;color:var(--ink3);width:36px;text-align:right;flex:none;letter-spacing:-.02em}
+.tc-bar{display:block;height:6px;border-radius:99px;background:var(--card2);margin:4px 0 0 14px;overflow:hidden;border:1px solid var(--line)}
+.tc-bar i{display:block;height:100%;border-radius:99px;min-width:3px;transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.tc-row.rest .cn{color:var(--ink3);font-weight:700}
+.tc-row.rest .ca{color:var(--ink2);font-weight:700;font-size:11.5px}
+.tc-note{font-size:10px;font-weight:600;color:var(--ink3);margin-top:6px;line-height:1.45}
+.tc-empty{font-size:11.5px;color:var(--ink3);font-weight:600;padding:6px 0 3px;line-height:1.45}
 </style>
 </head>
 <body>
@@ -992,11 +1014,11 @@ main{
       <button class="go" type="button" id="coupleGo">연결</button>
     </div>
 
-    <div class="card duo" id="duoCard">
-      <div class="duo-head"><b>👫 이번 달 센니 vs 쿵야</b><span class="num" id="duoSum">0원</span></div>
-      <div class="duo-track"><i class="me" id="duoBarMe" style="width:0"></i><i class="hus" id="duoBarHus" style="width:0"></i></div>
-      <div class="duo-rows" id="duoRows"></div>
-      <div class="duo-note" id="duoNote"></div>
+    <div class="card topcat" id="topCat">
+      <div class="tc-head"><b>📊 이번 달 카테고리 TOP</b><span>생활비 기준</span></div>
+      <div class="tc-sum"><b class="num"><span id="tcTotal">0</span>원</b><span class="tc-lab" id="tcLab">이번 달 생활비</span></div>
+      <div class="tc-rows" id="tcRows"></div>
+      <div class="tc-note" id="tcNote"></div>
     </div>
 
     <div class="card flow" id="flowCard">
@@ -1351,6 +1373,7 @@ var listQuery = "";
 var listType = "all";
 var listDay = null;
 var listPending = false;
+var listCat = null;
 var inputMode = "expense";
 var proxyFlag = false, proxyWho = "mom";
 var incCat = "etc", incPay = "";
@@ -1918,7 +1941,7 @@ function renderHome(){
   renderHeroDelta(t, isThisMonth);
   renderHeroPill(t, isThisMonth);
   renderDonut(t);
-  renderDuo(t);
+  renderTopCat(t);
   renderFlow(t);
   renderCardPeek();
   renderDining();
@@ -1975,43 +1998,70 @@ function spenderOf(e){
   var w = (e && e.bw) || window.SM_WHO || "me";
   return w === "husband" ? "husband" : "me";
 }
-function renderDuo(t){
-  var rowsEl = $("#duoRows");
+/* ================= 📊 이번 달 카테고리 TOP =================
+   순수 생활비만(특별지출·고정지출·🤝 대신결제·💰 입금 제외) 카테고리별로 모아
+   상위 4개 + 나머지로 보여주고, 탭하면 그 카테고리 내역만 보여준다. */
+function renderTopCat(t){
+  var rowsEl = $("#tcRows");
   if(!rowsEl) return;
-  var stat = { me:{amt:0, cnt:0}, husband:{amt:0, cnt:0}, shared:{amt:0, cnt:0} };
-  t.living.forEach(function(e){
-    var w = spenderOf(e);
-    if(!stat[w]) w = "shared";
-    stat[w].amt += e.amount;
-    stat[w].cnt++;
-  });
-  var total = t.sum;
-  $("#duoSum").textContent = fmt(total) + "원";
-  var pMe = total > 0 ? stat.me.amt / total * 100 : 0;
-  var pHus = total > 0 ? stat.husband.amt / total * 100 : 0;
-  $("#duoBarMe").style.width = pMe.toFixed(1) + "%";
-  $("#duoBarHus").style.width = pHus.toFixed(1) + "%";
-  var noteEl = $("#duoNote");
-  if(!total){
-    rowsEl.innerHTML = '<div class="duo-empty">이 달 생활비 기록이 아직 없어 — ＋로 한 건 적어보자 🐾</div>';
-    noteEl.textContent = "";
+  var totalEl = $("#tcTotal");
+  if(totalEl) totalEl.textContent = fmt(t.sum);
+  var labEl = $("#tcLab");
+  if(labEl) labEl.textContent = monthLabel(viewYM) + " 생활비";
+  var noteEl = $("#tcNote");
+  if(!t.sum || !t.living.length){
+    rowsEl.innerHTML = '<div class="tc-empty">이 달 생활비 기록이 아직 없어 — ＋로 한 건 적으면 여기에 바로 보여 🐾</div>';
+    if(noteEl) noteEl.textContent = "";
     return;
   }
-  function row(who, cls){
-    var w = WHO_META[who], s = stat[who];
-    var pc = Math.round(s.amt / total * 100);
-    return '<div class="duo-row ' + cls + '">' +
-      '<span class="dl"><i></i>' + w.emoji + " " + w.label + '</span>' +
-      '<b class="num">' + fmt(s.amt) + '원</b>' +
-      '<em class="num">' + pc + '% · ' + s.cnt + '건</em></div>';
+  var arr = Object.keys(t.byCat).map(function(k){ return {key:k, amt:t.byCat[k]}; })
+    .sort(function(a,b){ return b.amt - a.amt; });
+  var total = t.sum;
+  var top = arr.slice(0, 4);
+  var rest = arr.slice(4);
+  var html = top.map(function(a){
+    var c = catOf(a.key);
+    var pct = a.amt / total * 100;
+    return '<button class="tc-row" type="button" data-tcat="' + a.key + '" aria-label="' + esc(c.name) + ' 내역 보기">' +
+      '<span class="tc-l1"><i class="cdot" style="background:' + c.color + '"></i>' +
+        '<span class="cn">' + c.emoji + ' ' + esc(c.name) + '</span>' +
+        '<b class="ca num">' + fmt(a.amt) + '원</b>' +
+        '<em class="cp num">' + pctText(pct) + '</em></span>' +
+      '<span class="tc-bar"><i style="width:' + Math.max(2, Math.min(100, pct)).toFixed(1) + '%;background:' + c.color + '"></i></span>' +
+    '</button>';
+  }).join("");
+  if(rest.length){
+    var topSum = top.reduce(function(s,x){ return s + x.amt; }, 0);
+    var restSum = total - topSum;
+    var rp = total ? restSum / total * 100 : 0;
+    html += '<div class="tc-row rest">' +
+      '<span class="tc-l1"><i class="cdot" style="background:var(--ink3)"></i>' +
+        '<span class="cn">나머지 ' + rest.length + '개 항목</span>' +
+        '<b class="ca num">' + fmt(restSum) + '원</b>' +
+        '<em class="cp num">' + pctText(rp) + '</em></span>' +
+      '<span class="tc-bar"><i style="width:' + Math.max(2, Math.min(100, rp)).toFixed(1) + '%;background:var(--line2)"></i></span>' +
+    '</div>';
   }
-  var html = row("me", "me") + row("husband", "hus");
-  if(stat.shared.amt > 0) html += row("shared", "sh");
   rowsEl.innerHTML = html;
-  var notes = [];
-  if(stat.shared.amt > 0) notes.push("👥 공통 " + fmt(stat.shared.amt) + "원은 카드 주인을 모르는 건");
-  if(!stat.husband.amt) notes.push("쿵야 카드로 쓴 건 아직 없어");
-  noteEl.textContent = notes.join(" · ");
+  if(noteEl){
+    var first = catOf(top[0].key);
+    noteEl.textContent = "1위 " + first.emoji + " " + first.name + " " + pctText(top[0].amt / total * 100) +
+      " · 대신결제·고정·특별·입금은 빼고 순수 생활비만";
+  }
+  rowsEl.querySelectorAll("[data-tcat]").forEach(function(b){
+    b.addEventListener("click", function(){
+      listCat = b.dataset.tcat;
+      listType = "living";
+      listPending = false;
+      listDay = null;
+      listQuery = "";
+      $("#listSearch").value = "";
+      $("#listSearchClear").hidden = true;
+      document.querySelectorAll("#typeChips .fchip").forEach(function(x){ x.classList.toggle("on", x.dataset.t === "living"); });
+      renderFullList();
+      showTab("list");
+    });
+  });
 }
 
 /* ================= 🧾 오늘 & 최근 지출 ================= */
@@ -2291,6 +2341,7 @@ function filterExpenses(list){
     if(listType === "special" && !isSpecialExp(e)) return false;
     if(listType === "var" && !isLivingExp(e)) return false;
     if(listPending && !isPendingProxy(e)) return false;
+    if(listCat && e.cat !== listCat) return false;
     if(listDay && e.date !== listDay) return false;
     if(!q) return true;
     var c = catOf(e.cat), p = methodOf(e.pay);
@@ -2306,6 +2357,10 @@ function renderDayFilter(sum, count){
   var el = $("#dayFilterWrap");
   if(!el) return;
   var html = "";
+  if(listCat){
+    var cc = catOf(listCat);
+    html += '<div class="dayFilter"><span>' + cc.emoji + ' ' + esc(cc.name) + ' · ' + fmt(sum) + '원 · ' + count + '건</span><button type="button" id="catFilterClear">해제 ×</button></div>';
+  }
   if(listPending){
     html += '<div class="dayFilter pr"><span>⏳ 미정산 대신결제 · ' + fmt(sum) + '원 · ' + count + '건</span><button type="button" id="pendingClear">해제 ×</button></div>';
   }
@@ -2320,6 +2375,13 @@ function renderDayFilter(sum, count){
       listPending = false;
       if(listType === "proxy"){ listType = "all"; }
       document.querySelectorAll("#typeChips .fchip").forEach(function(x){ x.classList.toggle("on", x.dataset.t === "all"); });
+      renderFullList();
+    });
+  }
+  var cfc = $("#catFilterClear");
+  if(cfc){
+    cfc.addEventListener("click", function(){
+      listCat = null;
       renderFullList();
     });
   }
@@ -2481,6 +2543,7 @@ function openDaySheet(ds){
       listQuery = "";
       listType = "all";
       listPending = false;
+      listCat = null;
       $("#listSearch").value = "";
       $("#listSearchClear").hidden = true;
       document.querySelectorAll("#typeChips .fchip").forEach(function(x){ x.classList.toggle("on", x.dataset.t === "all"); });
@@ -2535,6 +2598,7 @@ $("#typeChips").addEventListener("click", function(ev){
   if(!b) return;
   listType = b.dataset.t;
   listPending = false;
+  listCat = null;
   document.querySelectorAll("#typeChips .fchip").forEach(function(x){ x.classList.toggle("on", x === b); });
   renderFullList();
 });
@@ -2583,6 +2647,8 @@ function confirmRestore(clean){
     listDay = null;
     listQuery = "";
     listType = "all";
+    listPending = false;
+    listCat = null;
     searchEl.value = "";
     $("#listSearchClear").hidden = true;
     document.querySelectorAll("#typeChips .fchip").forEach(function(x){ x.classList.toggle("on", x.dataset.t === "all"); });
@@ -3019,6 +3085,7 @@ function renderDue(){
     listType = "proxy";
     listPending = true;
     listDay = null;
+    listCat = null;
     listQuery = "";
     $("#listSearch").value = "";
     $("#listSearchClear").hidden = true;
