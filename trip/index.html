@@ -700,9 +700,15 @@ input,select,textarea{font-family:"Gowun Dodum",sans-serif}
   display:none;place-items:center;font-family:"Gowun Dodum",sans-serif;
   box-shadow:0 1px 3px rgba(61,44,41,.3)}
 .pslot.has .psx{display:grid}
+.pslot .psi{display:block;width:100%;height:100%;object-fit:contain;background:#FFF6F8}
+.pslot .psi[hidden]{display:none}
 /* 카드 상단에 사진이 가로로 꽉 차게 녹아드는 배너형 슬롯 */
-.pslot.banner{width:100%;height:112px;border-radius:14px;margin:0 0 11px;font-size:12px;
-  background:linear-gradient(150deg,#FFE3EC,#FFF1DE 58%,#EAF1FF)}
+.pslot.banner{width:100%;height:auto;border-radius:14px;margin:0 0 11px;font-size:12px;
+  background:linear-gradient(150deg,#FFE3EC,#FFF1DE 58%,#EAF1FF);
+  background-size:cover;background-position:center;background-repeat:no-repeat}
+.pslot.banner:not(.has){height:116px}
+.pslot.banner .psi{width:100%;height:auto;max-height:210px;object-fit:contain;
+  background:#FFF6F8;display:block}
 .pslot.banner::before{content:"";position:absolute;inset:0;pointer-events:none;
   background:radial-gradient(circle at 13% 30%,rgba(255,255,255,.92) 0 15px,transparent 16px),
     radial-gradient(circle at 84% 72%,rgba(255,255,255,.7) 0 21px,transparent 22px),
@@ -719,9 +725,9 @@ input,select,textarea{font-family:"Gowun Dodum",sans-serif}
 .lhrow h1{font-size:15.5px}
 .lhmain{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:3px}
 .lhmain h1{flex:none;max-width:100%;font-size:15.5px}
-.tripcard .pslot.banner{margin:0 -13px 11px;width:calc(100% + 26px);height:108px;
+.tripcard .pslot.banner{margin:0 -13px 11px;width:calc(100% + 26px);
   border:0;border-bottom:2px solid var(--cocoa);border-radius:16px 16px 0 0;box-shadow:none}
-.sum2 .pslot.banner{margin:0;width:100%;height:108px;border:0;
+.sum2 .pslot.banner{margin:0;width:100%;border:0;
   border-bottom:2px solid var(--cocoa);border-radius:0;box-shadow:none}
 </style>
 </head>
@@ -1510,7 +1516,7 @@ function sum2(m,s){
     : '<span class="pp">'+(allDone?"일정 모두 완료":"일정 없음")+'</span>';
   var left=s.left, over=left<0;
   return '<div class="sum2">'+
-    '<button class="pslot banner" type="button" data-photo="trip_'+esc(m.id)+'" aria-label="여행 배너 사진 넣기"><span class="pse"><i>'+esc(m.emoji||"🧳")+'</i>여기를 눌러 짤 넣기</span><b class="psx" aria-hidden="true">✕</b></button>'+
+    '<button class="pslot banner" type="button" data-photo="trip_'+esc(m.id)+'" aria-label="여행 배너 사진 넣기"><img class="psi" alt="" hidden><span class="pse"><i>'+esc(m.emoji||"🧳")+'</i>여기를 눌러 짤 넣기</span><b class="psx" aria-hidden="true">✕</b></button>'+
     '<button class="srow" data-act="go" data-view="plan" aria-label="일정 요약, 일정 탭 열기">'+
       '<span class="si">📅</span>'+
       '<span class="stxt"><b>'+fmtRange2(m)+'</b> <span class="d2">('+esc(dd.label)+')</span>'+
@@ -1564,7 +1570,7 @@ function listScreen(){
   up.sort(function(a,b){return String(a.start).localeCompare(String(b.start))});
   past.sort(function(a,b){return String(b.start).localeCompare(String(a.start))});
   var h='<header class="listhead"><div class="lhrow">'+
-    '<button class="pslot" type="button" data-photo="head" aria-label="프로필 사진 넣기"><span class="pse">🧳</span><b class="psx" aria-hidden="true">✕</b></button>'+
+    '<button class="pslot" type="button" data-photo="head" aria-label="프로필 사진 넣기"><img class="psi" alt="" hidden><span class="pse">🧳</span><b class="psx" aria-hidden="true">✕</b></button>'+
     '<div class="lhmain">'+
     '<h1>센니&amp;쿵야 여행수첩</h1>'+
     '<button class="syncpill js-syncpill" data-act="sync" aria-label="부부 공유 설정"><i></i><span class="js-synctext">내 폰만</span></button>'+
@@ -1591,7 +1597,7 @@ function tripCard(m){
   var bk=digitsOf(m.booking), tag=(m.tags||[])[0]||"";
   var third = bk?'<span class="tc-chip acc">접수 <b>'+esc(bk)+'</b></span>':(tag?'<span class="tc-chip acc">'+esc(tag)+'</span>':'');
   return '<article class="tripcard" data-act="open" data-id="'+esc(m.id)+'" role="button" tabindex="0">'+
-    '<button class="pslot banner" type="button" data-photo="trip_'+esc(m.id)+'" aria-label="여행 카드 배너 사진 넣기"><span class="pse"><i>'+esc(m.emoji||"🧳")+'</i>여기를 눌러 짤 넣기</span><b class="psx" aria-hidden="true">✕</b></button>'+
+    '<button class="pslot banner" type="button" data-photo="trip_'+esc(m.id)+'" aria-label="여행 카드 배너 사진 넣기"><img class="psi" alt="" hidden><span class="pse"><i>'+esc(m.emoji||"🧳")+'</i>여기를 눌러 짤 넣기</span><b class="psx" aria-hidden="true">✕</b></button>'+
     '<div class="tc-top">'+
       '<span class="tc-emo'+(past?' past':'')+'">'+esc(m.emoji||"🧳")+'</span>'+
       '<div class="tc-main"><div class="tc-title">'+esc(m.title)+'</div>'+
@@ -2520,19 +2526,31 @@ boot();
     }, 2800);
   }
   function paint(){
-    var els, i, el, key, url;
+    var els, i, el, key, url, im;
     try{ els = document.querySelectorAll("[data-photo]"); }catch(e){ return; }
     for(i = 0; i < els.length; i++){
       el = els[i]; key = el.getAttribute("data-photo"); url = store[key];
+      im = el.querySelector(".psi");
       if(url){
-        if(el.getAttribute("data-photo-url") !== url){
-          el.style.backgroundImage = 'url("' + url + '")';
-          el.setAttribute("data-photo-url", url);
+        if(im){
+          if(im.getAttribute("src") !== url) im.setAttribute("src", url);
+          if(im.hasAttribute("hidden")) im.removeAttribute("hidden");
+        }else{
+          if(el.getAttribute("data-photo-url") !== url){
+            el.style.backgroundImage = 'url("' + url + '")';
+            el.setAttribute("data-photo-url", url);
+          }
         }
         el.classList.add("has");
-      }else if(el.getAttribute("data-photo-url")){
-        el.style.backgroundImage = "";
-        el.removeAttribute("data-photo-url");
+      }else{
+        if(im){
+          if(im.getAttribute("src")) im.removeAttribute("src");
+          if(!im.hasAttribute("hidden")) im.setAttribute("hidden", "");
+        }
+        if(el.getAttribute("data-photo-url")){
+          el.style.backgroundImage = "";
+          el.removeAttribute("data-photo-url");
+        }
         el.classList.remove("has");
       }
     }
@@ -2550,11 +2568,15 @@ boot();
       var img = new Image();
       img.onload = function(){
         try{
-          var S = 420, c = document.createElement("canvas"), w = img.width || 1, h = img.height || 1;
-          var side = Math.min(w, h);
-          c.width = S; c.height = S;
-          c.getContext("2d").drawImage(img, (w - side) / 2, (h - side) / 2, side, side, 0, 0, S, S);
-          cb(c.toDataURL("image/jpeg", 0.82));
+          /* 정사각 크롭 금지 — 원본 비율 그대로, 긴 변만 600px 이하로 */
+          var MAX = 600, w = img.naturalWidth || img.width || 1, h = img.naturalHeight || img.height || 1;
+          var k = Math.min(1, MAX / Math.max(w, h));
+          var cw = Math.max(1, Math.round(w * k)), ch = Math.max(1, Math.round(h * k));
+          var c = document.createElement("canvas");
+          c.width = cw; c.height = ch;
+          c.getContext("2d").drawImage(img, 0, 0, cw, ch);
+          var type = /png/i.test(file.type || "") ? "image/png" : "image/jpeg";
+          cb(c.toDataURL(type, 0.85));
         }catch(e){ cb(fr.result); }
       };
       img.onerror = function(){ cb(fr.result); };

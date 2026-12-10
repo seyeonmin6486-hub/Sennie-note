@@ -694,9 +694,15 @@ input,select,textarea{font-family:"Gowun Dodum",sans-serif}
   display:none;place-items:center;font-family:"Gowun Dodum",sans-serif;
   box-shadow:0 1px 3px rgba(61,44,41,.3)}
 .pslot.has .psx{display:grid}
+.pslot .psi{display:block;width:100%;height:100%;object-fit:contain;background:#FFF6F8}
+.pslot .psi[hidden]{display:none}
 /* 카드 상단에 사진이 가로로 꽉 차게 녹아드는 배너형 슬롯 */
-.pslot.banner{width:100%;height:112px;border-radius:14px;margin:0 0 11px;font-size:12px;
-  background:linear-gradient(150deg,#FFE3EC,#FFF1DE 58%,#EAF1FF)}
+.pslot.banner{width:100%;height:auto;border-radius:14px;margin:0 0 11px;font-size:12px;
+  background:linear-gradient(150deg,#FFE3EC,#FFF1DE 58%,#EAF1FF);
+  background-size:cover;background-position:center;background-repeat:no-repeat}
+.pslot.banner:not(.has){height:116px}
+.pslot.banner .psi{width:100%;height:auto;max-height:210px;object-fit:contain;
+  background:#FFF6F8;display:block}
 .pslot.banner::before{content:"";position:absolute;inset:0;pointer-events:none;
   background:radial-gradient(circle at 13% 30%,rgba(255,255,255,.92) 0 15px,transparent 16px),
     radial-gradient(circle at 84% 72%,rgba(255,255,255,.7) 0 21px,transparent 22px),
@@ -708,7 +714,7 @@ input,select,textarea{font-family:"Gowun Dodum",sans-serif}
 .pslot.banner .pse i{font-style:normal;font-size:30px;line-height:1;filter:saturate(1.1)}
 .pslot.banner .psx{top:6px;right:6px}
 /* 핏&케어 홈 요약 카드 — 상단 배너 + 코치칸 */
-.hsum .pslot.banner{margin:0 -15px 12px;width:calc(100% + 30px);height:108px;
+.hsum .pslot.banner{margin:0 -15px 12px;width:calc(100% + 30px);
   border:0;border-bottom:2px solid var(--cocoa);border-radius:16px 16px 0 0;box-shadow:none}
 .hsum-coach .pslot{width:76px;height:76px;font-size:32px;border-radius:16px;box-shadow:0 3px 0 var(--cocoa)}
 .hsum-coach .pslot .psx{width:20px;height:20px;font-size:11px;top:3px;right:3px}
@@ -728,7 +734,7 @@ input,select,textarea{font-family:"Gowun Dodum",sans-serif}
 
 <header class="top">
   <div class="brand">
-    <button class="pslot" type="button" data-photo="head" aria-label="프로필 사진 넣기"><span class="pse">🏃‍♀️</span><b class="psx" aria-hidden="true">✕</b></button>
+    <button class="pslot" type="button" data-photo="head" aria-label="프로필 사진 넣기"><img class="psi" alt="" hidden><span class="pse">🏃‍♀️</span><b class="psx" aria-hidden="true">✕</b></button>
     <div>
       <b>센니 핏 &amp; 케어</b>
       <span>러닝 · 다이어트 · 임신준비</span>
@@ -1802,13 +1808,13 @@ function homeExerciseCard(){
   const hd = hr ? raceDays(hr) : null;
   const cm = trainCoachMsg();
   return '<div class="card hsum" data-act="tab" data-to="run">' +
-    '<button class="pslot banner" type="button" data-photo="banner" aria-label="요약 카드 배너 사진 넣기"><span class="pse"><i>🏃‍♀️</i>여기를 눌러 짤 넣기</span><b class="psx" aria-hidden="true">✕</b></button>' +
+    '<button class="pslot banner" type="button" data-photo="banner" aria-label="요약 카드 배너 사진 넣기"><img class="psi" alt="" hidden><span class="pse"><i>🏃‍♀️</i>여기를 눌러 짤 넣기</span><b class="psx" aria-hidden="true">✕</b></button>' +
     '<div class="hsum-top">' +
       '<div class="hsum-cell"><div class="hsum-lab">이번 달 마일리지</div><div class="hsum-big">' + fmtKm(monthKm()) + '<span>km</span></div></div>' +
       '<div class="hsum-cell"><div class="hsum-lab">최근 체중</div><div class="hsum-big">' + (lw ? Number(lw.kg).toFixed(1) : '—') + '<span>' + (lw ? 'kg' : '') + '</span></div></div>' +
       '<div class="hsum-cell"><div class="hsum-lab">하프까지</div><div class="hsum-big">' + (hd === null ? '—' : fmtDday(hd)) + '</div></div>' +
     '</div>' +
-    '<div class="hsum-coach"><button class="pslot" type="button" data-photo="coach" aria-label="코치 사진 넣기"><span class="pse">🐱</span><b class="psx" aria-hidden="true">✕</b></button><span>' + esc(cm.text) + '</span></div>' +
+    '<div class="hsum-coach"><button class="pslot" type="button" data-photo="coach" aria-label="코치 사진 넣기"><img class="psi" alt="" hidden><span class="pse">🐱</span><b class="psx" aria-hidden="true">✕</b></button><span>' + esc(cm.text) + '</span></div>' +
   '</div>';
 }
 function homePregCard(){
@@ -1819,7 +1825,7 @@ function homePregCard(){
   const sc = suppCount(t);
   const pct = rm.total ? Math.round(rm.done / rm.total * 100) : 0;
   return '<div class="card hsum preg" data-act="tab" data-to="preg">' +
-    '<button class="pslot banner" type="button" data-photo="banner" aria-label="요약 카드 배너 사진 넣기"><span class="pse"><i>🍼</i>여기를 눌러 짤 넣기</span><b class="psx" aria-hidden="true">✕</b></button>' +
+    '<button class="pslot banner" type="button" data-photo="banner" aria-label="요약 카드 배너 사진 넣기"><img class="psi" alt="" hidden><span class="pse"><i>🍼</i>여기를 눌러 짤 넣기</span><b class="psx" aria-hidden="true">✕</b></button>' +
     '<div class="hsum-top"><div class="hsum-cell">' +
       '<div class="hsum-lab">' + (cs ? cs.icon : '🌸') + ' 생리 · 배란</div>' +
       '<div class="hsum-big sm">' + (cs ? esc(cs.title) : '주기 미등록') + '</div>' +
@@ -3340,19 +3346,31 @@ bkHandleHash();
     }, 2800);
   }
   function paint(){
-    var els, i, el, key, url;
+    var els, i, el, key, url, im;
     try{ els = document.querySelectorAll("[data-photo]"); }catch(e){ return; }
     for(i = 0; i < els.length; i++){
       el = els[i]; key = el.getAttribute("data-photo"); url = store[key];
+      im = el.querySelector(".psi");
       if(url){
-        if(el.getAttribute("data-photo-url") !== url){
-          el.style.backgroundImage = 'url("' + url + '")';
-          el.setAttribute("data-photo-url", url);
+        if(im){
+          if(im.getAttribute("src") !== url) im.setAttribute("src", url);
+          if(im.hasAttribute("hidden")) im.removeAttribute("hidden");
+        }else{
+          if(el.getAttribute("data-photo-url") !== url){
+            el.style.backgroundImage = 'url("' + url + '")';
+            el.setAttribute("data-photo-url", url);
+          }
         }
         el.classList.add("has");
-      }else if(el.getAttribute("data-photo-url")){
-        el.style.backgroundImage = "";
-        el.removeAttribute("data-photo-url");
+      }else{
+        if(im){
+          if(im.getAttribute("src")) im.removeAttribute("src");
+          if(!im.hasAttribute("hidden")) im.setAttribute("hidden", "");
+        }
+        if(el.getAttribute("data-photo-url")){
+          el.style.backgroundImage = "";
+          el.removeAttribute("data-photo-url");
+        }
         el.classList.remove("has");
       }
     }
@@ -3370,11 +3388,15 @@ bkHandleHash();
       var img = new Image();
       img.onload = function(){
         try{
-          var S = 420, c = document.createElement("canvas"), w = img.width || 1, h = img.height || 1;
-          var side = Math.min(w, h);
-          c.width = S; c.height = S;
-          c.getContext("2d").drawImage(img, (w - side) / 2, (h - side) / 2, side, side, 0, 0, S, S);
-          cb(c.toDataURL("image/jpeg", 0.82));
+          /* 정사각 크롭 금지 — 원본 비율 그대로, 긴 변만 600px 이하로 */
+          var MAX = 600, w = img.naturalWidth || img.width || 1, h = img.naturalHeight || img.height || 1;
+          var k = Math.min(1, MAX / Math.max(w, h));
+          var cw = Math.max(1, Math.round(w * k)), ch = Math.max(1, Math.round(h * k));
+          var c = document.createElement("canvas");
+          c.width = cw; c.height = ch;
+          c.getContext("2d").drawImage(img, 0, 0, cw, ch);
+          var type = /png/i.test(file.type || "") ? "image/png" : "image/jpeg";
+          cb(c.toDataURL(type, 0.85));
         }catch(e){ cb(fr.result); }
       };
       img.onerror = function(){ cb(fr.result); };
