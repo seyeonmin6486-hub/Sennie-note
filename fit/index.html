@@ -11,8 +11,12 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="센니핏">
-<meta name="theme-color" content="#F59E0B">
+<meta name="theme-color" content="#FFF6F8">
+<meta name="color-scheme" content="light">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Gowun+Dodum&family=Jua&display=swap">
 <style>
 :root{
   --bg:#FFF7EF;
@@ -547,6 +551,145 @@ pre.doctor-note{margin:10px 0 0}
   .hero .dday{font-size:40px}
   .bucket{grid-template-columns:54px 1fr 58px}
 }
+
+/* =========================================================
+   🎀 2026-12-10 파스텔 스티커 리뉴얼 — 보이는 것만 바뀌고
+      저장 키(localStorage)·클라우드 백업은 그대로다.
+   ========================================================= */
+:root{
+  color-scheme:light;
+  --cocoa:#3D2C29; --candy:#F9B8C8;
+  --bg:#FFF6F8; --card:#FFFDF9;
+  --ink:#3D2C29; --ink2:#7E6662; --ink3:#AC9490;
+  --line:#F1DCE3; --line2:#E8C8D5;
+  --orange:#EF7FA6; --orange-d:#DA5C86; --orange-soft:#FCE3EC; --peach:#FFDDE7;
+  --pink:#F9B8C8; --pink-d:#B33F66; --pink-soft:#FCE3EC;
+  --coral:#E8837B; --coral-soft:#FDE9E5;
+  --green:#8FCFB0; --green-soft:#EAF7EF;
+  --yellow:#F7CE7A;
+  --radius:18px; --shadow:0 3px 0 #3D2C29;
+}
+body{
+  font-family:"Gowun Dodum","Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;
+  background:
+    radial-gradient(#FFE0EA 1.2px, transparent 1.3px) 0 0/26px 26px,
+    radial-gradient(125% 38% at 50% -6%, #FFE7EF 0%, rgba(255,231,239,0) 66%),
+    radial-gradient(80% 30% at 100% 2%, #FFF1DC 0%, rgba(255,241,220,0) 68%),
+    #FFF6F8;
+  background-attachment:scroll;
+}
+b,strong,h1,h2,h3,h4{font-family:"Jua","Gowun Dodum",sans-serif;font-weight:400;letter-spacing:-.02em}
+input,select,textarea{font-family:"Gowun Dodum",sans-serif}
+::selection{background:#FDD9E5}
+
+/* ── 전환 바·헤더 ── */
+.snav{background:rgba(255,246,248,.94);border-bottom:0}
+.snav-a{height:34px;border:2px solid var(--cocoa);border-radius:999px;background:var(--card);
+  color:var(--cocoa);font-family:"Jua",sans-serif;font-size:12px;font-weight:400;box-shadow:0 2px 0 var(--cocoa)}
+.snav-a.on{background:var(--candy);color:var(--cocoa);border-color:var(--cocoa);box-shadow:0 2px 0 var(--cocoa)}
+.top{padding:12px 18px 4px}
+.brand b{font-size:18px;color:var(--cocoa)}
+.brand span{font-size:11.5px;color:var(--ink3)}
+.daychip{background:var(--card);border:2px solid var(--cocoa);color:var(--cocoa);
+  box-shadow:0 2px 0 var(--cocoa);font-family:"Jua",sans-serif;font-weight:400}
+
+/* ── 카드 공통 ── */
+.card,.mini,.stat,.run-card,.shoe-card,.race-card,.coach,.warn,.rcoach,.rquote,.mm-card,
+.cycle-card,.row-list,.hsum,.bkcard,.rc-rx,.env-stat{
+  border:2px solid var(--cocoa)!important;border-radius:18px!important;box-shadow:0 3px 0 var(--cocoa)!important;
+}
+.rc-rx{border-width:1.5px!important;box-shadow:none!important}
+.env-stat,.bk-note,.bk-btn,.rm-item,.day-sum,.insight,.doctor-note,.corr-top .box{
+  border-color:var(--line2);background:var(--card2)
+}
+.mini.pinkbg{background:linear-gradient(160deg,#FFF1F5,#FFE6EE);border-color:var(--cocoa)!important}
+.mini.greenbg{background:linear-gradient(160deg,#F3FBF6,#E8F6EE);border-color:var(--cocoa)!important}
+.mini.orangebg{background:linear-gradient(160deg,#FFF7EE,#FFEFE0);border-color:var(--cocoa)!important}
+
+/* ── 히어로 ── */
+.hero{background:linear-gradient(150deg,#FFE3ED 0%,#FFF0E2 54%,#EAF1FF 100%);
+  border:2px solid var(--cocoa);border-radius:20px;box-shadow:0 4px 0 var(--cocoa)}
+.hero::before{background:rgba(255,255,255,.5)}
+.hero::after{background:rgba(255,255,255,.4)}
+.hero .kicker{color:#8A6660}
+.hero .dday{color:var(--cocoa)}
+.hero .dday small{color:#7E6662}
+.hero .race{color:#6B4A45}
+.hero .meta{color:#8A6660}
+.hero .hero-bar span{background:var(--card);border:2px solid var(--cocoa);color:var(--cocoa)}
+.hero .r-memo{background:var(--card);border:2px solid var(--cocoa);color:#5C4340}
+.hero-empty{background:linear-gradient(150deg,#FFF3F6,#FFEAF1)}
+
+/* ── 모드 탭·코치·게이지 ── */
+.hseg{background:#FBE6EE;border:1.5px solid #EFCFDB}
+.hseg-pill{background:var(--card);box-shadow:0 1px 0 var(--cocoa)}
+.hseg button.on{color:var(--brand-ink)}
+.hseg.preg button.on{color:var(--pink-d)}
+.coach{background:linear-gradient(160deg,#FFFDF9,#FFF3F7)}
+.coach img{border:2px solid var(--cocoa)}
+.coach .bubble{background:var(--card);border:2px solid var(--cocoa);color:#5C4340}
+.coach .bubble::before{background:var(--card);border-left:2px solid var(--cocoa);border-bottom:2px solid var(--cocoa)}
+.coach .refresh{background:var(--candy);color:var(--cocoa);border:1.5px solid var(--cocoa)}
+.warn{background:linear-gradient(160deg,#FFF3F6,#FFE9EF);border:2px solid var(--cocoa)!important}
+.warn b{color:#9A4E5E}
+.warn p{color:#8A5A64}
+.gauge{background:#F8DEE7}
+.gauge i{background:linear-gradient(90deg,#F9B8C8,#EF7FA6)}
+.bar,.mm-bar,.hsum-bar .gauge i{background:#F8DEE7}
+.bar i,.mm-bar i,.mm-row.cur .mm-bar i,.hsum-bar:nth-child(2) .gauge i{
+  background:linear-gradient(90deg,#F9B8C8,#EF7FA6)}
+.bar.hot i{background:linear-gradient(90deg,#F6B0A6,#E8837B)}
+
+/* ── 버튼·칩·체크 ── */
+.btn.primary,.bk-btn.b,.rc-dday{background:var(--candy);color:var(--cocoa);border:2px solid var(--cocoa);
+  box-shadow:0 2px 0 var(--cocoa);font-family:"Jua",sans-serif;font-weight:400}
+.btn.ghost,.bk-btn,.iconbtn{background:var(--card2);border:1.5px solid var(--line2);color:var(--ink2)}
+.btn.danger{background:#FDE9E7;color:#B33A34;border:1.5px solid #ECC9C5}
+.chip{background:var(--orange-soft);color:var(--brand-ink);border:1px solid #F1C7D8}
+.chip.pink{background:#FCE3EC;color:var(--pink-d);border-color:#F1C7D8}
+.chip.green{background:#EAF7EF;color:#3F7A55;border-color:#D3EBDD}
+.chip.gray{background:#F6EFEA;color:#92807C;border-color:#EBDDD9}
+.seg button,.chips button,.rm-item,.rel-btn,.water-row button,.gel-row .gel-btn{
+  background:var(--card2);border:1.5px solid var(--line2);color:var(--ink2)}
+.seg button.on,.chips button.on,.rel-btn.on{background:var(--candy);border:1.5px solid var(--cocoa);color:var(--cocoa);
+  font-family:"Jua",sans-serif;box-shadow:none}
+.mm-switch{background:#FBE6EE;border-color:#EFCFDB}
+.mm-switch button.on{background:var(--card);color:var(--brand-ink);box-shadow:0 1px 0 var(--cocoa)}
+.mm-now,.race-dday,.rm-pct,.rc-chip,.ddpill,.md-badge{background:var(--orange-soft);color:var(--brand-ink)}
+.check.on{background:linear-gradient(140deg,#F9B8C8,#EF7FA6);border-color:var(--cocoa)}
+.cal-head .navbtns button,.cal-head .todaybtn{background:var(--card);border:1.5px solid var(--line2);color:var(--ink2)}
+
+/* ── 입력·시트·하단 탭 ── */
+.field input,.field select,.field textarea,textarea.memo{background:var(--card);border:1.5px solid var(--line2)}
+.field input:focus,.field select:focus,.field textarea:focus,textarea.memo:focus{
+  border-color:var(--brand);box-shadow:0 0 0 3px rgba(239,127,166,.14)}
+.sheet{background:var(--card);border:2px solid var(--cocoa);border-bottom:0;border-radius:22px 22px 0 0}
+.grab{background:#EBCBD8}
+.sheet-head .x{background:var(--card2);color:var(--ink2)}
+.nav{background:rgba(255,246,248,.96);border-top:2px solid var(--cocoa)}
+.nav button{color:#B8A2A0;font-family:"Jua",sans-serif;font-size:10.5px;font-weight:400}
+.nav button.on,.nav button.on .lbl{color:var(--brand-ink)}
+.toast{background:var(--cocoa);color:#FFF6F8}
+.sheet-bg{background:rgba(61,44,41,.38)}
+.rquote{background:linear-gradient(135deg,#FFFCF6,#FFF3F7)}
+.rquote::before{background:linear-gradient(180deg,#F9B8C8,#EF7FA6)}
+.dev-note,.install{background:#F3FBF6;border-color:#D3EBDD}
+
+/* ── 🖼 스티커 사진 슬롯 ── */
+.pslot{position:relative;flex:none;width:46px;height:46px;border-radius:50%;padding:0;
+  border:2px solid var(--cocoa);box-shadow:0 2px 0 var(--cocoa);overflow:hidden;
+  display:grid;place-items:center;font-size:21px;line-height:1;
+  background:linear-gradient(150deg,#FFE3EC,#FFF1DE 58%,#EAF1FF);
+  background-size:cover;background-position:center;transition:transform .12s ease}
+.pslot:active{transform:scale(.95)}
+.pslot .pse{filter:saturate(1.05);transition:opacity .15s}
+.pslot.has .pse{opacity:0}
+.pslot .psx{position:absolute;top:-2px;right:-2px;width:17px;height:17px;border-radius:50%;
+  background:var(--cocoa);color:#FFF6F8;font-size:10px;font-weight:700;line-height:1;
+  display:none;place-items:center;font-family:"Gowun Dodum",sans-serif}
+.pslot.has .psx{display:grid}
+.hsum-coach .pslot{width:30px;height:30px;font-size:15px;box-shadow:0 1.5px 0 var(--cocoa)}
+.hsum-coach .pslot .psx{width:14px;height:14px;font-size:9px;top:-2px;right:-2px}
 </style>
 </head>
 <body>
@@ -563,7 +706,7 @@ pre.doctor-note{margin:10px 0 0}
 
 <header class="top">
   <div class="brand">
-    <div class="logo"><img src="icons/icon-192.png" alt="센니 핏 &amp; 케어 아이콘"></div>
+    <button class="pslot" type="button" data-photo="head" aria-label="프로필 사진 넣기"><span class="pse">🏃‍♀️</span><b class="psx" aria-hidden="true">✕</b></button>
     <div>
       <b>센니 핏 &amp; 케어</b>
       <span>러닝 · 다이어트 · 임신준비</span>
@@ -1642,7 +1785,7 @@ function homeExerciseCard(){
       '<div class="hsum-cell"><div class="hsum-lab">최근 체중</div><div class="hsum-big">' + (lw ? Number(lw.kg).toFixed(1) : '—') + '<span>' + (lw ? 'kg' : '') + '</span></div></div>' +
       '<div class="hsum-cell"><div class="hsum-lab">하프까지</div><div class="hsum-big">' + (hd === null ? '—' : fmtDday(hd)) + '</div></div>' +
     '</div>' +
-    '<div class="hsum-coach"><img src="icons/icon-192.png" alt=""><span>' + esc(cm.text) + '</span></div>' +
+    '<div class="hsum-coach"><button class="pslot" type="button" data-photo="coach" aria-label="코치 사진 넣기"><span class="pse">🐱</span><b class="psx" aria-hidden="true">✕</b></button><span>' + esc(cm.text) + '</span></div>' +
   '</div>';
 }
 function homePregCard(){
@@ -3144,6 +3287,77 @@ renderAll();
   if(['home','run','diet','preg'].includes(saved)) setTab(saved);
 })();
 bkHandleHash();
+</script>
+<script>
+/* 🖼 스티커 사진 슬롯 — 폰에서 고른 사진을 줄여서 이 폰(localStorage)에만 저장한다.
+   핏 기록·클라우드 백업 키와는 완전히 별개(senniFit.photo.v1). */
+(function(){
+  var KEY = "senniFit.photo.v1";
+  var store = {}, pick = null, queued = false;
+  try{ store = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; }catch(e){ store = {}; }
+  var input = document.createElement("input");
+  input.type = "file"; input.accept = "image/*"; input.style.display = "none";
+  document.body.appendChild(input);
+  function persist(){ try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){} }
+  function paint(){
+    var els, i, el, key, url;
+    try{ els = document.querySelectorAll("[data-photo]"); }catch(e){ return; }
+    for(i = 0; i < els.length; i++){
+      el = els[i]; key = el.getAttribute("data-photo"); url = store[key];
+      if(url){
+        if(el.getAttribute("data-photo-url") !== url){
+          el.style.backgroundImage = 'url("' + url + '")';
+          el.setAttribute("data-photo-url", url);
+        }
+        el.classList.add("has");
+      }else if(el.getAttribute("data-photo-url")){
+        el.style.backgroundImage = "";
+        el.removeAttribute("data-photo-url");
+        el.classList.remove("has");
+      }
+    }
+  }
+  function queue(){ if(queued) return; queued = true; requestAnimationFrame(function(){ queued = false; paint(); }); }
+  function shrink(file, cb){
+    var fr = new FileReader();
+    fr.onload = function(){
+      var img = new Image();
+      img.onload = function(){
+        try{
+          var S = 420, c = document.createElement("canvas"), w = img.width || 1, h = img.height || 1;
+          var side = Math.min(w, h);
+          c.width = S; c.height = S;
+          c.getContext("2d").drawImage(img, (w - side) / 2, (h - side) / 2, side, side, 0, 0, S, S);
+          cb(c.toDataURL("image/jpeg", 0.82));
+        }catch(e){ cb(fr.result); }
+      };
+      img.onerror = function(){ cb(fr.result); };
+      img.src = fr.result;
+    };
+    fr.readAsDataURL(file);
+  }
+  document.addEventListener("click", function(ev){
+    var t = ev.target, close = t && t.closest ? t.closest(".psx") : null;
+    if(close){
+      var host = close.closest("[data-photo]");
+      if(host){ delete store[host.getAttribute("data-photo")]; persist(); paint(); }
+      ev.preventDefault(); ev.stopPropagation(); return;
+    }
+    var slot = t && t.closest ? t.closest("[data-photo]") : null;
+    if(!slot) return;
+    ev.preventDefault(); ev.stopPropagation();
+    pick = slot; input.value = ""; input.click();
+  }, true);
+  input.addEventListener("change", function(){
+    var f = input.files && input.files[0];
+    if(!f || !pick) return;
+    var slot = pick;
+    shrink(f, function(url){ if(!url) return; store[slot.getAttribute("data-photo")] = url; persist(); paint(); });
+  });
+  new MutationObserver(queue).observe(document.body, {childList:true, subtree:true});
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", paint);
+  else paint();
+})();
 </script>
 </body>
 </html>

@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#F4F3EF">
+<meta name="theme-color" content="#FFF6F8">
+<meta name="color-scheme" content="light">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="여행수첩">
@@ -13,6 +14,9 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Gowun+Dodum&family=Jua&display=swap">
 <style>
 :root{
   --bg:#F4F3EF; --card:#FFFFFF; --ink:#141917; --ink2:#39433F; --sub:#68726E; --faint:#8F9994;
@@ -572,6 +576,131 @@ button.ask{width:100%;background:transparent}
 button.btnline{background:var(--card)}
 button.achange{background:transparent;border:0;padding:0 2px}
 button.telchip{background:transparent}
+
+/* =========================================================
+   🎀 2026-12-10 파스텔 스티커 리뉴얼 — 보이는 것만 바뀌고
+      저장 키·Firebase 방(smt-q7k2m9x4)·기존 기록은 그대로다.
+   ========================================================= */
+:root{
+  color-scheme:light;
+  --cocoa:#3D2C29; --candy:#F9B8C8;
+  --bg:#FFF6F8; --card:#FFFDF9;
+  --ink:#3D2C29; --ink2:#4E3C39; --sub:#8A716D; --faint:#AC9490;
+  --line:#F1DCE3; --line2:#E8C8D5;
+  --accent:#C2506F; --accent2:#D46A87; --on-accent:#FFFDF9; --accent-soft:#FCE3EC;
+  --warn:#B06A2C; --warn-soft:#FBEEDD;
+  --danger:#B3362A; --danger-soft:#FBEAE7;
+  --ind:#6A5AC4; --ind-soft:#EFECFB;
+  --grn:#4E8C6B; --grn-soft:#E9F5ED;
+  --tint:#FFF1F4; --tint-line:#EFD3DD;
+  --red:#B8453A; --red-soft:#FBEAE8;
+  --shadow:0 3px 0 #3D2C29;
+  --r:18px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    color-scheme:light;
+    --bg:#FFF6F8; --card:#FFFDF9;
+    --ink:#3D2C29; --ink2:#4E3C39; --sub:#8A716D; --faint:#AC9490;
+    --line:#F1DCE3; --line2:#E8C8D5;
+    --accent:#C2506F; --accent2:#D46A87; --on-accent:#FFFDF9; --accent-soft:#FCE3EC;
+    --warn:#B06A2C; --warn-soft:#FBEEDD;
+    --danger:#B3362A; --danger-soft:#FBEAE7;
+    --ind:#6A5AC4; --ind-soft:#EFECFB;
+    --grn:#4E8C6B; --grn-soft:#E9F5ED;
+    --tint:#FFF1F4; --tint-line:#EFD3DD;
+    --red:#B8453A; --red-soft:#FBEAE8;
+    --shadow:0 3px 0 #3D2C29;
+  }
+}
+body{
+  font-family:"Gowun Dodum",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo",sans-serif;
+  background:
+    radial-gradient(#FFE0EA 1.2px, transparent 1.3px) 0 0/26px 26px,
+    radial-gradient(125% 38% at 50% -6%, #FFE7EF 0%, rgba(255,231,239,0) 66%),
+    radial-gradient(80% 30% at 100% 2%, #FFF1DC 0%, rgba(255,241,220,0) 68%),
+    #FFF6F8;
+  background-attachment:scroll;
+}
+b,strong,h1,h2,h3,h4,.tt,.tc-title,.hname,.lhrow h1,.sheet-head h2{
+  font-family:"Jua","Gowun Dodum",sans-serif;font-weight:400;letter-spacing:-.02em;
+}
+.ttime,.lamt,.bnums b,.lamt,.ddpill,.stxt b,.phead .pct{font-family:"Jua","Gowun Dodum",sans-serif}
+input,select,textarea{font-family:"Gowun Dodum",sans-serif}
+::selection{background:#FDD9E5}
+
+/* ── 전환 바·상단 바 ── */
+.snav{background:rgba(255,246,248,.94);border-bottom:0}
+.snav-a{height:34px;border:2px solid var(--cocoa);border-radius:999px;background:var(--card);
+  color:var(--cocoa);font-family:"Jua",sans-serif;font-size:12px;font-weight:400;box-shadow:0 2px 0 var(--cocoa)}
+.snav-a.on{background:var(--candy);color:var(--cocoa);border-color:var(--cocoa);box-shadow:0 2px 0 var(--cocoa)}
+.appbar,.listhead{background:rgba(255,246,248,.95)}
+.appbar.scrolled{border-bottom-color:var(--line)}
+.newbtn{background:var(--candy);color:var(--cocoa);border:2px solid var(--cocoa);box-shadow:0 2px 0 var(--cocoa);
+  font-family:"Jua",sans-serif;font-weight:400}
+.syncpill,.mini{background:var(--card);border:1.5px solid var(--line2);color:var(--sub)}
+.syncpill.on{background:var(--accent-soft);border-color:var(--tint-line);color:var(--accent)}
+.ibtn,.backbtn{color:var(--ink2)}
+
+/* ── 카드·요약 박스 ── */
+.card,.tripcard,.sum2,.fseg,.telbtn,.alertbar,.couplebar,.synccard,.catchip,.fseg{
+  border:2px solid var(--cocoa)!important;border-radius:18px!important;box-shadow:0 3px 0 var(--cocoa)!important;
+}
+.fseg,.telbtn,.catchip{border-width:1.5px!important;box-shadow:0 2px 0 var(--cocoa)!important;border-radius:12px!important}
+.sum2{background:linear-gradient(160deg,#FFF3F7,#FFF9FB)!important}
+.srow+.srow{border-top-color:var(--tint-line)}
+.srow:active{background:var(--accent-soft)}
+.couplebar{background:linear-gradient(120deg,#FCE3EC,#FFF5F8)!important}
+.couplebar .go{background:var(--candy);color:var(--cocoa);border:1.5px solid var(--cocoa)}
+.tc-emo{background:linear-gradient(150deg,#FFF0F5,#FFE7EE);border:1.5px solid var(--cocoa)}
+.tc-emo.past{background:var(--line)}
+.tc-bar,.prog,.pbar,.tc-bar i{background:var(--bg)}
+.tc-bar i,.prog i,.pbar .pd{background:linear-gradient(90deg,#F9B8C8,#EF7FA6)}
+.tc-chip{background:#FFF3F7;border:1px solid #F3DCE5}
+.tc-chip.acc{background:var(--accent-soft);color:var(--accent);border-color:#F1C7D8}
+
+/* ── 선택·버튼 ── */
+.btn{background:var(--candy);color:var(--cocoa);border:2px solid var(--cocoa);box-shadow:0 2px 0 var(--cocoa);
+  font-family:"Jua",sans-serif;font-weight:400;min-height:46px}
+.btn.ghost{background:var(--card);border:1.5px solid var(--line2);color:var(--ink2);box-shadow:none}
+.btn.sm{min-height:38px}
+.btn.danger2{background:#FBEAE7;color:#B3362A;border:1.5px solid #EDCDC8;box-shadow:none}
+.btnline{background:var(--card);border:1.5px solid var(--line2);color:var(--ink2)}
+.dchip[aria-current="true"]{background:var(--candy);border:2px solid var(--cocoa);color:var(--cocoa)}
+.dchip[aria-current="true"] em{color:#8A5A64;opacity:1}
+.dchip{background:var(--card);border:1.5px solid var(--line2);color:var(--ink2)}
+.seg{background:#FBE6EE}
+.seg button[aria-current="true"]{background:var(--card);box-shadow:0 1px 0 var(--cocoa);color:var(--ink)}
+.cchip[aria-current="true"]::after{background:var(--accent)}
+.cchip[aria-current="true"]{color:var(--ink)}
+.step.on,.box[aria-checked="true"]{background:var(--candy);border-color:var(--cocoa);color:var(--cocoa)}
+.st,.st.done{background:var(--warn-soft);color:var(--warn)}
+.st.done{background:var(--accent-soft);color:var(--accent)}
+.f input,.f select,.f textarea{background:var(--card2);border:1.5px solid var(--line2)}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--accent);outline:2px solid var(--accent-soft)}
+.sheet{background:var(--card);border:2px solid var(--cocoa);border-bottom:0;border-radius:22px 22px 0 0}
+.copyval{background:var(--card2);border:1.5px solid var(--line2)}
+.backdrop{background:rgba(61,44,41,.38)}
+.toast{background:var(--cocoa);color:#FFF6F8}
+.memo.has{background:var(--accent-soft)}
+.alertbar{background:var(--accent-soft)!important}
+.onbadge{background:var(--accent);color:var(--on-accent)}
+
+/* ── 🖼 스티커 사진 슬롯 ── */
+.pslot{position:relative;flex:none;width:44px;height:44px;border-radius:50%;padding:0;
+  border:2px solid var(--cocoa);box-shadow:0 2px 0 var(--cocoa);overflow:hidden;
+  display:grid;place-items:center;font-size:20px;line-height:1;
+  background:linear-gradient(150deg,#FFE3EC,#FFF1DE 58%,#EAF1FF);
+  background-size:cover;background-position:center;transition:transform .12s ease}
+.pslot:active{transform:scale(.95)}
+.pslot .pse{filter:saturate(1.05);transition:opacity .15s}
+.pslot.has .pse{opacity:0}
+.pslot .psx{position:absolute;top:-2px;right:-2px;width:17px;height:17px;border-radius:50%;
+  background:var(--cocoa);color:#FFF6F8;font-size:10px;font-weight:700;line-height:1;
+  display:none;place-items:center;font-family:"Gowun Dodum",sans-serif}
+.pslot.has .psx{display:grid}
+.lhrow .pslot{width:38px;height:38px;font-size:18px}
+.lhrow h1{font-size:15.5px}
 </style>
 </head>
 <body>
@@ -1412,7 +1541,8 @@ function listScreen(){
   up.sort(function(a,b){return String(a.start).localeCompare(String(b.start))});
   past.sort(function(a,b){return String(b.start).localeCompare(String(a.start))});
   var h='<header class="listhead"><div class="lhrow">'+
-    '<h1><em>🧳</em>센니&amp;쿵야 여행수첩</h1>'+
+    '<button class="pslot" type="button" data-photo="head" aria-label="프로필 사진 넣기"><span class="pse">🧳</span><b class="psx" aria-hidden="true">✕</b></button>'+
+    '<h1>센니&amp;쿵야 여행수첩</h1>'+
     '<button class="syncpill js-syncpill" data-act="sync" aria-label="부부 공유 설정"><i></i><span class="js-synctext">내 폰만</span></button>'+
     '<button class="newbtn" data-act="newtrip">'+ICO.plus+'<span>새 여행</span></button>'+
   '</div></header>';
@@ -2334,6 +2464,77 @@ function boot(){
   render();
 }
 boot();
+})();
+</script>
+<script>
+/* 🖼 스티커 사진 슬롯 — 폰에서 고른 사진을 줄여서 이 폰(localStorage)에만 저장한다.
+   여행 기록·부부 공유(smt-q7k2m9x4)와는 완전히 별개(senniTrip.photo.v1). */
+(function(){
+  var KEY = "senniTrip.photo.v1";
+  var store = {}, pick = null, queued = false;
+  try{ store = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; }catch(e){ store = {}; }
+  var input = document.createElement("input");
+  input.type = "file"; input.accept = "image/*"; input.style.display = "none";
+  document.body.appendChild(input);
+  function persist(){ try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){} }
+  function paint(){
+    var els, i, el, key, url;
+    try{ els = document.querySelectorAll("[data-photo]"); }catch(e){ return; }
+    for(i = 0; i < els.length; i++){
+      el = els[i]; key = el.getAttribute("data-photo"); url = store[key];
+      if(url){
+        if(el.getAttribute("data-photo-url") !== url){
+          el.style.backgroundImage = 'url("' + url + '")';
+          el.setAttribute("data-photo-url", url);
+        }
+        el.classList.add("has");
+      }else if(el.getAttribute("data-photo-url")){
+        el.style.backgroundImage = "";
+        el.removeAttribute("data-photo-url");
+        el.classList.remove("has");
+      }
+    }
+  }
+  function queue(){ if(queued) return; queued = true; requestAnimationFrame(function(){ queued = false; paint(); }); }
+  function shrink(file, cb){
+    var fr = new FileReader();
+    fr.onload = function(){
+      var img = new Image();
+      img.onload = function(){
+        try{
+          var S = 420, c = document.createElement("canvas"), w = img.width || 1, h = img.height || 1;
+          var side = Math.min(w, h);
+          c.width = S; c.height = S;
+          c.getContext("2d").drawImage(img, (w - side) / 2, (h - side) / 2, side, side, 0, 0, S, S);
+          cb(c.toDataURL("image/jpeg", 0.82));
+        }catch(e){ cb(fr.result); }
+      };
+      img.onerror = function(){ cb(fr.result); };
+      img.src = fr.result;
+    };
+    fr.readAsDataURL(file);
+  }
+  document.addEventListener("click", function(ev){
+    var t = ev.target, close = t && t.closest ? t.closest(".psx") : null;
+    if(close){
+      var host = close.closest("[data-photo]");
+      if(host){ delete store[host.getAttribute("data-photo")]; persist(); paint(); }
+      ev.preventDefault(); ev.stopPropagation(); return;
+    }
+    var slot = t && t.closest ? t.closest("[data-photo]") : null;
+    if(!slot) return;
+    ev.preventDefault(); ev.stopPropagation();
+    pick = slot; input.value = ""; input.click();
+  }, true);
+  input.addEventListener("change", function(){
+    var f = input.files && input.files[0];
+    if(!f || !pick) return;
+    var slot = pick;
+    shrink(f, function(url){ if(!url) return; store[slot.getAttribute("data-photo")] = url; persist(); paint(); });
+  });
+  new MutationObserver(queue).observe(document.body, {childList:true, subtree:true});
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", paint);
+  else paint();
 })();
 </script>
 </body>

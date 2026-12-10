@@ -11,9 +11,12 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="센니&amp;쿵야 기획재정부">
-<meta name="theme-color" content="#F2F6F4" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#08110F" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FFF6F8">
+<meta name="color-scheme" content="light">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Gowun+Dodum&family=Jua&display=swap">
 <style>
 :root{
   --bg:#F2F6F4;
@@ -1023,6 +1026,170 @@ button.tc-row:active{opacity:.65}
 .trb.on .trb-v{color:var(--brand-ink)}
 .trb-m{font-size:9px;font-weight:800;color:var(--ink3);white-space:nowrap;line-height:1}
 .trb.on .trb-m{color:var(--brand-ink)}
+
+/* =========================================================
+   🎀 2026-12-10 파스텔 스티커 리뉴얼 — 보이는 것만 바뀌고
+      저장 키·Firebase 공유·기존 데이터는 그대로다.
+   ========================================================= */
+:root{
+  color-scheme:light;
+  --cocoa:#3D2C29;
+  --candy:#F9B8C8;
+  --bg:#FFF6F8; --card:#FFFDF9; --card2:#FFF2F5;
+  --ink:#3D2C29; --ink2:#7E6662; --ink3:#AC9490;
+  --line:#F1DCE3; --line2:#E8C8D5;
+  --brand:#EF7FA6; --brand-d:#DA5C86; --brand-soft:#FCE3EC; --brand-ink:#B33F66;
+  --danger:#D9534F; --danger-soft:#FDE9E7;
+  --r:18px; --shadow:0 3px 0 #3D2C29;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    color-scheme:light;
+    --bg:#FFF6F8; --card:#FFFDF9; --card2:#FFF2F5;
+    --ink:#3D2C29; --ink2:#7E6662; --ink3:#AC9490;
+    --line:#F1DCE3; --line2:#E8C8D5;
+    --brand:#EF7FA6; --brand-d:#DA5C86; --brand-soft:#FCE3EC; --brand-ink:#B33F66;
+    --danger:#D9534F; --danger-soft:#FDE9E7;
+    --shadow:0 3px 0 #3D2C29;
+  }
+}
+body{
+  font-family:"Gowun Dodum","Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;
+  font-weight:400;
+  background:
+    radial-gradient(#FFE0EA 1.2px, transparent 1.3px) 0 0/26px 26px,
+    radial-gradient(125% 38% at 50% -6%, #FFE7EF 0%, rgba(255,231,239,0) 66%),
+    radial-gradient(80% 30% at 100% 2%, #FFF1DC 0%, rgba(255,241,220,0) 68%),
+    #FFF6F8;
+  background-attachment:scroll;
+}
+b,strong,h1,h2,h3,h4,.num,.brand b,.monthBtn,.sec h2{
+  font-family:"Jua","Gowun Dodum",sans-serif;font-weight:400;letter-spacing:-.02em;
+}
+textarea,input,select{font-family:"Gowun Dodum",sans-serif}
+::selection{background:#FDD9E5}
+
+/* ── 상단 앱 전환 바 ── */
+.snav{background:rgba(255,246,248,.94);border-bottom:0}
+.snav-a{height:34px;border:2px solid var(--cocoa);border-radius:999px;background:var(--card);
+  color:var(--cocoa);font-family:"Jua",sans-serif;font-size:12px;font-weight:400;box-shadow:0 2px 0 var(--cocoa)}
+.snav-a.on{background:var(--candy);color:var(--cocoa);border-color:var(--cocoa);box-shadow:0 2px 0 var(--cocoa)}
+
+/* ── 헤더 ── */
+.top{padding:12px 18px 6px}
+.brand{gap:9px}
+.brand b{font-size:17px;color:var(--cocoa)}
+.brand .syncpill{color:var(--ink3)}
+.brand .syncpill.on{color:var(--brand-ink)}
+.monthBtn{background:var(--card);border:2px solid var(--cocoa);border-radius:999px;
+  box-shadow:0 2px 0 var(--cocoa);color:var(--cocoa);font-size:12.5px;padding:7px 12px}
+
+/* ── 히어로 ── */
+.hero{background:linear-gradient(155deg,#FFE3ED 0%,#FFF0E2 52%,#EBF0FF 100%);
+  border:2px solid var(--cocoa);border-radius:20px;box-shadow:0 4px 0 var(--cocoa);
+  color:var(--cocoa)}
+.hero::before{background:rgba(255,255,255,.5)}
+.hero::after{background:rgba(255,255,255,.38)}
+.hero .pawmark{opacity:.16;color:var(--cocoa)}
+.hero-top{justify-content:flex-start;gap:8px}
+.hero-lab{color:#8A6660;font-family:"Jua",sans-serif;font-size:11.5px;font-weight:400}
+.hero-lab i{background:var(--brand);box-shadow:0 0 0 3px rgba(239,127,166,.22)}
+.hero-edit{margin-left:auto;background:var(--card);border:2px solid var(--cocoa);color:var(--cocoa);
+  font-family:"Jua",sans-serif;font-weight:400;border-radius:999px;padding:4px 9px}
+.hero-amt{color:var(--cocoa)}
+.hero-amt small{color:#7E6662}
+.hero-amt.over{color:#C0392B}
+.gauge{background:#F8DEE7;border:1px solid #EFC9D6;height:9px}
+.gauge i{background:linear-gradient(90deg,#F9B8C8,#EF7FA6)}
+.gauge i.warn{background:#F7C86B}
+.gauge i.over{background:#EE8C7E}
+.hero-meta{color:#8A6660}
+.hero-meta b{color:var(--brand-ink)}
+.hero-meta b.up{color:#B7791F}
+.hero-meta b.mut{color:#A98F8B}
+.hero-cell{background:var(--card);border:2px solid var(--cocoa);border-radius:13px}
+.hero-cell span{color:#8A6660}
+.hero-cell b{color:var(--cocoa)}
+.hero-cell b.hot{color:var(--brand-ink)}
+.hero-pill span{background:var(--card);border:2px solid var(--cocoa);color:var(--cocoa)}
+.hero-pill span b{color:var(--brand-ink)}
+.kkomi{background:var(--card);border:2px solid var(--cocoa);color:#5C4340;border-radius:12px;
+  font-family:"Gaegu","Gowun Dodum",sans-serif;font-size:12.5px;font-weight:700}
+
+/* ── 카드 공통: 코코아 테두리 + 스티커 그림자 ── */
+.card,.items,.searchRow,.calSum,.peek,.ccard,.cardHero,.fixedSum,.stats,.cal,.donut,.dining,
+.backup,.topcat,.trend,.flow,.duo,.couple,.input,.plist,.pasteone,.synccard{
+  border:2px solid var(--cocoa)!important;border-radius:18px!important;box-shadow:0 3px 0 var(--cocoa)!important;
+}
+.card{background:var(--card)}
+.couple{background:linear-gradient(120deg,#FCE3EC 0%,#FFFDF9 78%)!important}
+.couple .go{background:var(--candy);color:var(--cocoa);border:2px solid var(--cocoa);box-shadow:none;
+  font-family:"Jua",sans-serif;font-weight:400}
+.ch-month,.fs-top span:last-child,.cc-pay,.fsubchips span,.dday{
+  border:1.5px solid var(--line2);background:var(--card2);color:var(--ink2)}
+.ch-amt{color:var(--brand-ink)}
+.bar{border:1px solid var(--line2)}
+
+/* ── 알약·칩·선택 상태 ── */
+.cat,.pay,.dinToggle,.qchip,.fchip,.tchip,.presets button,.bk-btn,.memo,.field input,.field select,
+.pastebody textarea,.flow-more,.addFixedCard,.stepper,.seg,.modeSeg,.dchipRow button,.swho button,
+.nbChip,.nbIn{background:var(--card2);border-color:var(--line2)}
+.cat,.pay,.dinToggle,.qchip,.fchip,.tchip,.presets button,.bk-btn,.dchipRow button,.swho button,
+.seg,.modeSeg,.stepper,.addFixedCard,.flow-more{border:1.5px solid var(--line2)}
+.cat.on,.pay.on,.qchip.on,.fchip.on,.tchip.on,.presets button.on,.dchipRow button.on,.swho button.on{
+  background:var(--candy);border:1.5px solid var(--cocoa);color:var(--cocoa);box-shadow:none;
+  font-family:"Jua",sans-serif;font-weight:400}
+.seg button.on,.modeSeg button.on,.modeSeg button.on[data-mode="income"]{
+  background:var(--candy);color:var(--cocoa);box-shadow:0 1px 0 var(--cocoa);font-family:"Jua",sans-serif}
+.field input:focus,.field select:focus,.memo:focus,.pastebody textarea:focus{border-color:var(--brand);background:var(--card)}
+
+/* ── 버튼 ── */
+.saveBtn,.primary,.pall,.pastego{background:var(--candy);color:var(--cocoa);border:2px solid var(--cocoa);
+  box-shadow:0 2px 0 var(--cocoa);font-family:"Jua",sans-serif;font-weight:400}
+.saveBtn:disabled{background:#F3E3E8;color:#B8A2A0;border-color:#E3CCD6;box-shadow:none}
+.fab{background:var(--candy);color:var(--cocoa);border:2px solid var(--cocoa);box-shadow:0 3px 0 var(--cocoa)}
+.ghost,.bk-btn.pri,.din-check{background:var(--card2);border:1.5px solid var(--line2);color:var(--ink2)}
+.mnav,.dateBtn,.in-close{background:var(--card);border:2px solid var(--cocoa);box-shadow:0 2px 0 var(--cocoa);color:var(--ink2)}
+
+/* ── 리스트·달력·고정지출 ── */
+.dday.today{background:var(--candy);color:var(--cocoa);border:1.5px solid var(--cocoa)}
+.dday.done{background:var(--brand-soft);color:var(--brand-ink)}
+.frec{background:var(--brand-soft);color:var(--brand-ink)}
+.cal-day{background:var(--card2)}
+.cal-day.has{background:#FCE8EF}
+.cal-day.today{border-color:var(--cocoa);box-shadow:0 0 0 1.5px var(--cocoa) inset}
+.mrow.on,.dn-row.on{background:var(--brand-soft)}
+.due{background:linear-gradient(118deg,#FFF4E0,#FFEBCB);border:2px solid var(--cocoa)}
+.lwarn{background:#FFF7E6;border:1.5px solid #F3D9A4;color:#8A5300}
+.dayFilter{background:var(--brand-soft);color:var(--brand-ink)}
+.dayFilter button{color:var(--brand-ink)}
+
+/* ── 탭바 · 시트 · 토스트 ── */
+.tabbar{background:rgba(255,246,248,.96);border-top:2px solid var(--cocoa)}
+.tab{color:#B8A2A0;font-family:"Jua",sans-serif;font-size:10.5px;font-weight:400}
+.tab.on{color:var(--brand-ink)}
+.sheet{background:var(--card);border:2px solid var(--cocoa);border-bottom:0;border-radius:22px 22px 0 0}
+.grab{background:#EBCBD8}
+.toast{background:var(--cocoa);color:#FFF6F8}
+.toast button{background:rgba(255,255,255,.16);color:var(--candy)}
+.backdrop{background:rgba(61,44,41,.38)}
+.install{border:1.5px dashed var(--line2);background:var(--card)}
+
+/* ── 🖼 스티커 사진 슬롯 ── */
+.pslot{position:relative;flex:none;width:46px;height:46px;border-radius:50%;padding:0;
+  border:2px solid var(--cocoa);box-shadow:0 2px 0 var(--cocoa);overflow:hidden;
+  display:grid;place-items:center;font-size:21px;line-height:1;
+  background:linear-gradient(150deg,#FFE3EC,#FFF1DE 58%,#EAF1FF);
+  background-size:cover;background-position:center;transition:transform .12s ease}
+.pslot:active{transform:scale(.95)}
+.pslot .pse{filter:saturate(1.05);transition:opacity .15s}
+.pslot.has .pse{opacity:0}
+.pslot .psx{position:absolute;top:-2px;right:-2px;width:17px;height:17px;border-radius:50%;
+  background:var(--cocoa);color:#FFF6F8;font-size:10px;font-weight:700;line-height:1;
+  display:none;place-items:center;font-family:"Gowun Dodum",sans-serif}
+.pslot.has .psx{display:grid}
+.pslot.xs{width:30px;height:30px;font-size:15px;box-shadow:0 1.5px 0 var(--cocoa)}
+.pslot.xs .psx{width:15px;height:15px;font-size:5px;top:-3px;right:-3px}
 </style>
 </head>
 <body>
@@ -1037,7 +1204,7 @@ button.tc-row:active{opacity:.65}
 </nav>
 <header class="top">
   <div class="brand">
-    <span class="logo"><img src="icons/icon-192.png" alt="센니&amp;쿵야 기획재정부"></span>
+    <button class="pslot" type="button" data-photo="head" aria-label="프로필 사진 넣기"><span class="pse">💰</span><b class="psx" aria-hidden="true">✕</b></button>
     <div><b>센니&amp;쿵야 기획재정부</b><button class="syncpill" id="syncPill" type="button" aria-label="부부 공유 설정"><i></i><span id="syncPillText">내 폰만</span></button></div>
   </div>
   <button class="monthBtn" id="monthBtn" type="button">
@@ -1052,6 +1219,7 @@ button.tc-row:active{opacity:.65}
     <div class="hero">
       <span class="pawmark">🐾</span>
       <div class="hero-top">
+        <button class="pslot xs" type="button" data-photo="hero" aria-label="스티커 사진 넣기"><span class="pse">🐱</span><b class="psx" aria-hidden="true">✕</b></button>
         <span class="hero-lab"><i></i><span id="heroMonth">12월</span> 생활비</span>
         <button class="hero-edit" id="budgetBtn" type="button">예산 <span id="budgetShort">150만</span> · 수정</button>
       </div>
@@ -1348,15 +1516,15 @@ button.tc-row:active{opacity:.65}
 /* ================= data ================= */
 var STORE = "sennieMoney.v1";
 var CATS = [
-  {key:"grocery", emoji:"🛒", name:"장보기/마트", short:"장보기", color:"#10B981"},
-  {key:"food",    emoji:"🍽️", name:"외식/배달",  short:"외식",   color:"#F97316"},
-  {key:"cafe",    emoji:"☕", name:"카페/간식",  short:"카페",   color:"#A855F7"},
-  {key:"run",     emoji:"🏃‍♀️", name:"러닝/운동", short:"운동",   color:"#06B6D4"},
-  {key:"health",  emoji:"💊", name:"병원/약국",  short:"병원",   color:"#EF4444"},
-  {key:"shop",    emoji:"🛍️", name:"쇼핑/살림",  short:"쇼핑",   color:"#EC4899"},
-  {key:"car",     emoji:"🚗", name:"교통/주유",  short:"교통",   color:"#3B82F6"},
-  {key:"fixed",   emoji:"🏠", name:"고정지출/공과금", short:"고정", color:"#64748B"},
-  {key:"etc",     emoji:"💡", name:"기타",      short:"기타",   color:"#94A3B8"}
+  {key:"grocery", emoji:"🛒", name:"장보기/마트", short:"장보기", color:"#8FCFB0"},
+  {key:"food",    emoji:"🍽️", name:"외식/배달",  short:"외식",   color:"#F7A98A"},
+  {key:"cafe",    emoji:"☕", name:"카페/간식",  short:"카페",   color:"#C3A6E2"},
+  {key:"run",     emoji:"🏃‍♀️", name:"러닝/운동", short:"운동",   color:"#8CC9DD"},
+  {key:"health",  emoji:"💊", name:"병원/약국",  short:"병원",   color:"#F0998F"},
+  {key:"shop",    emoji:"🛍️", name:"쇼핑/살림",  short:"쇼핑",   color:"#F2A6C4"},
+  {key:"car",     emoji:"🚗", name:"교통/주유",  short:"교통",   color:"#9BB6E8"},
+  {key:"fixed",   emoji:"🏠", name:"고정지출/공과금", short:"고정", color:"#AEB9C8"},
+  {key:"etc",     emoji:"💡", name:"기타",      short:"기타",   color:"#C9C0B9"}
 ];
 var CATMAP = {};
 CATS.forEach(function(c){ CATMAP[c.key] = c; });
@@ -4472,5 +4640,76 @@ window.SMNotify = null;
 })();
 </script>
 <script src="sync.js"></script>
+<script>
+/* 🖼 스티커 사진 슬롯 — 폰에서 고른 사진을 줄여서 이 폰(localStorage)에만 저장한다.
+   가계부 데이터·Firebase 공유 키와는 완전히 별개(sennieMoney.photo.v1). */
+(function(){
+  var KEY = "sennieMoney.photo.v1";
+  var store = {}, pick = null, queued = false;
+  try{ store = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; }catch(e){ store = {}; }
+  var input = document.createElement("input");
+  input.type = "file"; input.accept = "image/*"; input.style.display = "none";
+  document.body.appendChild(input);
+  function persist(){ try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){} }
+  function paint(){
+    var els, i, el, key, url;
+    try{ els = document.querySelectorAll("[data-photo]"); }catch(e){ return; }
+    for(i = 0; i < els.length; i++){
+      el = els[i]; key = el.getAttribute("data-photo"); url = store[key];
+      if(url){
+        if(el.getAttribute("data-photo-url") !== url){
+          el.style.backgroundImage = 'url("' + url + '")';
+          el.setAttribute("data-photo-url", url);
+        }
+        el.classList.add("has");
+      }else if(el.getAttribute("data-photo-url")){
+        el.style.backgroundImage = "";
+        el.removeAttribute("data-photo-url");
+        el.classList.remove("has");
+      }
+    }
+  }
+  function queue(){ if(queued) return; queued = true; requestAnimationFrame(function(){ queued = false; paint(); }); }
+  function shrink(file, cb){
+    var fr = new FileReader();
+    fr.onload = function(){
+      var img = new Image();
+      img.onload = function(){
+        try{
+          var S = 420, c = document.createElement("canvas"), w = img.width || 1, h = img.height || 1;
+          var side = Math.min(w, h);
+          c.width = S; c.height = S;
+          c.getContext("2d").drawImage(img, (w - side) / 2, (h - side) / 2, side, side, 0, 0, S, S);
+          cb(c.toDataURL("image/jpeg", 0.82));
+        }catch(e){ cb(fr.result); }
+      };
+      img.onerror = function(){ cb(fr.result); };
+      img.src = fr.result;
+    };
+    fr.readAsDataURL(file);
+  }
+  document.addEventListener("click", function(ev){
+    var t = ev.target, close = t && t.closest ? t.closest(".psx") : null;
+    if(close){
+      var host = close.closest("[data-photo]");
+      if(host){ delete store[host.getAttribute("data-photo")]; persist(); paint(); }
+      ev.preventDefault(); ev.stopPropagation(); return;
+    }
+    var slot = t && t.closest ? t.closest("[data-photo]") : null;
+    if(!slot) return;
+    ev.preventDefault(); ev.stopPropagation();
+    pick = slot; input.value = ""; input.click();
+  }, true);
+  input.addEventListener("change", function(){
+    var f = input.files && input.files[0];
+    if(!f || !pick) return;
+    var slot = pick;
+    shrink(f, function(url){ if(!url) return; store[slot.getAttribute("data-photo")] = url; persist(); paint(); });
+  });
+  new MutationObserver(queue).observe(document.body, {childList:true, subtree:true});
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", paint);
+  else paint();
+})();
+</script>
 </body>
 </html>
