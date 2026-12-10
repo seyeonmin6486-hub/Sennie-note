@@ -1,9 +1,9 @@
 /* 센니&쿵야 기획재정부 service worker */
-const CACHE = 'senni-money-v44';
+const CACHE = 'senni-money-v45';
 const ASSETS = [
   './',
   './index.html',
-  './sync.js',
+  './sync.js?v=45',
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png',
