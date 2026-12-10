@@ -639,6 +639,8 @@ input,select,textarea{font-family:"Gowun Dodum",sans-serif}
 .bar i,.mm-bar i,.mm-row.cur .mm-bar i,.hsum-bar:nth-child(2) .gauge i{
   background:linear-gradient(90deg,#F9B8C8,#EF7FA6)}
 .bar.hot i{background:linear-gradient(90deg,#F6B0A6,#E8837B)}
+.weekbars .wb i{background:linear-gradient(180deg,#F9C6D6,#EF8AAE)}
+#r-pace{color:#DA5C86!important}
 
 /* ── 버튼·칩·체크 ── */
 .btn.primary,.bk-btn.b,.rc-dday{background:var(--candy);color:var(--cocoa);border:2px solid var(--cocoa);
@@ -2325,8 +2327,8 @@ function weightChart(){
   }).join(' ');
   const last = pts.split(' ').pop().split(',');
   return '<svg class="chart" viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none" aria-hidden="true">' +
-    '<polyline points="' + pts + '" fill="none" stroke="#F59E0B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>' +
-    '<circle cx="' + last[0] + '" cy="' + last[1] + '" r="3.6" fill="#F59E0B" stroke="#fff" stroke-width="2"/>' +
+    '<polyline points="' + pts + '" fill="none" stroke="#EF7FA6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<circle cx="' + last[0] + '" cy="' + last[1] + '" r="3.6" fill="#EF7FA6" stroke="#fff" stroke-width="2"/>' +
   '</svg>' +
   '<div class="spark-labels"><span>' + fmtMD(arr[0].date) + '</span><span>' + fmtMD(arr[arr.length-1].date) + '</span></div>';
 }
