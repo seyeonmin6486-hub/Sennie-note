@@ -22,6 +22,7 @@ var CFG = {
 var SALT = "senni-kungya-v1:";
 var LS = "sennieMoney.sync.v2";
 var SDK = "https://www.gstatic.com/firebasejs/10.12.5/";
+var PHOTO_MAX = 1500 * 1024;   /* 사진 1장이 1.5MB(base64)를 넘으면 방에 안 올리고 이 폰에만 둔다 */
 var WHO = { me:{label:"센니", emoji:"👩"}, husband:{label:"쿵야", emoji:"👨"} };
 
 var S = {
@@ -29,6 +30,7 @@ var S = {
   ts: {exp:{}, fixed:{}, card:{}, meta:0},
   pushed: {exp:{}, fixed:{}, card:{}, meta:""},
   dead: {exp:{}, fixed:{}, card:{}},
+  photoTs: {}, photoPushed: {}, photoDirty: {},
   members: {},
   status: "local"   /* local | connecting | online | offline | error */
 };
@@ -62,12 +64,16 @@ function loadStore(){
   });
   if(d.ts && typeof d.ts.meta === "number") S.ts.meta = d.ts.meta;
   if(d.pushed && typeof d.pushed.meta === "string") S.pushed.meta = d.pushed.meta;
+  if(d.photoTs && typeof d.photoTs === "object") S.photoTs = d.photoTs;
+  if(d.photoPushed && typeof d.photoPushed === "object") S.photoPushed = d.photoPushed;
+  if(d.photoDirty && typeof d.photoDirty === "object") S.photoDirty = d.photoDirty;
 }
 function saveStore(){
   try{
     localStorage.setItem(LS, JSON.stringify({
       code: S.code, room: S.room, uid: S.uid, who: S.who,
-      ts: S.ts, pushed: S.pushed, dead: S.dead
+      ts: S.ts, pushed: S.pushed, dead: S.dead,
+      photoTs: S.photoTs, photoPushed: S.photoPushed, photoDirty: S.photoDirty
     }));
   }catch(e){}
 }
@@ -161,6 +167,11 @@ function attach(){
   roomRef.child("fixed").on("value", function(sn){ saw(sn.val()); applyList("fixed", sn.val()); one(); });
   roomRef.child("cards").on("value", function(sn){ saw(sn.val()); applyList("card", sn.val()); one(); });
   roomRef.child("meta").on("value", function(sn){ saw(sn.val()); applyMeta(sn.val()); one(); });
+  roomRef.child("photos").on("value", function(sn){
+    photoSeen = true;
+    applyPhotos(sn.val());
+    photoFlush();
+  });
   roomRef.child("members").on("value", function(sn){
     S.members = sn.val() || {};
     renderPill();
@@ -190,6 +201,7 @@ function scheduleFlush(){
 }
 function flush(){
   if(!roomRef) return;
+  photoFlush();
   var st = window.SM.state();
   var upd = {}, now = Date.now();
   var touched = { exp:[], fixed:[], card:[], meta:false };
@@ -346,6 +358,112 @@ function applyMeta(v){
   saveStore();
 }
 
+/* ================= 사진 공유 (rooms/<방>/photos) =================
+   슬롯 하나 = { d: 사진 dataURL, u: 올린 시각 } / 지운 슬롯 = { deleted:true, u }
+   지출·고정지출·카드·예산(tx·fixed·cards·meta)과 다른 노드라서 서로 섞이지 않는다.
+   화면 쪽(사진 슬롯 스크립트)이 window.PHOTO_SYNC.attach({get,set,toast})로 붙는다. */
+var photoOpts = null, photoSeen = false, photoLast = null, photoTimer = null;
+
+/* RTDB 키에는 . # $ [ ] / 를 못 쓴다 — 슬롯 이름을 ~xx 로 바꿔 넣는다 */
+function pk(k){
+  return String(k).replace(/[~.#$\[\]\/%]/g, function(c){ return "~" + ("0" + c.charCodeAt(0).toString(16)).slice(-2); });
+}
+function unPk(k){
+  return String(k).replace(/~([0-9a-f]{2})/gi, function(_, h){ return String.fromCharCode(parseInt(h, 16)); });
+}
+/* 올린 사진을 알아보는 짧은 지문 — 사진 원본을 또 저장하지 않으려고 */
+function sig(u){
+  if(typeof u !== "string" || !u) return "";
+  return u.length + "|" + u.slice(-40);
+}
+/* 슬롯별 시각 — 같은 순간에 두 번 써도 서로 다른 값이 되게 */
+function pstamp(prev){ return Math.max(Date.now(), (Number(prev) || 0) + 1); }
+function photoToast(msg){
+  try{ if(photoOpts && photoOpts.toast) photoOpts.toast(msg); else window.SM.toast(msg); }catch(e){}
+}
+function applyPhotos(val){
+  photoLast = val;
+  if(!photoOpts) return;
+  var store = (photoOpts.get && photoOpts.get()) || {};
+  var v = (val && typeof val === "object") ? val : {};
+  Object.keys(v).forEach(function(raw){
+    var k = unPk(raw);
+    var c = v[raw];
+    if(!c || typeof c !== "object") return;
+    var cu = Number(c.u) || 0, lu = Number(S.photoTs[k]) || 0;
+    if(cu < lu) return;                    /* 이 폰이 더 최신 → 이 폰 사진을 올린다 */
+    if(S.photoDirty[k]) return;            /* 아직 못 올린 이 폰 변경이 있으면 그게 우선 */
+    if(c.deleted){
+      S.photoTs[k] = cu; S.photoPushed[k] = "";
+      if(store[k] !== undefined) photoOpts.set(k, null);
+      return;
+    }
+    if(typeof c.d !== "string" || !c.d) return;
+    S.photoTs[k] = cu; S.photoPushed[k] = sig(c.d);
+    if(store[k] !== c.d) photoOpts.set(k, c.d);   /* 상대 폰 사진을 이 폰에도 */
+  });
+  saveStore();
+}
+function schedulePhotoFlush(){
+  clearTimeout(photoTimer);
+  photoTimer = setTimeout(photoFlush, 300);
+}
+function photoFlush(){
+  if(!roomRef || !photoOpts || !photoSeen) return;
+  var store = (photoOpts.get && photoOpts.get()) || {};
+  var slots = Object.keys(store);
+  Object.keys(S.photoDirty).forEach(function(k){ if(!(k in store)) slots.push(k); });
+  var upd = {}, n = 0;
+  slots.forEach(function(k){
+    var url = store[k];
+    var has = typeof url === "string" && !!url;
+    if(!S.photoDirty[k]){
+      /* 처음 붙는 폰: 이 폰에만 있던 사진은 방으로 올린다 */
+      if(!has || S.photoPushed[k] === sig(url)) return;
+      if(S.photoTs[k]) return;             /* 이미 상대와 맞춘 슬롯은 건드리지 않는다 */
+    }
+    if(has && url.length > PHOTO_MAX){
+      /* 너무 큰 GIF 등 — 방에 못 올리고 이 폰에만 둔다 */
+      delete S.photoDirty[k];
+      S.photoTs[k] = pstamp(S.photoTs[k]); S.photoPushed[k] = sig(url);
+      photoToast("사진이 커서 이 폰에만 저장할게요 😿");
+      return;
+    }
+    var u = pstamp(S.photoTs[k]);
+    if(has) upd["photos/" + pk(k)] = { d: url, u: u };
+    else    upd["photos/" + pk(k)] = { deleted: true, u: u };
+    S.photoTs[k] = u; S.photoPushed[k] = has ? sig(url) : "";
+    delete S.photoDirty[k];
+    n++;
+  });
+  if(!n){ saveStore(); return; }
+  saveStore();
+  try{
+    roomRef.update(upd, function(err){
+      if(!err) return;
+      photoToast("사진 공유가 안 됐어 · 이 폰에는 저장돼 있어");
+    });
+  }catch(e){
+    photoToast("사진 공유가 안 됐어 · 이 폰에는 저장돼 있어");
+  }
+}
+
+/* 화면 쪽 사진 슬롯 스크립트가 쓰는 손잡이 */
+window.PHOTO_SYNC = {
+  attach: function(opts){
+    photoOpts = opts || null;
+    if(photoSeen){ applyPhotos(photoLast); photoFlush(); }
+    else schedulePhotoFlush();
+  },
+  changed: function(slot){
+    if(!slot) return;
+    S.photoDirty[slot] = 1;
+    saveStore();
+    schedulePhotoFlush();
+  },
+  on: function(){ return !!S.code; }
+};
+
 /* ================= 시트 ================= */
 var showCode = false, showLink = "";
 
@@ -458,6 +576,7 @@ function bindSheet(){
   if((el = $("#syncOff"))){
     el.addEventListener("click", function(){
       S.code = ""; S.room = "";
+      S.photoTs = {}; S.photoPushed = {}; S.photoDirty = {};
       saveStore();
       detachAll();
       S.members = {};
@@ -491,8 +610,11 @@ function copyText(text, okMsg, failCb){
 function detachAll(){
   attached = false;
   ready = false;
+  photoSeen = false;
+  photoLast = null;
+  clearTimeout(photoTimer);
   if(roomRef){
-    try{ roomRef.child("tx").off(); roomRef.child("fixed").off(); roomRef.child("cards").off(); roomRef.child("meta").off(); roomRef.child("members").off(); }catch(e){}
+    try{ roomRef.child("tx").off(); roomRef.child("fixed").off(); roomRef.child("cards").off(); roomRef.child("meta").off(); roomRef.child("photos").off(); roomRef.child("members").off(); }catch(e){}
     try{ roomRef.child("members/" + S.uid).remove(); }catch(e){}
   }
   roomRef = null;

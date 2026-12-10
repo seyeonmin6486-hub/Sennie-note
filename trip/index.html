@@ -2496,8 +2496,9 @@ boot();
 })();
 </script>
 <script>
-/* 🖼 스티커 사진 슬롯 — 폰에서 고른 사진을 줄여서 이 폰(localStorage)에만 저장한다.
-   여행 기록·부부 공유(smt-q7k2m9x4)와는 완전히 별개(senniTrip.photo.v1). */
+/* 🖼 스티커 사진 슬롯 — 폰에서 고른 사진을 줄여서 이 폰(localStorage)에 저장한다.
+   부부 공유(sync.js)를 쓰고 있으면 같은 사진을 방(rooms/<방>/photos)에도 올려서
+   쿵야 폰에도 뜨게 한다. 여행 기록과는 완전히 별개(senniTrip.photo.v1). */
 (function(){
   var KEY = "senniTrip.photo.v1";
   var store = {}, pick = null, queued = false;
@@ -2553,6 +2554,21 @@ boot();
     }
   }
   function queue(){ if(queued) return; queued = true; requestAnimationFrame(function(){ queued = false; paint(); }); }
+  /* 💑 부부 공유: 고른 사진을 방(photos)에도 같이 올리고, 상대 폰 사진을 이 폰에도 받아 그린다.
+     공유를 안 쓰면 그냥 이 폰에만 저장된다. */
+  if(window.PHOTO_SYNC && window.PHOTO_SYNC.attach){
+    window.PHOTO_SYNC.attach({
+      get: function(){ return store; },
+      set: function(slot, url){
+        if(url){ store[slot] = url; } else { delete store[slot]; }
+        persist(); paint();
+      },
+      toast: hint
+    });
+  }
+  function sharePhoto(slot){
+    try{ if(window.PHOTO_SYNC && window.PHOTO_SYNC.changed) window.PHOTO_SYNC.changed(slot); }catch(e){}
+  }
   function shrink(file, cb){
     var isGif = /^image\/gif$/i.test(file.type || "") || /\.gif$/i.test(file.name || "");
     var fr = new FileReader();
@@ -2613,7 +2629,8 @@ boot();
       closeSheet(); input.value = ""; input.click();
     }));
     box.appendChild(sheetBtn("🗑️ 기본 아이콘으로 되돌리기", "#FFFDF9", "#3D2C29", function(){
-      delete store[slot.getAttribute("data-photo")]; persist(); paint(); closeSheet();
+      var k = slot.getAttribute("data-photo");
+      delete store[k]; persist(); paint(); sharePhoto(k); closeSheet();
     }));
     box.appendChild(sheetBtn("취소", "#FFF6F8", "#8A716D", closeSheet));
     wrap.appendChild(box);
@@ -2645,6 +2662,7 @@ boot();
         return;
       }
       paint();
+      sharePhoto(key);
     });
   });
   new MutationObserver(queue).observe(document.body, {childList:true, subtree:true});
