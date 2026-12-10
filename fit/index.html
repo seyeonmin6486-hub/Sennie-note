@@ -1319,14 +1319,43 @@ function bkSha256(str){
   });
 }
 let bkDb = null, bkSdkLoad = null;
-function bkInject(src){
-  return new Promise((res, rej) => {
+/* Firebase SDK는 클라우드 백업(bkLoadSdk)과 맨 위 사진(SH)이 같이 불러온다.
+   같은 URL의 <script>를 두 번 넣으면 SDK가 처음부터 다시 초기화돼서 이미 잡아둔 연결이
+   끊긴 채로 굳는다. 그래서 URL마다 약속 하나를 window.__fbSdkPromise 에 두고 같이 쓰고,
+   이미 DOM에 있는 <script>는 새로 넣지 않고 끝나기를 기다린다. */
+function sdkReady(src){
+  return !!(window.firebase && (/database-compat/.test(src) ? window.firebase.database : window.firebase.initializeApp));
+}
+function sdkLoad(src){
+  const reg = window.__fbSdkPromise = window.__fbSdkPromise || {};
+  if(reg[src]) return reg[src];
+  return (reg[src] = new Promise((res, rej) => {
+    let done = false, iv = 0, tm = 0;
+    const finish = err => {
+      if(done) return;
+      done = true;
+      clearInterval(iv); clearTimeout(tm);
+      if(err){ delete reg[src]; rej(err); } else res();
+    };
+    const hit = () => { if(sdkReady(src)) finish(); };
+    const old = document.querySelector('script[src="' + src + '"]');
+    if(old){
+      old.addEventListener('load', hit);
+      old.addEventListener('error', () => finish(new Error('sdk')));
+      iv = setInterval(hit, 120);
+      tm = setTimeout(() => finish(sdkReady(src) ? null : new Error('sdk')), 12000);
+      hit();
+      return;
+    }
     const s = document.createElement('script');
     s.src = src; s.async = true;
-    s.onload = () => res();
-    s.onerror = () => rej(new Error('sdk'));
+    s.onload = hit;
+    s.onerror = () => finish(new Error('sdk'));
     document.head.appendChild(s);
-  });
+  }));
+}
+function bkInject(src){
+  return sdkLoad(src);
 }
 function bkLoadSdk(){
   if(window.firebase && window.firebase.database) return Promise.resolve();
@@ -3433,12 +3462,7 @@ bkHandleHash();
       }else if(pending) push();
     }
     function js(src){
-      return new Promise(function(ok, no){
-        var s = document.createElement("script");
-        s.src = src; s.async = true;
-        s.onload = function(){ ok(); }; s.onerror = function(){ no(new Error("sdk")); };
-        document.head.appendChild(s);
-      });
+      return sdkLoad(src);            /* 백업 쪽(bkLoadSdk)과 같은 약속을 쓴다 */
     }
     function connect(){
       if(ref || connecting) return;

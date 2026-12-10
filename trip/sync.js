@@ -154,14 +154,20 @@ function paint(){
 window.TRIPSyncPaint = paint;
 
 /* ================= 연결 ================= */
+/* Firebase SDK는 index.html 쪽(프로필 사진 SH)도 같이 불러온다.
+   같은 URL의 <script>를 두 번 넣으면 SDK가 처음부터 다시 초기화돼서 이미 잡아둔 연결이
+   끊긴 채로 굳는다(.info/connected 가 영영 안 돌아온다).
+   그래서 URL마다 약속 하나를 window.__fbSdkPromise 에 두고 같이 쓴다. */
 function loadJS(src){
-  return new Promise(function(res,rej){
+  var reg=window.__fbSdkPromise=window.__fbSdkPromise||{};
+  if(reg[src]) return reg[src];
+  return (reg[src]=new Promise(function(res,rej){
     var s=document.createElement("script");
     s.src=src; s.async=true;
     s.onload=function(){ res(); };
-    s.onerror=function(){ rej(new Error("load "+src)); };
+    s.onerror=function(){ delete reg[src]; rej(new Error("load "+src)); };
     document.head.appendChild(s);
-  });
+  }));
 }
 function ensureSDK(){
   if(window.firebase&&window.firebase.database) return Promise.resolve();
@@ -190,6 +196,42 @@ function connect(){
   }).then(function(){ connecting=false; });
 }
 
+/* ================= 연결 상태 (🟠 오프라인 표시 유예) =================
+   Firebase의 .info/connected 는 처음 붙는 순간이나 잠깐 재협상할 때도 false 를 보낸다.
+   false 가 왔다고 바로 "offline"으로 바꾸면 인터넷은 멀쩡한데도 🟠 인터넷 끊김으로 굳어 보인다.
+   그래서 false 는 4초 유예를 두고(그동안 '연결 중…'), 그 사이 인터넷은 살아 있는데 WebSocket만
+   반쯤 죽었으면(iOS 홈 화면 앱에서 백그라운드 복귀 등) goOffline→goOnline 으로 강제 재협상한다.
+   4초가 지나도 안 붙으면 그때 "offline". */
+var connTimer=null, connTry=0;
+
+function connUp(){
+  clearTimeout(connTimer); connTimer=null;
+  connTry=0;                                   /* 다시 붙었으니 재시도 횟수는 처음부터 */
+  if(S.status!=="online"){
+    S.status="online";
+    paint();
+    if(document.getElementById("syncWrap")) drawSheet();
+  }
+  announce();
+  photoFlush();
+  flush();                                     /* 끊긴 동안 못 올린 기록을 다시 올린다 */
+}
+function connDown(){
+  clearTimeout(connTimer);
+  connTimer=setTimeout(function(){
+    connTimer=null;
+    if(S.status==="online"||S.status==="connecting"){
+      S.status="offline";
+      paint();
+      if(document.getElementById("syncWrap")) drawSheet();
+    }
+  },4000);
+  if(navigator && navigator.onLine!==false && connTry<3){
+    connTry++;
+    wakeUp(true);                              /* 반쯤 죽은 WebSocket 강제 재협상 */
+  }
+}
+
 function attach(){
   if(!db||roomRef) return;
   roomRef=db.ref("rooms/"+S.room);
@@ -215,10 +257,7 @@ function attach(){
 
   connRef=db.ref(".info/connected");
   connRef.on("value", function(snap){
-    S.status = snap.val()?"online":"offline";
-    paint();
-    if(S.status==="online"){ announce(); photoFlush(); }
-    if(document.getElementById("syncWrap")) drawSheet();
+    if(snap.val()) connUp(); else connDown();
   });
 
   /* 처음 한 번: 방 전체를 받아서 이 폰과 맞춘다 */
@@ -259,11 +298,19 @@ function announce(){
   ref.set({ who:S.who, at:window.firebase.database.ServerValue.TIMESTAMP });
 }
 
-/* 다른 앱에 갔다 돌아왔을 때 스스로 다시 붙는다 (홈 화면 앱에서 오프라인으로 굳는 문제) */
-function wakeUp(){
+/* 다른 앱에 갔다 돌아왔을 때 스스로 다시 붙는다 (홈 화면 앱에서 오프라인으로 굳는 문제)
+   force=true 면 껐다 켜서 새로 협상시킨다 — 반쯤 죽은 WebSocket은 goOnline 만으로 안 살아난다. */
+function wakeUp(force){
   if(!S.code) return;
   if(!roomRef && !connecting) connect();
-  if(db){ try{ db.goOnline(); }catch(e){} }
+  if(db){
+    if(force){
+      try{ db.goOffline(); }catch(e){}
+      setTimeout(function(){ try{ db.goOnline(); }catch(e){} },150);
+    }else{
+      try{ db.goOnline(); }catch(e){}
+    }
+  }
   if(S.status==="online") announce();
 }
 
@@ -654,8 +701,8 @@ function init(){
   document.addEventListener("visibilitychange", function(){
     if(!document.hidden) wakeUp();
   });
-  window.addEventListener("pageshow", wakeUp);
-  window.addEventListener("online", wakeUp);
+  window.addEventListener("pageshow", function(){ wakeUp(); });
+  window.addEventListener("online", function(){ wakeUp(); });
 }
 
 if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", init);
