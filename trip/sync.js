@@ -259,6 +259,14 @@ function announce(){
   ref.set({ who:S.who, at:window.firebase.database.ServerValue.TIMESTAMP });
 }
 
+/* 다른 앱에 갔다 돌아왔을 때 스스로 다시 붙는다 (홈 화면 앱에서 오프라인으로 굳는 문제) */
+function wakeUp(){
+  if(!S.code) return;
+  if(!roomRef && !connecting) connect();
+  if(db){ try{ db.goOnline(); }catch(e){} }
+  if(S.status==="online") announce();
+}
+
 /* ================= 올리기 ================= */
 function notify(){                       /* index.html의 저장이 일어날 때마다 */
   if(!roomRef) return;
@@ -500,6 +508,7 @@ function openSheet(){
   if(!window.TRIPAPP) return;
   window.TRIPAPP.sheet('<div id="syncWrap"></div>');
   drawSheet();
+  if(S.status==="offline") wakeUp();        /* 내가 직접 열었으면 한 번 다시 붙어 본다 */
 }
 window.TRIPSyncOpen=openSheet;
 
@@ -643,9 +652,10 @@ function init(){
   if(joined==="new") setTimeout(function(){ toast("부부 공유 연결 중… 🧳"); }, 600);
 
   document.addEventListener("visibilitychange", function(){
-    if(!document.hidden&&S.code&&S.status==="online") announce();
+    if(!document.hidden) wakeUp();
   });
-  window.addEventListener("online", function(){ if(S.code&&S.status!=="online") connect(); });
+  window.addEventListener("pageshow", wakeUp);
+  window.addEventListener("online", wakeUp);
 }
 
 if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", init);
