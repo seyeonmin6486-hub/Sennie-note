@@ -1,5 +1,5 @@
 /* 센니&쿵야 여행수첩 service worker */
-const CACHE = 'senni-trip-v8';
+const CACHE = 'senni-trip-v9';
 const ASSETS = [
   './',
   './index.html',

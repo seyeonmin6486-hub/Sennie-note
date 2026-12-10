@@ -1187,7 +1187,9 @@ textarea,input,select{font-family:"Gowun Dodum",sans-serif}
   background:linear-gradient(150deg,#FFE3EC,#FFF1DE 58%,#EAF1FF);
   background-size:cover;background-position:center;transition:transform .12s ease}
 .pslot:active{transform:scale(.96)}
-.pslot .pse{filter:saturate(1.05);transition:opacity .15s}
+.pslot .pse{position:absolute;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:5px;pointer-events:none;
+  filter:saturate(1.05);transition:opacity .15s}
 .pslot.has .pse{opacity:0}
 .pslot .psi{position:absolute;top:0;left:0;right:0;bottom:0;display:block;width:100%;height:100%;
   object-fit:contain;background:#FFF6F8}
@@ -1205,8 +1207,8 @@ textarea,input,select{font-family:"Gowun Dodum",sans-serif}
     radial-gradient(circle at 62% 14%,rgba(255,255,255,.55) 0 11px,transparent 12px),
     radial-gradient(circle at 36% 86%,rgba(255,255,255,.5) 0 13px,transparent 14px)}
 .pslot.banner.has::before{display:none}
-.pslot.banner .pse{display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:5px;color:#A9738A;font-family:"Jua",sans-serif;font-size:12.5px;letter-spacing:-.01em}
+.pslot.banner .pse{padding:8px;gap:6px;color:#A9738A;font-family:"Jua",sans-serif;
+  font-size:12.5px;letter-spacing:-.01em;line-height:1.2}
 .pslot.banner .pse i{font-style:normal;font-size:30px;line-height:1;filter:saturate(1.1)}
 /* 기재부 히어로 — 사진이 카드 상단 라운드에 딱 맞게 */
 .hero .pslot.banner{margin:0 -16px 12px;width:calc(100% + 32px);

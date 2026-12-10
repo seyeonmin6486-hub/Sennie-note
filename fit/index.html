@@ -687,7 +687,9 @@ input,select,textarea{font-family:"Gowun Dodum",sans-serif}
   background:linear-gradient(150deg,#FFE3EC,#FFF1DE 58%,#EAF1FF);
   background-size:cover;background-position:center;transition:transform .12s ease}
 .pslot:active{transform:scale(.96)}
-.pslot .pse{filter:saturate(1.05);transition:opacity .15s}
+.pslot .pse{position:absolute;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:5px;pointer-events:none;
+  filter:saturate(1.05);transition:opacity .15s}
 .pslot.has .pse{opacity:0}
 .pslot .psi{position:absolute;top:0;left:0;right:0;bottom:0;display:block;width:100%;height:100%;
   object-fit:contain;background:#FFF6F8}
@@ -705,8 +707,8 @@ input,select,textarea{font-family:"Gowun Dodum",sans-serif}
     radial-gradient(circle at 62% 14%,rgba(255,255,255,.55) 0 11px,transparent 12px),
     radial-gradient(circle at 36% 86%,rgba(255,255,255,.5) 0 13px,transparent 14px)}
 .pslot.banner.has::before{display:none}
-.pslot.banner .pse{display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:5px;color:#A9738A;font-family:"Jua",sans-serif;font-size:12.5px;letter-spacing:-.01em}
+.pslot.banner .pse{padding:8px;gap:6px;color:#A9738A;font-family:"Jua",sans-serif;
+  font-size:12.5px;letter-spacing:-.01em;line-height:1.2}
 .pslot.banner .pse i{font-style:normal;font-size:30px;line-height:1;filter:saturate(1.1)}
 /* 핏&케어 홈 요약 카드 — 상단 배너 + 코치칸 */
 .hsum .pslot.banner{margin:0 -15px 12px;width:calc(100% + 30px);
@@ -1802,7 +1804,7 @@ function homeExerciseCard(){
   const hd = hr ? raceDays(hr) : null;
   const cm = trainCoachMsg();
   return '<div class="card hsum" data-act="tab" data-to="run">' +
-    '<button class="pslot banner" type="button" data-photo="banner" aria-label="요약 카드 배너 사진 넣기"><img class="psi" alt="" hidden><span class="pse"><i>🏃‍♀️</i>여기를 눌러 짤 넣기</span></button>' +
+    '<button class="pslot banner" type="button" data-photo="banner_fit" aria-label="요약 카드 배너 사진 넣기"><img class="psi" alt="" hidden><span class="pse"><i>🏃‍♀️</i>여기를 눌러 짤 넣기</span></button>' +
     '<div class="hsum-top">' +
       '<div class="hsum-cell"><div class="hsum-lab">이번 달 마일리지</div><div class="hsum-big">' + fmtKm(monthKm()) + '<span>km</span></div></div>' +
       '<div class="hsum-cell"><div class="hsum-lab">최근 체중</div><div class="hsum-big">' + (lw ? Number(lw.kg).toFixed(1) : '—') + '<span>' + (lw ? 'kg' : '') + '</span></div></div>' +
@@ -1819,7 +1821,7 @@ function homePregCard(){
   const sc = suppCount(t);
   const pct = rm.total ? Math.round(rm.done / rm.total * 100) : 0;
   return '<div class="card hsum preg" data-act="tab" data-to="preg">' +
-    '<button class="pslot banner" type="button" data-photo="banner" aria-label="요약 카드 배너 사진 넣기"><img class="psi" alt="" hidden><span class="pse"><i>🍼</i>여기를 눌러 짤 넣기</span></button>' +
+    '<button class="pslot banner" type="button" data-photo="banner_preg" aria-label="요약 카드 배너 사진 넣기"><img class="psi" alt="" hidden><span class="pse"><i>🍼</i>여기를 눌러 짤 넣기</span></button>' +
     '<div class="hsum-top"><div class="hsum-cell">' +
       '<div class="hsum-lab">' + (cs ? cs.icon : '🌸') + ' 생리 · 배란</div>' +
       '<div class="hsum-big sm">' + (cs ? esc(cs.title) : '주기 미등록') + '</div>' +

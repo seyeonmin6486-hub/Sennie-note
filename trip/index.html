@@ -693,7 +693,9 @@ input,select,textarea{font-family:"Gowun Dodum",sans-serif}
   background:linear-gradient(150deg,#FFE3EC,#FFF1DE 58%,#EAF1FF);
   background-size:cover;background-position:center;transition:transform .12s ease}
 .pslot:active{transform:scale(.96)}
-.pslot .pse{filter:saturate(1.05);transition:opacity .15s}
+.pslot .pse{position:absolute;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:5px;pointer-events:none;
+  filter:saturate(1.05);transition:opacity .15s}
 .pslot.has .pse{opacity:0}
 .pslot .psi{position:absolute;top:0;left:0;right:0;bottom:0;display:block;width:100%;height:100%;
   object-fit:contain;background:#FFF6F8}
@@ -711,8 +713,8 @@ input,select,textarea{font-family:"Gowun Dodum",sans-serif}
     radial-gradient(circle at 62% 14%,rgba(255,255,255,.55) 0 11px,transparent 12px),
     radial-gradient(circle at 36% 86%,rgba(255,255,255,.5) 0 13px,transparent 14px)}
 .pslot.banner.has::before{display:none}
-.pslot.banner .pse{display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:5px;color:#A9738A;font-family:"Jua",sans-serif;font-size:12.5px;letter-spacing:-.01em}
+.pslot.banner .pse{padding:8px;gap:6px;color:#A9738A;font-family:"Jua",sans-serif;
+  font-size:12.5px;letter-spacing:-.01em;line-height:1.2}
 .pslot.banner .pse i{font-style:normal;font-size:30px;line-height:1;filter:saturate(1.1)}
 /* 여행수첩 목록 헤더 · 여행 카드 · 요약 박스 */
 .lhrow{height:auto;min-height:56px;padding:5px 0}
@@ -1511,7 +1513,7 @@ function sum2(m,s){
     : '<span class="pp">'+(allDone?"일정 모두 완료":"일정 없음")+'</span>';
   var left=s.left, over=left<0;
   return '<div class="sum2">'+
-    '<button class="pslot banner" type="button" data-photo="trip_'+esc(m.id)+'" aria-label="여행 배너 사진 넣기"><img class="psi" alt="" hidden><span class="pse"><i>'+esc(m.emoji||"🧳")+'</i>여기를 눌러 짤 넣기</span></button>'+
+    '<button class="pslot banner" type="button" data-photo="tripsum_'+esc(m.id)+'" aria-label="여행 배너 사진 넣기"><img class="psi" alt="" hidden><span class="pse"><i>'+esc(m.emoji||"🧳")+'</i>여기를 눌러 짤 넣기</span></button>'+
     '<button class="srow" data-act="go" data-view="plan" aria-label="일정 요약, 일정 탭 열기">'+
       '<span class="si">📅</span>'+
       '<span class="stxt"><b>'+fmtRange2(m)+'</b> <span class="d2">('+esc(dd.label)+')</span>'+
@@ -1592,7 +1594,7 @@ function tripCard(m){
   var bk=digitsOf(m.booking), tag=(m.tags||[])[0]||"";
   var third = bk?'<span class="tc-chip acc">접수 <b>'+esc(bk)+'</b></span>':(tag?'<span class="tc-chip acc">'+esc(tag)+'</span>':'');
   return '<article class="tripcard" data-act="open" data-id="'+esc(m.id)+'" role="button" tabindex="0">'+
-    '<button class="pslot banner" type="button" data-photo="trip_'+esc(m.id)+'" aria-label="여행 카드 배너 사진 넣기"><img class="psi" alt="" hidden><span class="pse"><i>'+esc(m.emoji||"🧳")+'</i>여기를 눌러 짤 넣기</span></button>'+
+    '<button class="pslot banner" type="button" data-photo="tripcard_'+esc(m.id)+'" aria-label="여행 카드 배너 사진 넣기"><img class="psi" alt="" hidden><span class="pse"><i>'+esc(m.emoji||"🧳")+'</i>여기를 눌러 짤 넣기</span></button>'+
     '<div class="tc-top">'+
       '<span class="tc-emo'+(past?' past':'')+'">'+esc(m.emoji||"🧳")+'</span>'+
       '<div class="tc-main"><div class="tc-title">'+esc(m.title)+'</div>'+
