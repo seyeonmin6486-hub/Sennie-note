@@ -485,12 +485,13 @@ function joinFromHash(){
   });
   var code=String(obj.join||obj.room||obj.code||"").trim();
   if(!code) return false;
+  var same=(S.code===code);              /* 이미 같은 방이면 조용히 넘어간다 */
   S.code=code;
   S.room="";
   if(obj.who==="husband"||obj.who==="me") S.who=obj.who;
   saveStore();
   try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){}
-  return true;
+  return same?"same":"new";
 }
 
 /* ================= 시트 ================= */
@@ -639,7 +640,7 @@ function init(){
   if(!S.code){ S.room=""; S.synced=false; }
   paint();
   if(S.code) connect();
-  if(joined) setTimeout(function(){ toast("부부 공유 연결 중… 🧳"); }, 600);
+  if(joined==="new") setTimeout(function(){ toast("부부 공유 연결 중… 🧳"); }, 600);
 
   document.addEventListener("visibilitychange", function(){
     if(!document.hidden&&S.code&&S.status==="online") announce();

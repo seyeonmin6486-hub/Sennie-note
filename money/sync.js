@@ -633,13 +633,14 @@ function joinFromHash(){
   var code = obj.join || obj.room || obj.code || "";
   code = String(code).trim();
   if(!code) return false;
+  var same = (S.code === code);          /* 이미 같은 방이면 조용히 넘어간다 */
   S.code = code;
   S.room = "";
   if(obj.who === "husband" || obj.who === "me") S.who = obj.who;
   saveStore();
   try{ window.SM_WHO = S.who; }catch(e){}
   try{ history.replaceState(null, "", location.pathname + location.search); }catch(e){}
-  return true;
+  return same ? "same" : "new";
 }
 
 /* ================= 시작 ================= */
@@ -659,7 +660,7 @@ function init(){
   if(back) back.addEventListener("click", function(){ showCode = false; showLink = ""; });
 
   if(S.code) connect();
-  if(joined) setTimeout(function(){ window.SM.toast("부부 공유 연결 중… 🐾"); }, 700);
+  if(joined === "new") setTimeout(function(){ window.SM.toast("부부 공유 연결 중… 🐾"); }, 700);
 
   document.addEventListener("visibilitychange", function(){
     if(!document.hidden && S.code && S.status === "online") announce();
