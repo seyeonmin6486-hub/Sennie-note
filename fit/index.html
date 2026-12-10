@@ -689,19 +689,15 @@ input,select,textarea{font-family:"Gowun Dodum",sans-serif}
 .pslot:active{transform:scale(.96)}
 .pslot .pse{filter:saturate(1.05);transition:opacity .15s}
 .pslot.has .pse{opacity:0}
-.pslot .psx{position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;
-  background:var(--cocoa);color:#FFF6F8;font-size:12px;font-weight:700;line-height:1;
-  display:none;place-items:center;font-family:"Gowun Dodum",sans-serif;
-  box-shadow:0 1px 3px rgba(61,44,41,.3)}
-.pslot.has .psx{display:grid}
-.pslot .psi{display:block;width:100%;height:100%;object-fit:contain;background:#FFF6F8}
+.pslot .psi{position:absolute;top:0;left:0;right:0;bottom:0;display:block;width:100%;height:100%;
+  object-fit:contain;background:#FFF6F8}
 .pslot .psi[hidden]{display:none}
 /* 카드 상단에 사진이 가로로 꽉 차게 녹아드는 배너형 슬롯 */
 .pslot.banner{width:100%;height:auto;border-radius:14px;margin:0 0 11px;font-size:12px;
   background:linear-gradient(150deg,#FFE3EC,#FFF1DE 58%,#EAF1FF);
   background-size:cover;background-position:center;background-repeat:no-repeat}
 .pslot.banner:not(.has){height:116px}
-.pslot.banner .psi{width:100%;height:auto;max-height:210px;object-fit:contain;
+.pslot.banner .psi{position:static;width:100%;height:auto;max-height:210px;object-fit:contain;
   background:#FFF6F8;display:block}
 .pslot.banner::before{content:"";position:absolute;inset:0;pointer-events:none;
   background:radial-gradient(circle at 13% 30%,rgba(255,255,255,.92) 0 15px,transparent 16px),
@@ -712,12 +708,10 @@ input,select,textarea{font-family:"Gowun Dodum",sans-serif}
 .pslot.banner .pse{display:flex;flex-direction:column;align-items:center;justify-content:center;
   gap:5px;color:#A9738A;font-family:"Jua",sans-serif;font-size:12.5px;letter-spacing:-.01em}
 .pslot.banner .pse i{font-style:normal;font-size:30px;line-height:1;filter:saturate(1.1)}
-.pslot.banner .psx{top:6px;right:6px}
 /* 핏&케어 홈 요약 카드 — 상단 배너 + 코치칸 */
 .hsum .pslot.banner{margin:0 -15px 12px;width:calc(100% + 30px);
   border:0;border-bottom:2px solid var(--cocoa);border-radius:16px 16px 0 0;box-shadow:none}
 .hsum-coach .pslot{width:76px;height:76px;font-size:32px;border-radius:16px;box-shadow:0 3px 0 var(--cocoa)}
-.hsum-coach .pslot .psx{width:20px;height:20px;font-size:11px;top:3px;right:3px}
 </style>
 </head>
 <body>
@@ -734,7 +728,7 @@ input,select,textarea{font-family:"Gowun Dodum",sans-serif}
 
 <header class="top">
   <div class="brand">
-    <button class="pslot" type="button" data-photo="head" aria-label="프로필 사진 넣기"><img class="psi" alt="" hidden><span class="pse">🏃‍♀️</span><b class="psx" aria-hidden="true">✕</b></button>
+    <button class="pslot" type="button" data-photo="head" aria-label="프로필 사진 넣기"><img class="psi" alt="" hidden><span class="pse">🏃‍♀️</span></button>
     <div>
       <b>센니 핏 &amp; 케어</b>
       <span>러닝 · 다이어트 · 임신준비</span>
@@ -1808,13 +1802,13 @@ function homeExerciseCard(){
   const hd = hr ? raceDays(hr) : null;
   const cm = trainCoachMsg();
   return '<div class="card hsum" data-act="tab" data-to="run">' +
-    '<button class="pslot banner" type="button" data-photo="banner" aria-label="요약 카드 배너 사진 넣기"><img class="psi" alt="" hidden><span class="pse"><i>🏃‍♀️</i>여기를 눌러 짤 넣기</span><b class="psx" aria-hidden="true">✕</b></button>' +
+    '<button class="pslot banner" type="button" data-photo="banner" aria-label="요약 카드 배너 사진 넣기"><img class="psi" alt="" hidden><span class="pse"><i>🏃‍♀️</i>여기를 눌러 짤 넣기</span></button>' +
     '<div class="hsum-top">' +
       '<div class="hsum-cell"><div class="hsum-lab">이번 달 마일리지</div><div class="hsum-big">' + fmtKm(monthKm()) + '<span>km</span></div></div>' +
       '<div class="hsum-cell"><div class="hsum-lab">최근 체중</div><div class="hsum-big">' + (lw ? Number(lw.kg).toFixed(1) : '—') + '<span>' + (lw ? 'kg' : '') + '</span></div></div>' +
       '<div class="hsum-cell"><div class="hsum-lab">하프까지</div><div class="hsum-big">' + (hd === null ? '—' : fmtDday(hd)) + '</div></div>' +
     '</div>' +
-    '<div class="hsum-coach"><button class="pslot" type="button" data-photo="coach" aria-label="코치 사진 넣기"><img class="psi" alt="" hidden><span class="pse">🐱</span><b class="psx" aria-hidden="true">✕</b></button><span>' + esc(cm.text) + '</span></div>' +
+    '<div class="hsum-coach"><button class="pslot" type="button" data-photo="coach" aria-label="코치 사진 넣기"><img class="psi" alt="" hidden><span class="pse">🐱</span></button><span>' + esc(cm.text) + '</span></div>' +
   '</div>';
 }
 function homePregCard(){
@@ -1825,7 +1819,7 @@ function homePregCard(){
   const sc = suppCount(t);
   const pct = rm.total ? Math.round(rm.done / rm.total * 100) : 0;
   return '<div class="card hsum preg" data-act="tab" data-to="preg">' +
-    '<button class="pslot banner" type="button" data-photo="banner" aria-label="요약 카드 배너 사진 넣기"><img class="psi" alt="" hidden><span class="pse"><i>🍼</i>여기를 눌러 짤 넣기</span><b class="psx" aria-hidden="true">✕</b></button>' +
+    '<button class="pslot banner" type="button" data-photo="banner" aria-label="요약 카드 배너 사진 넣기"><img class="psi" alt="" hidden><span class="pse"><i>🍼</i>여기를 눌러 짤 넣기</span></button>' +
     '<div class="hsum-top"><div class="hsum-cell">' +
       '<div class="hsum-lab">' + (cs ? cs.icon : '🌸') + ' 생리 · 배란</div>' +
       '<div class="hsum-big sm">' + (cs ? esc(cs.title) : '주기 미등록') + '</div>' +
@@ -3404,17 +3398,55 @@ bkHandleHash();
     };
     fr.readAsDataURL(file);
   }
+  /* 사진이 있으면 탭했을 때 작은 선택지: 다른 사진 / 기본 아이콘. 사진 위에는 아무 배지도 겹치지 않는다. */
+  var sheetEl = null;
+  function closeSheet(){
+    if(sheetEl && sheetEl.parentNode) sheetEl.parentNode.removeChild(sheetEl);
+    sheetEl = null;
+  }
+  function sheetBtn(label, bg, color, fn){
+    var b = document.createElement("button");
+    b.type = "button"; b.textContent = label;
+    b.style.cssText = "display:block;width:100%;height:46px;margin-top:8px;border-radius:13px;"+
+      "border:2px solid #3D2C29;background:"+bg+";color:"+color+";font-family:'Jua',sans-serif;"+
+      "font-size:13px;box-shadow:0 2px 0 #3D2C29;cursor:pointer";
+    b.addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); fn(); });
+    return b;
+  }
+  function openSheet(slot){
+    closeSheet();
+    var wrap = document.createElement("div");
+    wrap.style.cssText = "position:fixed;top:0;left:0;right:0;bottom:0;z-index:9998;"+
+      "background:rgba(61,44,41,.34);display:flex;align-items:flex-end;justify-content:center;"+
+      "padding:0 12px calc(12px + env(safe-area-inset-bottom))";
+    var box = document.createElement("div");
+    box.style.cssText = "width:100%;max-width:456px;background:#FFFDF9;border:2px solid #3D2C29;"+
+      "border-radius:18px;box-shadow:0 4px 0 #3D2C29;padding:12px 12px 14px;box-sizing:border-box";
+    var ttl = document.createElement("div");
+    ttl.textContent = "사진 바꿀까?";
+    ttl.style.cssText = "font-family:'Jua',sans-serif;font-size:13.5px;color:#3D2C29;text-align:center;padding-bottom:2px";
+    box.appendChild(ttl);
+    box.appendChild(sheetBtn("📷 다른 사진 고르기", "#FCE3EC", "#3D2C29", function(){
+      closeSheet(); input.value = ""; input.click();
+    }));
+    box.appendChild(sheetBtn("🗑️ 기본 아이콘으로 되돌리기", "#FFFDF9", "#3D2C29", function(){
+      delete store[slot.getAttribute("data-photo")]; persist(); paint(); closeSheet();
+    }));
+    box.appendChild(sheetBtn("취소", "#FFF6F8", "#8A716D", closeSheet));
+    wrap.appendChild(box);
+    wrap.addEventListener("click", function(e){
+      if(e.target === wrap){ e.preventDefault(); e.stopPropagation(); closeSheet(); }
+    });
+    document.body.appendChild(wrap);
+    sheetEl = wrap;
+  }
   document.addEventListener("click", function(ev){
-    var t = ev.target, close = t && t.closest ? t.closest(".psx") : null;
-    if(close){
-      var host = close.closest("[data-photo]");
-      if(host){ delete store[host.getAttribute("data-photo")]; persist(); paint(); }
-      ev.preventDefault(); ev.stopPropagation(); return;
-    }
-    var slot = t && t.closest ? t.closest("[data-photo]") : null;
+    var t = ev.target, slot = t && t.closest ? t.closest("[data-photo]") : null;
     if(!slot) return;
     ev.preventDefault(); ev.stopPropagation();
-    pick = slot; input.value = ""; input.click();
+    pick = slot;
+    if(store[slot.getAttribute("data-photo")]){ openSheet(slot); return; }
+    input.value = ""; input.click();
   }, true);
   input.addEventListener("change", function(){
     var f = input.files && input.files[0];
