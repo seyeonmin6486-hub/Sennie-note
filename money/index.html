@@ -1213,6 +1213,88 @@ textarea,input,select{font-family:"Gowun Dodum",sans-serif}
 /* 기재부 히어로 — 사진이 카드 상단 라운드에 딱 맞게 */
 .hero .pslot.banner{margin:0 -16px 12px;width:calc(100% + 32px);
   border:0;border-bottom:2px solid var(--cocoa);border-radius:20px 20px 0 0;box-shadow:none}
+
+/* =========================================================
+   📌 환급·마감 D-day 보드 (2026-12-12)
+   홈엔 초슬림 1줄 띠만, 누르면 전용 시트가 열린다.
+   ========================================================= */
+/* ── 홈 1줄 띠 ── */
+.ddstrip{display:flex;align-items:center;gap:5px;width:100%;margin-top:8px;padding:7px 12px;
+  border-radius:999px;border:2px solid var(--cocoa);background:var(--card);box-shadow:0 2px 0 var(--cocoa);
+  font-family:"Jua",sans-serif;font-size:11.5px;color:var(--cocoa);text-align:left;
+  white-space:nowrap;overflow:hidden;line-height:1.2}
+.ddstrip:active{transform:scale(.985)}
+.ddstrip .pin{flex:none;font-size:11px}
+.ddstrip .dd-st{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.ddstrip .dd-sm{flex:none;color:var(--ink2);font-size:10.5px}
+.ddstrip .go{margin-left:auto;flex:none;font-size:13px;color:var(--ink3);line-height:1}
+.ddstrip.okd{background:var(--brand-soft);border-color:var(--cocoa)}
+.ddstrip.okd .go{color:var(--brand-ink);font-size:12px}
+.dd-sb{flex:none;display:inline-flex;align-items:center;justify-content:center;
+  height:19px;min-width:34px;padding:0 6px;border-radius:8px;border:1.5px solid var(--cocoa);
+  font-family:"Jua",sans-serif;font-size:10.5px;letter-spacing:-.02em}
+.dd-sb.hot{background:#FFC2D2;color:#8E2748}
+.dd-sb.mint{background:#CBEEDF;color:#1F6B52}
+
+/* ── 시트 ── */
+.dd-hd{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.dd-hd h3{margin:0}
+.dd-edit{flex:none;height:27px;padding:0 10px;border-radius:999px;border:1.5px solid var(--line2);
+  background:var(--card2);font-family:"Jua",sans-serif;font-size:11px;color:var(--ink2)}
+.dd-edit.on{background:var(--candy);border-color:var(--cocoa);color:var(--cocoa)}
+.dd-list{display:flex;flex-direction:column;gap:8px;margin:2px 0 10px}
+.dd-list:empty{display:none}
+.dd-item{padding:9px 10px;border-radius:14px;border:1.5px solid var(--line2);background:var(--card2)}
+.dd-item.soon{border-color:#F3B7CB;background:#FFF4F7}
+.dd-item.done{opacity:.7}
+.dd-row{display:flex;align-items:center;gap:8px}
+.dd-b{flex:none;display:inline-flex;align-items:center;justify-content:center;
+  min-width:46px;height:29px;padding:0 7px;border-radius:9px;border:1.5px solid var(--cocoa);
+  font-family:"Jua",sans-serif;font-size:12px;letter-spacing:-.02em;background:var(--card);color:var(--cocoa)}
+.dd-b.hot{background:#FFC2D2;color:#8E2748}
+.dd-b.mint{background:#CBEEDF;color:#1F6B52}
+.dd-b.ok{background:var(--brand-soft);color:var(--brand-ink);border-color:var(--brand-ink)}
+.dd-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.dd-tt{font-family:"Jua",sans-serif;font-size:13px;font-weight:400;color:var(--cocoa);
+  letter-spacing:-.02em;line-height:1.25;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dd-sub{font-size:10.5px;font-weight:700;color:var(--ink2);line-height:1.35;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.dd-item.done .dd-tt{text-decoration:line-through;text-decoration-color:#DCB9C6;color:var(--ink2)}
+.dd-chk{flex:none;width:30px;height:30px;border-radius:999px;border:1.5px solid var(--line2);
+  background:var(--card);font-size:13px;line-height:1;color:var(--ink3);display:grid;place-items:center}
+.dd-chk:active{transform:scale(.94)}
+.dd-chk.on{border-color:var(--brand-ink);background:var(--brand-soft)}
+.dd-del{flex:none;width:26px;height:26px;border-radius:999px;border:1.5px solid #F0C3CE;
+  background:#FFF1F4;color:#C0426A;font-size:11px;line-height:1;display:grid;place-items:center}
+.dd-pay{margin:7px 0 0 54px;height:28px;padding:0 11px;border-radius:999px;
+  border:1.5px solid var(--cocoa);background:var(--candy);color:var(--cocoa);
+  font-family:"Jua",sans-serif;font-size:11px;box-shadow:0 1.5px 0 var(--cocoa)}
+.dd-pay:active{transform:scale(.97)}
+.dd-empty{font-size:11.5px;font-weight:700;color:var(--ink3);padding:8px 2px;text-align:center}
+.dd-addbtn{width:100%;height:38px;border-radius:12px;border:1.5px dashed var(--line2);
+  background:var(--card2);font-family:"Jua",sans-serif;font-size:12px;color:var(--brand-ink);margin:2px 0 8px}
+.dd-addbtn.on{background:var(--brand-soft);border-style:solid}
+.dd-form{margin:0 0 12px;padding:12px;border-radius:14px;border:1.5px solid var(--line2);background:var(--card2)}
+.dd-form .field{margin-bottom:9px}
+.dd-f2{display:grid;grid-template-columns:1.1fr 1fr;gap:8px}
+.dd-save{width:100%;height:42px;border-radius:12px;border:2px solid var(--cocoa);background:var(--candy);
+  color:var(--cocoa);font-family:"Jua",sans-serif;font-size:13px;box-shadow:0 2px 0 var(--cocoa);margin-top:2px}
+.dd-confirm{padding:12px;border-radius:14px;border:2px solid var(--cocoa);background:var(--candy);
+  display:flex;flex-direction:column;gap:4px;margin:0 0 12px;box-shadow:0 2px 0 var(--cocoa)}
+.dd-confirm b{font-family:"Jua",sans-serif;font-size:14px;font-weight:400;color:var(--cocoa)}
+.dd-confirm span{font-size:11px;font-weight:700;color:#7A3F58}
+.dd-cf{display:flex;gap:6px;margin-top:7px}
+.dd-cf button{flex:1;height:34px;border-radius:10px;font-family:"Jua",sans-serif;font-size:12px}
+.dd-cf-ok{background:var(--cocoa);color:#FFF6F8;border:2px solid var(--cocoa)}
+.dd-cf-no{background:var(--card);color:var(--ink2);border:1.5px solid var(--line2)}
+.dd-done{margin-top:2px}
+.dd-done summary{cursor:pointer;list-style:none;padding:8px 2px;font-family:"Jua",sans-serif;
+  font-size:11.5px;color:var(--ink2);display:flex;align-items:center;gap:5px}
+.dd-done summary::-webkit-details-marker{display:none}
+.dd-done summary b{font-weight:400;color:var(--brand-ink)}
+.dd-done summary::after{content:"⌄";margin-left:auto;color:var(--ink3);font-size:12px}
+.dd-done[open] summary::after{content:"⌃"}
+.dd-done .dd-list{margin-top:2px}
 </style>
 </head>
 <body>
@@ -1258,6 +1340,7 @@ textarea,input,select{font-family:"Gowun Dodum",sans-serif}
     </div>
 
     <div id="limitWarn"></div>
+    <div id="ddStrip"></div>
     <div id="dueWrap"></div>
 
     <div class="card couple" id="coupleBanner">
@@ -2208,6 +2291,7 @@ function renderAll(){
   renderCalendar();
   renderDue();
   renderLimitWarn();
+  renderDDStrip();
   renderBackupMeta();
 }
 
@@ -2369,6 +2453,348 @@ function renderLimitWarn(){
   el.innerHTML = '<button class="lwarn" type="button" id="lwarnBtn">' + items + '<span class="go">›</span></button>';
   $("#lwarnBtn").addEventListener("click", function(){ renderCards(); showTab("card"); });
 }
+
+/* ================= 📌 환급·마감 D-day 보드 =================
+   돈이 들어오는 날, 신청 마감만 모은다(건강검진·면허·마라톤 같은 건 여기 안 넣는다).
+   · 홈에는 딱 1줄 띠(#ddStrip)만 — 누르면 전용 시트.
+   · 이 폰에 저장(sennieMoney.ddays.v1)하고, 부부 공유가 켜져 있으면
+     rooms/<방>/ddays 노드와 가볍게 맞춘다(항목마다 ddays/<id> 키로만 쓰므로 tx·cards·fixed·meta와 안 엉킨다).
+   · 이 파일 안에서 따로 도는 작은 모듈이라 기존 가계부 저장 구조(state)는 건드리지 않는다. */
+var DD_LS = "sennieMoney.ddays.v1";
+var DD_DB = "https://sennie-money-default-rtdb.asia-southeast1.firebasedatabase.app";
+var DD_SEED_AT = Date.parse("2026-12-12T00:00:00+09:00") || 0;
+var DD_PRESET = [
+  {id:"dd_sportspass", short:"스포츠패스", title:"울산 스포츠+문화패스", date:"2026-12-15", amt:37000, memo:"울산페이 지급 확인"},
+  {id:"dd_nps_dec",    short:"연금 12월 고지서", title:"국민연금 추납 12월 고지서", date:"2026-12-15", amt:0, memo:"12/11~15 고지서 확인 (일시납 12/31)"},
+  {id:"dd_miryang",    short:"밀양 반값여행", title:"밀양 반값여행", date:"2026-12-20", amt:280000, memo:"12/19까지 제로페이 (최대 환급)"},
+  {id:"dd_hyundai_zero", short:"현대카드 캐시백", title:"현대카드 ZERO Ed3 캐시백", date:"2027-01-15", amt:0, memo:"1월 중순 지급 확인"}
+];
+var dd = { items:{}, del:{}, pushed:{}, seed:false };
+var ddEdit = false, ddConfirm = "", ddFormOn = false;
+
+function ddSave(){
+  try{ localStorage.setItem(DD_LS, JSON.stringify({items:dd.items, del:dd.del, pushed:dd.pushed, seed:dd.seed})); }catch(e){}
+}
+function ddValidItem(x, key){
+  if(!x || typeof x !== "object") return null;
+  if(typeof x.title !== "string" || !x.title.trim()) return null;
+  if(typeof x.date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(x.date)) return null;
+  return {
+    id: (typeof x.id === "string" && x.id) ? x.id : (key || uid()),
+    title: x.title.trim().slice(0, 40),
+    short: typeof x.short === "string" ? x.short.slice(0, 16) : "",
+    date: x.date,
+    amt: (typeof x.amt === "number" && x.amt > 0) ? Math.round(x.amt) : 0,
+    memo: typeof x.memo === "string" ? x.memo.slice(0, 60) : "",
+    done: !!x.done,
+    at: (typeof x.at === "number" && x.at > 0) ? x.at : Date.now()
+  };
+}
+function ddSeed(){
+  DD_PRESET.forEach(function(p){
+    if(dd.items[p.id] || dd.del[p.id]) return;          /* 지운 건 되살리지 않는다 */
+    dd.items[p.id] = {id:p.id, title:p.title, short:p.short, date:p.date, amt:p.amt, memo:p.memo, done:false, at:DD_SEED_AT};
+  });
+}
+function ddLoad(){
+  var d = null;
+  try{ d = JSON.parse(localStorage.getItem(DD_LS) || "null"); }catch(e){ d = null; }
+  if(d && typeof d === "object"){
+    if(d.items && typeof d.items === "object"){
+      Object.keys(d.items).forEach(function(k){ var it = ddValidItem(d.items[k], k); if(it) dd.items[it.id] = it; });
+    }
+    if(d.del && typeof d.del === "object"){
+      Object.keys(d.del).forEach(function(k){ var v = +d.del[k]; if(v > 0) dd.del[k] = v; });
+    }
+    if(d.pushed && typeof d.pushed === "object"){
+      Object.keys(d.pushed).forEach(function(k){ var v = +d.pushed[k]; if(v > 0) dd.pushed[k] = v; });
+    }
+    dd.seed = !!d.seed;
+  }
+  if(!dd.seed){ ddSeed(); dd.seed = true; ddSave(); }
+}
+
+/* ── 날짜 계산 ── */
+function ddDays(dateStr){
+  var a = String(dateStr || "").split("-").map(Number);
+  if(a.length !== 3 || !a[0]) return 0;
+  var now = new Date();
+  var t0 = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  var t1 = Date.UTC(a[0], a[1] - 1, a[2]);
+  return Math.round((t1 - t0) / 86400000);
+}
+function ddBadgeText(d){ return d === 0 ? "D-DAY" : (d > 0 ? "D-" + d : "D+" + (-d)); }
+function ddBadgeCls(d, done){ return done ? "ok" : (d <= 7 ? "hot" : "mint"); }
+function ddSorted(done){
+  return Object.keys(dd.items).map(function(k){ return dd.items[k]; })
+    .filter(function(x){ return x && /^\d{4}-\d{2}-\d{2}$/.test(x.date) && (!!x.done === !!done); })
+    .sort(function(a, b){ return a.date < b.date ? -1 : (a.date > b.date ? 1 : (a.at || 0) - (b.at || 0)); });
+}
+
+/* ── 홈 1줄 띠 ── */
+function renderDDStrip(){
+  var el = $("#ddStrip");
+  if(!el) return;
+  if(!Object.keys(dd.items).length){ el.innerHTML = ""; return; }
+  var open = ddSorted(false);
+  if(!open.length){
+    el.innerHTML = '<button class="ddstrip okd" type="button" id="ddOpen">' +
+      '<span class="pin">📌</span><span class="dd-st">환급·마감 일정 모두 완료</span><span class="go">✓</span></button>';
+  }else{
+    var f = open[0], d = ddDays(f.date), rest = open.length - 1;
+    el.innerHTML = '<button class="ddstrip" type="button" id="ddOpen">' +
+      '<span class="pin">📌</span>' +
+      '<span class="dd-sb ' + (d <= 7 ? "hot" : "mint") + '">' + ddBadgeText(d) + '</span>' +
+      '<span class="dd-st">' + esc(f.short || f.title) + (f.amt ? " +" + fmt(f.amt) + "원" : "") + '</span>' +
+      (rest > 0 ? '<span class="dd-sm">· 외 ' + rest + '건</span>' : '') +
+      '<span class="go">›</span></button>';
+  }
+  var b = $("#ddOpen");
+  if(b) b.addEventListener("click", openDDSheet);
+}
+
+/* ── 시트 ── */
+function ddItemHTML(it){
+  var d = ddDays(it.date), done = !!it.done, id = esc(it.id);
+  var sub = [];
+  if(it.amt) sub.push("+" + fmt(it.amt) + "원");
+  sub.push(shortDate(it.date));
+  if(it.memo) sub.push(it.memo);
+  return '<div class="dd-item' + (done ? " done" : (d <= 7 ? " soon" : "")) + '">' +
+    '<div class="dd-row">' +
+      '<span class="dd-b ' + ddBadgeCls(d, done) + '">' + (done ? "✓" : ddBadgeText(d)) + '</span>' +
+      '<span class="dd-main"><b class="dd-tt">' + esc(it.title) + '</b>' +
+        '<span class="dd-sub">' + esc(sub.join(" · ")) + '</span></span>' +
+      (ddEdit ? '<button class="dd-del" type="button" data-dd-del="' + id + '" aria-label="삭제">✕</button>' : '') +
+      '<button class="dd-chk' + (done ? " on" : "") + '" type="button" data-dd-chk="' + id + '" aria-pressed="' + (done ? "true" : "false") +
+        '" aria-label="' + (done ? "완료 취소" : "완료로 표시") + '">' + (done ? "✅" : "○") + '</button>' +
+    '</div>' +
+    ((!done && it.amt > 0) ? '<button class="dd-pay" type="button" data-dd-pay="' + id + '">' + "+" + fmt(it.amt) + '원 입금 기록</button>' : '') +
+  '</div>';
+}
+function ddFormHTML(){
+  return '<div class="dd-form">' +
+    '<label class="field"><span>제목</span><input id="ddTitle" type="text" maxlength="30" autocomplete="off" placeholder="예) 실비 청구"></label>' +
+    '<div class="dd-f2">' +
+      '<label class="field"><span>날짜</span><input id="ddDate" type="date" value="' + todayStr() + '"></label>' +
+      '<label class="field"><span>금액 (선택)</span><span class="wonwrap"><input id="ddAmt" type="text" inputmode="numeric" autocomplete="off" placeholder="0"><em>원</em></span></label>' +
+    '</div>' +
+    '<label class="field"><span>메모 (선택)</span><input id="ddMemo" type="text" maxlength="40" autocomplete="off" placeholder="예) 영수증 첨부"></label>' +
+    '<button class="dd-save" type="button" data-dd-save="1">추가하기</button>' +
+  '</div>';
+}
+function ddConfirmHTML(){
+  var it = dd.items[ddConfirm];
+  if(!it) return "";
+  return '<div class="dd-confirm">' +
+    '<b>+' + fmt(it.amt) + '원 입금으로 기록할까?</b>' +
+    '<span>' + esc(it.title) + ' · ' + shortDate(it.date) + ' · 🥕 당근·환급</span>' +
+    '<div class="dd-cf">' +
+      '<button class="dd-cf-ok" type="button" data-dd-inc-ok="' + esc(it.id) + '">입금 기록</button>' +
+      '<button class="dd-cf-no" type="button" data-dd-inc-no="1">취소</button>' +
+    '</div></div>';
+}
+function ddSheetHTML(){
+  var open = ddSorted(false), done = ddSorted(true);
+  return '<div class="ddsheet">' +
+    '<div class="dd-hd"><h3>📌 환급·마감 D-day</h3>' +
+      '<button class="dd-edit' + (ddEdit ? " on" : "") + '" type="button" data-dd-edit="1">' + (ddEdit ? "완료" : "편집") + '</button></div>' +
+    '<p class="sub">돈 들어오는 날 · 신청 마감만 모았어 🐾</p>' +
+    (ddConfirm ? ddConfirmHTML() : "") +
+    '<div class="dd-list">' + (open.length ? open.map(ddItemHTML).join("") : '<div class="dd-empty">남은 일정이 없어 ✓</div>') + '</div>' +
+    '<button class="dd-addbtn' + (ddFormOn ? " on" : "") + '" type="button" data-dd-add="1">' + (ddFormOn ? "− 접기" : "＋ 일정 추가") + '</button>' +
+    (ddFormOn ? ddFormHTML() : "") +
+    (done.length ? '<details class="dd-done"><summary>✅ 완료됨 <b>' + done.length + '</b></summary>' +
+      '<div class="dd-list">' + done.map(ddItemHTML).join("") + '</div></details>' : "") +
+  '</div>';
+}
+function ddDraw(){
+  var body = $("#sheetBody");
+  if(!body || !body.querySelector(".ddsheet")) return;
+  var det = body.querySelector(".dd-done"), wasOpen = !!(det && det.open);
+  var focusId = document.activeElement && document.activeElement.id;
+  /* ＋ 일정 추가 폼에 적던 내용은 다시 그려도 안 지워지게 값만 옮겨둔다 */
+  var keep = null;
+  if(ddFormOn){
+    var t0 = $("#ddTitle"), d0 = $("#ddDate"), a0 = $("#ddAmt"), m0 = $("#ddMemo");
+    if(t0 || d0 || a0 || m0){
+      keep = { t:(t0 ? t0.value : ""), d:(d0 ? d0.value : ""), a:(a0 ? a0.value : ""), m:(m0 ? m0.value : "") };
+    }
+  }
+  body.innerHTML = ddSheetHTML();
+  var nd = body.querySelector(".dd-done");
+  if(nd && wasOpen) nd.open = true;
+  if(keep){
+    var t1 = $("#ddTitle"), d1 = $("#ddDate"), a1 = $("#ddAmt"), m1 = $("#ddMemo");
+    if(t1) t1.value = keep.t;
+    if(d1 && keep.d) d1.value = keep.d;
+    if(a1) a1.value = keep.a;
+    if(m1) m1.value = keep.m;
+  }
+  if(ddFormOn && focusId && (!keep || focusId.indexOf("dd") === 0)){
+    var f = body.querySelector("#" + focusId);
+    if(f && f.focus){ try{ f.focus(); }catch(e){} }
+  }
+}
+function openDDSheet(){
+  ddEdit = false; ddConfirm = ""; ddFormOn = false;
+  sheetOpen(ddSheetHTML());
+  ddPull();
+}
+
+/* ── 조작 ── */
+function ddToggle(id){
+  var it = dd.items[id];
+  if(!it) return;
+  it.done = !it.done;
+  it.at = Date.now();
+  ddSave(); ddPush(); ddDraw(); renderDDStrip();
+}
+function ddDelete(id){
+  var it = dd.items[id];
+  if(!it) return;
+  delete dd.items[id];
+  dd.del[id] = Date.now();
+  if(ddConfirm === id) ddConfirm = "";
+  ddSave(); ddPush(); ddDraw(); renderDDStrip();
+  toast("일정 삭제했어 🐾", "실행취소", function(){
+    delete dd.del[id];
+    it.at = Date.now();
+    dd.items[id] = it;
+    dd.pushed[id] = 0;
+    ddSave(); ddPush(); ddDraw(); renderDDStrip();
+  });
+}
+function ddAddIncome(id){
+  var it = dd.items[id];
+  ddConfirm = "";
+  if(!it || !(it.amt > 0)){ ddDraw(); return; }
+  var rec = {
+    id: uid(), type:"income", date: it.date, amount: it.amt,
+    incCat: "refund", pay: defaultInAccount(),
+    memo: String(it.title).slice(0, 60), ts: Date.now()
+  };
+  state.expenses.push(rec);
+  save();
+  renderAll(); ddDraw();
+  toast("입금 기록 · +" + fmt(it.amt) + "원 🐾", "실행취소", function(){
+    state.expenses = state.expenses.filter(function(x){ return x.id !== rec.id; });
+    save(); renderAll(); ddDraw();
+  });
+}
+function ddSaveNew(){
+  var t = $("#ddTitle"), dEl = $("#ddDate"), aEl = $("#ddAmt"), mEl = $("#ddMemo");
+  if(!t) return;
+  var title = t.value.trim();
+  var date = dEl ? dEl.value : "";
+  var amt = parseInt(String((aEl && aEl.value) || "").replace(/[^\d]/g, ""), 10) || 0;
+  var memo = mEl ? mEl.value.trim() : "";
+  if(!title){ t.focus(); return; }
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date)){ if(dEl) dEl.focus(); return; }
+  var id = "dd_" + uid();
+  dd.items[id] = {id:id, title:title.slice(0, 40), short:"", date:date, amt:amt, memo:memo.slice(0, 60), done:false, at:Date.now()};
+  ddSave(); ddPush();
+  ddFormOn = false;
+  ddDraw(); renderDDStrip();
+  toast("일정 추가 완료 🐾");
+}
+
+/* 시트 안 조작은 위임으로 한 번만 건다 */
+$("#sheetBody").addEventListener("click", function(ev){
+  var t = ev.target.closest ? ev.target.closest("[data-dd-chk],[data-dd-pay],[data-dd-del],[data-dd-add],[data-dd-save],[data-dd-edit],[data-dd-inc-ok],[data-dd-inc-no]") : null;
+  if(!t) return;
+  if(t.hasAttribute("data-dd-chk")){ ddToggle(t.getAttribute("data-dd-chk")); return; }
+  if(t.hasAttribute("data-dd-pay")){ ddConfirm = t.getAttribute("data-dd-pay"); ddFormOn = false; ddDraw(); return; }
+  if(t.hasAttribute("data-dd-del")){ ddDelete(t.getAttribute("data-dd-del")); return; }
+  if(t.hasAttribute("data-dd-add")){ ddFormOn = !ddFormOn; ddDraw(); if(ddFormOn){ var f = $("#ddTitle"); if(f) f.focus(); } return; }
+  if(t.hasAttribute("data-dd-save")){ ddSaveNew(); return; }
+  if(t.hasAttribute("data-dd-edit")){ ddEdit = !ddEdit; ddDraw(); return; }
+  if(t.hasAttribute("data-dd-inc-ok")){ ddAddIncome(t.getAttribute("data-dd-inc-ok")); return; }
+  if(t.hasAttribute("data-dd-inc-no")){ ddConfirm = ""; ddDraw(); return; }
+});
+
+/* ── 부부 공유방(rooms/<방>/ddays)과 가볍게 맞추기 ── */
+function ddRoom(){
+  try{ return (window.SMSYNC && window.SMSYNC.info && window.SMSYNC.info().room) || ""; }catch(e){ return ""; }
+}
+function ddMerge(remote){
+  var changed = 0;
+  Object.keys(remote || {}).forEach(function(id){
+    var r = remote[id];
+    if(!r || typeof r !== "object") return;
+    var at = (typeof r.at === "number" && r.at > 0) ? r.at : 0;
+    if(!at) return;
+    if(r.del){
+      if((dd.del[id] || 0) >= at) return;
+      var cur = dd.items[id];
+      if(cur && (cur.at || 0) >= at) return;          /* 이 폰이 더 최신 */
+      delete dd.items[id];
+      dd.del[id] = at;
+      dd.pushed[id] = at;
+      changed++;
+      return;
+    }
+    var it = ddValidItem(r, id);
+    if(!it) return;
+    if((dd.del[id] || 0) >= it.at) return;            /* 이 폰에서 지운 게 더 최신 */
+    var old = dd.items[id];
+    if(old && (old.at || 0) >= it.at) return;         /* 이 폰이 더 최신 → 올리기만 */
+    it.id = id;
+    dd.items[id] = it;
+    dd.pushed[id] = it.at;
+    delete dd.del[id];
+    changed++;
+  });
+  if(changed) ddSave();
+  return changed;
+}
+function ddPush(){
+  var room = ddRoom();
+  if(!room || !window.fetch) return;
+  var upd = {}, ids = [];
+  Object.keys(dd.items).forEach(function(id){
+    var it = dd.items[id];
+    if(!it || (dd.pushed[id] || 0) >= it.at) return;
+    upd["ddays/" + id] = {id:id, title:it.title, short:it.short || "", date:it.date, amt:it.amt, memo:it.memo, done:!!it.done, at:it.at};
+    ids.push(id);
+  });
+  Object.keys(dd.del).forEach(function(id){
+    var ts = dd.del[id];
+    if(!ts || (dd.pushed[id] || 0) >= ts) return;
+    upd["ddays/" + id] = {id:id, del:true, at:ts};
+    ids.push(id);
+  });
+  if(!ids.length) return;
+  fetch(DD_DB + "/rooms/" + room + ".json", {
+    method:"PATCH", cache:"no-store",
+    headers:{"Content-Type":"application/json"},
+    body: JSON.stringify(upd)
+  }).then(function(r){
+    if(!r.ok) throw new Error("dd-patch " + r.status);
+    ids.forEach(function(id){
+      dd.pushed[id] = dd.items[id] ? dd.items[id].at : dd.del[id];
+    });
+    ddSave();
+  }).catch(function(){});
+}
+function ddPull(){
+  var room = ddRoom();
+  if(!room || !window.fetch) return;
+  fetch(DD_DB + "/rooms/" + room + "/ddays.json?t=" + Date.now(), {cache:"no-store", credentials:"omit"})
+    .then(function(r){ if(!r.ok) throw new Error("dd-get " + r.status); return r.json(); })
+    .then(function(v){
+      var ch = 0;
+      if(v && typeof v === "object") ch = ddMerge(v);
+      ddPush();
+      if(ch){ ddDraw(); renderDDStrip(); }
+    }).catch(function(){});
+}
+
+ddLoad();
+setTimeout(ddPull, 2500);
+setTimeout(ddPull, 7000);
+setInterval(function(){ if(!document.hidden) ddPull(); }, 25000);
+document.addEventListener("visibilitychange", function(){ if(!document.hidden) ddPull(); });
 
 /* ================= 📈 최근 6개월 생활비 추이 ================= */
 function renderTrend(){
