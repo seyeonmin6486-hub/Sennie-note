@@ -714,6 +714,45 @@ input,select,textarea{font-family:"Gowun Dodum",sans-serif}
 .hsum .pslot.banner{margin:0 -15px 12px;width:calc(100% + 30px);
   border:0;border-bottom:2px solid var(--cocoa);border-radius:16px 16px 0 0;box-shadow:none}
 .hsum-coach .pslot{width:76px;height:76px;font-size:32px;border-radius:16px;box-shadow:0 3px 0 var(--cocoa)}
+
+/* =========================================================
+   💊 2026-12-12 루틴 탭 — 영양제 체크 · 검진 체크리스트
+   (기존 저장 키 senniFit.v1 안의 supp 를 그대로 쓰고,
+    검진 체크리스트만 state.routine 에 새로 담는다)
+   ========================================================= */
+.nav-in{grid-template-columns:repeat(5,1fr)}
+.rt-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.rt-top .big{display:block;font-size:16px;color:var(--cocoa);letter-spacing:-.02em}
+.rt-top .sub{font-size:11px;color:var(--ink2);margin-top:2px}
+.rt-folic{display:flex;align-items:baseline;gap:5px;margin-top:10px;flex-wrap:wrap}
+.rt-folic b{font-size:24px;letter-spacing:-.04em;color:var(--pink-d)}
+.rt-folic span{font-size:10.5px;font-weight:700;color:var(--ink2)}
+.rt-folic .rt-sum{margin-left:auto;font-size:10px;color:var(--ink3);font-weight:700}
+.rt-slot{border-top:1px dashed #F0D8E1;padding-top:9px;margin-top:11px}
+.rt-slot-h{display:flex;align-items:center;gap:6px;margin-bottom:1px}
+.rt-time{font-size:10.5px;font-weight:400;color:#FFF6F8;background:var(--cocoa);border-radius:999px;padding:2px 8px;font-family:"Jua",sans-serif;line-height:1.35;flex:none}
+.rt-slot-h b{font-size:12.5px;color:#5C4340;letter-spacing:-.01em}
+.rt-item{display:flex;align-items:center;gap:9px;padding:8px 0 0}
+.rt-nm{flex:1;min-width:0}
+.rt-nm b{display:block;font-size:12.5px;color:var(--cocoa);letter-spacing:-.01em;line-height:1.35}
+.rt-nm b small{font-size:10px;font-weight:700;color:var(--ink3);margin-left:4px;letter-spacing:0}
+.rt-nm span{display:block;font-size:10px;color:var(--ink3);margin-top:1px;line-height:1.4}
+.rt-badge{display:flex;align-items:center;gap:5px;margin-top:8px;background:#FFF6E2;border:1.5px solid #E9C98B;border-radius:11px;padding:6px 9px;font-size:10.5px;font-weight:800;color:#8A5A0A;line-height:1.4}
+.rt-note{margin-top:9px;font-size:10px;color:var(--ink3);line-height:1.55}
+.rt-week{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.rt-day{text-align:center;border-radius:10px;padding:5px 1px 4px;background:#FFF8FA}
+.rt-day.today{background:#FCE3EC}
+.rt-day .wd{font-size:9px;font-weight:800;color:var(--ink3)}
+.rt-day.today .wd{color:var(--pink-d)}
+.rt-dots{display:flex;justify-content:center;gap:2px;margin:3px 0 2px}
+.rt-dots i{width:6px;height:6px;border-radius:99px;background:#F2DDE5;display:block}
+.rt-dots i.on{background:#EF7FA6}
+.rt-day .dn{font-size:8.5px;color:var(--ink3);font-weight:700}
+.rt-due{display:inline-block;font-size:9.5px;font-weight:400;color:var(--pink-d);background:#FCE3EC;border-radius:999px;padding:1px 7px;margin-left:4px;font-family:"Jua",sans-serif;letter-spacing:0;vertical-align:1px}
+.rt-due.soon{color:#FFF6F8;background:#E8837B}
+.rt-memo{display:block;font-size:10px;color:#8A6A7A;margin-top:3px;line-height:1.45;font-weight:700}
+.rt-edit{width:26px;height:26px;border-radius:8px;border:1.5px solid var(--line2);background:var(--card,#FFFDF9);color:var(--ink2);font-size:12px;flex:none;margin-top:2px;line-height:1}
+.rt-edit:active{transform:scale(.95)}
 </style>
 </head>
 <body>
@@ -744,6 +783,7 @@ input,select,textarea{font-family:"Gowun Dodum",sans-serif}
   <section class="page" id="page-run"></section>
   <section class="page" id="page-diet"></section>
   <section class="page" id="page-preg"></section>
+  <section class="page" id="page-routine"></section>
 </main>
 
 <nav class="nav">
@@ -752,6 +792,7 @@ input,select,textarea{font-family:"Gowun Dodum",sans-serif}
     <button data-tab="run"><span class="ic">👟</span><span class="lbl">러닝</span></button>
     <button data-tab="diet"><span class="ic">⚖️</span><span class="lbl">다이어트</span></button>
     <button data-tab="preg"><span class="ic">🍼</span><span class="lbl">임신준비</span></button>
+    <button data-tab="routine"><span class="ic">💊</span><span class="lbl">루틴</span></button>
   </div>
 </nav>
 
@@ -1101,6 +1142,38 @@ input,select,textarea{font-family:"Gowun Dodum",sans-serif}
     </div>
   </div>
 </div>
+<!-- ============ 루틴 체크 항목 시트 ============ -->
+<div class="sheet-wrap" id="sheet-rt">
+  <div class="sheet-bg" data-close></div>
+  <div class="sheet">
+    <div class="grab"></div>
+    <div class="sheet-head"><h3 id="rt-sheet-title">체크 항목 추가</h3><button class="x" data-close>✕</button></div>
+    <div class="form">
+      <div class="field">
+        <label>항목</label>
+        <input type="text" id="rt-f-name" placeholder="예: 자궁경부암 검진 예약 전화">
+      </div>
+      <div class="field">
+        <label>설명 (선택)</label>
+        <input type="text" id="rt-f-sub" placeholder="예: 중구보건소 · 무료">
+      </div>
+      <div class="field">
+        <label>마감일 (선택)</label>
+        <input type="date" id="rt-f-due">
+        <div class="help">넣으면 D-day 배지가 붙어요.</div>
+      </div>
+      <div class="field">
+        <label>메모 (선택)</label>
+        <textarea id="rt-f-memo" rows="2" placeholder="예: 12/20 오전에 전화하기"></textarea>
+      </div>
+    </div>
+    <div class="sheet-actions">
+      <button class="btn ghost" data-close>취소</button>
+      <button class="btn primary" data-act="rt-save">저장</button>
+    </div>
+    <div style="text-align:center"><button class="del-link" data-act="rt-del" id="rt-f-del" style="display:none">이 항목 삭제</button></div>
+  </div>
+</div>
 <input type="file" id="bk-file" accept="application/json,.json" hidden>
 
 <script>
@@ -1185,6 +1258,7 @@ const SEED = {
   cycleLog: {},
   checks: {},
   hSupp: {},
+  routine: { items: [], edit: {}, done: {}, memo: {}, hidden: [] },
   ui: { installHidden:false, monthRange:'6', homeMode:'fit' }
 };
 
@@ -1206,6 +1280,18 @@ function normalize(p){
     cycleLog: (p.cycleLog && typeof p.cycleLog === 'object') ? p.cycleLog : {},
     checks: (p.checks && typeof p.checks === 'object') ? p.checks : {},
     hSupp: (p.hSupp && typeof p.hSupp === 'object') ? p.hSupp : {},
+    routine: {
+      items: Array.isArray((p.routine || {}).items) ? (p.routine.items || []).map(x => ({
+        id: String((x && x.id) || ('rt-' + Math.random().toString(36).slice(2, 8))),
+        title: (x && x.title) || '',
+        sub: (x && x.sub) || '',
+        due: (x && x.due) || ''
+      })) : [],
+      edit: ((p.routine || {}).edit && typeof p.routine.edit === 'object') ? p.routine.edit : {},
+      done: ((p.routine || {}).done && typeof p.routine.done === 'object') ? p.routine.done : {},
+      memo: ((p.routine || {}).memo && typeof p.routine.memo === 'object') ? p.routine.memo : {},
+      hidden: Array.isArray((p.routine || {}).hidden) ? p.routine.hidden : []
+    },
     ui: { ...SEED.ui, ...(p.ui || {}) }
   };
 }
@@ -2696,6 +2782,215 @@ function renderPreg(){
     footHTML();
 }
 
+/* =========================================================
+   💊 루틴 탭 — 영양제 1탭 체크 · 검진/병원 체크리스트
+   · 영양제 체크는 기존 supp(날짜별) 저장을 그대로 쓰고
+     비맥스(bm)·산타몬(santa)은 임신준비 탭과 같은 칸을 본다
+   · 검진 체크리스트는 state.routine 에 따로 담는다
+   ========================================================= */
+const RT_SLOTS = [
+  { k:'am', time:'08:00', ic:'🌅', name:'아침 공복', items:[
+    { k:'lala', name:'라라포텐', dose:'1포', tag:'피곤한 날만 · 6포 단기' },
+    { k:'santa', name:'산타몬', dose:'1병', tag:'엽산 300mcg · 철분' }
+  ] },
+  { k:'noon', time:'13:00', ic:'☀️', name:'점심 식후', items:[
+    { k:'bm', name:'비맥스 메타비', dose:'1정', tag:'빈속 X · 엽산 500mcg' }
+  ] },
+  { k:'night', time:'23:00', ic:'🌙', name:'자기 1시간 전', items:[
+    { k:'mag', name:'마그랑비 피돌샷', dose:'1병', tag:'피곤한 날만 · 5병 단기' }
+  ] }
+];
+const RT_KEYS = RT_SLOTS.reduce((a, s) => a.concat(s.items.map(i => i.k)), []);
+const RT_CHECKS = [
+  { id:'rc-screening', title:'2026 국가건강검진 · 자궁경부암', sub:'무료 · 갑상선은 외래 따로', due:'2026-12-31' },
+  { id:'rc-polyp', title:'자궁 폴립 제거 시술 예약', sub:'마마파파앤베이비 · 낮병동 6시간 이상 실손 입원 기준', due:'' },
+  { id:'rc-insu', title:'출산 특약 가심사 서류 준비', sub:'시술 후 완치 서류 · 한화 시그니처 4.0', due:'' }
+];
+function rtState(){
+  const r = (state.routine && typeof state.routine === 'object') ? state.routine : {};
+  return {
+    items: Array.isArray(r.items) ? r.items : [],
+    edit: (r.edit && typeof r.edit === 'object') ? r.edit : {},
+    done: (r.done && typeof r.done === 'object') ? r.done : {},
+    memo: (r.memo && typeof r.memo === 'object') ? r.memo : {},
+    hidden: Array.isArray(r.hidden) ? r.hidden : []
+  };
+}
+function rtList(){
+  const r = rtState();
+  const base = RT_CHECKS.map(d => {
+    const e = r.edit[d.id] || {};
+    return {
+      id: d.id,
+      title: e.title || d.title,
+      sub: ('sub' in e) ? e.sub : d.sub,
+      due: ('due' in e) ? e.due : (d.due || ''),
+      custom: false
+    };
+  });
+  const extra = r.items.map(x => ({ id: x.id, title: x.title || '', sub: x.sub || '', due: x.due || '', custom: true }));
+  return base.concat(extra).filter(x => r.hidden.indexOf(x.id) < 0);
+}
+function rtSlotHTML(slot){
+  const l = suppOf(todayStr());
+  const rows = slot.items.map(it => {
+    const on = !!l[it.k];
+    return '<div class="rt-item">' +
+      '<button class="check' + (on ? ' on' : '') + '" data-act="supp" data-k="' + it.k + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + esc(it.name) + ' 체크">' + (on ? '✓' : '') + '</button>' +
+      '<div class="rt-nm"><b>' + esc(it.name) + '<small>' + esc(it.dose) + '</small></b><span>' + esc(it.tag) + '</span></div>' +
+    '</div>';
+  }).join('');
+  const badge = (slot.k === 'am' && l.santa)
+    ? '<div class="rt-badge">☕🥛 커피·우유는 2시간 뒤(예: 10:00 이후)에 — 철분 흠수가 느려져요</div>'
+    : '';
+  return '<div class="rt-slot">' +
+    '<div class="rt-slot-h"><span class="rt-time">' + slot.time + '</span><b>' + slot.ic + ' ' + esc(slot.name) + '</b></div>' +
+    rows + badge +
+  '</div>';
+}
+function rtWeekHTML(){
+  const t = todayStr();
+  let out = '';
+  for(let i = 6; i >= 0; i--){
+    const d = addDays(t, -i);
+    const l = suppOf(d);
+    out += '<div class="rt-day' + (i === 0 ? ' today' : '') + '">' +
+      '<div class="wd">' + wdOf(d) + '</div>' +
+      '<div class="rt-dots">' + RT_KEYS.map(k => '<i class="' + (l[k] ? 'on' : '') + '"></i>').join('') + '</div>' +
+      '<div class="dn">' + fmtMD(d) + '</div>' +
+    '</div>';
+  }
+  return '<div class="rt-week">' + out + '</div>';
+}
+function routineCardHTML(){
+  const t = todayStr();
+  const l = suppOf(t);
+  const done = RT_KEYS.filter(k => l[k]).length;
+  const folic = folicOf(t);
+  return '<div class="card" style="padding:15px">' +
+    '<div class="rt-top">' +
+      '<div><b class="big">💊 오늘의 영양제</b><div class="sub">' + fmtMDD(t) + ' (' + wdOf(t) + ') · 자정에 새로 시작해요</div></div>' +
+      '<span class="chip">' + done + '/' + RT_KEYS.length + '</span>' +
+    '</div>' +
+    '<div class="rt-folic"><b>' + folic + '</b><span>/ 800 mcg 엽산</span><span class="rt-sum">비맥스 500 + 산타몬 300</span></div>' +
+    '<div class="gauge"><i style="width:' + Math.min(100, Math.round(folic / 800 * 100)) + '%"></i></div>' +
+    RT_SLOTS.map(rtSlotHTML).join('') +
+    '<div class="rt-note">직구 · 추가 예정 — 이노시톨 40:1 (엽산 X) · 순수 마그네슘 200~300mg</div>' +
+  '</div>';
+}
+function rtChecklistHTML(){
+  const r = rtState();
+  const t = todayStr();
+  const list = rtList();
+  const doneN = list.filter(x => r.done[x.id]).length;
+  const rows = list.map(x => {
+    const on = !!r.done[x.id];
+    const memo = r.memo[x.id] || '';
+    let due = '';
+    if(x.due){
+      const dd = diffDays(t, x.due);
+      due = '<span class="rt-due' + (dd >= 0 && dd <= 7 ? ' soon' : '') + '">' +
+        (dd < 0 ? '지난 마감' : (dd === 0 ? '오늘 마감' : 'D-' + dd)) + ' · ' + fmtMD(x.due) + '</span>';
+    }
+    return '<div class="rm-item' + (on ? ' on' : '') + '">' +
+      '<button class="check' + (on ? ' on' : '') + '" data-act="rt-check" data-id="' + esc(x.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + esc(x.title) + ' 완료 체크">' + (on ? '✓' : '') + '</button>' +
+      '<div class="nm"><b>' + esc(x.title) + due + '</b>' +
+        (x.sub ? '<span>' + esc(x.sub) + '</span>' : '') +
+        (memo ? '<span class="rt-memo">📝 ' + esc(memo) + '</span>' : '') +
+      '</div>' +
+      '<button class="rt-edit" data-act="rt-edit" data-id="' + esc(x.id) + '" aria-label="항목 수정">✎</button>' +
+    '</div>';
+  }).join('');
+  return '<div class="card" style="padding:15px">' +
+    '<div class="rm-head"><div><b style="font-size:13.5px;letter-spacing:-.02em">📋 검진 · 병원 체크리스트</b>' +
+    '<div class="tiny">' + doneN + '/' + list.length + ' 완료 · 메모는 ✎로 적어요</div></div>' +
+    '<button class="btn primary small" data-act="rt-add">＋ 항목</button></div>' +
+    (list.length ? '<div class="rm-list">' + rows + '</div>'
+      : '<div class="empty" style="margin-top:10px"><span class="em">📋</span><b>체크할 항목이 없어요</b>＋ 항목으로 직접 추가해 보세요</div>') +
+    (r.hidden.length ? '<button class="bk-codebtn" data-act="rt-restore" type="button">숨긴 기본 항목 되살리기 (' + r.hidden.length + ')</button>' : '') +
+  '</div>';
+}
+function renderRoutine(){
+  $('#page-routine').innerHTML =
+    routineCardHTML() +
+    '<div class="sec"><h2>🗓️ 지난 7일</h2><span class="hint">영양제 점</span></div>' +
+    '<div class="card" style="padding:13px">' + rtWeekHTML() +
+      '<div class="rt-note">점 = 라라 · 산타 · 비맥스 · 마그 (왼쪽이 6일 전, 오른쪽이 오늘)</div></div>' +
+    '<div class="sec"><h2>🏥 폴립 · 검진 · 임신준비</h2><span class="hint">체크 + 메모</span></div>' +
+    rtChecklistHTML() +
+    footHTML();
+}
+/* 루틴 체크 항목 시트 */
+let rtEditingId = null;
+function openRtItem(id){
+  rtEditingId = id || null;
+  const it = id ? rtList().find(x => x.id === id) : null;
+  $('#rt-sheet-title').textContent = it ? '체크 항목 수정' : '체크 항목 추가';
+  $('#rt-f-name').value = it ? it.title : '';
+  $('#rt-f-sub').value = it ? (it.sub || '') : '';
+  $('#rt-f-due').value = it ? (it.due || '') : '';
+  $('#rt-f-memo').value = (id && rtState().memo[id]) || '';
+  $('#rt-f-del').style.display = it ? 'inline-block' : 'none';
+  openSheet('sheet-rt');
+  setTimeout(() => { if(!it) $('#rt-f-name').focus(); }, 250);
+}
+function saveRtItem(){
+  const name = $('#rt-f-name').value.trim();
+  if(!name){ toast('항목 이름을 입력해 주세요'); return; }
+  const sub = $('#rt-f-sub').value.trim();
+  const due = $('#rt-f-due').value || '';
+  const memo = $('#rt-f-memo').value.trim();
+  const r = rtState();
+  state.routine = r;
+  let savedId = rtEditingId;
+  if(rtEditingId){
+    if(RT_CHECKS.some(d => d.id === rtEditingId)){
+      r.edit[rtEditingId] = { title: name, sub, due };
+    }else{
+      const it = r.items.find(x => x.id === rtEditingId);
+      if(it){ it.title = name; it.sub = sub; it.due = due; }
+    }
+  }else{
+    savedId = 'rt-' + Date.now().toString(36);
+    r.items.push({ id: savedId, title: name, sub, due });
+  }
+  if(memo) r.memo[savedId] = memo; else delete r.memo[savedId];
+  const wasNew = !rtEditingId;
+  save(); closeSheets(); renderAll();
+  rtEditingId = null;
+  toast(wasNew ? '체크 항목을 추가했어요 ✅' : '체크 항목을 저장했어요');
+}
+function delRtItem(){
+  if(!rtEditingId) return;
+  const id = rtEditingId;
+  const it = rtList().find(x => x.id === id);
+  const nm = it ? it.title : '이 항목';
+  const isDefault = RT_CHECKS.some(d => d.id === id);
+  const q = isDefault
+    ? '‘' + nm + '’을 목록에서 숨길까요?\n아래 ‘숨긴 기본 항목 되살리기’로 다시 넣을 수 있어요.'
+    : '‘' + nm + '’을 삭제할까요?';
+  if(!confirm(q)) return;
+  const r = rtState();
+  state.routine = r;
+  if(isDefault){
+    if(r.hidden.indexOf(id) < 0) r.hidden.push(id);
+  }else{
+    r.items = r.items.filter(x => x.id !== id);
+    delete r.memo[id];
+  }
+  delete r.done[id];
+  save(); closeSheets(); renderAll();
+  rtEditingId = null;
+  toast(isDefault ? '목록에서 숨겼어요' : '체크 항목을 삭제했어요');
+}
+function restoreRtHidden(){
+  const r = rtState();
+  state.routine = r;
+  r.hidden = [];
+  save(); renderAll();
+  toast('기본 항목을 되살렸어요');
+}
+
 /* ---------- render all ---------- */
 let calCursor = (() => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), 1); })();
 
@@ -2706,6 +3001,7 @@ function renderAll(){
   renderRun();
   renderDiet();
   renderPreg();
+  renderRoutine();
 }
 
 /* ---------- tabs ---------- */
@@ -3165,6 +3461,7 @@ document.addEventListener('click', e => {
       state.supp[t][k] = !state.supp[t][k];
       if(!state.supp[t][k]) delete state.supp[t][k];
       save(); renderAll();
+      if(k === 'santa' && state.supp[t] && state.supp[t][k]) toast('☕🥛 커피·우유는 2시간 뒤(10:00 이후)에');
       break;
     }
     case 'day': openDay(day); break;
@@ -3225,6 +3522,19 @@ document.addEventListener('click', e => {
       break;
     }
     case 'cycle-save': saveCycle(); break;
+    case 'rt-add': openRtItem(null); break;
+    case 'rt-edit': openRtItem(id); break;
+    case 'rt-save': saveRtItem(); break;
+    case 'rt-del': delRtItem(); break;
+    case 'rt-restore': restoreRtHidden(); break;
+    case 'rt-check': {
+      const k = el.dataset.id;
+      const r = rtState();
+      state.routine = r;
+      if(r.done[k]) delete r.done[k]; else r.done[k] = true;
+      save(); renderAll();
+      break;
+    }
   }
 });
 
@@ -3339,7 +3649,7 @@ renderAll();
 (() => {
   let saved = 'home';
   try{ saved = localStorage.getItem(TAB_KEY) || 'home'; }catch(e){}
-  if(['home','run','diet','preg'].includes(saved)) setTab(saved);
+  if(['home','run','diet','preg','routine'].includes(saved)) setTab(saved);
 })();
 bkHandleHash();
 </script>
