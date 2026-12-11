@@ -1,9 +1,9 @@
 /* 센니&쿵야 여행수첩 service worker */
-const CACHE = 'senni-trip-v17';
+const CACHE = 'senni-trip-v18';
 const ASSETS = [
   './',
   './index.html',
-  './sync.js?v=17',
+  './sync.js?v=18',
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png',

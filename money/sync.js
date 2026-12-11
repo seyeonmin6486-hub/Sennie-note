@@ -310,8 +310,7 @@ function connDown(){
   connTimer = setTimeout(function(){
     connTimer = null;
     if(wsUp) return;
-    if(S.status === "online") return;  /* REST 로 살아 있으면 그대로 둔다 */
-    pullREST();                        /* 정말 인터넷이 죽었는지는 REST 로 확인해서 판단 */
+    pullREST();                        /* 정말 인터넷이 죽었는지는 REST 로 확인해서 판단(성공하면 online 유지) */
   }, 4000);
   startPoll();                         /* WebSocket 이 없는 동안은 12초마다 REST 로 맞춘다 */
 }
