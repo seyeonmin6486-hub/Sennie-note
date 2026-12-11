@@ -37,6 +37,11 @@ var S = {
 
 var db = null, roomRef = null, attached = false, ready = false, applying = false, connecting = false;
 var emptyRoom = true, firstFlush = true;
+/* REST(fetch) 폴백 상태 */
+var wsUp = false;            /* Firebase WebSocket(.info/connected)이 붙어 있는가 */
+var booted = false;          /* 방 데이터를 한 번이라도 받았는가 — 못 받았으면 절대 올리지 않는다 */
+var restBusy = false, restPoll = null, REST_POLL_MS = 12000;
+var lastRenegotiate = 0, lastRestAnnounce = 0;
 
 function $(s){ return document.querySelector(s); }
 function esc(s){
@@ -134,6 +139,127 @@ function ensureSDK(){
   });
 }
 
+/* ================= Firebase REST(fetch) 동기화 =================
+   iOS 홈 화면 앱(PWA)에서는 WebSocket(wss://)이 늦게 붙거나 아예 막히는 일이 있는데,
+   같은 방의 일반 HTTPS 읽기·쓰기는 그대로 된다. 그래서 SDK·WebSocket을 기다리지 않고
+   REST 로 먼저 받고(pullREST) 먼저 올린다(restPush).
+
+   읽기  : GET   /rooms/<방>/<노드>.json?t=<ms>   (cache:no-store)
+   쓰기  : PATCH /rooms/<방>.json  ← roomRef.update()와 같은 "tx/<id>" 평면 키를 그대로 넣는다.
+           Firebase RTDB REST 는 슬래시가 든 키를 멀티-path 업데이트로 처리한다.
+           (실제 확인: {"tx/a1":{…}} PATCH 후 형제 a2 가 그대로 남았다 = 다른 내역 안 지워짐)
+           ※ {tx:{<id>:…}} 처럼 중첩 객체로 보내면 /tx 노드가 통째로 교체돼 형제가 지워진다 — 절대 금지. */
+function restRoot(){ return String(CFG.databaseURL).replace(/\/+$/, "") + "/rooms/" + S.room; }
+
+function restGet(path){
+  if(!S.room || !window.fetch) return Promise.resolve({ ok:false, net:true });
+  return fetch(restRoot() + "/" + path + ".json?t=" + Date.now(), { cache:"no-store", credentials:"omit" })
+    .then(function(r){
+      if(!r.ok) return { ok:false, http:r.status };            /* 서버는 응답함(규칙 등 거부) */
+      return r.json().then(function(v){ return { ok:true, v:v }; },
+                           function(){ return { ok:false, http:-1 }; });
+    }, function(){ return { ok:false, net:true }; });          /* 네트워크 자체가 죽음 */
+}
+
+function restPush(upd, done){
+  if(!S.room || !window.fetch){ if(done) done(new Error("no-rest")); return; }
+  if(!Object.keys(upd).length){ if(done) done(null); return; }
+  var body = null;
+  try{ body = JSON.stringify(upd); }catch(e){ if(done) done(e); return; }
+  fetch(restRoot() + ".json", {
+    method: "PATCH", cache: "no-store",
+    headers: { "Content-Type": "application/json" },
+    body: body
+  }).then(function(r){
+    if(!r.ok) throw new Error("rest-patch " + r.status);
+    if(done) done(null);
+  }, function(e){ if(done) done(e || new Error("rest-patch")); });
+}
+
+/* 받은 뒤 화면 상태 */
+function linkUp(){
+  if(S.status !== "online"){ S.status = "online"; renderPill(); drawSheet(); }
+  startPoll();
+}
+function linkDown(){
+  if(S.status !== "offline"){ S.status = "offline"; renderPill(); drawSheet(); }
+}
+/* 서버가 응답이라도 했으면(http 오류 포함) 인터넷은 살아 있는 것 → online */
+function linkResult(res){
+  var reach = false;
+  for(var i = 0; i < res.length; i++){ if(res[i].ok || res[i].http) { reach = true; break; } }
+  if(reach) linkUp(); else linkDown();
+}
+
+/* WebSocket이 안 붙어 있는 동안 12초마다 가볍게 최신 상태를 확인한다(화면이 보일 때만) */
+function startPoll(){
+  if(restPoll || !S.room) return;
+  restPoll = setInterval(function(){
+    if(!S.code || !S.room){ stopPoll(); return; }
+    if(wsUp){ stopPoll(); return; }              /* WebSocket 이 붙으면 폴링은 멈춘다 */
+    if(document.hidden) return;
+    pullREST();
+  }, REST_POLL_MS);
+}
+function stopPoll(){ if(restPoll){ clearInterval(restPoll); restPoll = null; } }
+
+/* 방 데이터를 REST 로 즉시 내려받아 화면·이 폰 저장에 반영한다.
+   성공하면 WebSocket 이 아직 안 붙었어도 S.status="online" 으로 둔다(실제로 인터넷·서버가 살아 있으므로). */
+function pullREST(){
+  if(!S.room || restBusy) return Promise.resolve(false);
+  restBusy = true;
+  var nodes = ["tx", "fixed", "cards", "meta", "members"];
+  return Promise.all(nodes.map(function(n){
+    return restGet(n).then(function(r){ r.n = n; return r; });
+  })).then(function(res){
+    restBusy = false;
+    var good = res.filter(function(r){ return r.ok; });
+    if(!good.length){ linkResult(res); return false; }
+    var wasBooted = booted;
+    good.forEach(function(r){
+      if(r.n === "tx") applyList("exp", r.v);
+      else if(r.n === "fixed") applyList("fixed", r.v);
+      else if(r.n === "cards") applyList("card", r.v);
+      else if(r.n === "meta") applyMeta(r.v);
+      else if(r.n === "members"){
+        S.members = (r.v && typeof r.v === "object") ? r.v : {};
+        renderPill(); drawSheet();
+      }
+    });
+    good.forEach(function(r){
+      if(r.v && typeof r.v === "object" && Object.keys(r.v).length) emptyRoom = false;
+    });
+    booted = true;
+    linkResult(res);
+    if(!wasBooted) pullPhotos();      /* 사진은 한 번만(폴링에서는 안 받는다 — 용량 큼) */
+    restAnnounce();
+    flush();                          /* 받은 값보다 이 폰 기록이 최신이면 이때 올린다 */
+    return true;
+  });
+}
+
+/* 사진 노드는 한 번만 REST 로 받아 둔다(이후에는 WebSocket 이 붙으면 그쪽으로) */
+function pullPhotos(){
+  if(!S.room) return;
+  restGet("photos").then(function(r){
+    if(!r.ok) return;
+    photoSeen = true;
+    applyPhotos(r.v);
+    photoFlush();
+  });
+}
+
+/* WebSocket 이 없을 때 "이 폰 접속 중"을 REST 로 남긴다(1분에 한 번) */
+function restAnnounce(){
+  if(!S.room || wsUp) return;
+  var now = Date.now();
+  if(now - lastRestAnnounce < 60000) return;
+  lastRestAnnounce = now;
+  var upd = {};
+  upd["members/" + S.uid] = { who: S.who, at: now };
+  restPush(upd);
+}
+
 function connect(){
   if(!S.code || connecting) return;
   connecting = true;
@@ -142,6 +268,7 @@ function connect(){
   sha256hex(SALT + S.code).then(function(key){
     S.room = key;
     saveStore();
+    pullREST();            /* SDK·WebSocket 을 기다리지 않고 바로 REST 로 최신 내역 */
     return ensureSDK();
   }).then(function(){
     if(!window.firebase || !window.firebase.database) throw new Error("sdk");
@@ -149,6 +276,7 @@ function connect(){
     db = window.firebase.database();
     attach();
   }).catch(function(e){
+    if(booted) return;     /* REST 로는 받고 올리고 있으니 SDK 실패는 치명적이지 않다 */
     S.status = "error";
     renderPill();
     try{ window.SM.toast(localStorage.getItem(LS) ? "공유 연결 실패 · 이 폰에만 저장할게요" : "공유 연결 실패"); }catch(_){}
@@ -158,36 +286,34 @@ function connect(){
 /* ================= 연결 상태 (🟠 오프라인 표시 유예) =================
    Firebase의 .info/connected 는 처음 붙는 순간이나 잠깐 재협상할 때도 false 를 보낸다.
    false 가 왔다고 바로 "offline"으로 바꾸면 인터넷은 멀쩡한데도 🟠 인터넷 끊김으로 굳어 보인다.
-   그래서 false 는 4초 유예를 두고(그동안 '연결 중…'), 그 사이 인터넷은 살아 있는데 WebSocket만
-   반쯤 죽었으면(iOS 홈 화면 앱에서 백그라운드 복귀 등) goOffline→goOnline 으로 강제 재협상한다.
-   4초가 지나도 안 붙으면 그때 "offline". */
-var connTimer = null, connTry = 0;
+   게다가 false 때마다 goOffline→goOnline 을 때리면, 막 연결을 맺으려던 WebSocket 을 스스로
+   끊어버려(iOS 홈 화면 앱에서 특히) 영영 offline 으로 굳는다 — 그 자폭을 없앴다.
+   이제 false 는 4초 뒤 REST 로 실제 인터넷·서버를 확인해서 판단한다. */
+var connTimer = null;
 
 function connUp(){
   clearTimeout(connTimer); connTimer = null;
-  connTry = 0;                          /* 다시 붙었으니 재시도 횟수는 처음부터 */
+  wsUp = true;
+  booted = true;
+  stopPoll();                          /* WebSocket 이 붙었으니 REST 폴링은 멈춘다 */
   if(S.status !== "online"){
     S.status = "online";
     renderPill();
     drawSheet();
   }
   announce();
-  if(ready) flush();                    /* 끊긴 동안 못 올린 기록을 다시 올린다 */
+  if(ready) flush();                   /* 끊긴 동안 못 올린 기록을 다시 올린다 */
 }
 function connDown(){
+  wsUp = false;
   clearTimeout(connTimer);
   connTimer = setTimeout(function(){
     connTimer = null;
-    if(S.status === "online" || S.status === "connecting"){
-      S.status = "offline";
-      renderPill();
-      drawSheet();
-    }
+    if(wsUp) return;
+    if(S.status === "online") return;  /* REST 로 살아 있으면 그대로 둔다 */
+    pullREST();                        /* 정말 인터넷이 죽었는지는 REST 로 확인해서 판단 */
   }, 4000);
-  if(navigator && navigator.onLine !== false && connTry < 3){
-    connTry++;
-    wakeUp(true);                       /* 반쯤 죽은 WebSocket 강제 재협상 */
-  }
+  startPoll();                         /* WebSocket 이 없는 동안은 12초마다 REST 로 맞춘다 */
 }
 
 function attach(){
@@ -202,7 +328,7 @@ function attach(){
   function one(){
     if(ready) return;
     need--;
-    if(need <= 0){ ready = true; flush(); }
+    if(need <= 0){ ready = true; booted = true; flush(); }
   }
   roomRef.child("tx").on("value", function(sn){ saw(sn.val()); applyList("exp", sn.val()); one(); });
   roomRef.child("fixed").on("value", function(sn){ saw(sn.val()); applyList("fixed", sn.val()); one(); });
@@ -231,19 +357,25 @@ function announce(){
 }
 
 /* 다른 앱에 갔다 돌아왔을 때 스스로 다시 붙는다 (홈 화면 앱에서 오프라인으로 굳는 문제)
-   force=true 면 껐다 켜서 새로 협상시킨다 — 반쯤 죽은 WebSocket은 goOnline 만으로 안 살아난다. */
+   force=true 는 "정말 오프라인일 때 + 10초 쿨다운"일 때만 껐다 켜서 새로 협상시킨다.
+   (연결 중일 때 마구 껐다 켜면 스스로 연결을 끊어버린다 — 그게 오프라인으로 굳던 원인이었다.) */
+function renegotiate(){
+  if(!db) return;
+  var now = Date.now();
+  if(now - lastRenegotiate < 10000) return;     /* 10초에 한 번만 */
+  lastRenegotiate = now;
+  try{ db.goOffline(); }catch(e){}
+  setTimeout(function(){ try{ db.goOnline(); }catch(e){} }, 150);
+}
 function wakeUp(force){
   if(!S.code) return;
   if(!attached && !connecting) connect();
   if(db){
-    if(force){
-      try{ db.goOffline(); }catch(e){}
-      setTimeout(function(){ try{ db.goOnline(); }catch(e){} }, 150);
-    }else{
-      try{ db.goOnline(); }catch(e){}
-    }
+    try{ db.goOnline(); }catch(e){}
+    if(force && S.status === "offline") renegotiate();
   }
-  if(S.status === "online") announce();
+  if(roomRef && wsUp) announce();
+  if(!wsUp) pullREST();            /* 돌아올 때 바로 최신으로 맞춘다 */
 }
 
 /* ================= 올리기 ================= */
@@ -253,7 +385,10 @@ function scheduleFlush(){
   scheduleFlush.t = setTimeout(flush, 350);
 }
 function flush(){
-  if(!roomRef) return;
+  if(!S.room) return;
+  /* 방 데이터를 아직 한 번도 못 받았으면(빈 폰·새로 설치) 올리지 않는다 —
+     상대 폰의 기록·카드·예산을 기본값으로 덮어쓰는 사고를 막기 위해서. 받은 뒤 flush 가 다시 불린다. */
+  if(!booted) return;
   photoFlush();
   var st = window.SM.state();
   var upd = {}, now = Date.now();
@@ -311,7 +446,7 @@ function flush(){
   }
 
   if(!Object.keys(upd).length){ saveStore(); return; }
-  roomRef.update(upd, function(err){
+  var onDone = function(err){
     if(!err) return;
     /* 실패하면 다음 저장 때 다시 올릴 수 있게 되돌린다 */
     S.pushed.meta = "";
@@ -320,7 +455,11 @@ function flush(){
       touched[k].forEach(function(id){ delete S.pushed[k][id]; });
     });
     saveStore();
-  });
+  };
+  /* WebSocket 이 붙어 있으면 SDK 로, 아니면 REST(fetch)로 바로 올린다.
+     둘 다 roomRef.update() 와 같은 "tx/<id>" 평면 키를 쓰므로 서버에 들어가는 모양은 같다. */
+  if(roomRef && wsUp) roomRef.update(upd, onDone);
+  else restPush(upd, onDone);
   saveStore();
 }
 
@@ -462,11 +601,11 @@ function schedulePhotoFlush(){
   photoTimer = setTimeout(photoFlush, 300);
 }
 function photoFlush(){
-  if(!roomRef || !photoOpts || !photoSeen) return;
+  if(!S.room || !photoOpts || !photoSeen) return;
   var store = (photoOpts.get && photoOpts.get()) || {};
   var slots = Object.keys(store);
   Object.keys(S.photoDirty).forEach(function(k){ if(!(k in store)) slots.push(k); });
-  var upd = {}, n = 0;
+  var upd = {}, n = 0, sent = [];
   slots.forEach(function(k){
     var url = store[k];
     var has = typeof url === "string" && !!url;
@@ -487,17 +626,22 @@ function photoFlush(){
     else    upd["photos/" + pk(k)] = { deleted: true, u: u };
     S.photoTs[k] = u; S.photoPushed[k] = has ? sig(url) : "";
     delete S.photoDirty[k];
+    sent.push(k);
     n++;
   });
   if(!n){ saveStore(); return; }
   saveStore();
-  try{
-    roomRef.update(upd, function(err){
-      if(!err) return;
-      photoToast("사진 공유가 안 됐어 · 이 폰에는 저장돼 있어");
-    });
-  }catch(e){
+  var onDone = function(err){
+    if(!err) return;
+    sent.forEach(function(k){ S.photoDirty[k] = 1; });   /* 다음에 다시 올린다 */
+    saveStore();
     photoToast("사진 공유가 안 됐어 · 이 폰에는 저장돼 있어");
+  };
+  try{
+    if(roomRef && wsUp) roomRef.update(upd, onDone);
+    else restPush(upd, onDone);
+  }catch(e){
+    onDone(e || new Error("photo"));
   }
 }
 
@@ -523,7 +667,7 @@ var showCode = false, showLink = "";
 function openSyncSheet(){
   window.SM.sheetOpen('<div id="syncWrap"></div>');
   drawSheet();
-  if(S.status === "offline") wakeUp();      /* 내가 직접 열었으면 한 번 다시 붙어 본다 */
+  wakeUp(true);        /* 시트를 열면 한 번 최신으로 맞춰 본다(진짜 끊김일 때만 재협상) */
 }
 function closeSyncSheet(){
   showCode = false; showLink = "";
@@ -664,6 +808,11 @@ function copyText(text, okMsg, failCb){
 function detachAll(){
   attached = false;
   ready = false;
+  booted = false;
+  wsUp = false;
+  restBusy = false;
+  clearTimeout(connTimer); connTimer = null;
+  stopPoll();
   photoSeen = false;
   photoLast = null;
   clearTimeout(photoTimer);
@@ -717,10 +866,10 @@ function init(){
   if(joined === "new") setTimeout(function(){ window.SM.toast("부부 공유 연결 중… 🐾"); }, 700);
 
   document.addEventListener("visibilitychange", function(){
-    if(!document.hidden) wakeUp();
+    if(!document.hidden) wakeUp(true);
   });
-  window.addEventListener("pageshow", function(){ wakeUp(); });
-  window.addEventListener("online", function(){ wakeUp(); });
+  window.addEventListener("pageshow", function(){ wakeUp(true); });
+  window.addEventListener("online", function(){ wakeUp(true); });
 }
 
 if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
@@ -728,6 +877,7 @@ else init();
 
 /* 테스트·확인용 (읽기 전용) */
 window.SMSYNC = {
-  info: function(){ return { code:S.code, room:S.room, who:S.who, status:S.status, members:S.members, uid:S.uid }; }
+  info: function(){ return { code:S.code, room:S.room, who:S.who, status:S.status, members:S.members, uid:S.uid, wsUp:wsUp, booted:booted }; },
+  pull: function(){ return pullREST(); }
 };
 })();
