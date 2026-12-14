@@ -2081,9 +2081,14 @@ function stopPanel(m,stops,i){
   var lines=[];
   var note=String(p.note||"").replace(/\s*\n\s*/g," · ").trim();
   var move=String(p.move||"").trim(), more=String(p.more||"").trim();
-  if(note) lines.push(note);
-  if(move&&!/^호텔 내$/.test(move)&&note.indexOf(move)<0) lines.push(move);
-  if(more&&note.indexOf(more)<0&&move.indexOf(more)<0) lines.push(more);
+  if(s.kind==="stay"){
+    if(p.addr) lines.push(p.addr);
+    if(m.checkin||m.checkout) lines.push("체크인 "+(m.checkin||"—")+" · 체크아웃 "+(m.checkout||"—"));
+  }else{
+    if(note) lines.push(note);
+    if(move&&!/^호텔 내$/.test(move)&&note.indexOf(move)<0) lines.push(move);
+    if(more&&note.indexOf(more)<0&&move.indexOf(more)<0) lines.push(more);
+  }
   var sub=lines.join(" · ");
   if(sub.length>96) sub=sub.slice(0,95)+"…";
   var when=fmtWhen(m,s.sch), q=String(p.addr||p.name||"");
