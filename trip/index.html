@@ -2129,7 +2129,7 @@ function geoQuery(s,m){
   var a=String(p.addr||"").trim();
   if(a) return a;
   var n=String((s&&s.name)||p.name||"").trim();
-  var d=String((m&&m.dest)||"").split(/[·,]/)[0].replace(/[0-9]/g,"").trim();
+  var d=String((m&&m.dest)||"").split(/[\s·,]+/)[0].replace(/[0-9]/g,"").trim();
   return (d&&n.indexOf(d)<0)?n+" "+d:n;
 }
 var GEO_Q=[], GEO_BUSY=false, GEO_LAST=0;
