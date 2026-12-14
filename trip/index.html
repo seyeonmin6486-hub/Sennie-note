@@ -1978,7 +1978,7 @@ function minOfTime(t){
 function stopTokens(name){
   return String(name||"").split(/[\s·,()\[\]\/\-]+/).filter(function(t){
     /* 너무 흔한 말로는 일정을 찾지 않는다 — 표선점·카페 같은 말은 여러 장소에 겹쳤다 */
-    return t.length>=2 && !/^(표선점|시내|호텔|공항|제주|밀양|마트|카페|식당|가게)$/.test(t);
+    return t.length>=2 && !/^(표선점|시내|호텔|공항|제주공항|제주|밀양|마트|카페|식당|가게)$/.test(t);
   });
 }
 function shortStopName(n,max){
@@ -2259,9 +2259,9 @@ function buildMap(m,list,sel){
   box.innerHTML="";
   var map=L.map(box,{zoomControl:false,scrollWheelZoom:false,attributionControl:true});
   try{ map.attributionControl.setPrefix(false) }catch(e){}
-  L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",{
-    maxZoom:19,subdomains:"abcd",detectRetina:false,
-    attribution:'&copy; OpenStreetMap &copy; CARTO'
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{
+    maxZoom:19,detectRetina:false,
+    attribution:'&copy; OpenStreetMap'
   }).addTo(map);
   MS.map=map;
   MS.layer=L.layerGroup().addTo(map);
@@ -2390,7 +2390,7 @@ function paintFoot(m,list){
   if(!n){ f.innerHTML="이 날은 아직 담긴 장소가 없어 · 일정·맛집에서 담으면 여기 찍혀"; return; }
   f.innerHTML=(n+"곳 · 번호 순서대로 이어져 있어")+
     (noLL?" · 못 찾은 "+noLL+"곳은 카카오맵으로":"")+
-    "<br>지도 © OpenStreetMap · © CARTO";
+    "<br>지도 © OpenStreetMap";
 }
 function viewMap(m){
   var stops=tripStops(m);
