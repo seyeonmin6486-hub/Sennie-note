@@ -746,12 +746,14 @@ input,select,textarea{font-family:"Gowun Dodum",sans-serif}
 .rlinkg.on .rpin{stroke-width:2.2}
 .rlinkg.on .rlb{fill:var(--cocoa);font-weight:700}
 .rring{fill:none;stroke:var(--cocoa);stroke-width:1.1;stroke-dasharray:2.4 2.6}
-.stopchips{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
-.stopchip{display:inline-flex;align-items:center;gap:4px;max-width:100%;height:29px;padding:0 10px 0 8px;
+.stopchips{display:flex;flex-wrap:nowrap;gap:5px;margin-top:9px;overflow-x:auto;padding-bottom:2px;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+.stopchips::-webkit-scrollbar{display:none}
+.stopchip{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;max-width:230px;height:29px;padding:0 10px 0 8px;
   border-radius:999px;border:1.5px solid var(--line2);background:var(--card);color:var(--ink2);
-  font-size:11px;font-weight:700;letter-spacing:-.03em;white-space:nowrap;overflow:hidden}
+  font-size:11px;font-weight:700;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;scroll-snap-align:center}
 .stopchip i{font-style:normal;font-family:"Jua",sans-serif;font-size:10.5px;color:#B9888F;flex:0 0 auto}
-.stopchip span{min-width:0;overflow:hidden;text-overflow:ellipsis;max-width:168px}
+.stopchip span{min-width:0;overflow:hidden;text-overflow:ellipsis;max-width:204px}
 .stopchip.on{background:var(--route);border-color:var(--cocoa);color:#FFF6F8;box-shadow:0 2px 0 var(--cocoa)}
 .stopchip.on i{color:#FFDCCF}
 .stopchip.add{border-style:dashed;color:var(--sub);padding:0 10px}
@@ -1960,6 +1962,31 @@ function shortStopName(n,max){
   if(sp>=2) return cut.slice(0,sp).trim();
   return s.slice(0,max)+"…";
 }
+var LB_SKIP=/^(표선|제주|밀양|시내|카페|마트|호텔|리조트)$/;
+function stopLabelParts(name){
+  var s=String(name||"").replace(/\s*·\s*.*$/,"")
+    .replace(/(호텔앤드리조트|호텔|리조트)/g," ").replace(/\s+/g," ").trim();
+  return s.split(" ").filter(Boolean);
+}
+function stopLabels(stops,max){
+  var labels=stops.map(function(s){
+    var parts=stopLabelParts(s.name), pick=null, i;
+    for(i=0;i<parts.length;i++){
+      if(parts[i].length>=2&&!LB_SKIP.test(parts[i])){pick=parts[i];break}
+    }
+    return shortStopName(pick||parts[0]||s.name,max);
+  });
+  /* 같은 라벨이 둘이면 하나는 다른 토막(표선 해녀의집 → 해녀의집)으로 */
+  labels.forEach(function(lb,i){
+    if(labels.indexOf(lb)===i&&labels.lastIndexOf(lb)===i) return;
+    var parts=stopLabelParts(stops[i].name);
+    for(var j=0;j<parts.length;j++){
+      var cand=shortStopName(parts[j],max);
+      if(labels.indexOf(cand)<0){ labels[i]=cand; return; }
+    }
+  });
+  return labels;
+}
 function tripStops(m){
   var items=all("plc",m.id).filter(function(p){return p&&p.name&&p.k!=="tip"});
   var schs=all("sch",m.id).slice().sort(function(a,b){
@@ -2018,8 +2045,8 @@ function routeSVG(stops,sel){
   var W=340, PAD=26;
   var cols = n<=4?n : (n<=9?3 : (n<=12?4:5));
   var rows = Math.ceil(n/cols);
-  var rowH = rows>=4?42:(rows===3?48:52);
-  var top  = rows>=4?20:26;
+  var rowH = rows>=4?44:(rows===3?48:52);
+  var top  = rows>=4?21:26;
   var H    = top+(rows-1)*rowH+24;
   var step = (W-PAD*2)/Math.max(1,cols-1);
   var pts=[], i, r, c;
@@ -2030,18 +2057,19 @@ function routeSVG(stops,sel){
   }
   var d="";
   for(i=0;i<pts.length;i++) d+=(i?"L":"M")+pts[i].x.toFixed(1)+" "+pts[i].y.toFixed(1);
-  var maxLb = cols>=5?5:(cols===4?6:8);
+  var maxLb = cols>=5?6:(cols===4?7:8);
+  var labels=stopLabels(stops,maxLb);
   var svg='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="이동 경로">';
   svg+='<path d="'+d+'" fill="none" stroke="#E85D3F" stroke-opacity=".10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>';
   svg+='<path d="'+d+'" fill="none" stroke="#D2AEBB" stroke-width="1.4" stroke-dasharray="3.5 4" stroke-linecap="round"/>';
   stops.forEach(function(s,idx){
-    var kk=stopKind(s.kind), x=pts[idx].x, y=pts[idx].y, on=(idx===sel), rad=on?10.6:9.4;
-    if(on) svg+='<circle class="rring" cx="'+x+'" cy="'+y+'" r="13.6"/>';
+    var kk=stopKind(s.kind), x=pts[idx].x, y=pts[idx].y, on=(idx===sel), rad=on?11.3:10.2;
+    if(on) svg+='<circle class="rring" cx="'+x+'" cy="'+y+'" r="14.4"/>';
     svg+='<g class="rlinkg'+(on?' on':'')+'" data-act="stop" data-stop="'+esc(s.name)+'">'+
       '<circle class="rhl" cx="'+x+'" cy="'+y+'" r="16"/>'+
       '<circle class="rpin" cx="'+x+'" cy="'+y+'" r="'+rad+'" fill="'+kk[1]+'"/>'+
-      '<text class="rnum" x="'+x+'" y="'+(y+3).toFixed(1)+'">'+(idx+1)+'</text>'+
-      '<text class="rlb" x="'+x+'" y="'+(y+20).toFixed(1)+'">'+esc(shortStopName(s.name,maxLb))+'</text>'+
+      '<text class="rnum" x="'+x+'" y="'+(y+3).toFixed(1)+'"'+(idx>=9?' font-size="7.6"':'')+'>'+(idx+1)+'</text>'+
+      '<text class="rlb" x="'+x+'" y="'+(y+21).toFixed(1)+'">'+esc(labels[idx])+'</text>'+
     '</g>';
   });
   svg+='</svg>';
@@ -2052,9 +2080,10 @@ function stopPanel(m,stops,i){
   var p=s.p, kk=stopKind(s.kind);
   var lines=[];
   var note=String(p.note||"").replace(/\s*\n\s*/g," · ").trim();
+  var move=String(p.move||"").trim(), more=String(p.more||"").trim();
   if(note) lines.push(note);
-  if(p.move&&!/^호텔 내$/.test(p.move)) lines.push(p.move);
-  if(p.more) lines.push(p.more);
+  if(move&&!/^호텔 내$/.test(move)&&note.indexOf(move)<0) lines.push(move);
+  if(more&&note.indexOf(more)<0&&move.indexOf(more)<0) lines.push(more);
   var sub=lines.join(" · ");
   if(sub.length>96) sub=sub.slice(0,95)+"…";
   var when=fmtWhen(m,s.sch), q=String(p.addr||p.name||"");
@@ -2104,7 +2133,10 @@ function pickStop(name){
   if(chips){
     var btns=chips.querySelectorAll(".stopchip");
     for(i=0;i<btns.length;i++){
-      if(btns[i].getAttribute("data-stop")===name) btns[i].classList.add("on");
+      if(btns[i].getAttribute("data-stop")===name){
+        btns[i].classList.add("on");
+        try{ btns[i].scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"}); }catch(e){}
+      }
       else btns[i].classList.remove("on");
     }
   }
