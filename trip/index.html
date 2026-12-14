@@ -776,6 +776,7 @@ input,select,textarea{font-family:"Gowun Dodum",sans-serif}
   font-size:8.6px;font-weight:700;color:#5C4440;background:rgba(255,253,249,.92);
   padding:0 3px;border-radius:4px;letter-spacing:-.03em;pointer-events:none}
 .mpin.on b{color:#3D2C29;background:#FFF6F8;box-shadow:0 1px 3px rgba(61,44,41,.18)}
+.mpin.up b{top:auto;bottom:27px}
 .stopchips{display:flex;flex-wrap:nowrap;gap:5px;margin-top:9px;overflow-x:auto;padding-bottom:2px;
   scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
 .stopchips::-webkit-scrollbar{display:none}
@@ -2291,7 +2292,7 @@ function fitPins(list){
 }
 function pinHTML(s,i,on,lb){
   var kk=stopKind(s.kind);
-  return '<div class="mpin'+(on?" on":"")+'">'+
+  return '<div class="mpin'+(on?" on":"")+((i%2)?" up":"")+'">'+
     '<i style="background:'+kk[1]+'">'+(i+1)+'</i>'+
     (lb?'<b class="mlb">'+esc(shortStopName(s.name,7))+'</b>':'')+'</div>';
 }
