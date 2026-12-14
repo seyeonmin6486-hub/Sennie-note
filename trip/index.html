@@ -764,6 +764,7 @@ input,select,textarea{font-family:"Gowun Dodum",sans-serif}
   background:#C2506F;border:2px solid #FFFDF9;box-shadow:0 2px 6px rgba(61,44,41,.35);color:#FFFDF9;
   font-family:"Jua",sans-serif;font-size:11.5px;letter-spacing:-.02em}
 .mcl span{font-size:9px;opacity:.9;margin-left:1px}
+.mcl.on{border-color:var(--cocoa);box-shadow:0 0 0 3px rgba(255,253,249,.9),0 3px 9px rgba(61,44,41,.4)}
 .mpin{position:relative;width:26px;height:26px}
 .mpin i{display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;
   border:2px solid #FFFDF9;box-shadow:0 2px 6px rgba(61,44,41,.35);color:#FFFDF9;
@@ -2320,9 +2321,9 @@ function drawPins(list,sel){
     if(used[ai]) return;
     used[ai]=1;
     var g=[ai];
-    if(a.s.name!==sel){
+    if(true){
       items.forEach(function(b,bi){
-        if(used[bi]||b.s.name===sel) return;
+        if(used[bi]) return;
         var pa=null, pb=null;
         try{ pa=MS.map.latLngToContainerPoint(a.s.ll); pb=MS.map.latLngToContainerPoint(b.s.ll); }catch(e){}
         if(pa&&pb&&Math.abs(pa.x-pb.x)<26&&Math.abs(pa.y-pb.y)<26){ used[bi]=1; g.push(bi); }
@@ -2334,10 +2335,12 @@ function drawPins(list,sel){
     if(g.length===1){ addPin(g[0],zoom,sel,list.length); return; }
     var la=0, lo=0;
     g.forEach(function(x){ la+=x.s.ll[0]; lo+=x.s.ll[1] });
+    var on=g.some(function(x){return x.s.name===sel});
     var mk=L.marker([la/g.length,lo/g.length],{
       icon:L.divIcon({className:"mclwrap",
-        html:'<div class="mcl"><b>'+g.length+'</b><span>곳</span></div>',
+        html:'<div class="mcl'+(on?" on":"")+'"><b>'+g.length+'</b><span>곳</span></div>',
         iconSize:[40,24],iconAnchor:[20,12]}),
+      zIndexOffset:on?550:450,
       title:g.map(function(x){return (x.i+1)+". "+x.s.name}).join(" · ")
     });
     mk.on("click",function(){
