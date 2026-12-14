@@ -2259,7 +2259,10 @@ function mountMap(m){
     var box=document.getElementById("tripMap"); if(!box) return;
     box.classList.remove("loading");
     try{ buildMap(m,list,MS.sel); }
-    catch(e){ box.innerHTML='<div class="maperr">지도를 그리지 못했어<br>'+esc(String(e&&e.message||e))+'</div>'; return; }
+    catch(e){
+      box.innerHTML='<div class="maperr">지도를 그리지 못했어<br>인터넷이 연결되면 다시 열어줘<br>아래 칩·카드는 그대로 쓸 수 있어</div>';
+      return;
+    }
     resolveGeo(m);
   });
 }
