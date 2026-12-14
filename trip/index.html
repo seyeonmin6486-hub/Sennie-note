@@ -2256,7 +2256,8 @@ function mountMap(m){
     if(MS.m!==m) return;
     var box=document.getElementById("tripMap"); if(!box) return;
     box.classList.remove("loading");
-    buildMap(m,list,MS.sel);
+    try{ buildMap(m,list,MS.sel); }
+    catch(e){ box.innerHTML='<div class="maperr">지도를 그리지 못했어<br>'+esc(String(e&&e.message||e))+'</div>'; return; }
     resolveGeo(m);
   });
 }
