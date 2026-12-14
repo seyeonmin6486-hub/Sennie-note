@@ -1398,7 +1398,7 @@ var ICO={
 
 /* ================= state ================= */
 var app=$("#app"), sheet=$("#sheet");
-var state={trips:[],cur:null,view:"list",day:0,df:"all",staySeg:"info",eatSeg:"food",prepSeg:"chk",memoDraft:"",stop:null,mapDay:"all"};
+var state={trips:[],cur:null,view:"list",day:0,df:"all",staySeg:"info",eatSeg:"food",prepSeg:"chk",memoDraft:"",stop:null,mapDay:null};
 var VIEWS=[["plan","일정"],["map","동선"],["money","예산"],["stay","숙소"],["deal","혜택"],["eat","맛집"],["prep","준비물"]];
 
 function currentMeta(){return state.cur?getMeta(state.cur):null}
@@ -2038,8 +2038,9 @@ function tripStops(m){
     var ord=hit?day*1440+Math.max(0,minOfTime(hit.t)):null;
     return {p:p,name:String(p.name),kind:p.k||"food",sch:hit,day:day,ord:ord,at:(p.at||0)};
   }).filter(function(s){
-    /* 팁·요약 글은 장소가 아니다 — 일정 줄에 걸린 것만 지도에 올린다 */
-    return s.kind!=="tip"||!!s.sch;
+    /* 팁·요약 글은 장소가 아니다 — 실제 장소가 걸린 일정 줄만 지도에 올린다 */
+    if(s.kind!=="tip") return true;
+    return !!s.sch&&!/요약|주의|대안|문의|비 오는/.test(s.name);
   });
   out.sort(function(a,b){
     var am=a.ord!=null, bm=b.ord!=null;
@@ -2231,7 +2232,8 @@ function mountMap(m){
   if(!MS.stops.length) return;
   MS.stops.forEach(function(s){ applyGeo(s,m) });
   var info=mapDayInfo(m,MS.stops);
-  var day=state.mapDay==null?"all":state.mapDay;
+  var day=state.mapDay;
+  if(day==null) day=info.days.length?info.days[0].d:"all";
   if(day==="cand"&&!info.cand) day="all";
   if(day!=="all"&&day!=="cand"&&!info.days.some(function(x){return x.d===day})) day="all";
   state.mapDay=day;
@@ -2274,7 +2276,7 @@ function fitPins(list){
   if(!lls.length){ MS.map.setView(mapCenterFallback(MS.m),7,{animate:false}); return; }
   if(lls.length===1){ MS.map.setView(lls[0],14,{animate:false}); return; }
   try{
-    MS.map.fitBounds(L.latLngBounds(lls),{padding:[24,24],maxZoom:15,animate:false});
+    MS.map.fitBounds(L.latLngBounds(lls),{padding:[26,26],maxZoom:16,animate:false});
   }catch(e){ MS.map.setView(lls[0],12,{animate:false}) }
 }
 function drawPins(list,sel){
@@ -2854,7 +2856,7 @@ function switchTo(id){
   if(id===state.cur){ closeSheet(); return; }
   state.cur=id; lsSet("trip_current",id);
   state.day=0; state.df="all"; state.staySeg="info"; state.eatSeg="food"; state.prepSeg="chk"; state.stop=null;
-  state.mapDay="all";
+  state.mapDay=null;
   state.view="plan";
   closeSheet(); render(); window.scrollTo(0,0);
 }
@@ -2874,7 +2876,7 @@ function openTrip(id){
   if(!id) return;
   state.cur=id; lsSet("trip_current",id);
   state.day=0; state.df="all"; state.staySeg="info"; state.eatSeg="food"; state.prepSeg="chk"; state.stop=null;
-  state.mapDay="all";
+  state.mapDay=null;
   state.view="plan";
   render(); window.scrollTo(0,0);
 }
