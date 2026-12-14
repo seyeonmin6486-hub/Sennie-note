@@ -2276,8 +2276,8 @@ function buildMap(m,list,sel){
   map.on("zoomend",function(){
     if(MS.map&&MS.map===map) drawPins(MS.list||list,MS.sel);
   });
-  drawPins(list,sel);
   fitPins(list);
+  drawPins(list,sel);
 }
 function fitPins(list){
   if(!MS.map) return;
@@ -2323,8 +2323,9 @@ function drawPins(list,sel){
     if(a.s.name!==sel){
       items.forEach(function(b,bi){
         if(used[bi]||b.s.name===sel) return;
-        var pa=MS.map.latLngToContainerPoint(a.s.ll), pb=MS.map.latLngToContainerPoint(b.s.ll);
-        if(Math.abs(pa.x-pb.x)<26&&Math.abs(pa.y-pb.y)<26){ used[bi]=1; g.push(bi); }
+        var pa=null, pb=null;
+        try{ pa=MS.map.latLngToContainerPoint(a.s.ll); pb=MS.map.latLngToContainerPoint(b.s.ll); }catch(e){}
+        if(pa&&pb&&Math.abs(pa.x-pb.x)<26&&Math.abs(pa.y-pb.y)<26){ used[bi]=1; g.push(bi); }
       });
     }
     groups.push(g.map(function(k){return items[k]}));
@@ -2357,7 +2358,7 @@ function resolveGeo(m){
       if(ll){ s.ll=ll; s.approx=false; geoCacheSet(q,ll,false); }
       if(MS.m!==m) return;
       var list=filterStops(MS.stops,state.mapDay);
-      if(MS.map){ drawPins(list,MS.sel); fitPins(list); }
+      if(MS.map){ fitPins(list); drawPins(list,MS.sel); }
       paintChips(m,list,MS.sel);
       paintPanel(m,list,MS.sel);
       paintFoot(m,list);
@@ -2382,7 +2383,7 @@ function setMapDay(v){
   MS.sel=list[0]?list[0].name:null;
   state.stop=MS.sel;
   paintDayBar(m,v);
-  if(MS.map){ drawPins(list,MS.sel); fitPins(list); }
+  if(MS.map){ fitPins(list); drawPins(list,MS.sel); }
   paintChips(m,list,MS.sel);
   paintPanel(m,list,MS.sel);
   paintFoot(m,list);
