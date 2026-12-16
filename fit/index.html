@@ -720,7 +720,7 @@ input,select,textarea{font-family:"Gowun Dodum",sans-serif}
    (기존 저장 키 senniFit.v1 안의 supp 를 그대로 쓰고,
     검진 체크리스트만 state.routine 에 새로 담는다)
    ========================================================= */
-.nav-in{grid-template-columns:repeat(5,1fr)}
+.nav-in{grid-template-columns:repeat(6,1fr)}
 .rt-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
 .rt-top .big{display:block;font-size:16px;color:var(--cocoa);letter-spacing:-.02em}
 .rt-top .sub{font-size:11px;color:var(--ink2);margin-top:2px}
@@ -753,6 +753,71 @@ input,select,textarea{font-family:"Gowun Dodum",sans-serif}
 .rt-memo{display:block;font-size:10px;color:#8A6A7A;margin-top:3px;line-height:1.45;font-weight:700}
 .rt-edit{width:26px;height:26px;border-radius:8px;border:1.5px solid var(--line2);background:var(--card,#FFFDF9);color:var(--ink2);font-size:12px;flex:none;margin-top:2px;line-height:1}
 .rt-edit:active{transform:scale(.95)}
+
+/* =========================================================
+   🍽️ 2026-12-16 식단 밥상 탭 — 나무 소반 위에 접시 스티커
+   (state.meals[YYYY-MM-DD] 로 저장 → 기존 senniFit.v1·백업에 함께 담긴다)
+   ========================================================= */
+.nav-in{grid-template-columns:repeat(6,1fr)}
+.nav button{font-size:9.5px;gap:1px}
+.nav button .ic{font-size:18px}
+.meal-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 2px 10px}
+.meal-title{display:flex;align-items:center;gap:9px}
+.meal-title .meal-ic{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;font-size:19px;background:linear-gradient(150deg,#FFE9C9,#FFD9B0);border:2px solid var(--cocoa);box-shadow:0 3px 0 var(--cocoa)}
+.meal-title b{display:block;font-family:"Jua",sans-serif;font-weight:400;font-size:16px;color:var(--cocoa);line-height:1.2}
+.meal-title span{display:block;font-size:10.5px;color:var(--ink2);margin-top:1px}
+.meal-nav{display:flex;align-items:center;justify-content:space-between;gap:6px;background:var(--card);border:2px solid var(--cocoa);border-radius:16px;box-shadow:0 3px 0 var(--cocoa);padding:7px 8px}
+.meal-nb{flex:none;border:1.5px solid var(--line2);background:#FFF9F2;color:#7A5A44;border-radius:11px;font-family:"Jua",sans-serif;font-size:11.5px;padding:8px 9px;line-height:1.2;white-space:nowrap}
+.meal-nb:active{transform:scale(.96)}
+.meal-date{flex:1;min-width:0;border:0;background:none;text-align:center;font-family:"Jua",sans-serif;font-size:15px;color:var(--cocoa);letter-spacing:-.02em;line-height:1.25;padding:4px 2px}
+.meal-date small{display:block;font-family:"Gowun Dodum",sans-serif;font-size:9.5px;color:var(--pink-d);margin-top:1px}
+.meal-add{width:100%;margin-top:10px}
+.soban-card{margin-top:10px;background:radial-gradient(120% 70% at 50% 0%, #FFF4E2 0%, #FBE7CD 60%, #F4D7B4 100%);border:2px solid var(--cocoa);border-radius:22px;box-shadow:0 3px 0 var(--cocoa);padding:6px 8px 10px;position:relative;overflow:hidden}
+.soban-stage{position:relative;width:100%;aspect-ratio:360/328;container-type:inline-size}
+.soban-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.soban-plates{position:absolute;left:5%;right:5%;top:7.6%;display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-start;gap:2px 4px}
+.dish{flex:0 0 calc(33.333% - 3px);max-width:104px;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;padding:0;min-width:0}
+.dish:active .plate{transform:scale(.95)}
+.dish .plate{width:min(48px,14.4cqw);height:min(48px,14.4cqw);border-radius:50%;background:radial-gradient(circle at 34% 28%, #FFFFFF 0%, #FFFBF3 55%, #F4E2CC 100%);border:2px solid var(--cocoa);box-shadow:0 2.5px 0 var(--cocoa);display:flex;align-items:center;justify-content:center;position:relative;transition:transform .12s ease}
+.dish .plate::before{content:"";position:absolute;top:4px;left:4px;right:4px;bottom:4px;border-radius:50%;border:1.5px dashed #E6CFB6}
+.dish .pe{position:relative;font-size:min(24px,7.2cqw);line-height:1;display:flex;align-items:center;justify-content:center}
+.dish .pe.multi i{font-style:normal;font-size:min(19px,5.7cqw);line-height:1}
+.dish .pe.multi i + i{margin-left:-4px}
+.dish .dish-label{display:block;max-width:100%;font-family:"Jua",sans-serif;font-size:11px;color:var(--cocoa);background:#FFFDF8;border:2px solid var(--cocoa);border-radius:999px;padding:1.5px 7px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 2px 0 var(--cocoa)}
+.soban-plates.dense .dish .plate{width:min(34px,10cqw);height:min(34px,10cqw);box-shadow:0 2px 0 var(--cocoa)}
+.soban-plates.dense .dish .plate::before{top:3px;left:3px;right:3px;bottom:3px}
+.soban-plates.dense .dish .pe{font-size:min(18px,5.1cqw)}
+.soban-plates.dense .dish .pe.multi i{font-size:min(14px,4cqw)}
+.soban-plates.dense .dish .dish-label{font-size:9.5px;padding:1px 6px;box-shadow:0 1.5px 0 var(--cocoa)}
+.soban-plates.xdense .dish .plate{width:min(27px,7cqw);height:min(27px,7cqw);box-shadow:0 2px 0 var(--cocoa)}
+.soban-plates.xdense .dish .plate::before{display:none}
+.soban-plates.xdense .dish .pe{font-size:min(15px,4.2cqw)}
+.soban-plates.xdense .dish .pe.multi i{font-size:min(11px,3.2cqw)}
+.soban-plates.xdense .dish .dish-label{font-size:9px;padding:0 5px;border-width:1.5px;box-shadow:none}
+.soban-plates.xxdense .dish .plate{width:min(23px,6cqw);height:min(23px,6cqw);box-shadow:0 1.5px 0 var(--cocoa)}
+.soban-plates.xxdense .dish .pe{font-size:min(13px,3.5cqw)}
+.soban-plates.xxdense .dish .pe.multi i{font-size:min(10px,2.8cqw)}
+.soban-plates.xxdense .dish .dish-label{font-size:8.5px;padding:0 4px;border-width:1.5px;box-shadow:none}
+.soban-empty{position:absolute;left:50%;top:35%;transform:translate(-50%,-50%);width:82%;display:flex;flex-direction:column;align-items:center;text-align:center;pointer-events:none}
+.soban-empty .em{font-size:30px;line-height:1}
+.soban-empty b{font-family:"Jua",sans-serif;font-weight:400;font-size:14.5px;color:#5C3A1E;background:rgba(255,253,248,.86);border:2px dashed #C8945C;border-radius:14px;padding:6px 12px;margin-top:4px}
+.soban-empty span{font-size:10px;color:#7A5434;font-weight:700;margin-top:4px}
+.soban-foot{text-align:center;font-size:10px;color:#8A6038;font-weight:700;margin-top:2px}
+.meal-list{display:flex;flex-direction:column;gap:8px}
+.meal-row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card);border:2px solid var(--cocoa);border-radius:16px;box-shadow:0 3px 0 var(--cocoa);padding:9px 11px;font:inherit;color:inherit}
+.meal-row:active{transform:translateY(1px)}
+.mr-ic{width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:19px;background:radial-gradient(circle at 34% 28%,#FFFFFF,#FFF8EE 60%,#F3E1CB);border:2px solid var(--cocoa);letter-spacing:-.12em;padding-left:1px;overflow:hidden}
+.mr-ic.multi{font-size:13px;letter-spacing:-.02em;padding-left:0}
+.mr-main{flex:1;min-width:0}
+.mr-top{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.mr-top b{font-family:"Jua",sans-serif;font-weight:400;font-size:13px;color:var(--cocoa);letter-spacing:-.01em;line-height:1.3;word-break:break-word}
+.mr-slot{flex:none;font-family:"Jua",sans-serif;font-size:9.5px;border-radius:999px;padding:1px 7px;line-height:1.45;border:1.5px solid var(--cocoa);white-space:nowrap}
+.mr-slot.s-breakfast{background:#FFF0C9}
+.mr-slot.s-lunch{background:#FFE3CC}
+.mr-slot.s-dinner{background:#E8E3FA}
+.mr-slot.s-snack{background:#FFE0EA}
+.mr-memo{display:block;font-size:10.5px;color:var(--ink2);margin-top:2px;line-height:1.4;white-space:pre-wrap;word-break:break-word}
+.mr-ed{flex:none;color:var(--ink3);font-size:13px}
 </style>
 </head>
 <body>
@@ -782,6 +847,7 @@ input,select,textarea{font-family:"Gowun Dodum",sans-serif}
   <section class="page on" id="page-home"></section>
   <section class="page" id="page-run"></section>
   <section class="page" id="page-diet"></section>
+  <section class="page" id="page-meal"></section>
   <section class="page" id="page-preg"></section>
   <section class="page" id="page-routine"></section>
 </main>
@@ -791,6 +857,7 @@ input,select,textarea{font-family:"Gowun Dodum",sans-serif}
     <button data-tab="home" class="on"><span class="ic">🏠</span><span class="lbl">홈</span></button>
     <button data-tab="run"><span class="ic">👟</span><span class="lbl">러닝</span></button>
     <button data-tab="diet"><span class="ic">⚖️</span><span class="lbl">다이어트</span></button>
+    <button data-tab="meal"><span class="ic">🍽️</span><span class="lbl">밥상</span></button>
     <button data-tab="preg"><span class="ic">🍼</span><span class="lbl">임신준비</span></button>
     <button data-tab="routine"><span class="ic">💊</span><span class="lbl">루틴</span></button>
   </div>
@@ -1174,6 +1241,42 @@ input,select,textarea{font-family:"Gowun Dodum",sans-serif}
     <div style="text-align:center"><button class="del-link" data-act="rt-del" id="rt-f-del" style="display:none">이 항목 삭제</button></div>
   </div>
 </div>
+<!-- ============ 밥상 먹은 거 시트 ============ -->
+<div class="sheet-wrap" id="sheet-meal">
+  <div class="sheet-bg" data-close></div>
+  <div class="sheet">
+    <div class="grab"></div>
+    <div class="sheet-head"><h3 id="meal-sheet-title">먹은 거 추가</h3><button class="x" data-close>✕</button></div>
+    <div class="form">
+      <div class="field">
+        <label>끼니</label>
+        <div class="seg tight" id="m-slots">
+          <button type="button" data-mslot="breakfast">🌅 아침</button>
+          <button type="button" data-mslot="lunch">☀️ 점심</button>
+          <button type="button" data-mslot="dinner">🌙 저녁</button>
+          <button type="button" data-mslot="snack">🍪 간식</button>
+        </div>
+      </div>
+      <div class="field">
+        <label>자주 먹는 거 — 누르면 바로 올라가요</label>
+        <div class="chips" id="m-chips"></div>
+      </div>
+      <div class="field">
+        <label>메뉴 이름</label>
+        <input type="text" id="m-name" placeholder="예: 닭가슴살 카레" maxlength="30" autocomplete="off">
+      </div>
+      <div class="field">
+        <label>메모 (선택)</label>
+        <input type="text" id="m-memo" placeholder="예: 반 공기, 노염" maxlength="60" autocomplete="off">
+      </div>
+    </div>
+    <div class="sheet-actions">
+      <button class="btn ghost" data-close>닫기</button>
+      <button class="btn primary" type="button" id="meal-save" data-act="meal-save">소반에 올리기</button>
+    </div>
+    <div style="text-align:center"><button class="del-link" type="button" id="meal-del" data-act="meal-del" style="display:none">이 메뉴 상에서 내리기</button></div>
+  </div>
+</div>
 <input type="file" id="bk-file" accept="application/json,.json" hidden>
 
 <script>
@@ -1259,8 +1362,57 @@ const SEED = {
   checks: {},
   hSupp: {},
   routine: { items: [], edit: {}, done: {}, memo: {}, hidden: [] },
+  meals: {},
   ui: { installHidden:false, monthRange:'6', homeMode:'fit' }
 };
+
+/* 🍽️ 밥상 탭 — 끼니 4칸 · 빠른 칩 · 음식 이름 → 이모지 매칭 */
+const MEAL_SLOTS = [
+  { k:'breakfast', l:'아침', e:'🌅' },
+  { k:'lunch',     l:'점심', e:'☀️' },
+  { k:'dinner',    l:'저녁', e:'🌙' },
+  { k:'snack',     l:'간식', e:'🍪' }
+];
+const MEAL_QUICK = [
+  '계란·그릭요거트', '닭가슴살', '아메리카노', '샐러드', '단백질 쉐이크', '바나나',
+  '귤', '김치찌개·밥', '닭가슴살 카레', '고구마', '견과류', '두부'
+];
+const FOOD_EMOJI = [
+  [/그릭요거트|요거트|요구르트|요거/, '🥣'],
+  [/바나나/, '🍌'],
+  [/계란|달걀|에그/, '🍳'],
+  [/닭가슴살|치킨|닭/, '🍗'],
+  [/카레/, '🍛'],
+  [/커피|아메리카노|라떼|에스프레소/, '☕'],
+  [/귤|감귤|오렌지/, '🍊'],
+  [/샐러드|브로콜리|야채|채소/, '🥗'],
+  [/쉐이크|프로틴|단백질/, '🥤'],
+  [/두부/, '🍲'],
+  [/김치찌개|찌개|국밥|국|탕|된장/, '🍲'],
+  [/볶음밥|주먹밥|김밥|현미밥|밥/, '🍚'],
+  [/떡볶이|떡/, '🍢'],
+  [/라면|국수|우동|칼국수|파스타|면/, '🍜'],
+  [/빵|토스트|베이글/, '🍞'],
+  [/사과/, '🍎'],
+  [/포도/, '🍇'],
+  [/딸기/, '🍓'],
+  [/수박/, '🍉'],
+  [/소고기|삼겹살|돼지|불고기|제육|고기/, '🥩'],
+  [/연어|고등어|참치|생선|물고기/, '🐟'],
+  [/초밥|스시/, '🍣'],
+  [/피자/, '🍕'],
+  [/버거|햄버거/, '🍔'],
+  [/우유/, '🥛'],
+  [/고구마/, '🍠'],
+  [/옥수수/, '🌽'],
+  [/견과|아몬드|호두|땅콩/, '🥜'],
+  [/만두/, '🥟'],
+  [/케이크|쿠키|디저트|빵과자/, '🍰'],
+  [/초콜릿|초코/, '🍫'],
+  [/아이스크림|빙수/, '🍨'],
+  [/생수|미네랄/, '💧'],
+  [/과일/, '🍎']
+];
 
 function normalize(p){
   p = (p && typeof p === 'object' && !Array.isArray(p)) ? p : {};
@@ -1292,6 +1444,21 @@ function normalize(p){
       memo: ((p.routine || {}).memo && typeof p.routine.memo === 'object') ? p.routine.memo : {},
       hidden: Array.isArray((p.routine || {}).hidden) ? p.routine.hidden : []
     },
+    meals: (() => {
+      const src = (p.meals && typeof p.meals === 'object' && !Array.isArray(p.meals)) ? p.meals : {};
+      const out = {};
+      Object.keys(src).forEach(ds => {
+        if(!/^\d{4}-\d{2}-\d{2}$/.test(ds) || !Array.isArray(src[ds])) return;
+        const arr = src[ds].filter(x => x && typeof x === 'object' && x.name).map(x => ({
+          id: String(x.id || ('ml-' + Math.random().toString(36).slice(2, 8))),
+          slot: MEAL_SLOTS.some(s => s.k === x.slot) ? x.slot : 'snack',
+          name: String(x.name).slice(0, 60),
+          memo: x.memo ? String(x.memo).slice(0, 120) : ''
+        }));
+        if(arr.length) out[ds] = arr;
+      });
+      return out;
+    })(),
     ui: { ...SEED.ui, ...(p.ui || {}) }
   };
 }
@@ -2991,6 +3158,200 @@ function restoreRtHidden(){
   toast('기본 항목을 되살렸어요');
 }
 
+/* =========================================================
+   🍽️ 2026-12-16 밥상 탭 — 나무 소반 위에 하루 먹은 거 차리기
+   state.meals[YYYY-MM-DD] = [{ id, slot, name, memo }]
+   (기존 senniFit.v1 · 클라우드/파일 백업에 그대로 함께 담긴다)
+   ========================================================= */
+let mealCursor = todayStr();
+let mealEditingId = null;
+let mealSlot = 'breakfast';
+
+function mealsAll(){
+  if(!state.meals || typeof state.meals !== 'object' || Array.isArray(state.meals)) state.meals = {};
+  return state.meals;
+}
+function mealList(ds){
+  const m = state.meals && state.meals[ds];
+  return Array.isArray(m) ? m : [];
+}
+function slotMeta(k){ return MEAL_SLOTS.find(s => s.k === k) || MEAL_SLOTS[3]; }
+function mealSorted(ds){
+  const arr = mealList(ds);
+  return MEAL_SLOTS.flatMap(s => arr.filter(x => x.slot === s.k))
+    .concat(arr.filter(x => !MEAL_SLOTS.some(s => s.k === x.slot)));
+}
+function foodEmojis(name){
+  const s = String(name || '');
+  const hits = [];
+  FOOD_EMOJI.forEach(([re, em]) => {
+    const m = s.match(re);
+    if(m && !hits.some(h => h.em === em)) hits.push({ i: m.index, em });
+  });
+  hits.sort((a, b) => a.i - b.i);
+  const out = hits.slice(0, 2).map(h => h.em);
+  return out.length ? out : ['🍽️'];
+}
+function defaultMealSlot(){
+  const h = new Date().getHours();
+  if(h < 11) return 'breakfast';
+  if(h < 15) return 'lunch';
+  if(h < 21) return 'dinner';
+  return 'snack';
+}
+function sobanSVG(){
+  return '<svg class="soban-svg" viewBox="0 0 360 328" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' +
+    '<defs>' +
+      '<linearGradient id="sbWood" x1="0" y1="0" x2="0" y2="1">' +
+        '<stop offset="0" stop-color="#DFA56B"/><stop offset=".55" stop-color="#C9884F"/><stop offset="1" stop-color="#B5763F"/>' +
+      '</linearGradient>' +
+      '<linearGradient id="sbLeg" x1="0" y1="0" x2="0" y2="1">' +
+        '<stop offset="0" stop-color="#B87843"/><stop offset="1" stop-color="#965A2D"/>' +
+      '</linearGradient>' +
+    '</defs>' +
+    '<ellipse cx="180" cy="316" rx="144" ry="8" fill="#3D2C29" opacity=".13"/>' +
+    '<path d="M52,220 C36,238 38,260 48,276 C56,288 60,300 52,308 L52,314 L86,314 L86,308 C78,300 80,286 84,276 C92,260 86,238 88,220 Z" fill="url(#sbLeg)" stroke="#3D2C29" stroke-width="4" stroke-linejoin="round"/>' +
+    '<path d="M308,220 C324,238 322,260 312,276 C304,288 300,300 308,308 L308,314 L274,314 L274,308 C282,300 280,286 276,276 C268,260 274,238 272,220 Z" fill="url(#sbLeg)" stroke="#3D2C29" stroke-width="4" stroke-linejoin="round"/>' +
+    '<rect x="70" y="272" width="220" height="14" rx="7" fill="#9A5C2C" stroke="#3D2C29" stroke-width="4"/>' +
+    '<rect x="26" y="306" width="308" height="16" rx="8" fill="#A8693A" stroke="#3D2C29" stroke-width="4"/>' +
+    '<rect x="18" y="42" width="324" height="190" rx="34" fill="#9A5C2C" stroke="#3D2C29" stroke-width="4"/>' +
+    '<rect x="18" y="24" width="324" height="190" rx="34" fill="url(#sbWood)" stroke="#3D2C29" stroke-width="4"/>' +
+    '<rect x="32" y="38" width="296" height="162" rx="24" fill="none" stroke="#F2C898" stroke-width="2.5" opacity=".75"/>' +
+    '<path d="M60,158 C120,146 210,170 300,154" fill="none" stroke="#A5662F" stroke-width="2.2" stroke-linecap="round" opacity=".45"/>' +
+    '<path d="M52,188 C130,200 230,178 308,190" fill="none" stroke="#A5662F" stroke-width="2" stroke-linecap="round" opacity=".38"/>' +
+    '<path d="M70,62 C140,56 220,68 292,58" fill="none" stroke="#F5D0A4" stroke-width="2" stroke-linecap="round" opacity=".5"/>' +
+  '</svg>';
+}
+function mealDishHTML(it){
+  const ems = foodEmojis(it.name);
+  const pe = ems.length > 1
+    ? '<span class="pe multi">' + ems.map(e => '<i>' + e + '</i>').join('') + '</span>'
+    : '<span class="pe">' + ems[0] + '</span>';
+  return '<button type="button" class="dish" data-act="edit-meal" data-id="' + esc(it.id) + '">' +
+    '<span class="plate">' + pe + '</span>' +
+    '<span class="dish-label">' + esc(it.name) + '</span>' +
+  '</button>';
+}
+function mealRowHTML(it){
+  const sm = slotMeta(it.slot);
+  const ems = foodEmojis(it.name);
+  return '<button type="button" class="meal-row" data-act="edit-meal" data-id="' + esc(it.id) + '">' +
+    '<span class="mr-ic' + (ems.length > 1 ? ' multi' : '') + '">' + ems.join('') + '</span>' +
+    '<span class="mr-main">' +
+      '<span class="mr-top"><span class="mr-slot s-' + esc(sm.k) + '">' + sm.e + ' ' + sm.l + '</span><b>' + esc(it.name) + '</b></span>' +
+      (it.memo ? '<span class="mr-memo">' + esc(it.memo) + '</span>' : '') +
+    '</span>' +
+    '<span class="mr-ed">✎</span>' +
+  '</button>';
+}
+function renderMeal(){
+  const page = $('#page-meal');
+  if(!page) return;
+  const ds = mealCursor;
+  const isToday = ds === todayStr();
+  const wd = wdOf(ds);
+  const list = mealSorted(ds);
+  const n = list.length;
+  const sizeCls = n >= 13 ? ' xxdense' : (n >= 10 ? ' xdense' : (n >= 7 ? ' dense' : ''));
+  const emptyMsg = isToday ? '오늘 첫 끼를 차려보세요 🍚' : '이 날 첫 끼를 차려보세요 🍚';
+  page.innerHTML =
+    '<div class="meal-top">' +
+      '<div class="meal-title"><span class="meal-ic">🍽️</span><div><b>식단 밥상</b><span>하루 먹은 걸 소반에 차려 기록해요</span></div></div>' +
+    '</div>' +
+    '<div class="meal-nav">' +
+      '<button type="button" class="meal-nb" data-act="meal-prev">◀ 이전 날</button>' +
+      '<button type="button" class="meal-date" data-act="meal-today" aria-label="오늘로 이동">' + esc(ds) + ' (' + wd + ')<small>' + (isToday ? '오늘' : '누르면 오늘로 ›') + '</small></button>' +
+      '<button type="button" class="meal-nb" data-act="meal-next">다음 날 ▶</button>' +
+    '</div>' +
+    '<button type="button" class="btn primary wide meal-add" data-act="add-meal">＋ ' + (isToday ? '오늘' : '이 날') + ' 먹은 거 추가하기</button>' +
+    '<div class="soban-card">' +
+      '<div class="soban-stage">' + sobanSVG() +
+        (n
+          ? '<div class="soban-plates' + sizeCls + '">' + list.map(mealDishHTML).join('') + '</div>'
+          : '<div class="soban-empty"><span class="em">🍚</span><b>' + emptyMsg + '</b><span>아래 버튼으로 먹은 걸 소반에 올려요</span></div>') +
+      '</div>' +
+      '<div class="soban-foot">' + (n ? (isToday ? '오늘' : '이 날') + ' 상차림 ' + n + '가지 · 접시를 누르면 고칠 수 있어요' : '아직 소반이 비어 있어요') + '</div>' +
+    '</div>' +
+    '<div class="sec"><h2>🍚 상차림 내역</h2><span class="hint">' + n + '가지</span></div>' +
+    (n
+      ? '<div class="meal-list">' + list.map(mealRowHTML).join('') + '</div>'
+      : '<div class="empty"><span class="em">🍽️</span><b>아직 상차림이 비어 있어요</b>먹은 걸 올리면 여기에 차례대로 정리돼요</div>') +
+    footHTML();
+}
+function paintMealSlot(){
+  $$('#m-slots button').forEach(b => b.classList.toggle('on', b.dataset.mslot === mealSlot));
+}
+function paintMealChips(){
+  const box = $('#m-chips');
+  if(!box) return;
+  const has = new Set(mealList(mealCursor).filter(x => x.slot === mealSlot).map(x => x.name));
+  box.innerHTML = MEAL_QUICK.map(q =>
+    '<button type="button" data-mchip="' + esc(q) + '"' + (!mealEditingId && has.has(q) ? ' class="on"' : '') + '>' + foodEmojis(q)[0] + ' ' + esc(q) + '</button>'
+  ).join('');
+}
+function openMealSheet(id){
+  mealEditingId = id || null;
+  const it = id ? mealList(mealCursor).find(x => x.id === id) : null;
+  mealSlot = it ? it.slot : defaultMealSlot();
+  $('#meal-sheet-title').textContent = it ? '먹은 거 고치기' : '먹은 거 추가';
+  $('#m-name').value = it ? it.name : '';
+  $('#m-memo').value = it ? (it.memo || '') : '';
+  $('#meal-save').textContent = it ? '수정 저장' : '소반에 올리기';
+  $('#meal-del').style.display = it ? 'inline-block' : 'none';
+  paintMealSlot();
+  paintMealChips();
+  openSheet('sheet-meal');
+}
+function addMealItem(slot, name, memo){
+  const m = mealsAll();
+  const ds = mealCursor;
+  if(!Array.isArray(m[ds])) m[ds] = [];
+  const id = 'ml-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+  m[ds].push({ id, slot, name, memo: memo || '' });
+  save(); renderAll();
+  return id;
+}
+function handleMealChip(name){
+  if(mealEditingId){ $('#m-name').value = name; return; }
+  const dup = mealList(mealCursor).some(x => x.slot === mealSlot && x.name === name);
+  if(dup){ toast('이미 ' + slotMeta(mealSlot).l + '에 올라가 있어요'); return; }
+  addMealItem(mealSlot, name, '');
+  paintMealChips();
+  toast(slotMeta(mealSlot).l + '에 ‘' + name + '’ 올렸어요 ' + foodEmojis(name)[0]);
+}
+function saveMealSheet(){
+  const name = $('#m-name').value.trim();
+  if(!name){ toast('먹은 메뉴를 적어 주세요'); return; }
+  const memo = $('#m-memo').value.trim();
+  if(mealEditingId){
+    const it = mealList(mealCursor).find(x => x.id === mealEditingId);
+    if(it){ it.slot = mealSlot; it.name = name; it.memo = memo; }
+    save(); renderAll(); closeSheets();
+    mealEditingId = null;
+    toast('먹은 거를 고쳤어요 ✎');
+    return;
+  }
+  const dup = mealList(mealCursor).some(x => x.slot === mealSlot && x.name === name);
+  if(dup){ toast('이미 ' + slotMeta(mealSlot).l + '에 올라가 있어요'); return; }
+  addMealItem(mealSlot, name, memo);
+  closeSheets();
+  mealEditingId = null;
+  toast(slotMeta(mealSlot).l + '에 ‘' + name + '’ 올렸어요 🍽️');
+}
+function delMealItem(){
+  if(!mealEditingId) return;
+  const it = mealList(mealCursor).find(x => x.id === mealEditingId);
+  if(!it) return;
+  if(!confirm('‘' + it.name + '’을 상에서 내릴까요?')) return;
+  const m = mealsAll();
+  const ds = mealCursor;
+  m[ds] = (m[ds] || []).filter(x => x.id !== mealEditingId);
+  if(!m[ds].length) delete m[ds];
+  save(); closeSheets(); renderAll();
+  mealEditingId = null;
+  toast('상에서 내렸어요');
+}
+
 /* ---------- render all ---------- */
 let calCursor = (() => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), 1); })();
 
@@ -3000,6 +3361,7 @@ function renderAll(){
   renderHome();
   renderRun();
   renderDiet();
+  renderMeal();
   renderPreg();
   renderRoutine();
 }
@@ -3535,6 +3897,13 @@ document.addEventListener('click', e => {
       save(); renderAll();
       break;
     }
+    case 'meal-prev': mealCursor = addDays(mealCursor, -1); renderMeal(); break;
+    case 'meal-next': mealCursor = addDays(mealCursor, 1); renderMeal(); break;
+    case 'meal-today': mealCursor = todayStr(); renderMeal(); break;
+    case 'add-meal': openMealSheet(null); break;
+    case 'edit-meal': openMealSheet(id); break;
+    case 'meal-save': saveMealSheet(); break;
+    case 'meal-del': delMealItem(); break;
   }
 });
 
@@ -3570,6 +3939,10 @@ document.addEventListener('click', e => {
   if(c){ $('#c-len').value = c.dataset.cyclen; syncCycleChips(); }
   const dist = e.target.closest('[data-dist]');
   if(dist){ $('#k-dist').value = dist.dataset.dist; syncRaceDistChips(); }
+  const ms = e.target.closest('[data-mslot]');
+  if(ms){ mealSlot = ms.dataset.mslot; paintMealSlot(); paintMealChips(); }
+  const mc = e.target.closest('[data-mchip]');
+  if(mc) handleMealChip(mc.dataset.mchip);
 });
 
 $('#r-km').addEventListener('input', updatePacePreview);
@@ -3649,7 +4022,7 @@ renderAll();
 (() => {
   let saved = 'home';
   try{ saved = localStorage.getItem(TAB_KEY) || 'home'; }catch(e){}
-  if(['home','run','diet','preg','routine'].includes(saved)) setTab(saved);
+  if(['home','run','diet','meal','preg','routine'].includes(saved)) setTab(saved);
 })();
 bkHandleHash();
 </script>
