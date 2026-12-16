@@ -130,16 +130,17 @@ body.view-library .fab-book { display: inline-flex; }
   border-radius: 17px;
   padding: 10px 10px 12px;
   background:
-    linear-gradient(180deg, rgba(255, 216, 170, .18), rgba(0, 0, 0, 0) 20%),
-    repeating-linear-gradient(91deg,
-      rgba(0, 0, 0, .10) 0 1px,
-      rgba(255, 255, 255, .035) 1px 4px,
-      rgba(0, 0, 0, 0) 4px 11px),
-    linear-gradient(158deg, #7C5033 0%, #603D24 34%, #472B17 70%, #33200F 100%);
+    linear-gradient(180deg, rgba(255, 216, 170, .16), rgba(0, 0, 0, 0) 12%),
+    repeating-linear-gradient(90deg,
+      rgba(0, 0, 0, .13) 0 1px,
+      rgba(0, 0, 0, 0) 1px 21px,
+      rgba(255, 226, 190, .035) 21px 23px,
+      rgba(0, 0, 0, 0) 23px 44px),
+    linear-gradient(150deg, #8C5E3C 0%, #6C4328 28%, #52331A 64%, #3B2311 100%);
   border: 1px solid #2A180D;
   box-shadow:
     0 26px 44px -30px rgba(43, 26, 12, .95),
-    0 2px 0 rgba(255, 226, 190, .10) inset,
+    0 2px 0 rgba(255, 226, 190, .12) inset,
     0 -3px 0 rgba(0, 0, 0, .55) inset;
 }
 .bookcase::after {
@@ -159,17 +160,22 @@ body.view-library .fab-book { display: inline-flex; }
   margin-bottom: 10px;
   padding: 31px 9px 0;
   background:
-    repeating-linear-gradient(95deg,
-      rgba(0, 0, 0, .22) 0 1px,
-      rgba(255, 255, 255, .025) 1px 3px,
-      rgba(0, 0, 0, 0) 3px 9px),
-    radial-gradient(130% 95% at 12% -25%, rgba(178, 118, 68, .55), rgba(0, 0, 0, 0) 62%),
-    radial-gradient(80% 60% at 92% 118%, rgba(126, 78, 40, .35), rgba(0, 0, 0, 0) 70%),
-    linear-gradient(180deg, #4A2C19 0%, #3B2110 56%, #2B1608 100%);
+    /* 위에서 떨어지는 빛 */
+    linear-gradient(180deg, rgba(255, 208, 158, .13), rgba(0, 0, 0, 0) 34%),
+    /* 결 */
+    repeating-linear-gradient(91deg,
+      rgba(0, 0, 0, .14) 0 1px,
+      rgba(0, 0, 0, 0) 1px 13px,
+      rgba(255, 235, 210, .045) 13px 15px,
+      rgba(0, 0, 0, 0) 15px 34px),
+    /* 나뭇결 덩어리 */
+    radial-gradient(120% 80% at 16% -18%, rgba(188, 128, 78, .5), rgba(0, 0, 0, 0) 56%),
+    radial-gradient(90% 60% at 88% 108%, rgba(146, 94, 52, .32), rgba(0, 0, 0, 0) 66%),
+    linear-gradient(180deg, #553320 0%, #452816 46%, #2E1909 100%);
   box-shadow:
-    inset 0 16px 26px -12px rgba(0, 0, 0, .9),
-    inset 8px 0 16px -12px rgba(0, 0, 0, .85),
-    inset 0 -1px 0 rgba(255, 222, 180, .16);
+    inset 0 16px 26px -12px rgba(0, 0, 0, .88),
+    inset 8px 0 16px -12px rgba(0, 0, 0, .8),
+    inset 0 -1px 0 rgba(255, 222, 180, .14);
 }
 .shelf:last-child { margin-bottom: 0; }
 .shelf::after {
@@ -181,10 +187,11 @@ body.view-library .fab-book { display: inline-flex; }
   bottom: 0;
   height: 13px;
   border-radius: 0 0 2px 2px;
-  background: linear-gradient(180deg, #A97145 0%, #8B5B34 16%, #653E20 58%, #43260F 100%);
+  background:
+    linear-gradient(180deg, #B57C4D 0%, #98653A 14%, #71471F 52%, #452710 100%);
   box-shadow:
-    0 1px 0 rgba(255, 232, 198, .42) inset,
-    0 8px 12px -6px rgba(0, 0, 0, .65),
+    0 1px 0 rgba(255, 236, 206, .55) inset,
+    0 9px 13px -6px rgba(0, 0, 0, .7),
     0 -1px 0 rgba(0, 0, 0, .45);
 }
 
@@ -278,16 +285,16 @@ body.view-library .fab-book { display: inline-flex; }
   overflow: hidden;
   font-size: 10.5px;
   font-weight: 700;
-  line-height: 1.08;
-  letter-spacing: .015em;
+  line-height: 1.06;
+  letter-spacing: 0;
   word-break: keep-all;
 }
 .spine .bk-a {
   flex: 0 0 auto;
-  font-size: 8px;
+  font-size: 7.5px;
   font-weight: 600;
-  letter-spacing: .02em;
-  color: rgba(247, 236, 216, .62);
+  letter-spacing: 0;
+  color: rgba(247, 236, 216, .58);
 }
 /* 책 위로 삐져나온 책갈피 (읽는 중) */
 .spine.is-reading::before {

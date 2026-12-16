@@ -123,8 +123,8 @@
     var st = statusOf(b);
     var seed = hash(b.id + b.title);
     var title = String(b.title || '');
-    var h = 84 + Math.min(44, title.length * 3.4) + (seed % 4) * 5;
-    h = Math.min(146, Math.round(h));
+    var h = 104 + Math.min(38, title.length * 3) + (seed % 4) * 6;
+    h = Math.min(142, Math.round(h));
     var shade = c.shades[seed % c.shades.length];
     var label = title + (b.author ? ' · ' + b.author : '') + ' · ' + STATUS[st].label;
     return '<button class="spine is-' + st + '" type="button" data-book="' + esc(b.id) + '" ' +

@@ -1,13 +1,13 @@
 /* 센니 노트 서비스워커 — 오프라인에서도 열리고, 업데이트는 다음 실행에 반영 */
-var CACHE = 'senni-note-v18';
+var CACHE = 'senni-note-v19';
 var ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './assets/style.css?v=11',
-  './assets/library.css?v=1',
+  './assets/library.css?v=2',
   './assets/app.js?v=11',
-  './assets/library.js?v=1',
+  './assets/library.js?v=2',
   './assets/data.js?v=13',
   './icons/icon.svg',
   './icons/icon-192.png',
