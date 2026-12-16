@@ -812,12 +812,45 @@ input,select,textarea{font-family:"Gowun Dodum",sans-serif}
 .mr-top{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
 .mr-top b{font-family:"Jua",sans-serif;font-weight:400;font-size:13px;color:var(--cocoa);letter-spacing:-.01em;line-height:1.3;word-break:break-word}
 .mr-slot{flex:none;font-family:"Jua",sans-serif;font-size:9.5px;border-radius:999px;padding:1px 7px;line-height:1.45;border:1.5px solid var(--cocoa);white-space:nowrap}
-.mr-slot.s-breakfast{background:#FFF0C9}
-.mr-slot.s-lunch{background:#FFE3CC}
-.mr-slot.s-dinner{background:#E8E3FA}
-.mr-slot.s-snack{background:#FFE0EA}
+.mr-slot.s-breakfast{background:#FFF2CB;border-color:#DFA72E;color:#7B5211}
+.mr-slot.s-lunch{background:#FFE3CF;border-color:#E2703C;color:#8A3F14}
+.mr-slot.s-dinner{background:#EDE8FB;border-color:#7F72BE;color:#4B3F79}
+.mr-slot.s-snack{background:#FFE2EE;border-color:#E07BA2;color:#8B3B5C}
 .mr-memo{display:block;font-size:10.5px;color:var(--ink2);margin-top:2px;line-height:1.4;white-space:pre-wrap;word-break:break-word}
 .mr-ed{flex:none;color:var(--ink3);font-size:13px}
+
+/* =========================================================
+   v24 — 소반 접시 끼니 구분 (아침 살구 · 점심 코랄 · 저녁 라벤더 · 간식 핑크)
+   ========================================================= */
+.dish .dish-label i.sl{font-style:normal;margin-right:2px}
+/* 아침 🌅 */
+.dish.sl-breakfast .plate{border-color:#DFA72E;background:radial-gradient(circle at 34% 28%,#FFFEF7 0%,#FFF7DE 55%,#FBE8B6 100%)}
+.dish.sl-breakfast .plate::before{border-color:#EFD69A}
+.dish.sl-breakfast .dish-label{background:#FFF2CB;border-color:#DFA72E;color:#7B5211}
+/* 점심 ☀️ */
+.dish.sl-lunch .plate{border-color:#E2703C;background:radial-gradient(circle at 34% 28%,#FFFCF8 0%,#FFEEE2 55%,#FFD6BB 100%)}
+.dish.sl-lunch .plate::before{border-color:#F5C7A8}
+.dish.sl-lunch .dish-label{background:#FFE3CF;border-color:#E2703C;color:#8A3F14}
+/* 저녁 🌙 */
+.dish.sl-dinner .plate{border-color:#8B80C8;background:radial-gradient(circle at 34% 28%,#FDFCFF 0%,#F3F0FD 55%,#E0DAF8 100%)}
+.dish.sl-dinner .plate::before{border-color:#D6CDF1}
+.dish.sl-dinner .dish-label{background:#EDE8FB;border-color:#7F72BE;color:#4B3F79}
+/* 간식 🍪 */
+.dish.sl-snack .plate{border-color:#E384A9;background:radial-gradient(circle at 34% 28%,#FFFBFC 0%,#FFF0F5 55%,#FBD9E6 100%)}
+.dish.sl-snack .plate::before{border-color:#F4C7D9}
+.dish.sl-snack .dish-label{background:#FFE2EE;border-color:#E07BA2;color:#8B3B5C}
+
+/* 소반 위 미니 끼니 필터 */
+.meal-filter{display:flex;gap:5px;margin:0 0 8px;padding:1px 1px 3px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.meal-filter::-webkit-scrollbar{display:none}
+.mf{flex:none;display:inline-flex;align-items:center;gap:3px;border:1.8px solid var(--line2);background:#FFFDF8;color:#7A5A44;border-radius:999px;font-family:"Jua",sans-serif;font-size:11px;line-height:1.2;padding:5px 9px;white-space:nowrap;transition:transform .1s ease}
+.mf:active{transform:scale(.95)}
+.mf .c{font-family:"Gowun Dodum",sans-serif;font-size:9px;opacity:.62;margin-left:1px}
+.mf.on{border-color:var(--cocoa);color:var(--cocoa);box-shadow:0 2px 0 var(--cocoa);background:#FFF0DC}
+.mf.on.mf-breakfast{background:#FFF2CB;border-color:#DFA72E;color:#7B5211;box-shadow:0 2px 0 #DFA72E}
+.mf.on.mf-lunch{background:#FFE3CF;border-color:#E2703C;color:#8A3F14;box-shadow:0 2px 0 #E2703C}
+.mf.on.mf-dinner{background:#EDE8FB;border-color:#7F72BE;color:#4B3F79;box-shadow:0 2px 0 #7F72BE}
+.mf.on.mf-snack{background:#FFE2EE;border-color:#E07BA2;color:#8B3B5C;box-shadow:0 2px 0 #E07BA2}
 </style>
 </head>
 <body>
@@ -3166,6 +3199,7 @@ function restoreRtHidden(){
 let mealCursor = todayStr();
 let mealEditingId = null;
 let mealSlot = 'breakfast';
+let mealFilter = 'all';   // v24 — 소반 위 미니 끼니 필터 ('all' | breakfast | lunch | dinner | snack)
 
 function mealsAll(){
   if(!state.meals || typeof state.meals !== 'object' || Array.isArray(state.meals)) state.meals = {};
@@ -3224,13 +3258,28 @@ function sobanSVG(){
 }
 function mealDishHTML(it){
   const ems = foodEmojis(it.name);
+  const sm = slotMeta(it.slot);
   const pe = ems.length > 1
     ? '<span class="pe multi">' + ems.map(e => '<i>' + e + '</i>').join('') + '</span>'
     : '<span class="pe">' + ems[0] + '</span>';
-  return '<button type="button" class="dish" data-act="edit-meal" data-id="' + esc(it.id) + '">' +
+  return '<button type="button" class="dish sl-' + esc(sm.k) + '" data-act="edit-meal" data-id="' + esc(it.id) + '" aria-label="' + esc(sm.l + ' ' + it.name) + '">' +
     '<span class="plate">' + pe + '</span>' +
-    '<span class="dish-label">' + esc(it.name) + '</span>' +
+    '<span class="dish-label"><i class="sl">' + sm.e + '</i>' + esc(it.name) + '</span>' +
   '</button>';
+}
+function mealFilterHTML(ds){
+  if(mealFilter !== 'all' && !MEAL_SLOTS.some(s => s.k === mealFilter)) mealFilter = 'all';
+  const arr = mealList(ds);
+  const chips = [{ k:'all', e:'🍽️', l:'전체', n:arr.length }].concat(
+    MEAL_SLOTS.map(s => ({ k:s.k, e:s.e, l:s.l, n:arr.filter(x => x.slot === s.k).length }))
+  );
+  return '<div class="meal-filter" role="group" aria-label="끼니별로 보기">' +
+    chips.map(c =>
+      '<button type="button" class="mf mf-' + c.k + (mealFilter === c.k ? ' on' : '') + '" data-act="meal-filter" data-mf="' + c.k + '" aria-pressed="' + (mealFilter === c.k) + '">' +
+        '<span class="e">' + c.e + '</span>' + c.l + (c.n ? '<span class="c">' + c.n + '</span>' : '') +
+      '</button>'
+    ).join('') +
+  '</div>';
 }
 function mealRowHTML(it){
   const sm = slotMeta(it.slot);
@@ -3250,10 +3299,20 @@ function renderMeal(){
   const ds = mealCursor;
   const isToday = ds === todayStr();
   const wd = wdOf(ds);
-  const list = mealSorted(ds);
+  const all = mealSorted(ds);
+  const filtered = mealFilter !== 'all';
+  const sm = slotMeta(mealFilter);
+  const list = filtered ? all.filter(x => x.slot === mealFilter) : all;
   const n = list.length;
   const sizeCls = n >= 13 ? ' xxdense' : (n >= 10 ? ' xdense' : (n >= 7 ? ' dense' : ''));
-  const emptyMsg = isToday ? '오늘 첫 끼를 차려보세요 🍚' : '이 날 첫 끼를 차려보세요 🍚';
+  const dayWord = isToday ? '오늘' : '이 날';
+  const emptyMsg = all.length
+    ? sm.e + ' ' + sm.l + '엔 아직 없어요'
+    : dayWord + ' 첫 끼를 차려보세요 🍚';
+  const emptySub = all.length ? '위 ‘전체’를 누르면 다른 끼니도 보여요' : '아래 버튼으로 먹은 걸 소반에 올려요';
+  const footMsg = n
+    ? dayWord + ' ' + (filtered ? sm.l + ' ' : '상차림 ') + n + '가지' + (filtered ? ' · 전체 ' + all.length + '가지' : '') + ' · 접시를 누르면 고칠 수 있어요'
+    : (all.length ? '다른 끼니 ' + all.length + '가지는 ‘전체’에서 볼 수 있어요' : '아직 소반이 비어 있어요');
   page.innerHTML =
     '<div class="meal-top">' +
       '<div class="meal-title"><span class="meal-ic">🍽️</span><div><b>식단 밥상</b><span>하루 먹은 걸 소반에 차려 기록해요</span></div></div>' +
@@ -3264,18 +3323,19 @@ function renderMeal(){
       '<button type="button" class="meal-nb" data-act="meal-next">다음 날 ▶</button>' +
     '</div>' +
     '<button type="button" class="btn primary wide meal-add" data-act="add-meal">＋ ' + (isToday ? '오늘' : '이 날') + ' 먹은 거 추가하기</button>' +
+    mealFilterHTML(ds) +
     '<div class="soban-card">' +
       '<div class="soban-stage">' + sobanSVG() +
         (n
           ? '<div class="soban-plates' + sizeCls + '">' + list.map(mealDishHTML).join('') + '</div>'
-          : '<div class="soban-empty"><span class="em">🍚</span><b>' + emptyMsg + '</b><span>아래 버튼으로 먹은 걸 소반에 올려요</span></div>') +
+          : '<div class="soban-empty"><span class="em">' + (all.length ? sm.e : '🍚') + '</span><b>' + emptyMsg + '</b><span>' + emptySub + '</span></div>') +
       '</div>' +
-      '<div class="soban-foot">' + (n ? (isToday ? '오늘' : '이 날') + ' 상차림 ' + n + '가지 · 접시를 누르면 고칠 수 있어요' : '아직 소반이 비어 있어요') + '</div>' +
+      '<div class="soban-foot">' + footMsg + '</div>' +
     '</div>' +
-    '<div class="sec"><h2>🍚 상차림 내역</h2><span class="hint">' + n + '가지</span></div>' +
+    '<div class="sec"><h2>' + (filtered ? sm.e + ' ' + sm.l + ' 상차림' : '🍚 상차림 내역') + '</h2><span class="hint">' + (filtered ? sm.l + ' ' + n + '가지' : n + '가지') + '</span></div>' +
     (n
       ? '<div class="meal-list">' + list.map(mealRowHTML).join('') + '</div>'
-      : '<div class="empty"><span class="em">🍽️</span><b>아직 상차림이 비어 있어요</b>먹은 걸 올리면 여기에 차례대로 정리돼요</div>') +
+      : '<div class="empty"><span class="em">' + (all.length ? sm.e : '🍽️') + '</span><b>' + (all.length ? sm.l + '엔 아직 없어요' : '아직 상차림이 비어 있어요') + '</b>' + (all.length ? '‘전체’를 누르면 전체 끼니가 보여요' : '먹은 걸 올리면 여기에 차례대로 정리돼요') + '</div>') +
     footHTML();
 }
 function paintMealSlot(){
@@ -3308,6 +3368,7 @@ function addMealItem(slot, name, memo){
   if(!Array.isArray(m[ds])) m[ds] = [];
   const id = 'ml-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
   m[ds].push({ id, slot, name, memo: memo || '' });
+  if(mealFilter !== 'all' && mealFilter !== slot) mealFilter = 'all'; // 방금 올린 접시가 안 보이지 않게
   save(); renderAll();
   return id;
 }
@@ -3326,6 +3387,7 @@ function saveMealSheet(){
   if(mealEditingId){
     const it = mealList(mealCursor).find(x => x.id === mealEditingId);
     if(it){ it.slot = mealSlot; it.name = name; it.memo = memo; }
+    if(mealFilter !== 'all' && mealFilter !== mealSlot) mealFilter = 'all';
     save(); renderAll(); closeSheets();
     mealEditingId = null;
     toast('먹은 거를 고쳤어요 ✎');
@@ -3897,6 +3959,7 @@ document.addEventListener('click', e => {
       save(); renderAll();
       break;
     }
+    case 'meal-filter': mealFilter = el.dataset.mf || 'all'; renderMeal(); break;
     case 'meal-prev': mealCursor = addDays(mealCursor, -1); renderMeal(); break;
     case 'meal-next': mealCursor = addDays(mealCursor, 1); renderMeal(); break;
     case 'meal-today': mealCursor = todayStr(); renderMeal(); break;
