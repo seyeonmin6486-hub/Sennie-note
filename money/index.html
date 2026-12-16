@@ -4661,6 +4661,12 @@ document.addEventListener("click", function(ev){
 var inputOpen = false;
 function openInputSheet(ds){
   if(ds && /^\d{4}-\d{2}-\d{2}$/.test(ds)){ selDate = ds; refreshDateBtn(); setInputMode("expense"); }
+  if(!editingBankId){
+    /* 수정 모드가 아니면 입력 모드의 기본 모습으로 맞춘다(제목·버튼·금액 잔재 정리) */
+    var ttl = $("#inSheetTitle"); if(ttl) ttl.textContent = inputMode === "income" ? "💰 입금 적기" : "✏️ 지출 적기";
+    var tx2 = $("#inTitleTx"); if(tx2) tx2.textContent = inputMode === "income" ? "입금 적기" : "직접 적기";
+    var sb2 = $("#saveBtn"); if(sb2) sb2.textContent = inputMode === "income" ? "입금" : "기록";
+  }
   renderQuick();
   renderTagPick();
   inputOpen = true;
@@ -4681,15 +4687,19 @@ function closeInputSheet(){
   if(!other || !other.classList.contains("on")) document.body.style.overflow = "";
   $("#fab").classList.remove("hide");
   /* 통장에서 ‘수정’으로 열었는데 저장 없이 닫았으면, 다음 기록에 남지 않게 깨끗이 된다 */
-  if(editingBankId){
-    editingBankId = null;
+  var wasEdit = !!editingBankId;
+  editingBankId = null;
+  if(wasEdit){
     setAmount(0);
     setPts(0);
     var mm = $("#memoInput"); if(mm) mm.value = "";
-    var tt = $("#inSheetTitle"); if(tt) tt.textContent = inputMode === "income" ? "💰 입금 적기" : "✏️ 지출 적기";
-    var tx = $("#inTitleTx"); if(tx) tx.textContent = inputMode === "income" ? "입금 적기" : "직접 적기";
-    var sb = $("#saveBtn"); if(sb) sb.textContent = inputMode === "income" ? "입금" : "기록";
+    selDate = todayStr();
+    refreshDateBtn();
   }
+  /* 수정 모드였다면 제목·버튼 글자를 ‘적기’로 돌려 놓는다 */
+  var tt = $("#inSheetTitle"); if(tt) tt.textContent = inputMode === "income" ? "💰 입금 적기" : "✏️ 지출 적기";
+  var tx = $("#inTitleTx"); if(tx) tx.textContent = inputMode === "income" ? "입금 적기" : "직접 적기";
+  var sb = $("#saveBtn"); if(sb) sb.textContent = inputMode === "income" ? "입금" : "기록";
 }
 $("#fab").addEventListener("click", function(){ openInputSheet(); });
 $("#inputClose").addEventListener("click", closeInputSheet);
