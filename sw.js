@@ -5,7 +5,7 @@ var ASSETS = [
   './index.html',
   './manifest.json',
   './assets/style.css?v=11',
-  './assets/library.css?v=2',
+  './assets/library.css?v=3',
   './assets/app.js?v=11',
   './assets/library.js?v=2',
   './assets/data.js?v=13',

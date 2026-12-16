@@ -131,11 +131,9 @@ body.view-library .fab-book { display: inline-flex; }
   padding: 10px 10px 12px;
   background:
     linear-gradient(180deg, rgba(255, 216, 170, .16), rgba(0, 0, 0, 0) 12%),
-    repeating-linear-gradient(90deg,
-      rgba(0, 0, 0, .13) 0 1px,
-      rgba(0, 0, 0, 0) 1px 21px,
-      rgba(255, 226, 190, .035) 21px 23px,
-      rgba(0, 0, 0, 0) 23px 44px),
+    radial-gradient(120% 90% at 86% -30%, rgba(198, 138, 88, .34), rgba(0, 0, 0, 0) 62%),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, .12) 0 1px, rgba(0, 0, 0, 0) 1px 41px),
+    repeating-linear-gradient(87deg, rgba(255, 226, 190, .035) 0 2px, rgba(0, 0, 0, 0) 2px 67px),
     linear-gradient(150deg, #8C5E3C 0%, #6C4328 28%, #52331A 64%, #3B2311 100%);
   border: 1px solid #2A180D;
   box-shadow:
@@ -161,17 +159,16 @@ body.view-library .fab-book { display: inline-flex; }
   padding: 31px 9px 0;
   background:
     /* 위에서 떨어지는 빛 */
-    linear-gradient(180deg, rgba(255, 208, 158, .13), rgba(0, 0, 0, 0) 34%),
-    /* 결 */
-    repeating-linear-gradient(91deg,
-      rgba(0, 0, 0, .14) 0 1px,
-      rgba(0, 0, 0, 0) 1px 13px,
-      rgba(255, 235, 210, .045) 13px 15px,
-      rgba(0, 0, 0, 0) 15px 34px),
-    /* 나뭇결 덩어리 */
-    radial-gradient(120% 80% at 16% -18%, rgba(188, 128, 78, .5), rgba(0, 0, 0, 0) 56%),
-    radial-gradient(90% 60% at 88% 108%, rgba(146, 94, 52, .32), rgba(0, 0, 0, 0) 66%),
-    linear-gradient(180deg, #553320 0%, #452816 46%, #2E1909 100%);
+    linear-gradient(180deg, rgba(255, 208, 158, .14), rgba(0, 0, 0, 0) 38%),
+    /* 결 덩어리 · 나뭇결 얼룩 */
+    radial-gradient(130% 92% at 14% -22%, rgba(198, 138, 88, .55), rgba(0, 0, 0, 0) 58%),
+    radial-gradient(72% 52% at 80% 116%, rgba(152, 98, 54, .32), rgba(0, 0, 0, 0) 70%),
+    radial-gradient(42% 30% at 46% 58%, rgba(0, 0, 0, .16), rgba(0, 0, 0, 0) 78%),
+    /* 서로 다른 주기의 잔결 — 규칙적 줄무늬가 덜 보이게 */
+    repeating-linear-gradient(93deg, rgba(0, 0, 0, .12) 0 1px, rgba(0, 0, 0, 0) 1px 37px),
+    repeating-linear-gradient(88.5deg, rgba(255, 226, 190, .035) 0 2px, rgba(0, 0, 0, 0) 2px 53px),
+    repeating-linear-gradient(91.5deg, rgba(0, 0, 0, .06) 0 2px, rgba(0, 0, 0, 0) 2px 71px),
+    linear-gradient(180deg, #563420 0%, #462817 48%, #2E1908 100%);
   box-shadow:
     inset 0 16px 26px -12px rgba(0, 0, 0, .88),
     inset 8px 0 16px -12px rgba(0, 0, 0, .8),
@@ -241,7 +238,7 @@ body.view-library .fab-book { display: inline-flex; }
   text-align: center;
   font-size: 11.5px;
   line-height: 1.5;
-  color: rgba(242, 219, 187, .38);
+  color: rgba(242, 219, 187, .46);
   letter-spacing: -0.01em;
   pointer-events: none;
 }
@@ -272,7 +269,7 @@ body.view-library .fab-book { display: inline-flex; }
   gap: 7px;
   width: 100%;
   height: 100%;
-  padding: 10px 0 9px;
+  padding: 9px 4px 9px 3px;
   overflow: hidden;
   writing-mode: vertical-rl;
   text-orientation: upright;
