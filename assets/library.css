@@ -247,7 +247,7 @@ body.view-library .fab-book { display: inline-flex; }
   display: flex;
   align-items: flex-end;
   gap: 5px;
-  height: 150px;
+  height: 164px;
   padding: 0 2px 13px;
   overflow-x: auto;
   overflow-y: hidden;

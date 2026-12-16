@@ -124,8 +124,8 @@
     var seed = hash(b.id + b.title);
     var title = String(b.title || '');
     var author = String(b.author || '');
-    var h = 22 + title.length * 9.2 + (author ? author.length * 7.9 + 7 : 0) + (seed % 3) * 4;
-    h = Math.max(100, Math.min(136, Math.round(h)));
+    var h = 18 + title.length * 11.2 + (author ? author.length * 7.8 + 7 : 0) + 4 + (seed % 3) * 3;
+    h = Math.max(104, Math.min(148, Math.round(h)));
     var shade = c.shades[seed % c.shades.length];
     var label = title + (b.author ? ' · ' + b.author : '') + ' · ' + STATUS[st].label;
     return '<button class="spine is-' + st + '" type="button" data-book="' + esc(b.id) + '" ' +
