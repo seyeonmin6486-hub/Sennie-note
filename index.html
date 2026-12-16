@@ -19,6 +19,7 @@
 <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
 <link rel="stylesheet" href="./assets/style.css?v=11" />
+<link rel="stylesheet" href="./assets/library.css?v=1" />
 <style>
 /* ── 앱 전환 슬림 바 (1탭) — 4개 앱 공통 ── */
 .snav{
@@ -56,7 +57,7 @@
 }
 </style>
 </head>
-<body>
+<body class="view-notes">
 
 <div class="app">
 
@@ -88,7 +89,16 @@
       </span>
     </div>
 
-    <div class="search-wrap">
+    <div class="view-switch" id="viewSwitch" role="tablist" aria-label="노트 · 서재 전환">
+      <button type="button" id="vsNotes" role="tab" aria-selected="true">
+        <span class="e" aria-hidden="true">📝</span>노트 <span class="n" id="vsNoteCount">39</span>
+      </button>
+      <button type="button" id="vsLibrary" role="tab" aria-selected="false">
+        <span class="e" aria-hidden="true">📚</span>서재
+      </button>
+    </div>
+
+    <div class="search-wrap note-only">
       <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
         <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
         <path d="M16 16l4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
@@ -100,35 +110,55 @@
       </button>
     </div>
 
-    <nav class="tabs" id="tabs" aria-label="카테고리"></nav>
-    <div class="subtabs" id="subtabs" role="tablist" aria-label="세부 카테고리" hidden></div>
+    <nav class="tabs note-only" id="tabs" aria-label="카테고리"></nav>
+    <div class="subtabs note-only" id="subtabs" role="tablist" aria-label="세부 카테고리" hidden></div>
   </header>
 
   <main class="content">
-    <div class="status-filter" id="statusFilter" role="group" aria-label="진행 상태 필터" hidden></div>
+    <div class="status-filter note-only" id="statusFilter" role="group" aria-label="진행 상태 필터" hidden></div>
 
-    <div class="list-head">
+    <div class="list-head note-only">
       <h1 class="list-title" id="listTitle">전체 노트</h1>
       <span class="list-count" id="listCount"></span>
     </div>
 
-    <section class="cards" id="cards" aria-live="polite"></section>
+    <section class="cards note-only" id="cards" aria-live="polite"></section>
 
-    <div class="empty" id="empty" hidden>
+    <div class="empty note-only" id="empty" hidden>
       <div class="empty-emoji" aria-hidden="true">🗒️</div>
       <p class="empty-title" id="emptyTitle">노트가 없어요</p>
       <p class="empty-desc" id="emptyDesc">새 메모를 추가해 보세요.</p>
       <button type="button" class="btn btn-primary" data-action="new">+ 새 메모 쓰기</button>
     </div>
 
-    <footer class="foot">
+    <footer class="foot note-only">
       <p>센니 노트 · 내가 쓴 메모는 이 기기에만 저장돼요</p>
     </footer>
+
+    <section class="lib" id="libraryView" hidden aria-label="센니의 서재">
+      <div class="lib-head">
+        <h1 class="lib-title"><span class="e" aria-hidden="true">📚</span>센니의 서재</h1>
+        <p class="lib-sub">읽는 책이랑 기억하고 싶은 문장들</p>
+      </div>
+
+      <div class="lib-chips" id="libChips" role="group" aria-label="독서 상태 필터"></div>
+
+      <div class="bookcase">
+        <div id="libShelf"></div>
+      </div>
+
+      <div class="lib-foot" id="libFoot"></div>
+    </section>
   </main>
 
   <button class="fab" id="fab" type="button" aria-label="새 메모 쓰기">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
     <span>새 메모</span>
+  </button>
+
+  <button class="fab-book" id="fabBook" type="button" aria-label="책 기록하기">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    <span>책 기록하기</span>
   </button>
 </div>
 
@@ -280,7 +310,65 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<!-- 서재: 책 상세 시트 -->
+<div class="scrim" id="bkScrim" hidden></div>
+
+<section class="sheet" id="bkDetail" role="dialog" aria-modal="true" aria-labelledby="bkTitle" hidden>
+  <div class="sheet-grip" aria-hidden="true"></div>
+  <div class="sheet-head">
+    <span class="chip" id="bkChip"></span>
+    <button class="icon-btn" type="button" id="bkClose" aria-label="닫기">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div class="sheet-scroll" id="bkBody"></div>
+</section>
+
+<!-- 서재: 책 기록하기 시트 -->
+<section class="sheet sheet-form" id="bkForm" role="dialog" aria-modal="true" aria-labelledby="bkFormTitle" hidden>
+  <div class="sheet-grip" aria-hidden="true"></div>
+  <div class="sheet-head">
+    <h2 class="form-title" id="bkFormTitle">＋ 책 기록하기</h2>
+    <button class="icon-btn" type="button" id="bkFormClose" aria-label="닫기">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+
+  <form class="sheet-scroll form" id="bookForm" novalidate>
+    <label class="field">
+      <span class="field-label">책 제목</span>
+      <input id="bfTitle" type="text" maxlength="60" placeholder="예) 가부난자 하야" required />
+    </label>
+
+    <label class="field">
+      <span class="field-label">저자 <em>선택</em></span>
+      <input id="bfAuthor" type="text" maxlength="40" placeholder="예) 키요르베트" />
+    </label>
+
+    <div class="field">
+      <span class="field-label">어느 칸에 꽂을까요</span>
+      <div class="pick" id="bfCat" role="radiogroup" aria-label="책장 칸 선택"></div>
+    </div>
+
+    <div class="field">
+      <span class="field-label">상태</span>
+      <div class="pick" id="bfStatus" role="radiogroup" aria-label="읽기 상태 선택"></div>
+    </div>
+
+    <label class="field">
+      <span class="field-label">기억하고 싶은 문장 <em>선택</em></span>
+      <textarea id="bfQuote" rows="4" placeholder="마음에 남은 문장 한 줄"></textarea>
+    </label>
+
+    <p class="bf-note">책은 <b>이 기기</b>에만 저장돼요.</p>
+    <div class="form-foot">
+      <button class="btn btn-primary btn-block" type="submit">책장에 꽂기</button>
+    </div>
+  </form>
+</section>
+
 <script src="./assets/data.js?v=13"></script>
 <script src="./assets/app.js?v=11"></script>
+<script src="./assets/library.js?v=1"></script>
 </body>
 </html>
