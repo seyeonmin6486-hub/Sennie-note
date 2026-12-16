@@ -4275,7 +4275,8 @@ function saveExpense(){
     return;
   }
   records.forEach(function(r){
-    if(pts > 0){ r.pts = pts; r.gross = gross; r.ptsNote = ptsNoteFor(gross, pts); }
+    /* N빵처럼 여러 줄로 나뀌 때는 포인트를 줄마다 붙이지 않는다(메모에만 남김) */
+    if(pts > 0 && records.length === 1){ r.pts = pts; r.gross = gross; r.ptsNote = ptsNoteFor(gross, pts); }
     state.expenses.push(r);
   });
   var e = records[0];
