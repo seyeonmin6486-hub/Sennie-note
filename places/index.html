@@ -301,11 +301,11 @@ a{text-decoration:none}
 .dtop h2{flex:1;min-width:0;font-size:16px;line-height:1.3}
 .dtop .dsub{font-size:11px;color:var(--sub);margin-top:3px;letter-spacing:-.02em}
 .dmemobox{
-  margin-top:11px;padding:10px 11px;border-radius:13px;background:#FFF6E9;
-  border:1.5px solid #F2DEBE;font-size:12px;color:#6B4A2A;line-height:1.6;letter-spacing:-.02em;
+  margin-top:11px;padding:10px 11px;border-radius:13px;background:#F7F3F5;
+  border:1.5px solid #EBDBE2;font-size:12px;color:#5D4A4E;line-height:1.6;letter-spacing:-.02em;
   white-space:pre-wrap
 }
-.dmemobox b{display:block;font-size:11px;color:#A9752C;margin-bottom:2px}
+.dmemobox b{display:block;font-size:11px;color:#8A6E78;margin-bottom:2px}
 /* ── 💡 찐 꿀팁 · 👎 솔직 비추 스티커 박스 ── */
 .dbox{
   margin-top:9px;padding:9px 11px 11px;border-radius:14px;
@@ -353,6 +353,7 @@ a{text-decoration:none}
   padding:10px 11px;font-size:13px;outline:none;-webkit-appearance:none;appearance:none
 }
 .f textarea{min-height:64px;resize:vertical;line-height:1.55}
+.f textarea.tall{min-height:104px}
 .f input:focus,.f select:focus,.f textarea:focus{border-color:var(--accent);outline:2px solid var(--accent-soft);background:var(--card)}
 .f .hint{font-size:10px;color:var(--faint);margin:4px 2px 0;line-height:1.5}
 .row2{display:flex;gap:7px}
@@ -980,8 +981,8 @@ function drawForm(d){
       '<button class="pickb" type="button" data-act="pick">🗺️ 지도에서</button>'+
     '</div>'+
     '<label class="f"><span>📝 내 메모 · 추천 이유</span><textarea id="fMemo" placeholder="예) 새벽 쇼핑 성지 · 1~3층 11:00~05:00">'+esc(d.memo||"")+'</textarea></label>'+
-    '<label class="f"><span>💡 찐 꿀팁</span><textarea id="fTips" placeholder="한 줄에 하나씩 적으면 그대로 줄이 나뉘어 보여요">'+esc(d.tips||"")+'</textarea><p class="hint">줄바꿈 그대로 나와요 · 비우면 상세에서 안 보여요</p></label>'+
-    '<label class="f"><span>👎 솔직 비추·주의</span><textarea id="fCons" placeholder="예) 피팅 불가 · 주말엔 계산 줄 김">'+esc(d.cons||"")+'</textarea><p class="hint">아쉬웠던 점·주의할 점을 한 줄씩</p></label>'+
+    '<label class="f"><span>💡 찐 꿀팁</span><textarea id="fTips" class="tall" placeholder="한 줄에 하나씩 적으면 그대로 줄이 나뉘어 보여요">'+esc(d.tips||"")+'</textarea><p class="hint">줄바꿈 그대로 나와요 · 비우면 상세에서 안 보여요</p></label>'+
+    '<label class="f"><span>👎 솔직 비추·주의</span><textarea id="fCons" class="tall" placeholder="예) 피팅 불가 · 주말엔 계산 줄 김">'+esc(d.cons||"")+'</textarea><p class="hint">아쉬웠던 점·주의할 점을 한 줄씩</p></label>'+
     field("영업시간","fHours",d.hours,"예) 11:00~05:00")+
     field("주차 팁","fPark",d.park,"예) 5만원↑ 1시간 무료")+
     field("태그 (쉼표로 구분)","fTags",(d.tags||[]).join(", "),"예) 키링, 헤어핀, 할인화장품")+
