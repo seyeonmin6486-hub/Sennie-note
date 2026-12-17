@@ -107,6 +107,8 @@ a{text-decoration:none}
 }
 .lmap{position:absolute;inset:0;z-index:0;isolation:isolate}
 .lmap .leaflet-container{width:100%;height:100%;background:#F3EDE6;font-family:"Gowun Dodum",sans-serif}
+/* 파스텔 스티커 톤에 맞춰 지도 타일을 살짝 눙ူ린다 (라벨 가독성은 유지) */
+.lmap .leaflet-tile{filter:saturate(.62) contrast(.94) brightness(1.05)}
 .lmap .leaflet-control-attribution{
   font-size:7.5px;line-height:1.4;background:rgba(255,253,249,.8);color:#8A716D;
   padding:1px 4px;border-radius:6px 0 0 0;
