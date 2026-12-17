@@ -1,0 +1,20 @@
+{
+  "name": "센니&쿵야 위시맵 — 가고 싶은 곳 지도",
+  "short_name": "센니&쿵야 위시맵",
+  "description": "가고 싶은 맛집·쇼핑·놀거리·카페를 지도에 꽂아두고, 센니와 쿵야가 실시간으로 같이 쓰는 위시 지도",
+  "lang": "ko-KR",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFF6F8",
+  "theme_color": "#FFF6F8",
+  "categories": ["travel", "lifestyle", "navigation"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
+  ]
+}

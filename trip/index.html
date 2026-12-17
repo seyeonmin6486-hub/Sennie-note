@@ -806,6 +806,11 @@ input,select,textarea{font-family:"Gowun Dodum",sans-serif}
   font-size:10.5px;font-weight:700;letter-spacing:-.02em;text-decoration:none}
 .shint{margin-top:6px;font-size:9.5px;color:var(--faint);font-weight:600;letter-spacing:-.02em;line-height:1.5}
 .mapfoot{margin-top:8px;font-size:9.5px;color:var(--faint);font-weight:600;letter-spacing:-.02em;line-height:1.5}
+
+/* 12-18 🗺️ 위시맵 추가 — 6개 앱을 1줄 가로 스크롤로 끊김 없이 이어 간다 */
+.snav-in{display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+.snav-in::-webkit-scrollbar{display:none}
+.snav-a{flex:0 0 auto;padding:0 11px}
 </style>
 </head>
 <body>
@@ -816,6 +821,7 @@ input,select,textarea{font-family:"Gowun Dodum",sans-serif}
     <a class="snav-a" href="/Sennie-note/fit/"><span class="e">🏃‍♀️</span><span class="l">핏&amp;케어</span></a>
     <a class="snav-a" href="/Sennie-note/money/#join=sme64b4c7807f6"><span class="e">💰</span><span class="l">기재부</span></a>
     <span class="snav-a on" aria-current="page"><span class="e">🧳</span><span class="l">여행</span></span>
+    <a class="snav-a" href="/Sennie-note/places/#join=smp-w8k3p5v2"><span class="e">🗺️</span><span class="l">위시맵</span></a>
   </div>
 </nav>
 <div class="wrap" id="app"></div>
