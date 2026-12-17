@@ -240,6 +240,12 @@ a{text-decoration:none}
   flex:none;font-family:"Jua",sans-serif;font-size:10px;color:#124463;
   background:#DCEFFF;border:1.5px solid #9CC7EA;border-radius:999px;padding:3px 7px;white-space:nowrap
 }
+/* ── 📸 장소 사진 (목록 썸네일) ── */
+.pc-right{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.pc-thumb{
+  width:64px;height:64px;border-radius:12px;object-fit:cover;display:block;
+  border:1.5px solid var(--cocoa);background:#F1E7E1;box-shadow:0 2px 0 rgba(61,44,41,.35);
+}
 .pc-memo{margin:8px 0 0;font-size:11.5px;color:var(--ink2);line-height:1.55;letter-spacing:-.02em;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .pc-meta{display:flex;gap:4px;flex-wrap:wrap;margin-top:7px}
@@ -300,6 +306,40 @@ a{text-decoration:none}
 .dtop .pc-emo{width:44px;height:44px;font-size:22px;border-radius:13px}
 .dtop h2{flex:1;min-width:0;font-size:16px;line-height:1.3}
 .dtop .dsub{font-size:11px;color:var(--sub);margin-top:3px;letter-spacing:-.02em}
+/* ── 📸 상세 사진 프리뷰 + 라이트박스 ── */
+.dphoto{
+  position:relative;margin-top:11px;border-radius:14px;overflow:hidden;
+  border:2px solid var(--cocoa);box-shadow:0 2px 0 var(--cocoa);background:#F1E7E1;
+  aspect-ratio:4/3;
+}
+.dphoto img{display:block;width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+.dphoto .zoomhint{
+  position:absolute;right:7px;bottom:7px;padding:3px 9px;border-radius:999px;
+  background:rgba(61,44,41,.78);color:#FFF6F8;font-size:9.5px;font-weight:800;letter-spacing:-.02em;
+  display:inline-flex;align-items:center;gap:3px;pointer-events:none;
+}
+.dphoto.empty{display:grid;place-items:center;border-style:dashed;border-color:var(--line2);box-shadow:none;background:#FBF3F6}
+.dphoto.empty span{font-size:11px;color:var(--faint);font-weight:700;text-align:center;line-height:1.7}
+.dphotobtns{display:flex;gap:6px;margin-top:7px}
+.dphotobtns .btn{min-height:38px;font-size:11.5px}
+.lb{position:fixed;inset:0;z-index:120;background:rgba(24,15,15,.94);display:grid;place-items:center;padding:14px}
+.lb img{max-width:100%;max-height:86vh;object-fit:contain;border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,.5)}
+.lb .lbx{
+  position:absolute;top:calc(env(safe-area-inset-top) + 12px);right:14px;width:38px;height:38px;border-radius:50%;
+  background:rgba(255,246,248,.16);border:1.5px solid rgba(255,246,248,.6);color:#FFF6F8;font-size:15px;display:grid;place-items:center;
+}
+.lb .lbtip{
+  position:absolute;bottom:calc(env(safe-area-inset-bottom) + 16px);left:0;right:0;text-align:center;
+  color:#EADDE1;font-size:10.5px;letter-spacing:-.02em;pointer-events:none
+}
+/* 폼 안 사진 슬롯 */
+.fphoto{display:flex;align-items:center;gap:9px;margin-top:2px}
+.fphoto .thumb{width:72px;height:72px;border-radius:12px;object-fit:cover;border:1.5px solid var(--cocoa);background:#F1E7E1;flex:none}
+.fphoto .slot{width:72px;height:72px;border-radius:12px;border:1.5px dashed var(--line2);background:var(--card2);display:grid;place-items:center;font-size:19px;color:var(--faint);flex:none}
+.fphoto .txt{flex:1;min-width:0}
+.fphoto .txt b{display:block;font-family:"Jua",sans-serif;font-weight:400;font-size:11.5px;letter-spacing:-.02em}
+.fphoto .txt small{display:block;font-size:9.5px;color:var(--faint);margin-top:2px;line-height:1.5}
+.fphoto .pb{flex:none;height:30px;padding:0 10px;border-radius:9px;border:1.5px solid var(--cocoa);background:var(--card);font-size:10.5px;font-weight:800;color:var(--cocoa);white-space:nowrap}
 .dmemobox{
   margin-top:11px;padding:10px 11px;border-radius:13px;background:#F7F3F5;
   border:1.5px solid #EBDBE2;font-size:12px;color:#5D4A4E;line-height:1.6;letter-spacing:-.02em;
@@ -465,6 +505,12 @@ a{text-decoration:none}
 
 <div class="backdrop" id="backdrop" hidden></div>
 <div class="sheet" id="sheet" hidden></div>
+<div class="lb" id="lightbox" hidden>
+  <button class="lbx" type="button" data-act="lbclose" aria-label="닫기">✕</button>
+  <img id="lbImg" alt="장소 사진 크게 보기">
+  <span class="lbtip">화면을 누르면 닫혀요</span>
+</div>
+<input type="file" id="photoInput" accept="image/*" hidden>
 <div class="toast" id="toast" hidden></div>
 
 <script src="sync.js?v=3"></script>
@@ -534,7 +580,7 @@ function delPlace(id){
 
 /* 1호 시드 — 미미라인 동대문점 (OpenStreetMap 좌표 확인: 37.5677, 127.0131) */
 var SEED={
-  id:"p-mimiline",
+  id:"p-mimiline", photo:"img/p-mimiline.jpg",
   name:"미미라인 동대문점",
   region:"서울", cat:"shop",
   addr:"서울 중구 마장로 30 Team204",
@@ -582,7 +628,7 @@ var SEED3={
 };
 /* 4호 시드 — 포타라카 낙산비치웰니스 (OpenStreetMap 낙산비치호텔 좌표 확인: 38.12348, 128.63077 · 2026-07 리뉴얼) */
 var SEED4={
-  id:"p-potalaka",
+  id:"p-potalaka", photo:"img/p-potalaka.jpg",
   name:"포타라카 낙산비치웰니스",
   region:"강원", cat:"etc",
   addr:"강원 양양군 강현면 낙산사로 73",
@@ -598,7 +644,7 @@ var SEED4={
 };
 /* 5호 시드 — 슬로우오션&히든포레스트 풀빌라 (OSM/Nominatim 동해대로3218번길·지경리 407-39 확인: 36.25143, 129.37254) */
 var SEED5={
-  id:"p-slowocean",
+  id:"p-slowocean", photo:"img/p-slowocean.jpg",
   name:"슬로우오션&히든포레스트 풀빌라",
   region:"경북", cat:"etc",
   addr:"경북 포항시 북구 송라면 동해대로3218번길 39",
@@ -614,7 +660,7 @@ var SEED5={
 };
 /* 6호 시드 — 지관서가 박상진호수공원점 (Nominatim 지관서가 카페 노드: 35.60848, 129.37618) */
 var SEED6={
-  id:"p-jigwan",
+  id:"p-jigwan", photo:"img/p-jigwan.jpg",
   name:"지관서가 박상진호수공원점",
   region:"울산", cat:"cafe",
   addr:"울산 북구 저수지길 158-31",
@@ -630,7 +676,7 @@ var SEED6={
 };
 /* 7호 시드 — 서재의윤슬 (소상공인 상가정보 원본 좌표: 35.63316, 129.44047 · 동해안로 1670) */
 var SEED7={
-  id:"p-yoonseul",
+  id:"p-yoonseul", photo:"img/p-yoonseul.jpg",
   name:"서재의윤슬",
   region:"울산", cat:"cafe",
   addr:"울산 북구 동해안로 1670",
@@ -646,7 +692,7 @@ var SEED7={
 };
 /* 8호 시드 — 라메르판지 (소상공인 상가정보·JIDORO 좌표 일치: 35.61350, 129.45496 · 정자항 앞) */
 var SEED8={
-  id:"p-lamerpanji",
+  id:"p-lamerpanji", photo:"img/p-lamerpanji.jpg",
   name:"라메르판지",
   region:"울산", cat:"cafe",
   addr:"울산 북구 판지1길 30",
@@ -662,7 +708,7 @@ var SEED8={
 };
 /* 9호 시드 — 양산 숲애서 (카카오·구글 플레이스 좌표 일치: 35.41705, 129.20626 · 탑골길 종점, OSM 탑골길 노드 35.41759·129.20618에서 약 45m) */
 var SEED9={
-  id:"p-supaeseo",
+  id:"p-supaeseo", photo:"img/p-supaeseo.jpg",
   name:"양산 숲애서",
   region:"경남", cat:"play",
   addr:"경남 양산시 탑골길 248",
@@ -678,7 +724,7 @@ var SEED9={
 };
 /* 10호 시드 — 정피부과의원(구 정민자피부과) (카카오 장소 35.53889, 129.33688 · 지번 삼산동 1479-4 프리던스빌딩 12층, 도로명 삼산로 272 · OSM 인근 건물 노드에서 20m 안쪽) */
 var SEED10={
-  id:"p-jungderm",
+  id:"p-jungderm", photo:"img/p-jungderm.jpg",
   name:"정피부과의원 (구 정민자피부과)",
   region:"울산", cat:"etc",
   addr:"울산 남구 삼산로 272, 1201호 (삼산동)",
@@ -694,7 +740,7 @@ var SEED10={
 };
 /* 11호 시드 — 더그랜드롯데 서울 페닌슐라 라운지&바 (Google Maps '페닌슐라 라운지&바' 37.56530, 126.98098 · 을지로 30 Main Tower 1층 · 호텔 본관 좌표와 3m 이내 일치) */
 var SEED11={
-  id:"p-peninsula",
+  id:"p-peninsula", photo:"img/p-peninsula.jpg",
   name:"더그랜드롯데 서울 페닌슐라 라운지&바",
   region:"서울", cat:"cafe",
   addr:"서울 중구 을지로 30 더그랜드롯데 서울 1층",
@@ -709,6 +755,27 @@ var SEED11={
   done:false
 };
 var SEEDS=[SEED,SEED2,SEED3,SEED4,SEED5,SEED6,SEED7,SEED8,SEED9,SEED10,SEED11];
+
+/* ================= 📸 장소 사진 =================
+   시드 사진은 센니 님이 보내준 캡처에서 장소 사진 영역만 잘라 900px·JPEG로 줄여 둔 파일.
+   RTDB·이 폰에 이미 예전 레코드로 들어가 있어 photo가 비어 있어도 seedPhoto로 바로 보이게 한다. */
+var SEED_PHOTO={
+  "p-mimiline":"img/p-mimiline.jpg",
+  "p-potalaka":"img/p-potalaka.jpg",
+  "p-slowocean":"img/p-slowocean.jpg",
+  "p-jigwan":"img/p-jigwan.jpg",
+  "p-yoonseul":"img/p-yoonseul.jpg",
+  "p-lamerpanji":"img/p-lamerpanji.jpg",
+  "p-supaeseo":"img/p-supaeseo.jpg",
+  "p-jungderm":"img/p-jungderm.jpg",
+  "p-peninsula":"img/p-peninsula.jpg"
+};
+function seedPhoto(id){ return SEED_PHOTO[id]||""; }
+function photoOf(p){
+  if(!p) return "";
+  if(p.noPhoto) return "";                       /* 센니 님이 🗑️로 뻔 곳은 다시 안 살아난다 */
+  return p.photo||seedPhoto(p.id);
+}
 function seedIfNeeded(){
   try{
     if(LS.getItem("wish_seeded")) return;
@@ -1011,6 +1078,7 @@ function cardHTML(p){
     if(t) meta+='<span class="pc-chip">#'+esc(t)+'</span>';
   });
   var kUrl=mapLink("kakao",p), nUrl=mapLink("naver",p);
+  var ph=photoOf(p);
   return '<article class="pcard" data-id="'+esc(p.id)+'">'+
     '<div class="pc-top">'+
       '<div class="pc-emo" style="--catc:'+c.chip+'">'+c.e+'</div>'+
@@ -1018,7 +1086,10 @@ function cardHTML(p){
         '<h3>'+esc(p.name)+(p.done?'<span class="dn">✅ 다녀옴</span>':'')+'</h3>'+
         '<p class="pc-sub">'+esc(p.region||"—")+' · '+c.e+" "+c.n+(p.addr?' · '+esc(p.addr):'')+'</p>'+
       '</div>'+
-      (d!=null?'<span class="pc-dist">📍 '+fmtDist(d)+'</span>':'')+
+      '<div class="pc-right">'+
+        (ph?'<img class="pc-thumb" src="'+esc(ph)+'" alt="'+esc(p.name)+' 사진" loading="lazy" decoding="async">':'')+
+        (d!=null?'<span class="pc-dist">📍 '+fmtDist(d)+'</span>':'')+
+      '</div>'+
     '</div>'+
     (mem?'<p class="pc-memo">'+esc(mem)+'</p>':'')+
     (meta?'<div class="pc-meta">'+meta+'</div>':'')+
@@ -1095,6 +1166,7 @@ function drawDetail(p){
   if(d!=null) rows+='<div class="drow"><span class="k">내 위치</span><span class="v"><b>📍 '+fmtDist(d)+'</b> 직선거리</span></div>';
   if(typeof p.lat==="number") rows+='<div class="drow"><span class="k">좌표</span><span class="v">'+Number(p.lat).toFixed(5)+", "+Number(p.lng).toFixed(5)+'</span></div>';
   var tags=(p.tags||[]).filter(Boolean).map(function(t){ return '<span class="pc-chip">#'+esc(t)+'</span>'; }).join("");
+  var ph=photoOf(p);
   s.innerHTML=
     '<div class="sheet-head"><h2>장소 자세히</h2><button class="x" type="button" data-act="close" aria-label="닫기">✕</button></div>'+
     '<div class="dtop">'+
@@ -1103,6 +1175,16 @@ function drawDetail(p){
         '<h2>'+esc(p.name)+'</h2>'+
         '<div class="dsub">'+esc(p.region||"—")+' · '+c.e+" "+c.n+(p.done?' · <b style="color:#4E8C6B">✅ 다녀옴</b>':'')+'</div>'+
       '</div>'+
+    '</div>'+
+    (ph
+      ? '<div class="dphoto" data-act="zoom" data-id="'+esc(p.id)+'">'+
+          '<img src="'+esc(ph)+'" alt="'+esc(p.name)+' 사진">'+
+          '<span class="zoomhint">🔍 크게 보기</span>'+
+        '</div>'
+      : '<div class="dphoto empty"><span>사진이 아직 없어요<br>아래 📷 버튼으로 폰 사진을 넣어보자</span></div>')+
+    '<div class="dphotobtns">'+
+      '<button class="btn ghost" type="button" data-act="photo" data-id="'+esc(p.id)+'">📷 사진 '+(ph?"변경":"추가")+'</button>'+
+      (ph?'<button class="btn ghost" type="button" data-act="photodel" data-id="'+esc(p.id)+'">🗑️ 사진 빼기</button>':'')+
     '</div>'+
     (p.memo?'<div class="dmemobox"><b>📝 내 메모</b>'+esc(p.memo)+'</div>':'')+
     (tipText?'<div class="dbox tips"><b><span class="e">💡</span>찐 꿀팁</b><span class="tx">'+esc(tipText)+'</span></div>':'')+
@@ -1138,6 +1220,13 @@ function drawForm(d){
   s.innerHTML=
     '<div class="sheet-head"><h2>'+(d.id?"✏️ 장소 수정":"＋ 새 장소 꽂기")+'</h2><button class="x" type="button" data-act="close" aria-label="닫기">✕</button></div>'+
     field("장소 이름 <em>*</em>","fName",d.name,"예) 미미라인 동대문점")+
+    '<div class="f"><span>📸 사진 <em style="font-style:normal;color:#8A6E78">(선택)</em></span>'+
+      '<div class="fphoto">'+
+        (d.photo?'<img class="thumb" src="'+esc(d.photo)+'" alt="장소 사진">':'<div class="slot">📷</div>')+
+        '<div class="txt"><b>'+(d.photo?"사진 넣었어":"사진 넣기")+'</b><small>'+(d.photo?"저장하면 두 폰에 같이 떠요":"폰 사진을 고르면 자동으로 줄여서(최대 720px) 올려요")+'</small></div>'+
+        '<button class="pb" type="button" data-act="fphoto">'+(d.photo?"바꾸기":"고르기")+'</button>'+
+        (d.photo?'<button class="pb" type="button" data-act="fphotodel">빼기</button>':'')+
+      '</div></div>'+
     '<div class="row2">'+
       '<label class="f"><span>지역</span><select id="fRegion">'+regionOpts+'</select></label>'+
       '<div class="f"><span>카테고리</span><div class="catpick" id="fCat" data-val="'+(d.cat||"food")+'">'+catBtns+'</div></div>'+
@@ -1176,11 +1265,117 @@ function readForm(){
     park:($("#fPark")||{}).value||"",
     tags:(($("#fTags")||{}).value||"").split(",").map(function(t){ return t.trim(); }).filter(Boolean)
   };
+  if(st.draft&&st.draft.photo) d.photo=st.draft.photo;
+  if(st.draft&&st.draft.noPhoto) d.noPhoto=true;
   if(st.draft&&typeof st.draft.lat==="number"){ d.lat=st.draft.lat; d.lng=st.draft.lng; }
   if(st.draft&&st.draft.done) d.done=true;
   if(st.draft&&st.draft.u) d.u=st.draft.u;
   return d;
 }
+/* ================= 📸 사진 넣기·빼기·크게 보기 ================= */
+var photoTarget=null;            /* {id:장소id} 또는 {draft:true} */
+var PHOTO_MAX=720, PHOTO_Q=0.72, PHOTO_MAXCHARS=260*1024;
+
+function compressPhoto(file, cb){
+  if(!file||!/^image\//i.test(file.type||"")){ cb(null); return; }
+  var url=null;
+  try{ url=URL.createObjectURL(file); }catch(e){ cb(null); return; }
+  if(!url){ cb(null); return; }
+  function release(){ try{ URL.revokeObjectURL(url); }catch(e){} }
+  var img=new Image();
+  img.onload=function(){
+    var data="", ok=false;
+    try{
+      var maxSide=PHOTO_MAX, q=PHOTO_Q;
+      for(var i=0;i<3;i++){
+        var w=img.naturalWidth||img.width, h=img.naturalHeight||img.height;
+        if(!w||!h) break;
+        var s=Math.min(1, maxSide/Math.max(w,h));
+        var cw=Math.max(1,Math.round(w*s)), ch=Math.max(1,Math.round(h*s));
+        var cv=document.createElement("canvas"); cv.width=cw; cv.height=ch;
+        var ctx=cv.getContext("2d");
+        if(!ctx) break;
+        ctx.fillStyle="#FFFFFF"; ctx.fillRect(0,0,cw,ch);
+        ctx.drawImage(img,0,0,cw,ch);
+        data=cv.toDataURL("image/jpeg",q);
+        if(data.indexOf("data:image/jpeg")===0 && data.length<=PHOTO_MAXCHARS){ ok=true; break; }
+        maxSide=Math.round(maxSide*0.8); q=Math.max(0.55,q-0.08);
+      }
+    }catch(e){ ok=false; }
+    release();
+    cb(ok?data:null);
+  };
+  img.onerror=function(){ release(); cb(null); };
+  img.src=url;
+}
+
+function pickPhoto(){
+  var inp=$("#photoInput");
+  if(!inp) return;
+  try{ inp.value=""; }catch(e){}
+  inp.click();
+}
+function removePhoto(id){
+  var p=getPlace(id);
+  if(!p) return;
+  p.photo=""; p.noPhoto=true;
+  savePlace(p);
+  render();
+  if(st.sheet==="detail"&&st.sel===id) drawDetail(getPlace(id)||p);
+  toast("사진을 뺐어 · 두 폰에서 같이 사라져");
+}
+function openLightbox(id){
+  var p=getPlace(id), ph=photoOf(p);
+  if(!ph) return;
+  var lb=$("#lightbox"), im=$("#lbImg");
+  if(!lb||!im) return;
+  im.src=ph;
+  im.alt=(p.name||"장소")+" 사진";
+  lb.hidden=false;
+  try{ document.body.classList.add("noscroll"); }catch(e){}
+}
+function closeLightbox(){
+  var lb=$("#lightbox"), im=$("#lbImg");
+  if(!lb||lb.hidden) return;
+  lb.hidden=true;
+  if(im) im.removeAttribute("src");
+  if(!st.sheet){ try{ document.body.classList.remove("noscroll"); }catch(e){} }
+}
+function startPhotoPick(){
+  if(!st.draft){ st.draft={photo:""}; }
+  photoTarget={draft:true};
+  pickPhoto();
+}
+function onPhotoChosen(file){
+  var tgt=photoTarget;
+  photoTarget=null;
+  if(!tgt) return;
+  if(!file){ return; }
+  toast("사진 줄이는 중… 📸");
+  compressPhoto(file,function(data){
+    if(!data){
+      toast("이 사진은 못 읽었어 · 다른 사진으로 해보자");
+      return;
+    }
+    if(tgt.draft){
+      var d=st.sheet==="form"?readForm():(st.draft||{});
+      d.id=(st.draft&&st.draft.id)||"";
+      d.photo=data; delete d.noPhoto;
+      st.draft=d;
+      if(st.sheet==="form") drawForm(d);
+      toast("사진 넣었어 · 저장을 눌러줘 ✨");
+      return;
+    }
+    var p=getPlace(tgt.id);
+    if(!p){ toast("장소를 못 찾았어"); return; }
+    p.photo=data; delete p.noPhoto;
+    savePlace(p);
+    render();
+    if(st.sheet==="detail"&&st.sel===p.id) drawDetail(getPlace(p.id)||p);
+    toast("사진 저장했어 · 쿵야 폰에도 곧 떠 📸");
+  });
+}
+
 function toast(msg){
   var t=$("#toast");
   t.textContent=msg;
@@ -1314,6 +1509,8 @@ function saveForm(){
   p.addr=d.addr.trim(); p.memo=d.memo.trim(); p.tips=d.tips.trim(); p.cons=d.cons.trim(); p.route=d.route.trim();
   p.hours=d.hours.trim(); p.park=d.park.trim();
   p.tags=d.tags;
+  if(d.photo){ p.photo=d.photo; delete p.noPhoto; }
+  else if(d.noPhoto){ p.photo=""; p.noPhoto=true; }
   if(typeof d.lat==="number"){ p.lat=d.lat; p.lng=d.lng; }
   savePlace(p);
   st.draft=null;
@@ -1344,6 +1541,16 @@ document.addEventListener("click",function(e){
     if(a==="save"){ saveForm(); return; }
     if(a==="geocode"){ doGeocode(); return; }
     if(a==="pick"){ startPick(); return; }
+    if(a==="zoom"){ openLightbox(actEl.getAttribute("data-id")); return; }
+    if(a==="photo"){ photoTarget={id:actEl.getAttribute("data-id")}; pickPhoto(); return; }
+    if(a==="photodel"){ removePhoto(actEl.getAttribute("data-id")); return; }
+    if(a==="fphoto"){ startPhotoPick(); return; }
+    if(a==="fphotodel"){
+      var dd=readForm(); delete dd.photo; dd.noPhoto=true; st.draft=dd; drawForm(dd);
+      toast("사진을 뺐어 · 저장하면 반영돼");
+      return;
+    }
+    if(a==="lbclose"){ closeLightbox(); return; }
   }
   var catBtn=t.closest?t.closest("[data-catpick]"):null;
   if(catBtn){
@@ -1386,6 +1593,12 @@ document.addEventListener("click",function(e){
 $("#btnSync").addEventListener("click",function(){ openSheet("sync"); });
 $("#fabAdd").addEventListener("click",openAdd);
 $("#backdrop").addEventListener("click",closeSheet);
+$("#lightbox").addEventListener("click",closeLightbox);
+$("#photoInput").addEventListener("change",function(e){
+  var f=e.target.files&&e.target.files[0];
+  try{ e.target.value=""; }catch(_){}
+  onPhotoChosen(f||null);
+});
 $("#btnKorea").addEventListener("click",function(){
   st.region="전체"; render(); viewKorea();
   toast("전국 지도로 봤어 🇰🇷");
@@ -1400,6 +1613,7 @@ $("#q").addEventListener("input",function(e){
 });
 document.addEventListener("keydown",function(e){
   if(e.key==="Escape"){
+    if($("#lightbox")&&!$("#lightbox").hidden){ closeLightbox(); return; }
     if(st.pick){ st.pick=false; $("#pickhint").hidden=true; $("#map").classList.remove("picking"); }
     else if(st.sheet) closeSheet();
   }
