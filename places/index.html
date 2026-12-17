@@ -323,6 +323,8 @@ a{text-decoration:none}
 .dbox.tips>b{background:#FFE57A;color:#5C4603}
 .dbox.cons{background:#FFE4DF;border-color:#3D2C29;color:#56302A}
 .dbox.cons>b{background:#FFC9BF;color:#7A2A1E}
+.dbox.route{background:#EAF6FF;border-color:#3D2C29;color:#2C3A47}
+.dbox.route>b{background:#CFE9FF;color:#2B4A66}
 .drows{margin-top:10px;display:flex;flex-direction:column;gap:7px}
 .drow{display:flex;gap:8px;font-size:11.5px;line-height:1.55;letter-spacing:-.02em}
 .drow .k{flex:0 0 62px;color:var(--faint);font-weight:700;font-size:10.5px;padding-top:1px}
@@ -540,18 +542,54 @@ var SEED={
   hours:"1~3층 11:00~05:00 · 4층 11:00~03:00",
   park:"TEAM204 5만원↑ 1시간 무료 / DDP: 시간당 4,800원(야간 21~09시 50% → 시간당 2,400원) / 성동공고 공영: 야간할인 없음·시간당 3,600원(5분 300원)",
   memo:"새벽 쇼핑 성지 · 1~3층 11:00~05:00 / 4층 11:00~03:00",
-  tips:"• 옆 뉴뉴(NYUNYU)보다 통로가 넓어서 구경하기 편함\n• 키링·헤어핀·겨울 소품 많고 3층 할인 화장품 코너 알짜\n• 계산대가 3·4층이라 1~2층서 미리 바구니 챙겨 담아 올라가기\n• 🛍️ 추천 동선: 미미라인(1층 꾸미기+키링 쇼핑→3층 이디야 휴식) → 바로 옆 뉴뉴 동대문(마장로 34, ~05시·주얼리/옷 세련됨) → 옆 샤네빌딩 바켓·슈슈 소품샵 → 도보 5분 더마스크샵(화장품 도매, ~05시)\n• ☀️ 낮~저녁이면 던던 동대문(올리브영·다이소, ~21시)이나 신당동 힙당동 카페거리(도보 5분) 묶기 좋음\n• 주차: 낮엔 성동공고 공영(시간당 3,600원·5분 300원), 밤 21시~09시엔 DDP 야간 50% 할인(시간당 2,400원)이 더 쌈! (TEAM204는 5만원↑ 1시간 무료)",
+  tips:"• 옆 뉴뉴(NYUNYU)보다 통로가 넓어서 구경하기 편함\n• 키링·헤어핀·겨울 소품 많고 3층 할인 화장품 코너 알짜\n• 계산대가 3·4층이라 1~2층서 미리 바구니 챙겨 담아 올라가기\n• 주차: 낮엔 성동공고 공영(시간당 3,600원·5분 300원), 밤 21시~09시엔 DDP 야간 50% 할인(시간당 2,400원)이 더 쌈! (TEAM204는 5만원↑ 1시간 무료)",
   cons:"• 옷 피팅(시착) 절대 불가 — 사이즈 애매한 건 비추\n• 퀄리티 복불복 있음 (박음질·마감 직접 보고 사기)\n• 계단 어둡고 좁은 편\n• 밤에도 사람 많아서 3·4층 계산 줄 길 수 있음",
+  route:"🌙 심야 쇼핑 (도보 1~5분 · ~05시)\n1. 미미라인(1층 꾸미기+키링 → 3층 이디야)\n2. 바로 옆 뉴뉴 동대문(마장로 34 · 주얼리/옷)\n3. 옆 샤네빌딩 바켓 · 코너 슈슈(소품샵)\n4. 도보 5분 더마스크샵(화장품·팩 도매)\n☀️ 낮~저녁: 던던 동대문(올리브영·다이소 ~21시) / 신당 힙당동 카페거리(도보 5분)",
   tags:["키링","헤어핀","할인화장품"],
   done:false
 };
+/* 2호 시드 — 롯데월드 어드벤처 (OpenStreetMap 좌표 확인: 37.51108, 127.09819) · 다녀온 곳 예시 */
+var SEED2={
+  id:"p-lotteworld",
+  name:"롯데월드 어드벤처",
+  region:"서울", cat:"play",
+  addr:"서울 송파구 올림픽로 240",
+  lat:37.51108, lng:127.09819,
+  hours:"10:00~21:00 (요일·시즌별 변동)",
+  park:"이용권 정산 시 3시간 무료 · 초과 시 당일 종일 최대 5,000원 (롯데월드몰 주차장 제외 · 익일 00:00 이후 할인 불가)",
+  memo:"2026-12-17 자차 나들이 완료",
+  tips:"• 음식·음료 반입 가능(가방 검사 X): 입장 전 롯데백화점 폴바셋·잠실역 간식 사 들고 가기 추천\n• 14시 퍼레이드 시간 = 인기 어트랙션 대기 줄 빠지는 골든타임\n• 후렌치레볼루션은 싱글라이더+회전율 빨라 대기표보다 빨리 타는 편 / 해적선 등 탑승예약제 키오스크 활용\n• 주차는 '어드벤처' B1~B3 기둥번호 찍기, 당일 자정 전 출차 시 종일 최대 5,000원",
+  cons:"• 콜팝(8천원)·매직아일랜드 치킨꼬치(5천원)·곰돌이 돈까스·크리스탈팰리스 퀘사디아는 가성비·맛 비추 후기 많음\n• 카트라이더·와일드 시리즈(윙/정글/밸리)는 줄 길면 기대 대비 밋밋함\n• 풍선비행은 회전율 낮아 대기 90분까지 갈 수 있어 한가할 때만 추천\n• 자정(00시) 넘겨 출차하거나 롯데월드몰 주차장에 대면 5,000원 할인 적용 안 됨",
+  route:"• 🍔 근처 식사: 잠실 쉑쉑버거\n• 🚶 산책·쇼핑: 석촌호수 · 롯데월드몰",
+  tags:["놀거리","주차5천원","다녀옴"],
+  done:true
+};
+/* 3호 시드 — 에버랜드 (OpenStreetMap 좌표 확인: 37.29197, 127.20262) · 가고 싶은 곳 예시 */
+var SEED3={
+  id:"p-everland",
+  name:"에버랜드",
+  region:"경기", cat:"play",
+  addr:"경기도 용인시 처인구 포곡읍 에버랜드로 199",
+  lat:37.29197, lng:127.20262,
+  hours:"10:00~21:00 (금~일·공휴일 22:00까지 가능 · 앱 확인)",
+  park:"외곽 1·2·3주차장 무료(5~10분 셔틀) / 정문 유료: 카카오T 정산 시 1시간 2,400원·일 최대 12,000원(현장 15,000원) / 발레 25,000원",
+  memo:"2026-12-18 오후 2시 나들이 · 장갑·목도리·핫팩·보조배터리 필수",
+  tips:"• 주차: 돈 아끼려면 외곽 1~3 무료+셔틀(구역 번호 사진 찍기!), 편하게 대려면 정문+카카오T 사전등록(12,000원, 현장보다 3천원 쌈)\n• 겨울 대기 팁: T익스프레스는 '모니모RUSH'로 이름 바뀜. 오후 3~4시(학생 귀가)·해 진 뒤(19시 전후)가 가장 한산\n• 사파리월드는 대기에 비해 탑승 30분이라 겨울 가성비 최고! (어트랙션 줄 설 때가 제일 추우니 장갑·핫팩·보조배터리 챙기기)\n• 출발 전 에버랜드 앱에서 당일 실시간 운휴 꼭 체크!",
+  cons:"• 12월 동계 운휴·점검 많음: 썬더폴스·범퍼카(~12/31)·플레이야드·하늘정원길 운휴 중(아마존은 12/21부터 운휴, 당일 기온따라 추가 점검 잦음)\n• 코스터(비룡·모니모RUSH 등)는 2분 타는데 줄 20~30분 서야 해서 체감 추위 심함\n• 서커스 유료 앞좌석(3만원)은 가성비 비추 후기 많음(무료 추첨으로 충분)\n• 오후 2시 이후엔 스마트줄서기 끝나 대부분 현장 줄서기",
+  route:"• 🚗 정문 ↔ 외곽 1·2·3주차장 무료 순환셔틀 (5~10분 간격)\n• 🍔 야간 퍼레이드/불꽃 보고 저녁은 정문 푸드코트나 용인·판교 이동 추천",
+  tags:["놀거리","겨울나들이","카카오T주차"],
+  done:false
+};
+var SEEDS=[SEED,SEED2,SEED3];
 function seedIfNeeded(){
   try{
     if(LS.getItem("wish_seeded")) return;
     if(eachPlace().length){ LS.setItem("wish_seeded","1"); return; }
-    var p=JSON.parse(JSON.stringify(SEED));
-    p.u=Date.now();
-    LS.setItem(PFX+p.id, JSON.stringify(p));
+    SEEDS.forEach(function(s,i){
+      var p=JSON.parse(JSON.stringify(s));
+      p.u=Date.now()+i;
+      LS.setItem(PFX+p.id, JSON.stringify(p));
+    });
     LS.setItem("wish_seeded","1");
     if(window.PLACENotify) window.PLACENotify();
   }catch(e){}
@@ -567,7 +605,7 @@ function filtered(){
     if(st.done==="yes" && !p.done) return false;
     if(q){
       var hay=[p.name,p.addr,p.memo,p.tips,p.cons,p.hours,p.park,p.region,(p.tags||[]).join(" "),catName(p.cat)].join(" ").toLowerCase();
-      if(hay.indexOf(q)<0) return false;
+      if([p.route].join(" ")&&hay.indexOf(q)<0) return false;
     }
     return true;
   });
@@ -921,6 +959,7 @@ function drawDetail(p){
   var s=$("#sheet");
   var tipText=String(p.tips==null?"":p.tips).trim();
   var conText=String(p.cons==null?"":p.cons).trim();
+  var routeText=String(p.route==null?"":p.route).trim();
   var rows="";
   if(p.addr) rows+='<div class="drow"><span class="k">주소</span><span class="v">'+esc(p.addr)+'</span></div>';
   if(p.hours) rows+='<div class="drow"><span class="k">영업시간</span><span class="v">'+esc(p.hours)+'</span></div>';
@@ -940,6 +979,7 @@ function drawDetail(p){
     (p.memo?'<div class="dmemobox"><b>📝 내 메모</b>'+esc(p.memo)+'</div>':'')+
     (tipText?'<div class="dbox tips"><b><span class="e">💡</span>찐 꿀팁</b><span class="tx">'+esc(tipText)+'</span></div>':'')+
     (conText?'<div class="dbox cons"><b><span class="e">👎</span>솔직 비추·주의</b><span class="tx">'+esc(conText)+'</span></div>':'')+
+    (routeText?'<div class="dbox route"><b><span class="e">🧭</span>같이 도는 보조 동선</b><span class="tx">'+esc(routeText)+'</span></div>':'')+
     (rows?'<div class="drows">'+rows+'</div>':'')+
     (tags?'<div class="dtags">'+tags+'</div>':'')+
     '<div class="dacts">'+
@@ -983,6 +1023,7 @@ function drawForm(d){
     '<label class="f"><span>📝 내 메모 · 추천 이유</span><textarea id="fMemo" placeholder="예) 새벽 쇼핑 성지 · 1~3층 11:00~05:00">'+esc(d.memo||"")+'</textarea></label>'+
     '<label class="f"><span>💡 찐 꿀팁</span><textarea id="fTips" class="tall" placeholder="한 줄에 하나씩 적으면 그대로 줄이 나뉘어 보여요">'+esc(d.tips||"")+'</textarea><p class="hint">줄바꿈 그대로 나와요 · 비우면 상세에서 안 보여요</p></label>'+
     '<label class="f"><span>👎 솔직 비추·주의</span><textarea id="fCons" class="tall" placeholder="예) 피팅 불가 · 주말엔 계산 줄 김">'+esc(d.cons||"")+'</textarea><p class="hint">아쉬웠던 점·주의할 점을 한 줄씩</p></label>'+
+    '<label class="f"><span>🧭 같이 도는 보조 동선 <em style="font-style:normal;color:#8A6E78">(선택)</em></span><textarea id="fRoute" class="tall" placeholder="예) 🌙 심야: 1. 여기 → 2. 옆 뉴뉴 → 3. 더마스크샵">'+esc(d.route||"")+'</textarea><p class="hint">내 핀이랑 섞이지 않게 상세에서 따로 보여줘 · 비우면 안 나와요</p></label>'+
     field("영업시간","fHours",d.hours,"예) 11:00~05:00")+
     field("주차 팁","fPark",d.park,"예) 5만원↑ 1시간 무료")+
     field("태그 (쉼표로 구분)","fTags",(d.tags||[]).join(", "),"예) 키링, 헤어핀, 할인화장품")+
@@ -1002,6 +1043,7 @@ function readForm(){
     memo:($("#fMemo")||{}).value||"",
     tips:($("#fTips")||{}).value||"",
     cons:($("#fCons")||{}).value||"",
+    route:($("#fRoute")||{}).value||"",
     hours:($("#fHours")||{}).value||"",
     park:($("#fPark")||{}).value||"",
     tags:(($("#fTags")||{}).value||"").split(",").map(function(t){ return t.trim(); }).filter(Boolean)
@@ -1141,7 +1183,7 @@ function saveForm(){
   var p=st.draft&&st.draft.id?getPlace(st.draft.id):null;
   if(!p){ p={id:"p-"+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}; }
   p.name=d.name.trim(); p.region=d.region; p.cat=d.cat;
-  p.addr=d.addr.trim(); p.memo=d.memo.trim(); p.tips=d.tips.trim(); p.cons=d.cons.trim();
+  p.addr=d.addr.trim(); p.memo=d.memo.trim(); p.tips=d.tips.trim(); p.cons=d.cons.trim(); p.route=d.route.trim();
   p.hours=d.hours.trim(); p.park=d.park.trim();
   p.tags=d.tags;
   if(typeof d.lat==="number"){ p.lat=d.lat; p.lng=d.lng; }
