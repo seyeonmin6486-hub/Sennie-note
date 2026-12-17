@@ -5,6 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>김근우 ♥ 한지연 — 이탈리아 신혼여행 가이드</title>
 <meta name="description" content="센니 & 송현 부부가 직접 다녀온 이탈리아 신혼여행 가이드 — 밀라노 5곳 · 베네치아 11곳 · 피렌체 13곳. 도시별 지도, 솔직 후기와 현지 꿀팁, 12월 겨울 생존 팁.">
+<link rel="canonical" href="https://seyeonmin6486-hub.github.io/Sennie-note/italy-honeymoon/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="김근우 ♥ 한지연 이탈리아 신혼여행 가이드">
+<meta property="og:title" content="김근우 ♥ 한지연 이탈리아 신혼여행 가이드">
+<meta property="og:description" content="센니 &amp; 송현 부부가 직접 다녀온 밀라노·베네치아·피렌체 찐 후기와 구글맵·현지 꿀팁 29곳">
+<meta property="og:url" content="https://seyeonmin6486-hub.github.io/Sennie-note/italy-honeymoon/">
+<meta property="og:image" content="https://seyeonmin6486-hub.github.io/Sennie-note/italy-honeymoon/og-cover.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="김근우 ♥ 한지연 이탈리아 신혼여행 가이드 — 밀라노·베네치아·피렌체 29곳">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="김근우 ♥ 한지연 이탈리아 신혼여행 가이드">
+<meta name="twitter:description" content="센니 &amp; 송현 부부가 직접 다녀온 밀라노·베네치아·피렌체 찐 후기와 구글맵·현지 꿀팁 29곳">
+<meta name="twitter:image" content="https://seyeonmin6486-hub.github.io/Sennie-note/italy-honeymoon/og-cover.png">
 <meta name="theme-color" content="#FAF6EE">
 <meta name="color-scheme" content="light">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -164,6 +180,26 @@ h1,h2,h3{margin:0}
 .card-intro .facts div{display:flex;gap:8px;font-size:11.8px;line-height:1.6;color:var(--ink2);word-break:keep-all}
 .card-intro .facts .e{flex:none;font-size:11px;line-height:1.7;opacity:.85}
 .card-intro .facts .k{flex:none;min-width:52px;color:var(--espresso);font-weight:500}
+.card-intro .route{
+  margin:13px 0 0;padding:9px 11px 10px 12px;
+  border:1px solid #D7DCCA;border-left:2px solid var(--olive);border-radius:0 8px 8px 0;
+  background:linear-gradient(180deg,#F9FAF3,#F3F6EC);
+}
+.card-intro .route .rl{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:9.5px;font-weight:700;letter-spacing:.02em;color:var(--olive-d);line-height:1.4;
+}
+.card-intro .route .rl .e{font-size:9.5px;line-height:1.4;opacity:.9}
+.card-intro .route p{
+  margin:4px 0 0;font-size:12.1px;line-height:1.8;color:#3E4B37;word-break:keep-all;
+}
+.card-intro .route p .ar{color:#A2B398;font-size:10px;padding:0 1px}
+.card-intro .route p .nb{white-space:nowrap}
+.card-intro .route p b{font-weight:700;color:var(--olive-d);background:linear-gradient(transparent 70%, rgba(217,164,65,.28) 70%)}
+.card-intro .route .rsub{
+  display:block;margin-top:5px;padding-top:5px;border-top:1px dotted #CDD6C2;
+  font-size:10.7px;line-height:1.62;color:#68785D;word-break:keep-all;
+}
 
 /* ---------- map ---------- */
 .maplbl{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:16px 1px 8px}
@@ -477,6 +513,10 @@ h1,h2,h3{margin:0}
       key:"milano", name:"밀라노", lat:"Milano", emoji:"🌷",
       intro:"밀라노는 볼거리가 <em>두오모 앞 한 블록</em>에 거의 다 몰려 있어요. 당일치기라면 대성당과 그 주변만 봐도 충분!",
       summary:"당일치기라면 두오모 한 블록이면 충분. 대성당·갤러리아·리저브가 걸어서 닿는 거리.",
+      route:{
+        main:"두오모 → 갤러리아 → 스타벅스 리저브 로제터리 → <span class=\"nb\">(예약 시)</span> <b>최후의 만찬</b> → 나빌리오 아페리티보",
+        sub:"반나절은 두오모·갤러리아·리저브까지, 하루면 해 질 녘 나빌리오까지. 산 시로는 경기 날 따로 반나절."
+      },
       picks:["두오모 강추","갤러리아 산책","리저브 로제터리"],
       facts:[
         ["📍","한 블록","두오모 · 갤러리아 · 리저브 로제터리"],
@@ -560,6 +600,10 @@ h1,h2,h3{margin:0}
       key:"venezia", name:"베네치아", lat:"Venezia", emoji:"🛶",
       intro:"베네치아는 <em>역사와 관광지 스토리를 좀 공부하고</em> 가면 훨씬 좋아요. 수상버스(바포레토) 기간권을 끊으면 편하고, <em>1~7번은 걸어서 갈 수 있는 곳</em>에 모여 있으니 꼭 가보길 추천!",
       summary:"1~7번은 도보권에 밀집. 바포레토 기간권 하나면 섬까지 다 돌 수 있어요.",
+      route:{
+        main:"(오전 일찍) 부라노 → 무라노 → 리알토 다리 → <span class=\"nb\">두칼레·탄식의 다리</span> → <b>종탑 노을</b> → 플로리안",
+        sub:"1~7번은 본섬 한 바퀴 도보 코스, 9·10번 섬은 오전에 묶어서. 산 마르코 광장은 밤 조명이 더 예뻐요."
+      },
       picks:["산 마르코 광장","두칼레 궁전","종탑 전망","인생 햄버거"],
       facts:[
         ["📍","도보권","1~7번은 한 동네에 모여 있어요"],
@@ -712,6 +756,10 @@ h1,h2,h3{margin:0}
       key:"firenze", name:"피렌체", lat:"Firenze", emoji:"🌇",
       intro:"<em>개인적으로 제일 좋았던 도시.</em> 두오모가 위치가 좋아서 하루에도 몇 번씩 지나다니게 되고, 노을·야경·버스킹까지 다 좋았어요.",
       summary:"개인적으로 제일 좋았던 도시. 해질녘 미켈란젤로 광장은 꼭 넣으세요.",
+      route:{
+        main:"오전 우피치(또는 두오모) → 점심 <span class=\"nb\">달오스떼·중앙시장</span> → 베키오 다리 → <b>16시 전후 미켈란젤로 광장 노을</b>",
+        sub:"더몰 아울렛은 하루(또는 반나절) 따로 잡고, 야경 산책·버스킹은 두오모 근처에서."
+      },
       picks:["미켈란젤로 노을","두오모","우피치","티본"],
       facts:[
         ["📍","도보권","1·2·4·6·9·10번은 시내 중심"],
@@ -963,9 +1011,16 @@ h1,h2,h3{margin:0}
     var facts = c.facts.map(function(f){
       return '<div><span class="e">'+f[0]+'</span><span class="k">'+f[1]+'</span><span>'+f[2]+'</span></div>';
     }).join("");
+    var route = c.route
+      ? '<div class="route"><span class="rl">추천 동선</span>'+
+          '<p>'+c.route.main.replace(/\s→\s/g,' <span class="ar">→</span> ')+'</p>'+
+          (c.route.sub ? '<span class="rsub">'+c.route.sub+'</span>' : '')+
+        '</div>'
+      : "";
     return '<div class="card-intro">'+
       '<span class="lbl"><i>'+c.lat+'</i><span class="dot"></span><span>도시 한마디</span></span>'+
       '<p class="q">'+c.intro+'</p>'+
+      route +
       '<div class="facts">'+facts+'</div>'+
     '</div>';
   }
