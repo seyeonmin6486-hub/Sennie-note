@@ -1,9 +1,9 @@
 /* 센니&쿵야 위시맵 service worker */
-const CACHE = 'senni-places-v1';
+const CACHE = 'senni-places-v2';
 const ASSETS = [
   './',
   './index.html',
-  './sync.js?v=1',
+  './sync.js?v=2',
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png',
