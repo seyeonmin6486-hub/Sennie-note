@@ -570,6 +570,18 @@ var SEEDS=[
     tips:"• 샤워할 때 갈아업을 옷·수건 올려두기 딱 좋고 메쉬라 물 잘 빠짐 (44cm 12,900원~ 가성비!)",
     cons:"• 자체 무게가 있어서 동봉 본드만으론 흘러내리는 후기 많음 (48시간 건조 필수 · 전세집 본드 제거 번거로움!)\n• 반자동 스프링이라 접을 때 \"탕!\" 확 접혀 손가락 조심!",
     passReason:""
+  },
+  {
+    id:"i-s2pong-topper", photo:"img/i-s2pong-topper.jpg",
+    name:"s2pong(퐁마트) 한글 자모 케이크 픽 토퍼", cat:"etc", owner:"senni",
+    urgency:"slow", status:"wish", addedAt:"2026-12-18",
+    price:0, targetPrice:0,
+    shipping:"가격·배송비 미확인 (퐁마트 스마트스토어 토퍼류 배송비 3,000원)",
+    url:"https://smartstore.naver.com/pong28",
+    memo:"원하는 문구(생일축하해 등)로 한 글자씩 꽂는 한글 자모 케이크 픽 토퍼 · 가격 미확인 (2026.12 기준)",
+    tips:"• 구매 방법: 판매처는 퐁마트(인스타·스레드 @s2pong) → 네이버 스마트스토어 '퐁마트'(smartstore.naver.com/pong28) 또는 프로필 링크(pongmart.kr, 2026-12-18 현재 접속 오류)\n• 2026-12-18 확인 기준 스마트스토어에 '자모' 검색 결과가 없어 품절·미등재 상태 → 스토어 톡톡·DM으로 재입고와 가격 문의 필요 (같은 스토어 토퍼류는 4,400~8,500원대·배송비 3,000원)\n• 사진처럼 하트·별·번개 데코 픽과 같이 꽂으면 더 풍성 · 생일/기념일 케이크·팬케이크·와플 데코에 활용",
+    cons:"• 종이 픽 재질이라 불 붙는 초 바로 옆에 꽂으면 그을리거나 탈 수 있어 간격을 꼭 띄워야 함\n• 한 글자씩 꽂는 타입이라 문구가 길면 케이크 위 공간이 좁을 수 있음",
+    passReason:""
   }
 ];
 /* 사진 파일 이름만 남은 예전 레코드도 사진이 살아나게 */
@@ -578,7 +590,8 @@ var SEED_PHOTO={
   "i-keyring-station":"img/i-keyring-station.jpg",
   "i-daiso-drawer":"img/i-daiso-drawer.jpg",
   "i-kolon-antarctica":"assets/kolon-antarctica.jpg",
-  "i-bath-mesh-shelf":"assets/bath-mesh-shelf.jpg"
+  "i-bath-mesh-shelf":"assets/bath-mesh-shelf.jpg",
+  "i-s2pong-topper":"img/i-s2pong-topper.jpg"
 };
 function seedPhoto(id){ return SEED_PHOTO[id]||""; }
 function photoOf(p){
@@ -679,7 +692,9 @@ function badgesHTML(p){
 function cardHTML(p){
   var c=catOf(p.cat), ph=photoOf(p), si=shipInfo(p);
   var priceLine;
-  if(p.status==="bought"){
+  if(p.status!=="bought" && num(p.price)<=0){
+    priceLine='<b>가격 미확인</b><small>판매처 문의</small>';
+  }else if(p.status==="bought"){
     priceLine='<b>'+won(num(p.price))+'</b><small>샀음</small>';
   }else if(si.add>0){
     priceLine='<b>'+won(si.total)+'</b><small>배송 포함</small>';
@@ -829,10 +844,10 @@ function drawDetail(p){
     '</div>'+
     '<div class="stbtns" role="group" aria-label="상태">'+stBtns+'</div>'+
     '<div class="pricebox">'+
-      '<div class="pb-main"><b>'+won(num(p.price))+'</b><span>'+(p.status==="bought"?"산 가격":"현재가")+'</span></div>'+
+      '<div class="pb-main"><b>'+(num(p.price)>0?won(num(p.price)):'가격 미확인')+'</b><span>'+(p.status==="bought"?"산 가격":"현재가")+'</span></div>'+
       '<div class="pb-rows">'+
         (p.shipping?'<div class="pb-row"><span class="k">배송</span><span class="v">'+esc(p.shipping)+'</span></div>':'')+
-        '<div class="pb-row"><span class="k">실결제</span><span class="v"><b>'+won(si.total)+'</b>'+(si.add>0?" (본품 "+won(num(p.price))+" + 배송 "+won(si.add)+")":(si.pickup?" 매장픽업 기준":" 배송비 없음"))+'</span></div>'+
+        '<div class="pb-row"><span class="k">실결제</span><span class="v">'+(num(p.price)>0?('<b>'+won(si.total)+'</b>'+(si.add>0?" (본품 "+won(num(p.price))+" + 배송 "+won(si.add)+")":(si.pickup?" 매장픽업 기준":" 배송비 없음"))):'가격·배송비 확인 전')+'</span></div>'+
         (num(p.targetPrice)>0?'<div class="pb-row"><span class="k">목표가</span><span class="v">🎯 '+won(num(p.targetPrice))+' 이하</span></div>':'')+
       '</div>'+
       gapHTML+
