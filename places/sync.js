@@ -121,7 +121,7 @@ function statusLabel(){
   if(!S.code) return "내 폰만";
   if(S.status==="online"){
     var p=partnerLive();
-    return p ? (WHO[p.who].emoji+" 접속") : "공유 중";
+    return p ? (WHO[p.who].label+" 접속") : "공유 중";
   }
   if(S.status==="connecting") return "연결 중…";
   if(S.status==="offline") return "오프라인";
