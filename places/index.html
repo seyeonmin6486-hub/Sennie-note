@@ -306,6 +306,23 @@ a{text-decoration:none}
   white-space:pre-wrap
 }
 .dmemobox b{display:block;font-size:11px;color:#A9752C;margin-bottom:2px}
+/* ── 💡 찐 꿀팁 · 👎 솔직 비추 스티커 박스 ── */
+.dbox{
+  margin-top:9px;padding:9px 11px 11px;border-radius:14px;
+  border:2px solid var(--cocoa);box-shadow:0 2px 0 var(--cocoa);
+  font-size:12px;line-height:1.62;letter-spacing:-.02em;color:#4A3520;
+}
+.dbox>b{
+  display:inline-flex;align-items:center;gap:4px;margin:0 0 5px;
+  padding:3px 9px 4px;border-radius:999px;border:1.5px solid var(--cocoa);
+  font-family:"Jua",sans-serif;font-weight:400;font-size:11px;line-height:1.15;letter-spacing:-.02em;
+}
+.dbox>b .e{font-size:11.5px;line-height:1}
+.dbox .tx{display:block;white-space:pre-line;word-break:break-word}
+.dbox.tips{background:#FFF6CC;border-color:#3D2C29;color:#4A3520}
+.dbox.tips>b{background:#FFE57A;color:#5C4603}
+.dbox.cons{background:#FFE4DF;border-color:#3D2C29;color:#56302A}
+.dbox.cons>b{background:#FFC9BF;color:#7A2A1E}
 .drows{margin-top:10px;display:flex;flex-direction:column;gap:7px}
 .drow{display:flex;gap:8px;font-size:11.5px;line-height:1.55;letter-spacing:-.02em}
 .drow .k{flex:0 0 62px;color:var(--faint);font-weight:700;font-size:10.5px;padding-top:1px}
@@ -447,7 +464,7 @@ a{text-decoration:none}
 <div class="sheet" id="sheet" hidden></div>
 <div class="toast" id="toast" hidden></div>
 
-<script src="sync.js?v=2"></script>
+<script src="sync.js?v=3"></script>
 <script>
 (function(){
 "use strict";
@@ -521,7 +538,9 @@ var SEED={
   lat:37.56765, lng:127.01307,
   hours:"1~3층 11:00~05:00 · 4층 11:00~03:00",
   park:"TEAM204 5만원↑ 1시간 무료 / 대안: DDP 야간 50% 또는 성동공고 공영주차장",
-  memo:"뉴뉴보다 통로 넓고 키링·헤어핀·3층 할인화장품 많음. 3·4층 계산대라 1~2층서 미리 바구니 담기! 피팅 불가",
+  memo:"새벽 쇼핑 성지 · 1~3층 11:00~05:00 / 4층 11:00~03:00",
+  tips:"• 옆 뉴뉴(NYUNYU)보다 통로가 넓어서 구경하기 편함\n• 키링·헤어핀·겨울 소품 많고 3층 할인 화장품 코너 알짜\n• 계산대가 3·4층이라 1~2층서 미리 바구니 챙겨 담아 올라가기\n• 주차는 TEAM204(5만↑ 1시간)보다 DDP 야간 50%나 성동공고 공영(5분 300원) 추천",
+  cons:"• 옷 피팅(시착) 절대 불가 — 사이즈 애매한 건 비추\n• 퀄리티 복불복 있음 (박음질·마감 직접 보고 사기)\n• 계단 어둡고 좁은 편\n• 밤에도 사람 많아서 3·4층 계산 줄 길 수 있음",
   tags:["키링","헤어핀","할인화장품"],
   done:false
 };
@@ -546,7 +565,7 @@ function filtered(){
     if(st.done==="no" && p.done) return false;
     if(st.done==="yes" && !p.done) return false;
     if(q){
-      var hay=[p.name,p.addr,p.memo,p.hours,p.park,p.region,(p.tags||[]).join(" "),catName(p.cat)].join(" ").toLowerCase();
+      var hay=[p.name,p.addr,p.memo,p.tips,p.cons,p.hours,p.park,p.region,(p.tags||[]).join(" "),catName(p.cat)].join(" ").toLowerCase();
       if(hay.indexOf(q)<0) return false;
     }
     return true;
@@ -899,6 +918,8 @@ function drawDetail(p){
   var c=catOf(p.cat);
   var d=distTo(p);
   var s=$("#sheet");
+  var tipText=String(p.tips==null?"":p.tips).trim();
+  var conText=String(p.cons==null?"":p.cons).trim();
   var rows="";
   if(p.addr) rows+='<div class="drow"><span class="k">주소</span><span class="v">'+esc(p.addr)+'</span></div>';
   if(p.hours) rows+='<div class="drow"><span class="k">영업시간</span><span class="v">'+esc(p.hours)+'</span></div>';
@@ -915,7 +936,9 @@ function drawDetail(p){
         '<div class="dsub">'+esc(p.region||"—")+' · '+c.e+" "+c.n+(p.done?' · <b style="color:#4E8C6B">✅ 다녀옴</b>':'')+'</div>'+
       '</div>'+
     '</div>'+
-    (p.memo?'<div class="dmemobox"><b>💡 한 줄 꿀팁</b>'+esc(p.memo)+'</div>':'')+
+    (p.memo?'<div class="dmemobox"><b>📝 내 메모</b>'+esc(p.memo)+'</div>':'')+
+    (tipText?'<div class="dbox tips"><b><span class="e">💡</span>찐 꿀팁</b><span class="tx">'+esc(tipText)+'</span></div>':'')+
+    (conText?'<div class="dbox cons"><b><span class="e">👎</span>솔직 비추·주의</b><span class="tx">'+esc(conText)+'</span></div>':'')+
     (rows?'<div class="drows">'+rows+'</div>':'')+
     (tags?'<div class="dtags">'+tags+'</div>':'')+
     '<div class="dacts">'+
@@ -956,7 +979,9 @@ function drawForm(d){
       '<button class="pickb" type="button" data-act="geocode">🔎 주소로 찾기</button>'+
       '<button class="pickb" type="button" data-act="pick">🗺️ 지도에서</button>'+
     '</div>'+
-    '<label class="f"><span>한 줄 꿀팁·추천 이유</span><textarea id="fMemo" placeholder="예) 3·4층 계산대라 1~2층서 미리 바구니 담기!">'+esc(d.memo||"")+'</textarea></label>'+
+    '<label class="f"><span>📝 내 메모 · 추천 이유</span><textarea id="fMemo" placeholder="예) 새벽 쇼핑 성지 · 1~3층 11:00~05:00">'+esc(d.memo||"")+'</textarea></label>'+
+    '<label class="f"><span>💡 찐 꿀팁</span><textarea id="fTips" placeholder="한 줄에 하나씩 적으면 그대로 줄이 나뉘어 보여요">'+esc(d.tips||"")+'</textarea><p class="hint">줄바꿈 그대로 나와요 · 비우면 상세에서 안 보여요</p></label>'+
+    '<label class="f"><span>👎 솔직 비추·주의</span><textarea id="fCons" placeholder="예) 피팅 불가 · 주말엔 계산 줄 김">'+esc(d.cons||"")+'</textarea><p class="hint">아쉬웠던 점·주의할 점을 한 줄씩</p></label>'+
     field("영업시간","fHours",d.hours,"예) 11:00~05:00")+
     field("주차 팁","fPark",d.park,"예) 5만원↑ 1시간 무료")+
     field("태그 (쉼표로 구분)","fTags",(d.tags||[]).join(", "),"예) 키링, 헤어핀, 할인화장품")+
@@ -974,6 +999,8 @@ function readForm(){
     cat:fc?(fc.getAttribute("data-val")||"food"):"food",
     addr:($("#fAddr")||{}).value||"",
     memo:($("#fMemo")||{}).value||"",
+    tips:($("#fTips")||{}).value||"",
+    cons:($("#fCons")||{}).value||"",
     hours:($("#fHours")||{}).value||"",
     park:($("#fPark")||{}).value||"",
     tags:(($("#fTags")||{}).value||"").split(",").map(function(t){ return t.trim(); }).filter(Boolean)
@@ -1113,7 +1140,8 @@ function saveForm(){
   var p=st.draft&&st.draft.id?getPlace(st.draft.id):null;
   if(!p){ p={id:"p-"+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}; }
   p.name=d.name.trim(); p.region=d.region; p.cat=d.cat;
-  p.addr=d.addr.trim(); p.memo=d.memo.trim(); p.hours=d.hours.trim(); p.park=d.park.trim();
+  p.addr=d.addr.trim(); p.memo=d.memo.trim(); p.tips=d.tips.trim(); p.cons=d.cons.trim();
+  p.hours=d.hours.trim(); p.park=d.park.trim();
   p.tags=d.tags;
   if(typeof d.lat==="number"){ p.lat=d.lat; p.lng=d.lng; }
   savePlace(p);
