@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>김근우 ♥ 한지연 — 이탈리아 신혼여행 가이드</title>
+<meta name="description" content="센니 & 송현 부부가 직접 다녀온 이탈리아 신혼여행 가이드 — 밀라노 5곳 · 베네치아 11곳 · 피렌체 13곳. 도시별 지도, 솔직 후기와 현지 꿀팁, 12월 겨울 생존 팁.">
+<meta name="theme-color" content="#FAF6EE">
+<meta name="color-scheme" content="light">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="이탈리아 가이드">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Noto+Serif+KR:wght@400;600&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{
+  --cream:#FAF6EE;
+  --linen:#F4ECE0;
+  --paper:#FFFDF8;
+  --terra:#C85A32;
+  --terra-d:#A3431F;
+  --terra-s:#F7E4DA;
+  --olive:#4B644A;
+  --olive-d:#36492F;
+  --olive-s:#EDF1E8;
+  --espresso:#2C221E;
+  --ink:#2C221E;
+  --ink2:#6B5B52;
+  --ink3:#9A8B7F;
+  --gold:#D9A441;
+  --gold-s:#FBF1DA;
+  --line:#E6D8C6;
+  --line2:#D8C6AE;
+  --shadow:0 1px 2px rgba(44,34,30,.04), 0 10px 26px -22px rgba(44,34,30,.5);
+  --shadow-sm:0 1px 2px rgba(44,34,30,.05);
+  --r:14px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;padding:0;
+  font-family:"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",system-ui,sans-serif;
+  font-size:14px;line-height:1.62;letter-spacing:-.008em;
+  color:var(--ink);
+  background:
+    radial-gradient(120% 30% at 50% -4%, #FFF6E6 0%, rgba(255,246,230,0) 62%),
+    radial-gradient(70% 22% at 100% 6%, #F6EFE1 0%, rgba(246,239,225,0) 70%),
+    var(--cream);
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:calc(34px + env(safe-area-inset-bottom));
+  overflow-x:hidden;
+}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+a{color:inherit;text-decoration:none}
+b,strong{font-weight:700}
+h1,h2,h3{margin:0}
+.serif{font-family:"Noto Serif KR","Playfair Display",serif}
+.lat{font-family:"Playfair Display","Cormorant Garamond",serif}
+.wrap{max-width:520px;margin:0 auto;padding:0 18px}
+
+/* ---------- tricolore ---------- */
+.tricolore{display:flex;height:3px;width:100%}
+.tricolore i{display:block;width:33.3333%;height:3px}
+.tricolore i:nth-child(1){background:#009246}
+.tricolore i:nth-child(2){background:#F2ECE0;box-shadow:inset 0 -1px 0 rgba(216,198,174,.7)}
+.tricolore i:nth-child(3){background:#CE2B37}
+
+/* ---------- hero ---------- */
+.hero{padding:22px 0 0;text-align:center;position:relative}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:7px;
+  font-family:"Playfair Display",serif;font-size:9.5px;letter-spacing:.32em;
+  text-transform:uppercase;color:var(--ink3);
+}
+.eyebrow::before,.eyebrow::after{content:"";width:16px;height:1px;background:var(--line2)}
+.hero h1{
+  margin:12px 0 0;font-family:"Noto Serif KR",serif;font-weight:600;
+  font-size:24px;line-height:1.42;color:var(--espresso);letter-spacing:-.02em;
+}
+.hero h1 .nm{border-bottom:1px solid rgba(200,90,50,.28);padding-bottom:1px}
+.hero h1 .he{color:var(--terra);font-family:"Playfair Display",serif;font-size:21px;padding:0 3px;vertical-align:1px}
+.hero .lat2{
+  display:block;margin-top:9px;font-family:"Playfair Display",serif;font-style:italic;
+  font-size:12.5px;color:var(--terra);letter-spacing:.02em;
+}
+.hero .rule{
+  display:flex;align-items:center;justify-content:center;gap:8px;margin:14px auto 0;max-width:250px;
+}
+.hero .rule i{flex:1;height:1px;background:var(--line2)}
+.hero .rule span{font-size:9px;color:var(--gold);letter-spacing:.2em}
+.hero .sub{
+  margin:13px auto 0;max-width:330px;font-size:12.5px;line-height:1.75;color:var(--ink2);
+  word-break:keep-all;
+}
+.hero .sub b{color:var(--ink);font-weight:500}
+.progress{
+  display:inline-flex;align-items:center;gap:8px;margin-top:15px;padding:6px 13px;
+  border:1px solid var(--line2);border-radius:999px;background:rgba(255,253,248,.8);
+  font-size:11px;font-weight:500;color:var(--ink2);box-shadow:var(--shadow-sm);
+}
+.progress b{font-family:"Noto Sans KR",sans-serif;font-weight:700;font-size:12px;color:var(--terra);
+  font-variant-numeric:tabular-nums}
+.progress .pv{margin-left:2px;color:var(--olive);font-weight:700}
+.citypick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.citypick button{
+  padding:11px 4px 10px;border:1px solid var(--line2);border-radius:12px;
+  background:var(--paper);box-shadow:var(--shadow-sm);
+  display:flex;flex-direction:column;align-items:center;gap:2px;transition:border-color .15s;
+}
+.citypick button:active{background:var(--linen)}
+.citypick .e{font-size:15px;line-height:1.2;opacity:.9}
+.citypick .n{font-family:"Noto Serif KR",serif;font-size:12px;font-weight:600;color:var(--espresso)}
+.citypick .c{font-family:"Playfair Display",serif;font-size:10px;color:var(--ink3);letter-spacing:.06em}
+
+/* ---------- tabs ---------- */
+.tabs{
+  position:sticky;top:0;z-index:60;margin-top:20px;
+  padding:calc(env(safe-area-inset-top) + 8px) 18px 0;
+  background:rgba(250,246,238,.985);
+  -webkit-backdrop-filter:saturate(140%) blur(8px);
+  backdrop-filter:saturate(140%) blur(8px);
+  box-shadow:0 10px 14px -14px rgba(44,34,30,.42);
+}
+.tabs-in{display:flex;gap:0;max-width:520px;margin:0 auto;border-bottom:1px solid var(--line2)}
+.tab{
+  flex:1 0 auto;position:relative;padding:8px 4px 10px;white-space:nowrap;
+  font-family:"Noto Serif KR",serif;font-size:12.5px;color:var(--ink3);
+}
+.tab b{display:block;font-family:"Playfair Display",serif;font-size:9.5px;font-weight:500;
+  color:var(--ink3);letter-spacing:.1em;margin-top:1px}
+.tab[aria-selected="true"]{color:var(--espresso)}
+.tab[aria-selected="true"] b{color:var(--terra)}
+.tab::after{
+  content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:transparent;
+}
+.tab[aria-selected="true"]::after{background:var(--terra)}
+
+/* ---------- city ---------- */
+.city{padding-top:4px;animation:fade .25s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+
+.card-intro{
+  position:relative;margin-top:16px;padding:18px 17px 16px;background:var(--paper);
+  border:1px solid var(--line2);border-radius:var(--r);box-shadow:var(--shadow);
+}
+.card-intro::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:2px;background:var(--terra)}
+.card-intro .lbl{
+  display:flex;align-items:baseline;gap:7px;font-size:10px;color:var(--terra);
+}
+.card-intro .lbl i{
+  font-style:normal;font-family:"Playfair Display",serif;font-size:9px;letter-spacing:.26em;
+  text-transform:uppercase;
+}
+.card-intro .lbl::before{display:none}
+.card-intro .lbl .dot{width:3px;height:3px;border-radius:50%;background:var(--line2);align-self:center}
+.card-intro .q{
+  margin:8px 0 0;font-family:"Noto Serif KR",serif;font-weight:400;font-size:14.5px;
+  line-height:1.86;color:var(--espresso);word-break:keep-all;
+}
+.card-intro .q em{font-style:normal;background:linear-gradient(transparent 68%, rgba(217,164,65,.34) 68%)}
+.card-intro .facts{display:flex;flex-direction:column;gap:6px;margin:13px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.card-intro .facts div{display:flex;gap:8px;font-size:11.8px;line-height:1.6;color:var(--ink2);word-break:keep-all}
+.card-intro .facts .e{flex:none;font-size:11px;line-height:1.7;opacity:.85}
+.card-intro .facts .k{flex:none;min-width:52px;color:var(--espresso);font-weight:500}
+
+/* ---------- map ---------- */
+.maplbl{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:16px 1px 8px}
+.maplbl .t{font-family:"Noto Serif KR",serif;font-size:12.5px;color:var(--espresso);letter-spacing:.01em}
+.maplbl .s{font-size:10px;color:var(--ink3)}
+.mapbox{
+  position:relative;height:252px;border:1px solid var(--line2);border-radius:var(--r);
+  box-shadow:var(--shadow);overflow:hidden;background:#F1E9DC;
+}
+.mapbox .leaflet-container{width:100%;height:100%;background:#F1E9DC;
+  font-family:"Noto Sans KR",sans-serif;filter:saturate(.72) sepia(.16) brightness(1.02) contrast(.97)}
+.mapbox .leaflet-control-attribution{
+  font-family:"Playfair Display",serif;font-size:7.5px;line-height:1.5;
+  background:rgba(255,253,248,.86);color:#9A8B7F;padding:0 4px;border-radius:3px 0 0 0;
+}
+.mapbox .leaflet-control-attribution a{color:#9A8B7F}
+.maphint{margin:7px 2px 0;font-size:10.3px;line-height:1.6;color:var(--ink3);text-align:center}
+.maphint b{font-family:"Playfair Display",serif;color:var(--olive-d);font-weight:600;font-size:10.5px}
+.mapnote{
+  position:absolute;left:9px;bottom:9px;z-index:500;pointer-events:none;
+  font-family:"Playfair Display",serif;font-size:9px;letter-spacing:.12em;text-transform:uppercase;
+  color:#6B5B52;background:rgba(255,253,248,.9);border:1px solid rgba(216,198,174,.9);
+  border-radius:4px;padding:2px 6px;
+}
+.mapload{position:absolute;inset:0;display:grid;place-items:center;text-align:center;
+  font-size:11.5px;color:var(--ink3);padding:20px;line-height:1.7}
+.mapload .sp{width:18px;height:18px;margin:0 auto 8px;border-radius:50%;
+  border:2px solid var(--line);border-top-color:var(--terra);animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.mapfail{position:absolute;inset:0;display:grid;place-items:center;text-align:center;
+  padding:18px;font-size:11px;color:var(--ink2);line-height:1.8}
+
+/* pins */
+.pinwrap{background:none;border:0}
+.pin{width:28px;height:28px;display:grid;place-items:center;transition:transform .15s ease}
+.pin i{
+  display:grid;place-items:center;width:25px;height:25px;border-radius:50%;
+  background:var(--paper);border:1.4px solid var(--terra);
+  font-family:"Playfair Display",serif;font-style:normal;font-size:11.5px;font-weight:600;
+  color:var(--terra-d);line-height:1;box-shadow:0 1px 3px rgba(44,34,30,.18);
+}
+.pin.on{transform:scale(1.18)}
+.pin.on i{background:var(--terra);color:#FFF9F1;border-color:var(--terra-d);
+  box-shadow:0 2px 6px rgba(200,90,50,.4)}
+.pin.done i{border-color:var(--olive);color:var(--olive-d);background:var(--olive-s)}
+.pin.done.on i{background:var(--olive);color:#FFFDF6}
+.cl{
+  display:grid;place-items:center;min-width:28px;height:28px;padding:0 6px;border-radius:14px;
+  background:var(--paper);border:1.4px solid var(--olive);
+  font-family:"Playfair Display",serif;font-size:11.5px;font-weight:600;color:var(--olive-d);
+  box-shadow:0 1px 4px rgba(44,34,30,.22);
+}
+.cl.on{background:var(--olive);color:#FFFDF6}
+.cl b{font-weight:600}
+.cl b::after{content:"곳";font-family:"Noto Sans KR",sans-serif;font-size:8.5px;margin-left:1px;opacity:.85}
+.ipop .leaflet-popup-content-wrapper{
+  background:var(--paper);border:1px solid var(--line2);border-radius:8px;
+  box-shadow:0 8px 24px -12px rgba(44,34,30,.45);padding:0;
+}
+.ipop .leaflet-popup-content{margin:9px 11px;line-height:1.5;font-family:"Noto Sans KR",sans-serif}
+.ipop .leaflet-popup-tip{background:var(--paper);border:1px solid var(--line2);box-shadow:none}
+.ipop .pt{display:block;font-family:"Noto Serif KR",serif;font-size:12px;font-weight:600;color:var(--espresso)}
+.ipop .pc{display:block;font-family:"Playfair Display",serif;font-style:italic;font-size:9.5px;color:var(--ink3);margin-top:1px}
+.ipop .pl{display:inline-block;margin-top:6px;font-size:10px;font-weight:500;color:var(--terra);
+  border-bottom:1px solid rgba(200,90,50,.4);padding-bottom:1px}
+
+/* ---------- chips row ---------- */
+.chiprow{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:12px -18px 0;
+  padding:2px 18px 5px;-webkit-overflow-scrolling:touch}
+.chiprow::-webkit-scrollbar{display:none}
+.schip{
+  flex:none;display:inline-flex;align-items:center;gap:5px;padding:5px 11px 5px 7px;
+  border:1px solid var(--line);border-radius:999px;background:var(--paper);
+  font-size:11px;color:var(--ink2);white-space:nowrap;box-shadow:var(--shadow-sm);
+}
+.schip u{
+  text-decoration:none;display:grid;place-items:center;width:17px;height:17px;border-radius:50%;
+  border:1px solid var(--line2);font-family:"Playfair Display",serif;font-size:9.5px;color:var(--terra);
+}
+.schip[aria-current="true"]{background:var(--terra);border-color:var(--terra);color:#FFF9F1}
+.schip[aria-current="true"] u{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.4);color:#FFF9F1}
+.schip.is-done u{background:var(--olive-s);border-color:#BCCDB4;color:var(--olive-d)}
+
+/* ---------- filters ---------- */
+.filtrow{display:flex;align-items:center;gap:6px;margin:16px 0 0;flex-wrap:wrap}
+.fbtn{
+  display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:999px;
+  border:1px solid var(--line2);background:var(--paper);font-size:11.5px;color:var(--ink2);
+}
+.fbtn b{font-family:"Playfair Display",serif;font-size:10.5px;color:var(--ink3)}
+.fbtn[aria-pressed="true"]{background:var(--olive);border-color:var(--olive);color:#FBFCF7}
+.fbtn[aria-pressed="true"] b{color:rgba(255,255,255,.75)}
+.fcount{margin-left:auto;font-size:10.5px;color:var(--ink3);font-family:"Playfair Display",serif;letter-spacing:.04em}
+.fcount i{font-style:normal;color:var(--olive);font-weight:600}
+
+/* ---------- place cards ---------- */
+.cards{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.pcard{
+  position:relative;padding:15px 15px 13px;background:var(--paper);
+  border:1px solid var(--line2);border-radius:var(--r);box-shadow:var(--shadow);
+  transition:border-color .18s, box-shadow .18s, background .18s;
+}
+.pcard.hl{border-color:var(--terra);box-shadow:0 0 0 3px rgba(200,90,50,.08), var(--shadow)}
+.pcard.done{background:#FCFBF5;border-color:#CFD8C8}
+.pcard.done .num{border-color:var(--olive);color:var(--olive-d);background:var(--olive-s)}
+.pc-top{display:flex;align-items:flex-start;gap:11px}
+.num{
+  flex:none;display:grid;place-items:center;width:27px;height:27px;border-radius:50%;
+  border:1.3px solid var(--terra);background:#FFFBF4;
+  font-family:"Playfair Display",serif;font-size:12px;font-weight:600;color:var(--terra-d);
+  margin-top:2px;
+}
+.pc-name{flex:1;min-width:0}
+.pc-name h3{
+  font-family:"Noto Serif KR",serif;font-size:15px;font-weight:600;line-height:1.45;
+  color:var(--espresso);letter-spacing:-.015em;word-break:keep-all;
+}
+.pc-name .en{
+  display:block;margin-top:2px;font-family:"Playfair Display",serif;font-style:italic;
+  font-size:11px;color:var(--ink3);line-height:1.4;word-break:break-word;
+}
+.stamp{
+  flex:none;display:inline-flex;align-items:center;gap:3px;padding:2px 7px;
+  border:1px solid #BCCDB4;border-radius:4px;background:var(--olive-s);
+  font-size:9px;font-weight:700;letter-spacing:.06em;color:var(--olive-d);
+}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.tag{
+  display:inline-flex;align-items:center;padding:2px 8px;border-radius:4px;
+  font-size:10.5px;line-height:1.6;letter-spacing:-.005em;
+  border:1px solid var(--line);background:#FBF7F0;color:var(--ink2);
+}
+.tag.hot{background:var(--terra-s);border-color:#EAC3B0;color:var(--terra-d)}
+.tag.star{background:var(--gold-s);border-color:#EBD8A9;color:#8A6413}
+.tag.food{background:#FAEAE4;border-color:#EBC6B9;color:#9C4237}
+.tag.warn{background:#F3EEF7;border-color:#DCD0E6;color:#6A4F82}
+.tag.ref{background:#F4EFE8;border-color:#E4D8C9;color:#7A6A5F}
+.tag.tip{background:#EDF2F3;border-color:#CFDDE0;color:#3F6470}
+.tag.pass{background:#F5F2ED;border-color:#E7DED3;color:#94857A}
+.tips{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.tips li{position:relative;padding-left:12px;font-size:12.6px;line-height:1.72;color:#4A3D36;word-break:keep-all}
+.tips li::before{content:"";position:absolute;left:0;top:9px;width:4px;height:1px;background:var(--terra)}
+.tips li b{font-weight:700;color:var(--espresso);background:linear-gradient(transparent 72%, rgba(217,164,65,.3) 72%)}
+.note{
+  margin:11px 0 0;padding:9px 11px 9px 12px;border-left:2px solid var(--gold);
+  background:#FEFAF0;border-radius:0 6px 6px 0;
+}
+.note .nl{
+  display:block;font-family:"Playfair Display",serif;font-size:8.5px;letter-spacing:.22em;
+  text-transform:uppercase;color:#A9863C;
+}
+.note p{margin:3px 0 0;font-family:"Noto Serif KR",serif;font-size:12.4px;line-height:1.8;color:#5A4736;word-break:keep-all}
+.local{
+  margin:11px 0 0;padding:10px 11px;border:1px solid #D3DDCB;border-radius:8px;background:var(--olive-s);
+}
+.local .ll{
+  display:flex;align-items:center;gap:5px;font-size:9.5px;font-weight:700;letter-spacing:.04em;
+  color:var(--olive-d);margin-bottom:4px;
+}
+.local ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.local li{font-size:11.9px;line-height:1.7;color:#41503A;word-break:keep-all;padding-left:9px;position:relative}
+.local li::before{content:"·";position:absolute;left:1px;top:0;color:#8BA07F;font-weight:700}
+.addr{margin-top:9px;font-size:10.5px;line-height:1.6;color:var(--ink3)}
+.acts{display:grid;grid-template-columns:1fr auto;gap:7px;margin-top:12px}
+.gm{
+  display:flex;align-items:center;justify-content:center;gap:6px;min-height:38px;
+  border:1px solid var(--line2);border-radius:9px;background:#FFFBF4;
+  font-size:12px;font-weight:500;color:var(--espresso);
+}
+.gm:active{background:var(--linen)}
+.gm .ar{font-size:10px;color:var(--ink3)}
+.vbtn{
+  display:flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:0 13px;
+  border:1px solid var(--line2);border-radius:9px;background:var(--paper);
+  font-size:11.5px;color:var(--ink2);
+}
+.vbtn .bx{
+  display:grid;place-items:center;width:15px;height:15px;border-radius:3px;
+  border:1.2px solid var(--line2);font-size:9px;color:transparent;line-height:1;
+}
+.vbtn[aria-pressed="true"]{background:var(--olive);border-color:var(--olive);color:#FBFCF7}
+.vbtn[aria-pressed="true"] .bx{background:#FBFCF7;border-color:#FBFCF7;color:var(--olive-d)}
+
+/* ---------- winter strip ---------- */
+.winter{
+  margin-top:20px;padding:13px 14px;border:1px solid #D9DCCB;border-radius:var(--r);
+  background:linear-gradient(150deg,#F7F8F1,#F2F5EA);
+}
+.winter .wt{
+  display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;letter-spacing:.02em;
+  color:var(--olive-d);margin-bottom:7px;
+}
+.winter .wr{display:flex;flex-wrap:wrap;gap:5px 10px;font-size:11.2px;color:#4C5843;line-height:1.6}
+.winter .wr span{white-space:nowrap}
+.winter .wr b{font-weight:700;color:var(--olive-d)}
+
+/* ---------- all tab ---------- */
+.allhd{padding-top:18px}
+.allhd .k{display:block;font-family:"Playfair Display",serif;font-size:9px;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--terra)}
+.allhd h2{margin-top:7px;font-family:"Noto Serif KR",serif;font-size:18px;font-weight:600;color:var(--espresso)}
+.allhd p{margin:7px 0 0;font-size:12.3px;line-height:1.75;color:var(--ink2);word-break:keep-all}
+.allstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:15px}
+.allstat{
+  padding:12px 5px 10px;text-align:center;border:1px solid var(--line2);border-radius:12px;
+  background:var(--paper);box-shadow:var(--shadow-sm);
+}
+.allstat b{display:block;font-family:"Playfair Display",serif;font-size:20px;font-weight:600;color:var(--terra);line-height:1.1}
+.allstat span{display:block;margin-top:3px;font-size:10px;color:var(--ink3)}
+.citysum{
+  display:block;width:100%;text-align:left;margin-top:11px;padding:16px 15px 14px;
+  background:var(--paper);border:1px solid var(--line2);border-radius:var(--r);box-shadow:var(--shadow);
+}
+.citysum:active{background:#FFFBF4}
+.citysum .top{display:flex;align-items:baseline;gap:8px}
+.citysum .e{font-size:13px}
+.citysum .n{flex:1;font-family:"Noto Serif KR",serif;font-size:15px;font-weight:600;color:var(--espresso)}
+.citysum .n i{font-style:normal;font-family:"Playfair Display",serif;font-size:11px;color:var(--ink3);margin-left:5px}
+.citysum .go{font-family:"Playfair Display",serif;font-size:10.5px;color:var(--terra)}
+.citysum p{margin:7px 0 0;font-size:12.2px;line-height:1.75;color:var(--ink2);word-break:keep-all}
+.citysum .picks{display:flex;flex-wrap:wrap;gap:4px;margin-top:9px}
+.citysum .picks span{font-size:10px;color:#6B5B52;background:#F7F2E9;border:1px solid var(--line);
+  border-radius:4px;padding:2px 7px}
+.winterbox{margin-top:18px;padding:17px 16px 14px;border:1px solid #D9DCCB;border-radius:var(--r);
+  background:linear-gradient(160deg,#F9FAF4,#F2F5EA);box-shadow:var(--shadow)}
+.winterbox .h{
+  font-family:"Noto Serif KR",serif;font-size:14.5px;font-weight:600;color:var(--olive-d);
+  display:flex;align-items:center;gap:7px;
+}
+.winterbox .lead{margin:7px 0 0;font-size:11.8px;line-height:1.7;color:#4C5843}
+.winterbox ol{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.winterbox li{display:flex;gap:9px;font-size:12.2px;line-height:1.72;color:#3F4B37;word-break:keep-all}
+.winterbox li .e{flex:none;font-size:12px;line-height:1.75}
+.winterbox li b{font-weight:700;color:var(--olive-d)}
+.crossbox{margin-top:16px;padding:16px;border:1px solid var(--line2);border-radius:var(--r);
+  background:var(--paper);box-shadow:var(--shadow)}
+.crossbox .h{font-family:"Noto Serif KR",serif;font-size:13.5px;font-weight:600;color:var(--espresso)}
+.crossbox ul{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
+.crossbox li{display:flex;gap:8px;font-size:12px;line-height:1.7;color:#4A3D36;word-break:keep-all}
+.crossbox li .e{flex:none}
+.crossbox li b{font-weight:700;color:var(--espresso)}
+
+/* ---------- footer ---------- */
+.foot{margin-top:26px;text-align:center}
+.foot .sig{
+  display:inline-block;font-family:"Playfair Display",serif;font-style:italic;font-size:11px;
+  color:var(--terra);letter-spacing:.04em;
+}
+.foot p{margin:7px 0 0;font-size:10px;line-height:1.9;color:var(--ink3);word-break:keep-all}
+@media (max-width:360px){
+  .hero h1{font-size:21.5px}
+  .tag{font-size:10px}
+  .acts{grid-template-columns:1fr}
+  .vbtn{justify-content:flex-start;padding:0 10px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<div class="tricolore" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<header class="hero wrap">
+  <span class="eyebrow">Italia · Honeymoon Guide</span>
+  <h1><span class="nm">김근우</span> <span class="he">♥</span> <span class="nm">한지연</span><br>이탈리아 신혼여행 가이드</h1>
+  <span class="lat2">Milano · Venezia · Firenze</span>
+  <div class="rule"><i></i><span>◆</span><i></i></div>
+  <p class="sub">센니 &amp; 송현 부부가 직접 다녀온 찐 후기 모음<br>도시별 동선과 솔직 꿀팁</p>
+  <div class="progress" id="progress"><span>방문 기록</span> <b id="pv">0</b> / 29 <span class="pv" id="pp">0%</span></div>
+  <div class="citypick">
+    <button type="button" data-jump="milano"><span class="e">🌷</span><span class="n">밀라노</span><span class="c">5 PLACES</span></button>
+    <button type="button" data-jump="venezia"><span class="e">🛶</span><span class="n">베네치아</span><span class="c">11 PLACES</span></button>
+    <button type="button" data-jump="firenze"><span class="e">🌇</span><span class="n">피렌체</span><span class="c">13 PLACES</span></button>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="도시 선택">
+  <div class="tabs-in" role="tablist">
+    <button class="tab" role="tab" id="tab-all" aria-controls="c-all" aria-selected="false" data-city="all">전체<b>ALL</b></button>
+    <button class="tab" role="tab" id="tab-milano" aria-controls="c-milano" aria-selected="true" data-city="milano">밀라노<b>MILANO</b></button>
+    <button class="tab" role="tab" id="tab-venezia" aria-controls="c-venezia" aria-selected="false" data-city="venezia">베네치아<b>VENEZIA</b></button>
+    <button class="tab" role="tab" id="tab-firenze" aria-controls="c-firenze" aria-selected="false" data-city="firenze">피렌체<b>FIRENZE</b></button>
+  </div>
+</nav>
+
+<main class="wrap" id="main">
+  <section class="city" id="c-all" role="tabpanel" aria-labelledby="tab-all" data-city="all" hidden></section>
+  <section class="city" id="c-milano" role="tabpanel" aria-labelledby="tab-milano" data-city="milano"></section>
+  <section class="city" id="c-venezia" role="tabpanel" aria-labelledby="tab-venezia" data-city="venezia" hidden></section>
+  <section class="city" id="c-firenze" role="tabpanel" aria-labelledby="tab-firenze" data-city="firenze" hidden></section>
+</main>
+
+<footer class="foot wrap">
+  <span class="sig">Senni &amp; Songhyun · Italia 2026</span>
+  <p>센니 &amp; 송현 부부의 실제 여행 메모 + 여행자 후기로 확인한 현지 정보예요.<br>가격·운영시간은 바뀔 수 있으니 카드의 <b>구글 지도</b>에서 최신 정보를 확인해 주세요.</p>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+<script>
+(function(){
+  "use strict";
+
+  /* =========================================================
+     DATA — 센니 님 원문 후기 + 확인한 현지 꿀팁
+     좌표: OpenStreetMap Nominatim 확인값
+     ========================================================= */
+  var CITIES = [
+    {
+      key:"milano", name:"밀라노", lat:"Milano", emoji:"🌷",
+      intro:"밀라노는 볼거리가 <em>두오모 앞 한 블록</em>에 거의 다 몰려 있어요. 당일치기라면 대성당과 그 주변만 봐도 충분!",
+      summary:"당일치기라면 두오모 한 블록이면 충분. 대성당·갤러리아·리저브가 걸어서 닿는 거리.",
+      picks:["두오모 강추","갤러리아 산책","리저브 로제터리"],
+      facts:[
+        ["📍","한 블록","두오모 · 갤러리아 · 리저브 로제터리"],
+        ["🚇","다른 방향","산 시로는 시내에서 떨어져 있어요"],
+        ["🍸","저녁","나빌리오는 18시 이후 아페리티보"]
+      ],
+      stops:[
+        { n:1, name:"밀라노 대성당", en:"Duomo di Milano", short:"두오모",
+          ll:[45.46417,9.19161], q:"Duomo di Milano",
+          tags:[["🔥 강추","hot"],["⭐ 필수","star"],["🎫 당일예매 OK","tip"]],
+          tips:[
+            "크기도 엄청나고 외관부터 웅장해요. 내부도 상당히 화려하고 예뻐요.",
+            "바로 앞 광장도 분위기가 좋고 주변에 볼 만한 곳이 많아요.",
+            "도보 몇 분 거리에 전 세계 <b>6곳뿐인 스타벅스 리저브 로제터리</b> — 일반 매장과 다른 특별한 대형 콘셉트라 구경할 만해요.",
+            "내부 입장권은 <b>당일 인터넷 예매도 가능</b>했어요."
+          ],
+          note:"당일치기라면 여기와 이 주변만 가도 될 듯. 강추.",
+          local:[
+            "루프탑(테라스) 티켓 추천 — 공식 요금 테라스 계단 16€ / 리프트 18€, 대성당+테라스 계단 22€ · 리프트 26€. 리프트도 첫 번째 테라스까지만 가고, 꼭대기와 내려올 때는 계단이에요(약 80계단).",
+            "어깨·무릎은 가려야 입장돼요. 모자·큰 배낭 반입 금지, 테라스는 하이힐 금지. 얇은 스카프 하나 챙기면 다른 성당에서도 유용해요.",
+            "스타벅스 리저브 로제터리는 2층이 '성인 전용 바'예요. 시그니처인 에스프레소 마티니를 2층에서. 낮엔 입장 줄이 길어서 오픈런 아니면 밤이 여유로워요."
+          ] },
+
+        { n:2, name:"갤러리아 비토리오 에마누엘레 2세", en:"Galleria Vittorio Emanuele II", short:"갤러리아",
+          ll:[45.46568,9.19003], q:"Galleria Vittorio Emanuele II Milano",
+          tags:[["💡 참고","ref"],["📸 건축·천장","tip"]],
+          tips:[
+            "밀라노 대성당 바로 옆에 있는 고급 쇼핑몰인데, 내부 건축물과 천장 장식이 예뻐서 산책 삼아 가볼 만해요.",
+            "쇼핑은 안 해도 됩니다. 나도 쇼핑 안 했음.",
+            "두오모 바로 옆이니 잠깐 분위기만 즐기고 오기 좋아요."
+          ],
+          local:[
+            "천장 모자이크는 중앙 돔 바로 아래에서 올려다볼 때 가장 잘 보여요. 개장 직후가 한산해서 사진 담기 좋아요.",
+            "두오모 입장 전후로 5~10분이면 충분한 코스예요."
+          ] },
+
+        { n:3, name:"산타 마리아 델레 그라치에 성당", en:"Santa Maria delle Grazie", short:"최후의 만찬",
+          ll:[45.46671,9.16962], q:"Santa Maria delle Grazie Milano",
+          tags:[["⚠️ 예약 필수","warn"],["🎨 최후의 만찬","tip"]],
+          tips:[
+            "레오나르도 다빈치 <b>'최후의 만찬'</b>이 있어서 유명한 곳이에요.",
+            "작품 보존 때문에 입장 인원이 제한되어 있어서 <b>예약이 매우 어려워요</b>.",
+            "그림에 관심 있어서 미리 예약하거나 웃돈을 주고 사는 사람이 아니면 못 보고 오는 사람이 많은 것 같아요.",
+            "나도 못 갔음."
+          ],
+          local:[
+            "'최후의 만찬'은 시간 지정·소수 인원으로만 열려서 공식 사이트 예약이 사실상 필수예요. 방문 날짜가 정해지면 가장 먼저 잡으세요.",
+            "관람은 짧게 끝나니 두오모·리저브와 같은 날 오전·오후로 묶으면 동선이 좋아요(도보 15~20분)."
+          ] },
+
+        { n:4, name:"산 시로 (주세페 메아차)", en:"Stadio Giuseppe Meazza · San Siro", short:"산 시로",
+          ll:[45.4782,9.12396], q:"Stadio Giuseppe Meazza San Siro Milano", far:1,
+          tags:[["⚽ 축구팬만","ref"],["💡 참고","ref"]],
+          tips:[
+            "이탈리아에서 가장 인기 있는 팀인 AC밀란·인터밀란의 홈구장이고, 전 세계 축구 경기장 중 상징성이 큰 곳이에요.",
+            "나는 축구 시즌이 아니라 앞에만 가보고 경기는 못 봤어요. 지금은 시즌이니 시간이 맞으면 가봐도 좋아요.",
+            "다른 관광지와는 거리가 있으니 <b>관심 없으면 비추천</b>."
+          ],
+          local:[
+            "경기일엔 지하철 M5 'San Siro Stadio'역이 가장 편해요. 킥오프 2시간 전부터 붐비니 여유 있게.",
+            "경기가 없는 날에도 뮤지엄·경기장 투어가 있어요(공식 투어)."
+          ] },
+
+        { n:5, name:"나빌리오 운하", en:"Navigli · Naviglio Grande", short:"나빌리오",
+          ll:[45.45018,9.1709], q:"Navigli Milano",
+          tags:[["🍸 아페리티보","food"],["💡 참고","ref"]],
+          tips:[
+            "밀라노 젊은이들의 핫플 느낌이라고 해요.",
+            "이탈리아 사람들이 저녁 먹기 전에 가벼운 술과 간식을 먹는 <b>아페리티보</b> 문화를 하러 많이 가는 듯해요.",
+            "아페롤·캄파리에 탄산을 넣은 <b>아페롤 스프리츠 / 캄파리 스프리츠</b>를 많이 마셔요.",
+            "꼭 가야 할 곳은 아님."
+          ],
+          local:[
+            "아페리티보는 보통 18:00~20:00. 음료 한 잔 8~12€에 부페 안주가 포함되는 방식이에요(가게마다 다름).",
+            "18:30까지 가야 자리를 잡기 좋고, 20:30이면 음식이 거의 떨어져요. '음식 포함이냐(è incluso?)'를 물으면 관광지 바에서 추가 요금 내는 일을 피할 수 있어요."
+          ] }
+      ]
+    },
+
+    {
+      key:"venezia", name:"베네치아", lat:"Venezia", emoji:"🛶",
+      intro:"베네치아는 <em>역사와 관광지 스토리를 좀 공부하고</em> 가면 훨씬 좋아요. 수상버스(바포레토) 기간권을 끊으면 편하고, <em>1~7번은 걸어서 갈 수 있는 곳</em>에 모여 있으니 꼭 가보길 추천!",
+      summary:"1~7번은 도보권에 밀집. 바포레토 기간권 하나면 섬까지 다 돌 수 있어요.",
+      picks:["산 마르코 광장","두칼레 궁전","종탑 전망","인생 햄버거"],
+      facts:[
+        ["📍","도보권","1~7번은 한 동네에 모여 있어요"],
+        ["🚤","수상버스","9~10번(부라노·무라노)은 배로 이동"],
+        ["🌇","12월","일몰 16:30 — 오후 일정은 서둘러요"]
+      ],
+      stops:[
+        { n:1, name:"산 마르코 광장", en:"Piazza San Marco", short:"산 마르코 광장",
+          ll:[45.43426,12.33867], q:"Piazza San Marco Venezia",
+          tags:[["⭐ 필수","star"],["🌙 밤도 예쁨","tip"]],
+          tips:[
+            "베네치아 중심 광장이고 주요 관광지 대부분이 근처라 <b>방문 필수</b>예요.",
+            "광장이 넓고 건물이 예뻐요. 낮도 좋고 밤(조명)도 예뻐요."
+          ],
+          local:[
+            "아쿠아 알타(만조) 때는 광장에 임시 보도가 깔려요. 12월엔 이른 아침과 조명 켜진 밤이 가장 한산해요.",
+            "광장을 활보하는 비둘기에게 먹이를 주면 안 돼요(과태료)."
+          ] },
+
+        { n:2, name:"두칼레 궁전", en:"Palazzo Ducale", short:"두칼레 궁전",
+          ll:[45.43421,12.34059], q:"Palazzo Ducale Venezia",
+          tags:[["🔥 강추","hot"],["🎫 당일예약","tip"]],
+          tips:[
+            "과거 베네치아 공화국의 궁전. 내부가 화려하고 예뻐요. 당일 예약 가능했어요.",
+            "내부 관람을 하면 <b>감옥(카사노바 탈옥 감옥) 투어</b>와 <b>탄식의 다리 건너기</b>가 가능해요.",
+            "추천!"
+          ],
+          local:[
+            "티켓은 시간 지정제예요. 공식 사이트에서 미리 잡으면 현장 줄을 크게 줄일 수 있어요.",
+            "탄식의 다리는 궁전 코스 맨 끝에서 건너게 돼요. 감옥 쪽 작은 창으로 광장을 보는 게 포인트."
+          ] },
+
+        { n:3, name:"탄식의 다리", en:"Ponte dei Sospiri", short:"탄식의 다리",
+          ll:[45.43406,12.34086], q:"Ponte dei Sospiri Venezia",
+          tags:[["📸 사진","tip"],["🎫 궁전 투어로","ref"]],
+          tips:[
+            "두칼레 궁전과 감옥을 연결하는 다리. 죄수들이 마지막으로 바깥 풍경을 보던 곳이라는 스토리가 있어요.",
+            "내부보다 <b>외부에서 바라보는 모습</b>이 사진 찍기 예뻐요.",
+            "두칼레 궁전 내부 투어를 하면 이 다리를 직접 건널 수 있어요."
+          ],
+          local:[
+            "사진은 바로 옆 '폰테 델라 파글리아'에서 찍는 게 가장 예뻐요. 해 질 무렵 조명이 켜질 때가 하이라이트."
+          ] },
+
+        { n:4, name:"산 마르코 대성당", en:"Basilica di San Marco", short:"산 마르코 성당",
+          ll:[45.43455,12.33982], q:"Basilica di San Marco Venezia",
+          tags:[["💡 참고","ref"],["🎫 사전예약 추천","warn"]],
+          tips:[
+            "베네치아 대표 성당. 나는 입장은 안 했는데 내부가 예쁘다고 해요.",
+            "입장 대기가 있을 수 있어 <b>사전 예약 추천</b>."
+          ],
+          local:[
+            "2025년 7월부터 입장료 10€ · 실명 · 시간 지정제로 바뀌었어요. 공식 사이트(tickets.basilicasanmarco.it)에서 방문 90일 전부터 판매.",
+            "예약 시간 5분만 늦어도 못 들어가니 일찍 도착하고, 배낭은 근처 짐 보관소에 맡겨야 해요. 일요일은 14시부터 관람."
+          ] },
+
+        { n:5, name:"산 마르코 종탑", en:"Campanile di San Marco", short:"종탑 전망",
+          ll:[45.43404,12.33904], q:"Campanile di San Marco Venezia",
+          tags:[["⭐ 전망","star"],["🎫 당일예약","tip"]],
+          tips:[
+            "산 마르코 광장의 높은 종탑. 엘리베이터로 꼭대기까지 이동해요.",
+            "붉은 지붕·운하·섬이 한눈에 들어오는 전망.",
+            "당일 예약하고 올라갔어요."
+          ],
+          local:[
+            "종탑은 별도 티켓 15€(엘리베이터). 11~3월은 19시 전후로 닫아서, 일몰(16:30) 무렵 올라가면 노을 진 라군을 볼 수 있어요.",
+            "맑은 날 아니면 전망이 아쉬우니 그날 날씨 보고 결정하세요."
+          ] },
+
+        { n:6, name:"카페 플로리안", en:"Caffè Florian", short:"플로리안",
+          ll:[45.4336,12.33828], q:"Caffe Florian Piazza San Marco Venezia",
+          tags:[["🎻 라이브 연주","food"],["💸 가격 비쌈","warn"]],
+          tips:[
+            "이탈리아 최초의 카페이고 산 마르코 광장에 있어요. <b>핫초코를 처음 개발한 곳</b>.",
+            "가격이 비싸지만 한 번쯤(매일도) 갈 만해요. 라이브 연주 분위기가 정말 좋아요.",
+            "비슷한 카페 2곳이 더 있는데 나는 다른 곳에 갔어요. 연주·인테리어 보고 취향껏 고르면 됩니다."
+          ],
+          local:[
+            "야외석에서 연주를 들으면 <b>음악 감상료 1인 6€</b>가 음료값에 더 붙어요(공식 안내). 오케스트라는 보통 10:00~23:00.",
+            "12월엔 추우니 실내 홀 자리도 좋아요. 홀마다 그림과 장식이 달라서 구경하는 재미가 있어요."
+          ] },
+
+        { n:7, name:"리알토 다리", en:"Ponte di Rialto", short:"리알토 다리",
+          ll:[45.43807,12.33565], q:"Ponte di Rialto Venezia",
+          tags:[["📸 풍경","tip"],["👥 사람 많음","ref"]],
+          tips:[
+            "베네치아에서 가장 유명한 다리. 대운하 풍경이 예뻐요.",
+            "사람이 정말 많고, 주변에 상점·식당도 많아요."
+          ],
+          local:[
+            "다리 위는 인파에 밀려 사진 찍기 어려워요. 다리 아래 리알토 시장 쪽이나 산 폴로 방향 선착장에서 올려다보는 각도가 좋아요.",
+            "오전 9시 전이 가장 한산해요."
+          ] },
+
+        { n:8, name:"곤돌라 체험", en:"Gondola ride", short:"곤돌라",
+          ll:[45.43426,12.33694], q:"Gondola Bacino Orseolo Venezia",
+          tags:[["💸 가격 있음","warn"],["💡 선택","ref"]],
+          tips:[
+            "배를 타고 좁은 운하를 도는 체험. 가격은 좀 있지만 낭만 있고 기억에 남을 듯해요.",
+            "단톡방에서 동행을 구해 N빵을 하기도 했어요.",
+            "나는 수상버스만 타도 재밌어서 안 탔음."
+          ],
+          local:[
+            "곤돌라 요금은 시간대(낮/밤)로 정해져 있고 30분 기준이에요. 밤 요금이 더 비싸요.",
+            "한 배에 최대 4~5명이라 4명이 나눠 타면 1인 부담이 확 줄어요. 탑승 전 요금표 확인은 필수."
+          ] },
+
+        { n:9, name:"부라노섬", en:"Burano", short:"부라노섬",
+          ll:[45.48536,12.41754], q:"Burano Venezia", far:1,
+          tags:[["🌈 컬러섬","tip"],["💡 패스","pass"]],
+          tips:[
+            "본섬 밖이라 수상버스로 이동해요. 컬러풀한 건물이 예쁜 섬이고 아이유 뮤비로 유명해졌어요.",
+            "나는 안 감."
+          ],
+          local:[
+            "F.te Nove에서 12번 수상버스로 40~45분(무라노 경유). 무라노에서 갈아타면 만원 배를 놓치기 쉬워서 <b>부라노부터</b> 가는 게 정석이에요.",
+            "12월은 16:30에 해가 져서 오전 출발 추천. 왕복+구경 4시간 정도 잡으면 여유로워요."
+          ] },
+
+        { n:10, name:"무라노섬", en:"Murano", short:"무라노섬",
+          ll:[45.45846,12.35297], q:"Murano Venezia", far:1,
+          tags:[["🫧 유리공예","tip"],["💡 패스","pass"]],
+          tips:[
+            "부라노섬과 같이 묶어서 많이 가요. 유리공예로 유명한 섬.",
+            "나는 안 감."
+          ],
+          local:[
+            "본섬에서 12번으로 약 15분. 유리 공방 시연은 오전에 많이 해요.",
+            "부라노에서 돌아올 때 12번이 무라노를 경유하니, 부라노 → 무라노 순서로 묶으면 동선이 깔끔해요."
+          ] },
+
+        { n:11, name:"Morbido & croccante", en:"Ruga Giuffa 4833, Castello", short:"인생 햄버거",
+          ll:[45.43649,12.34215], q:"Morbido & croccante Ruga Giuffa 4833 Venezia",
+          tags:[["🍔 인생 햄버거","food"],["⏳ 대기 김","warn"]],
+          addr:"Ruga Giuffa 4833, Castello, Venezia · 산 마르코 광장에서 도보 5분",
+          tips:[
+            "유명해서 간 곳이 아니라 <b>걷다가 우연히 찾은</b> 햄버거집이에요.",
+            "와이프랑 나 둘 다 <b>인생 햄버거</b>라고 했고 또 가고 싶어요.",
+            "주문 후 대기 시간이 길었어요. 시간 여유를 두고 가세요."
+          ],
+          note:"여긴 진짜 또 가고 싶다. 지나가다 들른 게 신의 한 수.",
+          local:[
+            "산 마르코에서 5분 거리, 카스텔로 골목 안이에요. 구글 기준 화~일 10:00~23:30, <b>월요일 휴무</b>.",
+            "주문 후 대기가 길어서, 배고플 땐 근처를 한 바퀴 걷고 오는 방식이 좋아요."
+          ] }
+      ]
+    },
+
+    {
+      key:"firenze", name:"피렌체", lat:"Firenze", emoji:"🌇",
+      intro:"<em>개인적으로 제일 좋았던 도시.</em> 두오모가 위치가 좋아서 하루에도 몇 번씩 지나다니게 되고, 노을·야경·버스킹까지 다 좋았어요.",
+      summary:"개인적으로 제일 좋았던 도시. 해질녘 미켈란젤로 광장은 꼭 넣으세요.",
+      picks:["미켈란젤로 노을","두오모","우피치","티본"],
+      facts:[
+        ["📍","도보권","1·2·4·6·9·10번은 시내 중심"],
+        ["🌇","일몰","16:37~16:47 — 16시 전후 이동"],
+        ["🛍️","외곽","더몰 아울렛은 셔틀로 50분"]
+      ],
+      stops:[
+        { n:1, name:"피렌체 대성당 (두오모)", en:"Cattedrale di Santa Maria del Fiore", short:"두오모",
+          ll:[43.7731,11.25657], q:"Cattedrale di Santa Maria del Fiore Firenze",
+          tags:[["⭐ 필수","star"],["🏛️ 광장·세례당·종탑","tip"]],
+          tips:[
+            "대표 랜드마크. 얽힌 이야기가 많고 예뻐요.",
+            "성당 주변 광장·세례당·조토의 종탑도 함께 구경 추천. 돔이나 종탑에 올라가면 시내 전망이 좋아요.",
+            "위치가 좋아서 하루에 몇 번씩 지나다니게 되는 <b>필수 코스</b>. 내부는 안 갔는데 갔어도 좋았을 듯."
+          ],
+          local:[
+            "돔(쿠폴라)은 <b>브루넬레스키 패스 30€</b>에 포함되고 시간 지정 예약이 필수예요. 463계단, 입구는 북측 'Porta della Mandorla'. 8:15 첫 타임이 가장 한산해요.",
+            "패스로 세례당·조토의 종탑·박물관·산타 레파라타를 3일 안에 자유롭게 볼 수 있어요. 종탑은 414계단, 하루에 둘 다 오르긴 힘드니 하나만 골라도 충분."
+          ] },
+
+        { n:2, name:"우피치 미술관", en:"Galleria degli Uffizi", short:"우피치",
+          ll:[43.76821,11.25545], q:"Galleria degli Uffizi Firenze",
+          tags:[["🎨 르네상스","tip"],["🎧 가이드 강추","hot"]],
+          tips:[
+            "르네상스 대표작을 소장한 곳 — 보티첼리 <b>'비너스의 탄생'</b>.",
+            "미술에 관심 없어도 들어볼 명작이 많아요. <b>가이드 투어 예약 강력 추천</b>."
+          ],
+          local:[
+            "08:15 오픈, 첫 타임(8:15·8:30)이 가장 한산해요. 온라인 시간 지정 예약이 사실상 필수(2026년 25€ + 예약 수수료 4€).",
+            "월요일 휴관. 16시 이후 입장권은 더 저렴하고 사람도 줄어서, 핵심 작품만 볼 계획이면 이쪽도 방법이에요."
+          ] },
+
+        { n:3, name:"아카데미아 미술관", en:"Galleria dell'Accademia", short:"아카데미아",
+          ll:[43.77692,11.25876], q:"Galleria dell'Accademia Firenze",
+          tags:[["🗿 다비드 원본","tip"],["💡 패스","pass"]],
+          tips:[
+            "미켈란젤로 <b>'다비드상' 원본</b>이 있는 곳. 우피치와 함께 피렌체 대표 미술관이에요.",
+            "나는 안 갔고 시뇨리아 광장의 복제품만 봤어요."
+          ],
+          local:[
+            "다비드상 원본을 보려면 여기예요. 우피치와 같은 날 보려면 오전·오후로 나눠 예약하는 게 현실적이에요.",
+            "예약 없이 가면 대기가 길어요. 두오모·우피치와 함께 도보 5~10분 거리예요."
+          ] },
+
+        { n:4, name:"베키오 다리 (폰테 베키오)", en:"Ponte Vecchio", short:"베키오 다리",
+          ll:[43.76803,11.25316], q:"Ponte Vecchio Firenze",
+          tags:[["🌇 야경","star"],["🚶 가볍게","ref"]],
+          tips:[
+            "다리 양옆에 금은방·보석 상점이 붙은 독특한 구조예요. 다리 위도 예쁘지만",
+            "<b>주변 다른 다리에서 바라보는 풍경</b>과 해질녘·야경이 더 아름다워요. 가까우니 가볍게 들르기 좋아요."
+          ],
+          local:[
+            "사진은 옆의 산타 트리니타 다리에서 찍는 게 제일 예뻐요. 12월 일몰(16:40 전후)에 조명이 켜지면 야경이 시작돼요."
+          ] },
+
+        { n:5, name:"미켈란젤로 광장", en:"Piazzale Michelangelo", short:"미켈란젤로",
+          ll:[43.76283,11.26499], q:"Piazzale Michelangelo Firenze",
+          tags:[["🔥 강추","hot"],["🌇 노을","star"]],
+          tips:[
+            "시내 전체가 한눈에 보이는 전망 명소(두오모·베키오 다리까지).",
+            "해질녘 황금빛 노을, 버스킹·노래·춤도 재밌어요.",
+            "언덕 올라가기가 힘들어요. 더울 때는 가이드 택시 추천(약 5만 원? 대부분 걸어가요).",
+            "강추. 한 번만 간 게 아쉬움."
+          ],
+          note:"여기 노을은 진짜 꼭 보세요. 한 번만 간 게 아쉬울 정도.",
+          local:[
+            "12월 일몰은 16:37~16:47. <b>16시 전후 도착</b>해서 자리 잡고, 해 진 뒤 조명 들어온 야경까지 보세요.",
+            "계단에서 마실 와인·맥주는 시내 마트에서 사 가면 훨씬 싸요. 광장 노점은 비싸요. 겨울이라 핫팩·장갑 필수."
+          ] },
+
+        { n:6, name:"시뇨리아 광장 & 베키오 궁전", en:"Piazza della Signoria · Palazzo Vecchio", short:"시뇨리아",
+          ll:[43.76957,11.25586], q:"Piazza della Signoria Firenze",
+          tags:[["🆓 무료","tip"],["🗿 야외 미술관","ref"]],
+          tips:[
+            "야외 미술관 같은 광장. 다비드상 복제품 등 동상이 있고 <b>무료로</b> 구경할 수 있어요.",
+            "궁전 내부 관람도 가능. 우피치·베키오 다리와 가까워요."
+          ],
+          local:[
+            "광장은 무료, 베키오 궁전 내부는 별도 티켓이에요. 야외 조각과 분수만으로도 충분히 볼 만해요.",
+            "우피치 입장 전후 10분이면 둘러볼 수 있어요."
+          ] },
+
+        { n:7, name:"피티 궁전 & 보볼리 정원", en:"Palazzo Pitti · Giardino di Boboli", short:"피티 궁전",
+          ll:[43.76528,11.25026], q:"Palazzo Pitti Firenze",
+          tags:[["💡 여유 있으면","ref"]],
+          tips:[
+            "메디치 가문의 궁전과 뒤쪽 정원. 나는 안 감.",
+            "규모가 커서 관람 시간이 꽤 필요해요. 여유 있으면 가볼 만함."
+          ],
+          local:[
+            "보볼리 정원은 12월 16:30에 닫고 마지막 입장은 1시간 전이에요. 겨울엔 해 지기 전에 나와야 하니 오전~이른 오후에 가세요."
+          ] },
+
+        { n:8, name:"산타 마리아 노벨라 성당", en:"Basilica di Santa Maria Novella", short:"노벨라 성당",
+          ll:[43.77465,11.24937], q:"Basilica di Santa Maria Novella Firenze",
+          tags:[["🧴 향수 브랜드","tip"],["💡 참고","ref"]],
+          tips:[
+            "중앙역 근처에 있어요. 향수 브랜드 <b>산타 마리아 노벨라</b>가 시작된 곳(수도사들).",
+            "나는 안 갔음."
+          ],
+          local:[
+            "역에서 도보 3분이라 도착일·출발일에 들르기 좋아요. 브랜드 매장은 따로 있어요.",
+            "미사 시간에는 관람이 제한되니 안내판을 확인하세요."
+          ] },
+
+        { n:9, name:"산 로렌초 시장 & 중앙시장", en:"Mercato di San Lorenzo · Mercato Centrale", short:"중앙시장",
+          ll:[43.77701,11.25353], q:"Mercato Centrale Firenze",
+          tags:[["🍽️ 중앙시장 추천","food"],["⚠️ 가죽시장 호객","warn"]],
+          tips:[
+            "가죽·기념품 시장은 <b>호객행위가 심하고 비싸고 별로</b>였어요.",
+            "중앙시장 내부는 식재료·음식점이 다양해서 식사·구경하기 괜찮아요(곱창버거 유명, 나는 다른 걸 먹었음).",
+            "가격이 싼지는 잘 모르겠어요."
+          ],
+          local:[
+            "1층은 식료품, <b>2층은 푸드코트(메르카토 첸트랄레)</b>예요. 2층은 늦게까지 열어서 저녁 대안이 되고, 1층보다 붐비니 일찍 가세요.",
+            "곱창버거(다 네르보네)는 줄이 길어요. 한 명이 자리를 맡고 한 명이 주문하는 방식이 효율적이에요. 영수증 있으면 화장실도 무료."
+          ] },
+
+        { n:10, name:"티본 스테이크 · 달오스떼", en:"Bistecca alla Fiorentina · Trattoria Dall'Oste", short:"티본",
+          ll:[43.7742,11.25477], q:"Trattoria Dall'Oste Borgo San Lorenzo 31 Firenze",
+          tags:[["🥩 지역 특산","food"],["💰 시간대 할인","tip"]],
+          addr:"두오모점 Borgo San Lorenzo 31R · 그 외 Via de' Cerchi 40R / Via Alamanni 3·5R(역) / Via Orti Oricellari 29R",
+          tips:[
+            "피렌체 지역 특산 티본스테이크. 유명한 가게가 많아요.",
+            "나는 <b>달오스떼(Trattoria Dall'Oste)</b>에 갔는데 <b>시간대별 할인이 컸어요</b>. 잘 알아보고 가세요.",
+            "지점이 4곳이라 동선에 맞는 곳으로 고르면 돼요."
+          ],
+          local:[
+            "<b>TheFork 앱</b>으로 예약하면 음식값 20~30% 할인(음료 제외). 14:30~16:00대가 할인율이 가장 커요. 예약 확인 메일을 입장·결제 때 보여주면 돼요.",
+            "티본은 1kg부터 주문. 둘이면 1kg도 충분하고 1.2~1.3kg가 기본 사이즈예요. 뜨거운 돌판에 나와서 먹는 동안 따뜻해요."
+          ] },
+
+        { n:11, name:"야간 거리 공연 · 산책", en:"Firenze by night", short:"야간 산책",
+          ll:[43.77152,11.25401], q:"Piazza della Repubblica Firenze",
+          tags:[["🌙 야간산책","tip"],["🎶 버스킹","star"]],
+          tips:[
+            "밤에 길거리 공연이 많아 산책하기 좋아요. 진짜 예술가의 도시 느낌.",
+            "미켈란젤로 언덕 노을을 보고 내려오면서 식사·구경하는 코스 추천."
+          ],
+          local:[
+            "12월 밤은 5℃ 안팎이에요. 얇은 패딩에 목도리 하나면 충분하고, 광장·다리 조명이 켜진 뒤가 예뻐요.",
+            "미켈란젤로에서 내려오는 길에 아르노강을 따라 걷다 베키오 다리를 건너면 시내 중심으로 이어져요."
+          ] },
+
+        { n:12, name:"더몰 아울렛 (The Mall)", en:"The Mall Firenze", short:"더몰",
+          ll:[43.70298,11.46322], q:"The Mall Firenze Via Europa 8 Leccio", far:1,
+          tags:[["🛍️ 명품 아울렛","tip"],["🚌 유료 셔틀","warn"]],
+          addr:"Via Europa 8, Leccio, Reggello · 산타 마리아 노벨라 역 북쪽 몬텔룽고 버스터미널에서 셔틀",
+          tips:[
+            "명품 아울렛. 예전 환율이 낮을 땐 엄청 쌌고 지금도 싸긴 한데 <b>거리가 멀어요</b>(유료 셔틀).",
+            "많이 살 게 아니면 굳이? 보는 재미는 있어서 후회는 안 했어요."
+          ],
+          local:[
+            "공식 셔틀은 약 50분, 편도 8€·왕복 15€. 오전 8:50·9:10·9:30편이 인기라 온라인 예약을 권장해요. 매장은 10:00~19:00.",
+            "택스리펀은 몰 안 'Tax Free Lounge'에서 신청하고 공항에서 한 번 더 제출해야 해요. 여권과 <b>개런티용 신용카드</b>가 필요(체크·트래블카드 불가)해요."
+          ] },
+
+        { n:13, name:"이탈리아 스냅 촬영 팁", en:"Honeymoon snap photo", short:"스냅 팁",
+          ll:null, q:"Firenze Duomo",
+          tags:[["📸 스냅촬영","tip"],["📅 사전예약 필수","warn"]],
+          tips:[
+            "정장·원피스·구두를 챙겨 가서 피렌체에서 스냅을 찍는 것도 좋아요.",
+            "리뷰 잘 보고 <b>사전 예약 필수</b>."
+          ],
+          note:"옷 챙겨 가면 후회 안 해요. 신혼여행이니까 한 번은 찍으세요.",
+          local:[
+            "12월 스냅은 15:30~16:40의 낮은 황금빛이 가장 예뻐요. 예약할 때 '일몰 시간'을 기준으로 시간을 잡으세요.",
+            "추우니 핫팩·겉옷을 챙기고, 두오모 광장·베키오 다리·미켈란젤로 광장이 대표 스팟이에요."
+          ] }
+      ]
+    }
+  ];
+
+  var TOTAL = CITIES.reduce(function(a,c){ return a + c.stops.length; }, 0);
+  var TABS = ["all","milano","venezia","firenze"];
+  var state = { city:"milano", filt:{} };
+  var maps = {}, markers = {}, selected = {};
+  var LF = { state:"idle", cbs:[] };
+  var VKEY = "italy-honeymoon-visited-v1";
+  var visited = loadVisited();
+
+  function $(id){ return document.getElementById(id); }
+  function cityOf(k){ for(var i=0;i<CITIES.length;i++){ if(CITIES[i].key===k) return CITIES[i]; } return null; }
+  function key(k,n){ return k + "-" + n; }
+  function ll(s){ return s.ll || null; }
+
+  function loadVisited(){
+    try{
+      var raw = window.localStorage.getItem(VKEY);
+      return raw ? JSON.parse(raw) || {} : {};
+    }catch(e){ return {}; }
+  }
+  function saveVisited(){
+    try{ window.localStorage.setItem(VKEY, JSON.stringify(visited)); }catch(e){}
+  }
+  function isDone(k,n){ return !!visited[key(k,n)]; }
+  function doneCount(list, k){
+    var c = 0;
+    list.forEach(function(s){ if(isDone(k,s.n)) c++; });
+    return c;
+  }
+  function paintProgress(){
+    var c = 0;
+    CITIES.forEach(function(ct){ c += doneCount(ct.stops, ct.key); });
+    var pv = $("pv"), pp = $("pp");
+    if(pv) pv.textContent = c;
+    if(pp) pp.textContent = Math.round(c / TOTAL * 100) + "%";
+  }
+
+  /* ---------- leaflet ---------- */
+  function withLeaflet(cb){
+    if(window.L && window.L.map){ cb(true); return; }
+    if(LF.state==="ok"){ cb(true); return; }
+    if(LF.state==="fail"){ cb(false); return; }
+    LF.cbs.push(cb);
+    if(LF.state==="loading") return;
+    LF.state="loading";
+    var done=function(ok){
+      if(LF.state!=="loading") return;
+      LF.state = ok ? "ok":"fail";
+      var q=LF.cbs.slice(); LF.cbs=[];
+      q.forEach(function(f){ try{ f(ok) }catch(e){} });
+    };
+    var tries=0;
+    var poll=function(){
+      if(window.L && window.L.map){ done(true); return; }
+      if(++tries>50){ done(false); return; }
+      setTimeout(poll,200);
+    };
+    poll();
+  }
+
+  /* ---------- filters ---------- */
+  function isPick(s){ return s.tags.some(function(t){ return t[1]==="hot" || t[1]==="star"; }); }
+  function isFood(s){ return s.tags.some(function(t){ return t[1]==="food"; }); }
+  function visibleStops(c){
+    var f = state.filt[c.key] || "all";
+    if(f==="pick") return c.stops.filter(isPick);
+    if(f==="food") return c.stops.filter(isFood);
+    return c.stops;
+  }
+  function gm(s){
+    var q = s.q || s.name;
+    return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+  }
+
+  /* ---------- render ---------- */
+  function introHTML(c){
+    var facts = c.facts.map(function(f){
+      return '<div><span class="e">'+f[0]+'</span><span class="k">'+f[1]+'</span><span>'+f[2]+'</span></div>';
+    }).join("");
+    return '<div class="card-intro">'+
+      '<span class="lbl"><i>'+c.lat+'</i><span class="dot"></span><span>도시 한마디</span></span>'+
+      '<p class="q">'+c.intro+'</p>'+
+      '<div class="facts">'+facts+'</div>'+
+    '</div>';
+  }
+  function mapHTML(c){
+    return '<div class="maplbl"><span class="t">📍 한눈에 보는 지도</span><span class="s">번호는 정리 순서</span></div>'+
+      '<div class="mapbox" id="map-'+c.key+'"><div class="mapload" id="ml-'+c.key+'"><div class="sp"></div>지도를 불러오는 중</div><div class="mapnote" id="mn-'+c.key+'">'+c.lat+'</div></div>'+
+      '<p class="maphint">번호 핀을 누르면 아래 카드로 · <b>N곳</b>은 눌러서 확대 · 섬·외곽은 번호 칩으로</p>';
+  }
+  function filtHTML(c){
+    var pick = c.stops.filter(isPick).length;
+    var food = c.stops.filter(isFood).length;
+    return '<div class="filtrow" id="fl-'+c.key+'">'+
+      '<button class="fbtn" type="button" data-filt="all" data-key="'+c.key+'" aria-pressed="true">전체 <b>'+c.stops.length+'</b></button>'+
+      '<button class="fbtn" type="button" data-filt="pick" data-key="'+c.key+'" aria-pressed="false">🔥 강추만 <b>'+pick+'</b></button>'+
+      '<button class="fbtn" type="button" data-filt="food" data-key="'+c.key+'" aria-pressed="false">🍽️ 맛집·카페 <b>'+food+'</b></button>'+
+      '<span class="fcount" id="fc-'+c.key+'">'+c.stops.length+' PLACES</span>'+
+    '</div>';
+  }
+  function tagsHTML(s){
+    return s.tags.map(function(t){ return '<span class="tag '+t[1]+'">'+t[0]+'</span>'; }).join("");
+  }
+  function cardHTML(c,s){
+    var done = isDone(c.key, s.n);
+    var tips = s.tips.map(function(t){ return '<li>'+t+'</li>'; }).join("");
+    var note = s.note ? '<div class="note"><span class="nl">Senni\'s note</span><p>“'+s.note+'”</p></div>' : "";
+    var local = s.local && s.local.length
+      ? '<div class="local"><span class="ll">💡 현지 꿀팁</span><ul>'+
+          s.local.map(function(t){ return '<li>'+t+'</li>'; }).join("")+
+        '</ul></div>'
+      : "";
+    var addr = s.addr ? '<div class="addr">'+s.addr+'</div>' : "";
+    return '<article class="pcard'+(done?' done':'')+'" id="p-'+c.key+'-'+s.n+'" data-city="'+c.key+'" data-n="'+s.n+'" tabindex="0" role="button" aria-label="'+s.name+' — 지도에서 보기">'+
+      '<div class="pc-top">'+
+        '<span class="num">'+s.n+'</span>'+
+        '<div class="pc-name"><h3>'+s.name+'</h3><span class="en">'+s.en+'</span></div>'+
+      '</div>'+
+      '<div class="tags">'+tagsHTML(s)+(done?'<span class="stamp">✓ VISITED</span>':'')+'</div>'+
+      '<ul class="tips">'+tips+'</ul>'+
+      note + local + addr +
+      '<div class="acts">'+
+        '<a class="gm" href="'+gm(s)+'" target="_blank" rel="noopener" data-gm="1"><span>📍 구글 지도 열기</span><span class="ar">↗</span></a>'+
+        '<button class="vbtn" type="button" data-vkey="'+key(c.key,s.n)+'" aria-pressed="'+(done?'true':'false')+'"><span class="bx">✓</span><span class="vt">'+(done?'방문 완료':'방문 완료')+'</span></button>'+
+      '</div>'+
+    '</article>';
+  }
+  function chipsHTML(c,list){
+    return list.map(function(s){
+      var on = selected[c.key]===s.n;
+      var dn = isDone(c.key,s.n);
+      var cls = "schip" + (dn ? " is-done" : "");
+      return '<button class="'+cls+'"'+(on?' aria-current="true"':'')+' type="button" data-key="'+c.key+'" data-n="'+s.n+'">'+
+        '<u>'+s.n+'</u><span>'+s.short+'</span></button>';
+    }).join("");
+  }
+
+  function paint(c){
+    var list = visibleStops(c);
+    var cards = $("cards-"+c.key), chips = $("chips-"+c.key), cnt = $("fc-"+c.key);
+    if(cards) cards.innerHTML = list.map(function(s){ return cardHTML(c,s); }).join("");
+    if(chips) chips.innerHTML = chipsHTML(c,list);
+    if(cnt){
+      var d = doneCount(list, c.key);
+      cnt.innerHTML = list.length + ' PLACES' + (d? ' · <i>'+d+' 방문</i>':'');
+    }
+    if(maps[c.key] && maps[c.key].inited){
+      drawPins(c,list); fit(c,list);
+    }
+    paintProgress();
+  }
+
+  /* ---------- map ---------- */
+  function ensureMap(c){
+    var box = $("map-"+c.key);
+    if(!box) return;
+    if(maps[c.key] && maps[c.key].map){ maps[c.key].map.invalidateSize(); return; }
+    withLeaflet(function(ok){
+      if(!ok){ mapFail(c); return; }
+      if(maps[c.key] && maps[c.key].map){ maps[c.key].map.invalidateSize(); return; }
+      var load = $("ml-"+c.key); if(load) load.remove();
+      var m;
+      try{ m = L.map(box, { zoomControl:false, scrollWheelZoom:false, attributionControl:true }); }
+      catch(e){ mapFail(c); return; }
+      try{ m.attributionControl.setPrefix(false); }catch(e){}
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{
+        maxZoom:19, detectRetina:false, attribution:'&copy; OpenStreetMap'
+      }).addTo(m);
+      maps[c.key] = { map:m, layer:L.layerGroup().addTo(m), inited:true };
+      markers[c.key] = {};
+      m.on("zoomend", function(){
+        var cur = cityOf(c.key);
+        if(cur && maps[c.key]) drawPins(cur, visibleStops(cur));
+      });
+      var list = visibleStops(c);
+      drawPins(c,list); fit(c,list);
+      m.invalidateSize();
+    });
+  }
+  function mapFail(c){
+    var box = $("map-"+c.key); if(!box) return;
+    box.innerHTML = '<div class="mapfail">지도를 못 불러왔어요.<br>인터넷이 연결되면 다시 열어 주세요.<br>아래 카드는 그대로 쓸 수 있어요.</div>';
+  }
+  function fit(c,list){
+    var M = maps[c.key]; if(!M || !M.map) return;
+    var core = list.filter(function(s){ return ll(s) && !s.far; });
+    var use = core.length > 1 ? core : list;
+    var pts = use.filter(ll).map(ll);
+    if(!pts.length) return;
+    if(pts.length===1){ M.map.setView(pts[0], 14, { animate:false }); return; }
+    try{ M.map.fitBounds(L.latLngBounds(pts), { padding:[18,18], maxZoom:16, animate:false }); }
+    catch(e){ M.map.setView(pts[0], 13, { animate:false }); }
+  }
+  function drawPins(c,list){
+    var M = maps[c.key]; if(!M || !M.layer || !M.map) return;
+    M.layer.clearLayers();
+    markers[c.key] = {};
+    groupPins(c,list).forEach(function(g){
+      if(g.length===1){ addPin(c,g[0]); return; }
+      var lat=0, lon=0, nums=[], lls=[];
+      g.forEach(function(s){ lat+=s.ll[0]; lon+=s.ll[1]; nums.push(s.n); lls.push(s.ll); });
+      var on = g.some(function(s){ return selected[c.key]===s.n; });
+      var mk = L.marker([lat/g.length, lon/g.length], {
+        icon: L.divIcon({ className:"pinwrap",
+          html:'<div class="cl'+(on?' on':'')+'"><b>'+g.length+'</b></div>',
+          iconSize:[30,28], iconAnchor:[15,14] }),
+        zIndexOffset: on ? 620 : 420,
+        title: nums.join(" · ")
+      });
+      mk.on("click", function(){
+        try{ M.map.fitBounds(L.latLngBounds(lls), { padding:[46,46], maxZoom:18 }); }catch(e){}
+        setTimeout(function(){ if(maps[c.key]) drawPins(c, visibleStops(c)); }, 420);
+      });
+      mk.addTo(M.layer);
+    });
+  }
+  function addPin(c,s){
+    var M = maps[c.key]; if(!M || !M.layer) return;
+    var on = (selected[c.key] === s.n), dn = isDone(c.key,s.n);
+    var mk = L.marker(s.ll, {
+      icon: L.divIcon({ className:"pinwrap",
+        html:'<div class="pin'+(on?' on':'')+(dn?' done':'')+'"><i>'+s.n+'</i></div>',
+        iconSize:[28,28], iconAnchor:[14,14] }),
+      zIndexOffset: on ? 600 : 0,
+      title: s.n + ". " + s.name
+    });
+    mk.on("click", function(){ select(c.key, s.n, "pin"); });
+    mk.bindPopup('<span class="pt">'+s.n+'. '+s.name+'</span><span class="pc">'+s.short+'</span><a class="pl" href="'+gm(s)+'" target="_blank" rel="noopener">구글 지도 ↗</a>',
+      { className:"ipop", closeButton:false, offset:[0,-12], autoPan:false, minWidth:118 });
+    mk.addTo(M.layer);
+    markers[c.key][s.n] = mk;
+    if(on) mk.openPopup();
+  }
+  /* 화면에서 가까운 핀은 'N곳'으로 묶는다 — 누르면 그 동네로 당겨서 하나씩 보여준다 */
+  function groupPins(c,list){
+    var M = maps[c.key];
+    var items = list.filter(function(s){ return !!ll(s); });
+    var pts = items.map(function(s){ try{ return M.map.latLngToContainerPoint(s.ll); }catch(e){ return null; } });
+    var used = [], groups = [];
+    for(var i=0;i<items.length;i++){
+      if(used[i]) continue;
+      used[i] = 1;
+      var gi = [i];
+      for(var j=i+1;j<items.length;j++){
+        if(used[j]) continue;
+        if(pts[i] && pts[j] && Math.abs(pts[i].x-pts[j].x)<22 && Math.abs(pts[i].y-pts[j].y)<22){
+          used[j] = 1; gi.push(j);
+        }
+      }
+      groups.push(gi.map(function(k){ return items[k]; }));
+    }
+    return groups;
+  }
+
+  /* ---------- selection ---------- */
+  function scrollToEl(el){
+    if(!el) return;
+    var y = el.getBoundingClientRect().top + window.pageYOffset - 76;
+    try{ window.scrollTo({ top: Math.max(0,y), behavior:"smooth" }); }
+    catch(e){ window.scrollTo(0, Math.max(0,y)); }
+  }
+  function select(k,n,from){
+    var c = cityOf(k); if(!c) return;
+    var s = null;
+    c.stops.forEach(function(x){ if(x.n===n) s=x; });
+    if(!s) return;
+    selected[k] = n;
+    var chips = $("chips-"+k);
+    if(chips){
+      Array.prototype.forEach.call(chips.children, function(b){
+        if(Number(b.getAttribute("data-n"))===n) b.setAttribute("aria-current","true");
+        else b.removeAttribute("aria-current");
+      });
+    }
+    if(maps[k] && maps[k].inited){
+      // 묶인 핀('N곳') 안에 있으면 그 자리로 당겨서 따로 세운다
+      if(!markers[k][n] && ll(s)){
+        try{ maps[k].map.setView(s.ll, 17, { animate:false }); }catch(e){}
+      }
+      drawPins(c, visibleStops(c));
+      var mk = markers[k][n];
+      if(mk && mk.openPopup) mk.openPopup();
+      else if(ll(s)){ try{ maps[k].map.panTo(s.ll, { animate:true, duration:.32 }); }catch(e){} }
+    }
+    var cardsEl = $("cards-"+k);
+    if(cardsEl){
+      Array.prototype.forEach.call(cardsEl.children, function(el){ el.classList.remove("hl"); });
+      var card = $("p-"+k+"-"+n);
+      if(card) card.classList.add("hl");
+    }
+    if(from==="pin" || from==="chip"){
+      scrollToEl($("p-"+k+"-"+n));
+    } else if(from==="card"){
+      var box = $("map-"+k);
+      if(box){
+        var r = box.getBoundingClientRect();
+        var vis = r.top < window.innerHeight - 80 && r.bottom > 90;
+        if(!vis) scrollToEl(box);
+      }
+    }
+  }
+
+  /* ---------- visited ---------- */
+  function toggleVisited(k,n){
+    var id = key(k,n);
+    if(visited[id]) delete visited[id];
+    else visited[id] = 1;
+    saveVisited();
+    var c = cityOf(k);
+    var card = $("p-"+k+"-"+n);
+    var done = isDone(k,n);
+    if(c){
+      paint(c);
+      var fresh = $("p-"+k+"-"+n);
+      if(fresh && selected[k]===n) fresh.classList.add("hl");
+    }
+    paintProgress();
+    paintAllDone();
+  }
+
+  /* ---------- tabs ---------- */
+  function showCity(k, opts){
+    var c = cityOf(k);
+    state.city = k;
+    TABS.forEach(function(t){
+      var sec = $("c-"+t); if(sec) sec.hidden = (t!==k);
+      var tab = $("tab-"+t); if(tab) tab.setAttribute("aria-selected", t===k ? "true":"false");
+    });
+    if(c){
+      if(!$("cards-"+c.key).children.length) buildCity(c);
+      ensureMap(c);
+      paint(c);
+    }
+    if(!opts || !opts.keepScroll){
+      window.scrollTo({ top:0, behavior: (opts && opts.smooth) ? "smooth" : "auto" });
+    }
+  }
+  function buildCity(c){
+    var sec = $("c-"+c.key);
+    var winter = '<div class="winter"><div class="wt">🧣 12월 이탈리아, 이것만 챙기면 돼요</div><div class="wr">'+
+      '<span>일몰 <b>16:30~16:50</b></span><span>유료 화장실 <b>1~2€</b></span><span>소매치기 주의</span><span>예약 필수 5곳</span>'+
+    '</div></div>';
+    sec.innerHTML = introHTML(c) + filtHTML(c) + mapHTML(c) +
+      '<div class="chiprow" id="chips-'+c.key+'"></div>' +
+      '<div class="cards" id="cards-'+c.key+'"></div>' + winter;
+  }
+
+  /* ---------- all ---------- */
+  function buildAll(){
+    var sec = $("c-all");
+    var stats = '<div class="allstats">'+
+      '<div class="allstat"><b>3</b><span>도시</span></div>'+
+      '<div class="allstat"><b>'+TOTAL+'</b><span>장소 · 팁</span></div>'+
+      '<div class="allstat"><b id="allDone">0</b><span>방문 완료</span></div>'+
+    '</div>';
+    var sums = CITIES.map(function(c){
+      var picks = c.picks.map(function(p){ return '<span>'+p+'</span>'; }).join("");
+      return '<button class="citysum" type="button" data-jump="'+c.key+'">'+
+        '<span class="top"><span class="e">'+c.emoji+'</span>'+
+          '<span class="n">'+c.name+'<i>'+c.stops.length+' PLACES</i></span>'+
+          '<span class="go">보기 →</span></span>'+
+        '<p>'+c.summary+'</p>'+
+        '<span class="picks">'+picks+'</span>'+
+      '</button>';
+    }).join("");
+    var winter = '<div class="winterbox">'+
+      '<div class="h">🧣 12월 겨울 이탈리아 생존 팁</div>'+
+      '<p class="lead">해가 16시 반이면 지는 계절이에요. 순서만 바꿔도 하루가 두 배로 알차집니다.</p>'+
+      '<ol>'+
+        '<li><span class="e">🌇</span><span><b>해는 16:30~16:50에 져요.</b> 12월 21일 기준 베네치아 16:30 · 피렌체 16:40 · 밀라노 16:42. 노을 명소(미켈란젤로 광장·베키오 다리·해안)는 <b>16시 전후 도착</b>, 박물관·성당은 해 진 뒤로 배치하세요.</span></li>'+
+        '<li><span class="e">🚻</span><span><b>화장실은 유료, 보통 1~2€.</b> 동전이나 컨택리스 카드를 준비하세요. 카페에서 뭔가 마시면 무료로 쓰는 곳도 있어요.</span></li>'+
+        '<li><span class="e">🎒</span><span><b>소매치기 주의.</b> 기차역·산 마르코 광장·바포레토·리알토 다리처럼 붐비는 곳에서 특히. 가방은 몸 앞으로, 지퍼는 잠그고, 누가 부딪히면 먼저 소지품을 확인하세요.</span></li>'+
+        '<li><span class="e">🎫</span><span><b>사전예약 필수 5곳.</b> 최후의 만찬 · 두칼레 궁전 · 산 마르코 대성당 · 피렌체 두오모 쿠폴라 · 우피치. 달오스떼도 TheFork 예약이 할인·자리 둘 다 잡아요.</span></li>'+
+        '<li><span class="e">🧥</span><span><b>낮 10℃·밤 5℃ 안팎.</b> 성당은 어깨·무릎을 가려야 하니 얇은 스카프·겉옷을 가방에. 테라스·언덕은 바람이 세요.</span></li>'+
+        '<li><span class="e">🍽️</span><span><b>코페르토(자릿세) 1~3€.</b> 앉아서 먹으면 붙는 곳이 있어요. 메뉴판 아래 작은 글씨를 확인하세요.</span></li>'+
+      '</ol>'+
+    '</div>';
+    var cross = '<div class="crossbox"><div class="h">세 도시 공통 메모</div><ul>'+
+      '<li><span class="e">🎫</span><span><b>당일 인터넷 예매가 되는 곳이 많아요</b> — 밀라노 두오모, 두칼레 궁전, 산 마르코 종탑은 당일 예약으로 들어갔어요. 단, ‘최후의 만찬’은 거의 불가능.</span></li>'+
+      '<li><span class="e">🚤</span><span>베네치아는 <b>수상버스(바포레토) 기간권</b>이 편해요. 24시간 25€ · 48시간 35€ · 72시간 45€, 탑승 전마다 개찰 필수.</span></li>'+
+      '<li><span class="e">🌇</span><span>해질녘은 <b>피렌체 미켈란젤로 광장</b>과 베키오 다리 주변. 노을 보고 내려오면서 저녁 드세요.</span></li>'+
+      '<li><span class="e">🥩</span><span>티본은 <b>시간대별 할인</b>을 확인하고 가세요(달오스떼 · TheFork).</span></li>'+
+      '<li><span class="e">📸</span><span>정장·원피스·구두를 챙겨 <b>스냅 촬영</b>을 예약하면 신혼여행이 남달라져요. 리뷰 확인 + 사전 예약 필수.</span></li>'+
+      '<li><span class="e">📍</span><span>현지에서는 각 카드의 <b>구글 지도</b> 버튼으로 바로 길찾기 하세요.</span></li>'+
+    '</ul></div>';
+
+    sec.innerHTML = '<div class="allhd"><span class="k">Tre Città</span><h2>세 도시 한눈에 보기</h2>'+
+      '<p>센니 &amp; 송현 부부가 실제로 걸어본 순서대로 정리했어요. 도시를 누르면 지도와 카드가 열립니다.</p></div>'+
+      stats + sums + winter + cross;
+    paintAllDone();
+  }
+  function paintAllDone(){
+    var el = $("allDone");
+    if(!el) return;
+    var c = 0;
+    CITIES.forEach(function(ct){ c += doneCount(ct.stops, ct.key); });
+    el.textContent = c;
+  }
+
+  /* ---------- events ---------- */
+  document.addEventListener("click", function(e){
+    var t = e.target;
+
+    var vb = t.closest("[data-vkey]");
+    if(vb){
+      e.preventDefault(); e.stopPropagation();
+      var parts = vb.getAttribute("data-vkey").split("-");
+      toggleVisited(parts[0], Number(parts[1]));
+      return;
+    }
+
+    var jump = t.closest("[data-jump]");
+    if(jump){ showCity(jump.getAttribute("data-jump"), {smooth:true}); return; }
+
+    var tab = t.closest(".tab");
+    if(tab){ showCity(tab.getAttribute("data-city")); return; }
+
+    var chip = t.closest(".schip");
+    if(chip){ select(chip.getAttribute("data-key"), Number(chip.getAttribute("data-n")), "chip"); return; }
+
+    var fb = t.closest(".fbtn");
+    if(fb){
+      var k = fb.getAttribute("data-key");
+      state.filt[k] = fb.getAttribute("data-filt");
+      Array.prototype.forEach.call($("fl-"+k).children, function(b){
+        if(b.classList && b.classList.contains("fbtn"))
+          b.setAttribute("aria-pressed", b.getAttribute("data-filt")===state.filt[k] ? "true":"false");
+      });
+      selected[k] = null;
+      paint(cityOf(k));
+      return;
+    }
+
+    if(t.closest(".gm, .pl")) return;
+
+    var card = t.closest(".pcard");
+    if(card){
+      select(card.getAttribute("data-city"), Number(card.getAttribute("data-n")), "card");
+      return;
+    }
+  });
+
+  document.addEventListener("keydown", function(e){
+    if(e.key!=="Enter" && e.key!==" ") return;
+    var card = e.target.closest && e.target.closest(".pcard");
+    if(card && !e.target.closest(".vbtn")){
+      e.preventDefault();
+      select(card.getAttribute("data-city"), Number(card.getAttribute("data-n")), "card");
+    }
+  });
+
+  window.addEventListener("resize", function(){
+    Object.keys(maps).forEach(function(k){ if(maps[k].map) maps[k].map.invalidateSize(); });
+  });
+
+  function boot(){
+    buildAll();
+    CITIES.forEach(buildCity);
+    paintProgress();
+    showCity("milano");
+    withLeaflet(function(ok){ if(ok) ensureMap(cityOf(state.city)); });
+    if(location.hash === "#all") showCity("all");
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+</script>
+</body>
+</html>
