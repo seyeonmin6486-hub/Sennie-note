@@ -1,5 +1,5 @@
 /* 센니&쿵야 위시맵 service worker */
-const CACHE = 'senni-places-v3';
+const CACHE = 'senni-places-v4';
 const ASSETS = [
   './',
   './index.html',
