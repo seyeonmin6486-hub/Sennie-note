@@ -1,5 +1,5 @@
 /* 센니&쿵야 위시맵 service worker */
-const CACHE = 'senni-places-v16';
+const CACHE = 'senni-places-v17';
 const ASSETS = [
   './',
   './index.html',
@@ -8,7 +8,8 @@ const ASSETS = [
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/apple-touch-icon.png',
-  './icons/icon-maskable-512.png'
+  './icons/icon-maskable-512.png',
+  './img/p-guryangri-ginkgo.jpg'
 ];
 
 self.addEventListener('install', e => {

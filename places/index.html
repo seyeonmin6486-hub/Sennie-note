@@ -806,7 +806,24 @@ var SEED14={
   tags:["경주","숲정원","외나무다리","무료입장","가을단풍"],
   done:false
 };
-var SEEDS=[SEED,SEED2,SEED3,SEED4,SEED5,SEED6,SEED7,SEED8,SEED9,SEED10,SEED11,SEED12,SEED13,SEED14];
+/* 15호 시드 — 울주 구량리 은행나무 (국가유산청 오픈API 35.621721, 129.134914 / OSM '구량리 은행나무' 노드 35.6212152, 129.1350135 / 한국관광공사 35.621341, 129.135231 — 세 값 55m 안쪽, 나무 위치인 OSM·관광공사 쪽으로 잡음) */
+var SEED15={
+  id:"p-guryangri-ginkgo", photo:"img/p-guryangri-ginkgo.jpg",
+  name:"울주 구량리 은행나무",
+  region:"울산", cat:"etc",
+  addr:"울산 울주군 두서면 구량리 860",
+  lat:35.62122, lng:129.13501,
+  hours:"상시 개방 · 연중무휴 (오전~15시 이전 추천)",
+  fee:"입장료·주차 무료",
+  park:"은행나무 앞 A구역(턱 높아 승용차 하부 긁힘 주의) 지나 20~30m 더 올라간 B주차장(무료) 이용!",
+  memo:"약 550~600년 수령 천연기념물 · 11월 중순~말 절정 (2026.12 기준)",
+  tips:"• 가는 방법: 내비 \"구량리 은행나무\"(티맵 \"두서면 은행나무\") 검색 후 B주차장까지 진입\n• 11월 중순~말 절정(다른 곳보다 잎이 늦게까지 남음, 출발 전 SNS 최근 사진 확인 추천)\n• 서쪽 산 때문에 16시 이후 그림자가 져 오전~15시 이전 방문 추천 · 천연기념물 제64호(소원·득남 전설)",
+  cons:"• 마을 진입 시멘트 농로가 1차선이라 매우 좁음(맞은편 차 오면 양보 필수)\n• A구역 주차장은 턱이 높아 아반떼 등 일반 승용차 하부·범퍼 긁힘 주의 → 반드시 B주차장으로!\n• 주변 매점·카페 없고, 가을 열매 시즌엔 나무 아래 은행 냄새 주의",
+  route:"차량 9분 거리 울산암각화박물관(반구대 암각화·무료) · 언양 맛집 코스로 묶기 좋음",
+  tags:["울주군","가을단풍","은행나무"],
+  done:false
+};
+var SEEDS=[SEED,SEED2,SEED3,SEED4,SEED5,SEED6,SEED7,SEED8,SEED9,SEED10,SEED11,SEED12,SEED13,SEED14,SEED15];
 
 /* ================= 📸 장소 사진 =================
    시드 사진은 센니 님이 보내준 캡처에서 장소 사진 영역만 잘라 900px·JPEG로 줄여 둔 파일.
@@ -823,7 +840,8 @@ var SEED_PHOTO={
   "p-peninsula":"img/p-peninsula.jpg",
   "p-byeongyeongseong":"img/p-byeongyeongseong.jpg",
   "p-byeolnansup":"img/p-byeolnansup.jpg",
-  "p-millennium-forest":"img/p-millennium-forest.jpg"
+  "p-millennium-forest":"img/p-millennium-forest.jpg",
+  "p-guryangri-ginkgo":"img/p-guryangri-ginkgo.jpg"
 };
 function seedPhoto(id){ return SEED_PHOTO[id]||""; }
 function photoOf(p){
