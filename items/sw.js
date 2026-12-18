@@ -1,5 +1,5 @@
 /* 센니&쿵야 위시템 service worker */
-const CACHE = 'senni-items-v2';
+const CACHE = 'senni-items-v3';
 const ASSETS = [
   './',
   './index.html',
@@ -14,7 +14,8 @@ const ASSETS = [
   './img/i-daiso-drawer.jpg',
   './img/i-s2pong-topper.jpg',
   './assets/kolon-antarctica.jpg',
-  './assets/bath-mesh-shelf.jpg'
+  './assets/bath-mesh-shelf.jpg',
+  './assets/gold-ring-wish.jpg'
 ];
 
 self.addEventListener('install', e => {
