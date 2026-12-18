@@ -943,7 +943,40 @@ var SEED19={
   tags:["울산동구","마사지","야간영업"],
   done:false
 };
-var SEEDS=[SEED,SEED2,SEED3,SEED4,SEED5,SEED6,SEED7,SEED8,SEED9,SEED10,SEED11,SEED12,SEED13,SEED14,SEED15,SEED16,SEED17,SEED18,SEED19];
+/* 20호 시드 — 에이지커피 (AG COFFEE) (울산 남구 돋질로306번길 2 · 스레드 사진의 매장 간판 'AG COFFEE'·돋질로306번길 확인: 35.543346, 129.338065) */
+var SEED20={
+  id:"p-agcoffee", photo:"assets/ag-coffee.jpg",
+  name:"에이지커피 (AG COFFEE)",
+  region:"울산", cat:"cafe",
+  addr:"울산 남구 돋질로306번길 2 오른쪽문 B호",
+  lat:35.543346, lng:129.338065,
+  hours:"월~토 10:00~18:30 (일요일 휴무 · 늦은 방문 전 전화 확인 · 052-273-5577)",
+  fee:"아메리카노 4,000원 · 핸드드립 5,000~7,500원",
+  park:"전용 주차장 없음 (삼산 골목 · 주변 공영주차장 이용 추천)",
+  memo:"17년째 직접 로스팅·교육하는 울산 스페셜티 핸드드립 성지 (2026.12 기준)",
+  tips:"• 17년째 국제 경매 생두를 직접 사와 로스팅·교육까지 하는 울산 스페셜티 핸드드립 성지\n• 아메리카노 4,000원, 코스타리카 게이샤 등 싱글오리진 드립 5,000~7,500원으로 퀄리티 대비 가성비 좋음\n• 원두 산지별 맛 차이가 뚜렷하고 설명이 친절해 드립·원두 구매 목적일 때 최고",
+  cons:"• 전용 주차장 없음 (삼산 골목이라 주변 공영주차장 이용 추천)\n• 일요일 휴무 + 18:30 마감이라 밤 방문 불가\n• 시럽·디저트 위주 카페가 아니라 달달한 음료 찾는 날엔 메뉴가 단출함",
+  route:"• 🛍️ 삼산 업스퀘어·백화점 쇼핑 또는 태화강역 나들이 전후 들르기 좋음",
+  tags:["울산삼산","핸드드립","스페셜티","로스터리"],
+  done:false
+};
+/* 21호 시드 — 부산 바다다리 3006번 여행코스 (영도 영선2동 → 해운대역 · 좌표는 출발지 흰여울문화마을/영선2동 인근: 35.0777, 129.0448) */
+var SEED21={
+  id:"p-busan-3006", photo:"assets/busan-3006.jpg",
+  name:"부산 바다다리 3006번 여행코스",
+  region:"부산", cat:"play",
+  addr:"부산 영도구 영선2동행정복지센터 정류장 → 해운대역",
+  lat:35.0777, lng:129.0448,
+  hours:"첫차 06:45 · 막차 22:45 (배차 20~35분)",
+  fee:"교통카드 전용 · 일반버스 요금 (현금 불가)",
+  memo:"영도→해운대, 부산항대교·광안대교 바다 위 다리를 버스로 건너는 가성비 뷰 코스 (2026.12 기준)",
+  tips:"• 🧳 부산역 '짐캐리'로 해운대/광안리 숙소에 짐 먼저 보내고 61번 버스로 흰여울문화마을 이동 → 영선2동에서 3006번 탑승!\n• 🌉 부산항대교 + 광안대교 바다 위 다리를 버스로 저렴하게 건너는 뷰 코스 (남항대교까지 3개 다 보려면 송도 쪽에서 탑승)\n• 🔁 도시고속형 노선이라 환승 유효시간 60분 적용!",
+  cons:"• 자동차전용도로 노선이라 법적으로 '입석 금지' — 만석으로 오면 정류장에서 승차거부 당하고 20~35분 더 기다려야 함 (특히 평일 17~19시·주말)\n• 만석 패스 당하면 대체 노선 '3001번' 타고 올림픽교차로(센텀)까지 간 뒤 2호선 환승 추천\n• 현금 승차 불가, 안전벨트 필수",
+  route:"① 부산역(짐캐리 짐배송) → ② 61번 버스 → ③ 흰여울문화마을 → ④ 3006번 버스(부산항·광안대교 바다뷰) → ⑤ 광안리·해운대 숙소",
+  tags:["부산","영도","해운대","3006번","바다뷰","버스코스"],
+  done:false
+};
+var SEEDS=[SEED,SEED2,SEED3,SEED4,SEED5,SEED6,SEED7,SEED8,SEED9,SEED10,SEED11,SEED12,SEED13,SEED14,SEED15,SEED16,SEED17,SEED18,SEED19,SEED20,SEED21];
 
 /* ================= 📸 장소 사진 =================
    시드 사진은 센니 님이 보내준 캡처에서 장소 사진 영역만 잘라 900px·JPEG로 줄여 둔 파일.
@@ -961,7 +994,9 @@ var SEED_PHOTO={
   "p-byeongyeongseong":"img/p-byeongyeongseong.jpg",
   "p-byeolnansup":"img/p-byeolnansup.jpg",
   "p-millennium-forest":"img/p-millennium-forest.jpg",
-  "p-guryangri-ginkgo":"img/p-guryangri-ginkgo.jpg"
+  "p-guryangri-ginkgo":"img/p-guryangri-ginkgo.jpg",
+  "p-agcoffee":"assets/ag-coffee.jpg",
+  "p-busan-3006":"assets/busan-3006.jpg"
 };
 function seedPhoto(id){ return SEED_PHOTO[id]||""; }
 function photoOf(p){
@@ -1014,7 +1049,9 @@ var SEASON_META={
   "p-beijing-therapy":{months:[1,2,3,4,5,6,7,8,9,10,11,12], note:"💆 사계절 전신·아로마", flat:30},
   "p-woman-for-you":{months:[1,2,3,4,5,6,7,8,9,10,11,12], note:"🌸 사계절 여성전용 케어", flat:30},
   "p-queen-therapy":{months:[1,2,3,4,5,6,7,8,9,10,11,12], note:"💆 사계절 심야 경락·림프", flat:30},
-  "p-jungderm":{months:[1,2,3,4,5,6,7,8,9,10,11,12], note:"🏥 평일 연중 진료", flat:20}
+  "p-jungderm":{months:[1,2,3,4,5,6,7,8,9,10,11,12], note:"🏥 평일 연중 진료", flat:20},
+  "p-agcoffee":{months:[1,2,3,4,5,6,7,8,9,10,11,12], note:"☕ 사계절 스페셜티 핸드드립", flat:40},
+  "p-busan-3006":{months:[1,2,3,4,5,6,7,8,9,10,11,12], note:"🌉 사계절 바다다리 버스뷰", flat:35}
 };
 function curMonth(){ return new Date().getMonth()+1; }
 function seasonOfMonth(m){
