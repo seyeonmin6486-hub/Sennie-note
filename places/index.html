@@ -211,10 +211,39 @@ a{text-decoration:none}
 .searchbox input{flex:1;min-width:0;border:0;background:none;outline:none;font-size:12px;color:var(--ink)}
 .searchbox input::placeholder{color:var(--faint)}
 
+/* ── 🗓️ 시즌 추천 배너 (헤더 바로 아래) ── */
+.seasonbox{
+  margin:0 0 11px;padding:9px 10px 9px;border-radius:var(--r);
+  border:2px solid var(--cocoa);box-shadow:var(--shadow);
+  background:linear-gradient(150deg,#E7F1FF 0%,#FFF7FB 55%,#EFEAFF 100%);
+}
+.seasonbox[data-season="spring"]{background:linear-gradient(150deg,#FFF0F5 0%,#FFF9F3 52%,#EAF7EC 100%)}
+.seasonbox[data-season="summer"]{background:linear-gradient(150deg,#E6F6FF 0%,#F5FBFF 52%,#FFF7DF 100%)}
+.seasonbox[data-season="autumn"]{background:linear-gradient(150deg,#FFF0D8 0%,#FFF8EC 52%,#FFE9E1 100%)}
+.seasonbox[data-season="winter"]{background:linear-gradient(150deg,#E7F1FF 0%,#FFF7FB 55%,#EFEAFF 100%)}
+.sb-head{display:flex;align-items:center;gap:6px;min-width:0}
+.sb-ttl{flex:none;font-family:"Jua",sans-serif;font-size:13px;letter-spacing:-.03em;line-height:1.1;color:var(--cocoa)}
+.sb-sub{flex:1;min-width:0;font-size:10px;font-weight:700;color:var(--sub);letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb-count{flex:none;font-family:"Jua",sans-serif;font-size:10px;color:var(--accent);background:rgba(255,253,249,.92);border:1.5px solid var(--line2);border-radius:999px;padding:1px 7px 2px;letter-spacing:-.02em}
+.sb-tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin-top:6px;padding:1px 1px 2px}
+.sb-tabs::-webkit-scrollbar{display:none}
+.sb-tab{flex:0 0 auto;height:25px;padding:0 9px;border-radius:999px;border:1.5px solid var(--line2);background:rgba(255,253,249,.92);color:var(--ink2);font-size:10px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+.sb-tab.on{background:var(--cocoa);border-color:var(--cocoa);color:#FFF6F8;box-shadow:0 2px 0 rgba(61,44,41,.35)}
+.sb-tab:active{transform:translateY(1px)}
+.sb-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin-top:5px;padding:1px 1px 4px}
+.sb-chips::-webkit-scrollbar{display:none}
+.sb-chip{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-start;gap:1px;max-width:230px;padding:6px 10px 7px;border-radius:12px;border:1.5px solid var(--cocoa);background:var(--card);box-shadow:0 2px 0 rgba(61,44,41,.55);text-align:left}
+.sb-chip b{display:block;max-width:100%;font-family:"Jua",sans-serif;font-weight:400;font-size:11.5px;line-height:1.25;letter-spacing:-.03em;color:var(--cocoa);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb-chip span{display:block;max-width:100%;font-size:9.5px;font-weight:700;line-height:1.35;color:var(--sub);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb-chip.done{opacity:.5}
+.sb-chip:active{transform:translateY(1px);box-shadow:none}
+.sb-empty{font-size:10.5px;color:var(--faint);font-weight:700;padding:10px 4px}
+
 /* ── 목록 ── */
 .plist{margin-top:12px;display:flex;flex-direction:column;gap:10px}
 .listhead{display:flex;align-items:baseline;gap:6px;margin:14px 2px 0;font-size:11px;font-weight:800;color:var(--faint);letter-spacing:-.01em}
 .listhead b{font-family:"Jua",sans-serif;font-weight:400;color:var(--accent)}
+.listhead .lh-tag{margin-left:auto;font-family:"Gowun Dodum",sans-serif;font-size:9.5px;font-weight:800;color:var(--faint);letter-spacing:-.02em;white-space:nowrap}
 .pcard{
   padding:11px 12px 10px;border-radius:var(--r);background:var(--card);
   border:2px solid var(--cocoa);box-shadow:var(--shadow);
@@ -255,6 +284,13 @@ a{text-decoration:none}
   letter-spacing:-.02em;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis
 }
 .pc-chip.warn{background:var(--warn-soft);border-color:#F0DCC0;color:var(--warn)}
+/* 🗓️ 카드 안 최적 추천 시기 뱃지 */
+.pc-chip.season{font-weight:800;border-width:1.5px}
+.pc-chip.season.s-spring{background:#FDEFF5;border-color:#F2C6D8;color:#8A3358}
+.pc-chip.season.s-summer{background:#E7F5FF;border-color:#BFE0F4;color:#1E587E}
+.pc-chip.season.s-autumn{background:#FFF0D8;border-color:#F0D0A2;color:#86500F}
+.pc-chip.season.s-winter{background:#E9F2FF;border-color:#C2D7F4;color:#215085}
+.pc-chip.season.always{background:#F7F1EE;border-color:#E4D6CE;color:#6C5852}
 .pc-acts{display:flex;gap:5px;margin-top:9px}
 .abtn{
   flex:1;display:inline-flex;align-items:center;justify-content:center;gap:4px;height:33px;
@@ -370,6 +406,15 @@ a{text-decoration:none}
 .drow .k{flex:0 0 62px;color:var(--faint);font-weight:700;font-size:10.5px;padding-top:1px}
 .drow .v{flex:1;min-width:0;color:var(--ink2);word-break:break-word}
 .drow .v b{font-family:"Jua",sans-serif;color:var(--accent);font-weight:400;margin-right:4px}
+/* 🗓️ 상세 시트 최적 추천 시기 */
+.dseason{display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:7px;padding:5px 9px;border-radius:10px;border:1.5px solid #C2D7F4;background:#E9F2FF;font-size:10.5px;font-weight:800;color:#215085;letter-spacing:-.02em;line-height:1.35;max-width:100%}
+.dseason b{font-family:"Jua",sans-serif;font-weight:400;font-size:10.5px;opacity:.85}
+.dseason.s-spring{background:#FDEFF5;border-color:#F2C6D8;color:#8A3358}
+.dseason.s-summer{background:#E7F5FF;border-color:#BFE0F4;color:#1E587E}
+.dseason.s-autumn{background:#FFF0D8;border-color:#F0D0A2;color:#86500F}
+.dseason.s-winter{background:#E9F2FF;border-color:#C2D7F4;color:#215085}
+.dseason.always{background:#F7F1EE;border-color:#E4D6CE;color:#6C5852}
+.dseason em{font-style:normal;font-family:"Gowun Dodum",sans-serif;font-size:9.5px;font-weight:800;color:var(--grn);background:var(--grn-soft);border:1px solid #CFE6D8;border-radius:999px;padding:1px 6px}
 .dtags{display:flex;gap:4px;flex-wrap:wrap;margin-top:10px}
 .dacts{display:flex;flex-direction:column;gap:7px;margin-top:14px}
 .btn{
@@ -473,6 +518,8 @@ a{text-decoration:none}
     </button>
   </header>
 
+  <section class="seasonbox" id="seasonBox" data-season="winter" aria-label="시즌 추천"></section>
+
   <section class="mapcard" id="mapcard">
     <div id="map" class="lmap"></div>
     <div class="mapfallback" id="mapfallback" hidden>지도를 못 불러왔어 🥲<br>인터넷을 확인하면 다시 그려질 거야.<br>아래 목록은 그대로 쓸 수 있어.</div>
@@ -541,7 +588,8 @@ var KOREA=[[33.05,125.45],[38.55,129.65]];
 var st={
   region:"전체", cat:"all", done:"all", q:"",
   sel:null, sheet:"", me:null, track:false, watchId:null,
-  pick:false, draft:null, firstFix:true, ready:false
+  pick:false, draft:null, firstFix:true, ready:false,
+  seasonTab:"month"
 };
 
 /* ================= 저장 ================= */
@@ -556,9 +604,13 @@ function eachPlace(){
       if(p&&p.id) out.push(p);
     }
   }catch(e){}
+  var cm=curMonth(), ck=seasonOfMonth(cm);
   out.sort(function(a,b){
     var da=!!a.done, db=!!b.done;
     if(da!==db) return da?1:-1;
+    /* 이번 달 시즌 추천 순위 → 나머지는 최신 수정순 */
+    var ra=seasonRank(a.id,ck,cm), rb=seasonRank(b.id,ck,cm);
+    if(ra!==rb) return rb-ra;
     return (Number(b.u)||0)-(Number(a.u)||0);
   });
   return out;
@@ -823,7 +875,75 @@ var SEED15={
   tags:["울주군","가을단풍","은행나무"],
   done:false
 };
-var SEEDS=[SEED,SEED2,SEED3,SEED4,SEED5,SEED6,SEED7,SEED8,SEED9,SEED10,SEED11,SEED12,SEED13,SEED14,SEED15];
+/* 16호 시드 — 비타민안마원 (화합로 175 · euleun 35.540238·129.339168 / healinghow 35.540399·129.339233 교차 확인: 35.54032, 129.33920) */
+var SEED16={
+  id:"p-vitamin-anma",
+  name:"비타민안마원",
+  region:"울산", cat:"etc",
+  addr:"울산 남구 화합로 175, 5층 (삼산동 1524-8)",
+  lat:35.54032, lng:129.33920,
+  hours:"월~금 10:00~21:00 (휴게 12:00~13:00) · 토 10:00~20:00 · 일 휴무",
+  fee:"40분 44,000원 · 60분 66,000원 · 80분 88,000원 (10회권 1회 무료)",
+  park:"롯데백화점 사거리 우리은행 코너 주차장 2시간 무료 지원",
+  memo:"국가공인 시각장애인 안마사 · 스레드 7회 내돈내산 찐추천 (2026.12 기준)",
+  tips:"• 예약 방법: 전화 052-911-2233 예약 필수 · 임산부/사랑나눔 안마바우처 사용 가능!\n• 팔꿈치 대신 90% 수기 통증케어 · 옆으로 누워 목·어깨·허리 꼼꼼히 풀어줌",
+  cons:"• 일요일 휴무, 12~13시 점심 휴게시간 있음\n• 옷/천 위에서 하는 수기 통증케어라 오일·아로마 힐링 분위기 원하면 비추",
+  route:"업스퀘어·삼산동 쇼핑·식사 코스와 바로 연결",
+  tags:["울산삼산","마사지","통증케어"],
+  done:false
+};
+/* 17호 시드 — 베이징테라피 (왕생로128번길 5 · euleun 35.544598·129.329432 / healinghow 35.5446985·129.3292517 / 소상공인 35.544783·129.329227 → 35.54470, 129.32928) */
+var SEED17={
+  id:"p-beijing-therapy",
+  name:"베이징테라피",
+  region:"울산", cat:"etc",
+  addr:"울산 남구 왕생로128번길 5, 2층 (달동 1315-9)",
+  lat:35.54470, lng:129.32928,
+  hours:"매일 10:00~22:00 (일요일 14:00 오픈)",
+  fee:"전신 60분 50,000원/90분 70,000원 · 아로마 60분 60,000원/90분 90,000원 (카드·현금영수증 부가세 별도)",
+  park:"건물 주차 가능 (1인실·커플실·샤워실)",
+  memo:"남구청 뒤 가성비 중국식 전신·아로마 마사지 찐후기 (2026.12 기준)",
+  tips:"• 예약 방법: 전화 052-951-5188 (당근 0504-2526-9692) · 커플실 있어 남편과 함께 가능\n• 타이마사지보다 압·전신 풀이가 훨씬 시원하다는 당근 4.9점 후기 다수",
+  cons:"• 카드 결제·현금영수증 발급 시 부가세(10%) 별도\n• 실제 후기 중 갈아입는 옷에서 냄새가 살짝 났다는 지적 1건 있음",
+  route:"달동·남구청 먹거리 골목 식사 코스",
+  tags:["울산달동","마사지","커플실"],
+  done:false
+};
+/* 18호 시드 — 우먼포유 (화합로194번길 22 · euleun 35.541549·129.342155 / healinghow 35.5417445·129.3419481 → 35.54165, 129.34205) */
+var SEED18={
+  id:"p-woman-for-you",
+  name:"우먼포유",
+  region:"울산", cat:"etc",
+  addr:"울산 남구 화합로194번길 22, 2층 (삼산동 1560-1)",
+  lat:35.54165, lng:129.34205,
+  hours:"월~토 09:00~19:00 (100% 예약제)",
+  fee:"부분(등·승모/복부) 80,000원 · 윤곽 100,000원 · 아로마 후면/전면 120,000원 · 전신 150,000원",
+  park:"인근 보람병원 앞 공영주차장(삼산동 1554-1, 30분 500원·일·공휴일 휴무) 등 이용",
+  memo:"여성전용 · 산부인과 10년+ 간호사 출신 원장 1:1 케어 (2026.12 기준)",
+  tips:"• 예약 방법: 전화 0507-1351-0460 (100% 예약제) · 바디·림프순환·산후관리까지 프라이빗 케어",
+  cons:"• 가격대가 높은 편(전신 15만 원)이고 19시 마감이라 평일 저녁 늦게 가긴 어려움\n• 여성전용 샵이라 남편과 함께 방문 불가",
+  route:"보람병원·삼산동 카페 코스",
+  tags:["울산삼산","여성전용","마사지"],
+  done:false
+};
+/* 19호 시드 — 퀸테라피 (녹수길 80 · euleun 35.51371·129.426837 / massageda 35.513899·129.426584 → 35.51380, 129.42671) */
+var SEED19={
+  id:"p-queen-therapy",
+  name:"퀸테라피",
+  region:"울산", cat:"etc",
+  addr:"울산 동구 녹수길 80, 3층 (전하동 550-165)",
+  lat:35.51380, lng:129.42671,
+  hours:"11:00~익일 01:00/02:00 (화요일 휴무 표기 있어 사전 확인 필수)",
+  fee:"스포츠 60분 60,000원 · 아로마 60분 70,000원/90분 100,000원 · 림프 80분 120,000원 (사전예약 회원가)",
+  park:"건물 앞 무료 주차 가능",
+  memo:"압 좋은 경락식 아로마 · 림프 순환 전문 (2026.12 기준)",
+  tips:"• 예약 방법: 100% 예약제(0508-0393-0009 문자/전화), 예약 시 사전예약 회원가 적용 확인\n• 새벽까지 영업해 늦은 시간 방문 가능 · 개인실·커플실·샤워실 구비",
+  cons:"• 동구 전하동이라 우정동에서 차로 이동 거리 있음\n• 10분 이상 지각 시 자동 취소 · 입실 후 선불 결제",
+  route:"동구 일산해수욕장·대왕암공원 드라이브 코스",
+  tags:["울산동구","마사지","야간영업"],
+  done:false
+};
+var SEEDS=[SEED,SEED2,SEED3,SEED4,SEED5,SEED6,SEED7,SEED8,SEED9,SEED10,SEED11,SEED12,SEED13,SEED14,SEED15,SEED16,SEED17,SEED18,SEED19];
 
 /* ================= 📸 장소 사진 =================
    시드 사진은 센니 님이 보내준 캡처에서 장소 사진 영역만 잘라 900px·JPEG로 줄여 둔 파일.
@@ -861,6 +981,68 @@ function seedIfNeeded(){
     LS.setItem("wish_seeded","1");
     if(window.PLACENotify) window.PLACENotify();
   }catch(e){}
+}
+
+/* ================= 🗓️ 시즌 추천 메타 =================
+   RTDB 레코드에는 넣지 않고 장소 id로 여기서만 매칭한다.
+   months: 최적 추천 월(1~12) · note: 카드·배너에 보여줄 한 줄 이유
+   star: 시즌별 추천 순위(높을수록 앞) — 그 시즌에 특히 좋은 곳만 값이 있다
+   flat: 사계절 곳의 낮은 순위 (시즌 추천이 모자랄 때만 뒤에 채워짐) */
+var SEASON_KEYS=["spring","summer","autumn","winter"];
+var SEASONS={
+  spring:{name:"봄",   emoji:"🌸", months:[3,4,5],    span:"3~5월"},
+  summer:{name:"여름", emoji:"☀️", months:[6,7,8],    span:"6~8월"},
+  autumn:{name:"가을", emoji:"🍂", months:[9,10,11],  span:"9~11월"},
+  winter:{name:"겨울", emoji:"❄️", months:[12,1,2],   span:"12~2월"}
+};
+var SEASON_META={
+  "p-lamerpanji":{months:[12,1,2,3,4,5,10,11], note:"❄️ 겨울 눈 연출 시즌(12~2월)", star:{winter:100}},
+  "p-everland":{months:[3,4,5,9,10,11,12], note:"🎄 12월 크리스마스 퍼레이드", star:{winter:95}},
+  "p-slowocean":{months:[1,2,3,4,5,6,9,10,11,12], note:"♨️ 겨울 33도 야외풀·실내 온수", star:{winter:90}},
+  "p-supaeseo":{months:[1,2,3,4,5,6,9,10,11,12], note:"🌿 비수기(9~6월) 25,000원 가성비", star:{winter:85, spring:80, autumn:80}},
+  "p-byeolnansup":{months:[1,2,3,4,5,6,9,10,11,12], note:"🛏️ 비수기(9~6월) 평일 10만~12만", star:{winter:80, spring:75, autumn:75}},
+  "p-potalaka":{months:[3,4,5,6,9,10,11,12], note:"🧘‍♀️ 겨울~봄 오션뷰 웰니스", star:{winter:75, spring:90, autumn:70, summer:55}},
+  "p-guryangri-ginkgo":{months:[11], note:"🍂 11월 중순~말 단풍 절정", star:{autumn:100}},
+  "p-millennium-forest":{months:[4,5,6,9,10,11], note:"🌿 봄~가을 거울숲 포토존", star:{spring:84, summer:80, autumn:88}},
+  "p-byeongyeongseong":{months:[3,4,5,9,10,11], note:"🌇 봄·가을 선선할 때 성곽 야경", star:{spring:75, autumn:80}},
+  "p-lotteworld":{months:[1,2,3,4,5,6,7,8,9,10,11,12], note:"🎠 실내라 사계절·겨울 최적", flat:55},
+  "p-jigwan":{months:[1,2,3,4,5,6,7,8,9,10,11,12], note:"📖 사계절 통창 호수뷰", flat:45},
+  "p-yoonseul":{months:[1,2,3,4,5,6,7,8,9,10,11,12], note:"🌊 사계절 정자해변 독서", flat:45},
+  "p-peninsula":{months:[1,2,3,4,5,6,7,8,9,10,11,12], note:"☕ 실내 폭포뷰 사계절", flat:40},
+  "p-mimiline":{months:[1,2,3,4,5,6,7,8,9,10,11,12], note:"🛍️ 실내 심야 쇼핑 사계절", flat:40},
+  "p-vitamin-anma":{months:[1,2,3,4,5,6,7,8,9,10,11,12], note:"💆 사계절 통증케어", flat:30},
+  "p-beijing-therapy":{months:[1,2,3,4,5,6,7,8,9,10,11,12], note:"💆 사계절 전신·아로마", flat:30},
+  "p-woman-for-you":{months:[1,2,3,4,5,6,7,8,9,10,11,12], note:"🌸 사계절 여성전용 케어", flat:30},
+  "p-queen-therapy":{months:[1,2,3,4,5,6,7,8,9,10,11,12], note:"💆 사계절 심야 경락·림프", flat:30},
+  "p-jungderm":{months:[1,2,3,4,5,6,7,8,9,10,11,12], note:"🏥 평일 연중 진료", flat:20}
+};
+function curMonth(){ return new Date().getMonth()+1; }
+function seasonOfMonth(m){
+  if(m===12||m<=2) return "winter";
+  if(m<=5) return "spring";
+  if(m<=8) return "summer";
+  return "autumn";
+}
+function seasonMeta(id){ return SEASON_META[id]||null; }
+function seasonRank(id, sk, month){
+  var m=SEASON_META[id]; if(!m) return 0;
+  if(month!=null && m.months.indexOf(month)<0) return 0;
+  if(m.flat) return m.flat;
+  return (m.star&&m.star[sk])||0;
+}
+function seasonClass(id){
+  var m=SEASON_META[id]; if(!m) return "";
+  if(m.flat) return "always";
+  var best="", bv=0;
+  SEASON_KEYS.forEach(function(k){
+    var v=(m.star&&m.star[k])||0;
+    if(v>bv){ bv=v; best=k; }
+  });
+  return best?("s-"+best):"always";
+}
+function isSeasonBestNow(id){
+  var m=SEASON_META[id];
+  return !!(m && m.months.indexOf(curMonth())>=0);
 }
 
 /* ================= 필터 ================= */
@@ -1144,7 +1326,9 @@ function cardHTML(p){
   var c=catOf(p.cat);
   var d=distTo(p);
   var mem=(p.memo||"").trim();
+  var sm=seasonMeta(p.id);
   var meta="";
+  if(sm) meta+='<span class="pc-chip season '+seasonClass(p.id)+'">'+esc(sm.note)+'</span>';
   if(p.hours) meta+='<span class="pc-chip">🕒 '+esc(p.hours)+'</span>';
   if(p.park) meta+='<span class="pc-chip warn">🅿️ '+esc(p.park)+'</span>';
   (p.tags||[]).slice(0,3).forEach(function(t){
@@ -1177,18 +1361,64 @@ function renderList(list){
   var el=$("#list");
   if(!el) return;
   var all=eachPlace();
+  var sk=seasonOfMonth(curMonth());
   var head='<div class="listhead">지도에 담긴 곳 <b>'+list.length+'</b>'+
-    (list.length!==all.length?' / 전체 '+all.length:'')+'</div>';
+    (list.length!==all.length?' / 전체 '+all.length:'')+
+    (!st.q?'<span class="lh-tag">'+SEASONS[sk].emoji+' 이번 달 추천 먼저</span>':'')+'</div>';
   if(!list.length){
     el.innerHTML=head+'<div class="empty"><b>조건에 맞는 곳이 없어 🥲</b>필터를 풀거나 ＋ 장소 추가로 하나 꽂아볼까?</div>';
     return;
   }
   el.innerHTML=head+list.map(cardHTML).join("");
 }
+/* ── 🗓️ 상단 시즌 추천 배너 ── */
+var SEASON_TABS=[{k:"month",label:"이번 달"},{k:"spring",label:"🌸봄"},{k:"summer",label:"☀️여름"},{k:"autumn",label:"🍂가을"},{k:"winter",label:"❄️겨울"}];
+function seasonPicks(mode){
+  var cm=curMonth();
+  var sk=mode==="month"?seasonOfMonth(cm):mode;
+  var useMonth=mode==="month"?cm:null;
+  var hits=eachPlace().filter(function(p){ return seasonRank(p.id,sk,useMonth)>0; });
+  hits.sort(function(a,b){
+    var da=!!a.done, db=!!b.done;
+    if(da!==db) return da?1:-1;
+    var ra=seasonRank(a.id,sk,useMonth), rb=seasonRank(b.id,sk,useMonth);
+    if(ra!==rb) return rb-ra;
+    return (Number(b.u)||0)-(Number(a.u)||0);
+  });
+  return {sk:sk, month:useMonth, list:hits.slice(0,6), total:hits.length};
+}
+function renderBanner(){
+  var box=$("#seasonBox"); if(!box) return;
+  var cm=curMonth();
+  var mode=st.seasonTab||"month";
+  var pk=seasonPicks(mode);
+  var sk=pk.sk;
+  box.setAttribute("data-season",sk);
+  var tabs=SEASON_TABS.map(function(t){
+    var on=t.k===mode;
+    return '<button class="sb-tab'+(on?' on':'')+'" type="button" role="tab" aria-selected="'+(on?'true':'false')+'" data-season-tab="'+t.k+'">'+t.label+'</button>';
+  }).join("");
+  var sub = mode==="month"
+    ? cm+'월 · '+SEASONS[sk].emoji+' '+SEASONS[sk].name+' 지금 가기 딱 좋은 곳'
+    : SEASONS[sk].emoji+' '+SEASONS[sk].name+'('+SEASONS[sk].span+') 미리 보는 명소';
+  var chips=pk.list.map(function(p){
+    var m=seasonMeta(p.id);
+    return '<button class="sb-chip'+(p.done?' done':'')+'" type="button" data-season-place="'+esc(p.id)+'">'+
+      '<b>'+(p.done?'✅ ':'')+esc(p.name)+'</b>'+
+      '<span>'+esc(m.note)+'</span>'+
+    '</button>';
+  }).join("");
+  if(!chips) chips='<div class="sb-empty">이 시즌 추천 장소가 아직 없어 🥲</div>';
+  box.innerHTML=
+    '<div class="sb-head"><span class="sb-ttl">🗓️ 시즌 추천</span><span class="sb-sub">'+esc(sub)+'</span><span class="sb-count">'+pk.list.length+'곳</span></div>'+
+    '<div class="sb-tabs" role="tablist" aria-label="계절 전환">'+tabs+'</div>'+
+    '<div class="sb-chips">'+chips+'</div>';
+}
 function render(){
   var all=eachPlace();
   paintCounts(all);
   renderChips(all);
+  renderBanner();
   renderList(filtered());
   syncMarkers();
   if(st.sheet==="detail"&&st.sel){ var p=getPlace(st.sel); if(p) drawDetail(p); }
@@ -1235,10 +1465,15 @@ function drawDetail(p){
   var rows="";
   if(p.addr) rows+='<div class="drow"><span class="k">주소</span><span class="v">'+esc(p.addr)+'</span></div>';
   if(p.hours) rows+='<div class="drow"><span class="k">영업시간</span><span class="v">'+esc(p.hours)+'</span></div>';
+  if(p.fee) rows+='<div class="drow"><span class="k">이용요금</span><span class="v">'+esc(p.fee)+'</span></div>';
   if(p.park) rows+='<div class="drow"><span class="k">주차 팁</span><span class="v">'+esc(p.park)+'</span></div>';
   if(d!=null) rows+='<div class="drow"><span class="k">내 위치</span><span class="v"><b>📍 '+fmtDist(d)+'</b> 직선거리</span></div>';
   if(typeof p.lat==="number") rows+='<div class="drow"><span class="k">좌표</span><span class="v">'+Number(p.lat).toFixed(5)+", "+Number(p.lng).toFixed(5)+'</span></div>';
   var tags=(p.tags||[]).filter(Boolean).map(function(t){ return '<span class="pc-chip">#'+esc(t)+'</span>'; }).join("");
+  var sm=seasonMeta(p.id);
+  var seasonHtml=sm
+    ? '<div class="dseason '+seasonClass(p.id)+'"><b>🗓️ 최적 추천 시기</b> '+esc(sm.note)+(isSeasonBestNow(p.id)?' <em>지금 이 달 딱 좋아</em>':'')+'</div>'
+    : '';
   var ph=photoOf(p);
   s.innerHTML=
     '<div class="sheet-head"><h2>장소 자세히</h2><button class="x" type="button" data-act="close" aria-label="닫기">✕</button></div>'+
@@ -1249,8 +1484,9 @@ function drawDetail(p){
         '<div class="dsub">'+esc(p.region||"—")+' · '+c.e+" "+c.n+(p.done?' · <b style="color:#4E8C6B">✅ 다녀옴</b>':'')+'</div>'+
       '</div>'+
     '</div>'+
+    seasonHtml+
     (ph
-      ? '<div class="dphoto" data-act="zoom" data-id="'+esc(p.id)+'">'+
+      ? '<div class="dphoto" data-act="zoom" data-id="'+esc(p.id)+'">'+ 
           '<img src="'+esc(ph)+'" alt="'+esc(p.name)+' 사진">'+
           '<span class="zoomhint">🔍 크게 보기</span>'+
         '</div>'
@@ -1625,6 +1861,10 @@ document.addEventListener("click",function(e){
     }
     if(a==="lbclose"){ closeLightbox(); return; }
   }
+  var stb=t.closest?t.closest("[data-season-tab]"):null;
+  if(stb){ st.seasonTab=stb.getAttribute("data-season-tab")||"month"; renderBanner(); return; }
+  var scp=t.closest?t.closest("[data-season-place]"):null;
+  if(scp){ openDetail(scp.getAttribute("data-season-place")); return; }
   var catBtn=t.closest?t.closest("[data-catpick]"):null;
   if(catBtn){
     var wrap=$("#fCat");
