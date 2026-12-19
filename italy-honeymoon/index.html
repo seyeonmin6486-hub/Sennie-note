@@ -518,6 +518,132 @@ h1,h2,h3{margin:0}
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
 }
+/* ---------- top dock · 실시간 동기화 · 편집 모드 ---------- */
+.topdock{position:sticky;top:0;z-index:60;margin-top:16px;padding-top:env(safe-area-inset-top);
+  background:rgba(250,246,238,.985);-webkit-backdrop-filter:saturate(140%) blur(8px);
+  backdrop-filter:saturate(140%) blur(8px);box-shadow:0 10px 14px -14px rgba(44,34,30,.42)}
+.guidebar{display:flex;align-items:center;gap:7px;padding-top:8px;padding-bottom:5px}
+.syncpill{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:0 11px;
+  border:1px solid var(--line2);border-radius:999px;background:#FFFBF4;font-size:11px;font-weight:700;
+  color:var(--ink2);white-space:nowrap;box-shadow:var(--shadow-sm)}
+.syncpill .dot{width:7px;height:7px;border-radius:50%;background:#C9B8A5;flex:none}
+.syncpill.on{color:var(--olive-d);border-color:#C5D3BC;background:#F4F8EF}
+.syncpill.on .dot{background:#5E9E4E;animation:pulse 2s infinite}
+.syncpill.wait .dot{background:var(--gold);animation:pulse 1.1s infinite}
+.syncpill.off{color:#8A6413;border-color:#EBD8A9;background:#FDF7E8}
+.syncpill.off .dot{background:#D9A441}
+.syncpill.err{color:#B2401F;border-color:#E7B8A8;background:#FFF6F2}
+.syncpill.err .dot{background:#D0552E}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(94,158,78,.32)}50%{box-shadow:0 0 0 5px rgba(94,158,78,0)}}
+.editbtn{margin-left:auto;display:inline-flex;align-items:center;gap:4px;min-height:30px;padding:0 12px;
+  border:1px solid var(--line2);border-radius:999px;background:var(--paper);font-size:11.5px;font-weight:700;
+  color:var(--espresso);white-space:nowrap;box-shadow:var(--shadow-sm)}
+.editbtn[aria-pressed="true"]{background:var(--terra);border-color:var(--terra);color:#FFF9F1}
+.topdock .tabs{position:static;margin-top:0;padding:0 18px;background:none;
+  -webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+.topdock .tabs-in{scroll-behavior:smooth}
+.topdock .tab{padding:8px 3px 10px;font-size:11.5px}
+.topdock .tab b{font-size:8.8px;letter-spacing:.04em}
+
+.editbar{display:none;gap:6px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;padding:8px 0 2px;margin-top:2px}
+.editbar::-webkit-scrollbar{display:none}
+body.editing .editbar{display:flex}
+
+.ebtn{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:30px;padding:0 10px;
+  border:1px dashed var(--line2);border-radius:8px;background:#FFFBF4;font-size:11.5px;font-weight:600;
+  color:var(--espresso);white-space:nowrap;flex:none}
+.ebtn:active{background:var(--linen)}
+.ebtn.primary{border-style:solid;border-color:#E2B29E;background:#FFF3EC;color:var(--terra-d)}
+.ebtn.danger{border-color:#E3B5A5;background:#FFF7F3;color:#B2401F}
+.ebtn.icon{width:30px;padding:0}
+.ebtn[disabled]{opacity:.35}
+.editonly{display:none!important}
+body.editing .editonly{display:inline-flex!important}
+body.editing .card-tools.editonly{display:flex!important}
+body.editing .addbtn.editonly{display:flex!important}
+body.editing .addrow.editonly{display:flex!important}
+body.editing .chk-tools.editonly{display:inline-flex!important}
+.card-intro .intro-edit{position:absolute;right:10px;top:10px;z-index:2}
+.pcard .card-tools{flex-wrap:wrap;margin-top:10px;padding-top:9px;border-top:1px dashed var(--line)}
+.gcard .card-tools{margin-top:8px;padding-top:7px;border-top:1px dashed var(--line)}
+.gcard .ph .noimg{display:grid;place-items:center;width:100%;height:100%;font-size:30px;color:#C9B8A5;background:#F4ECE0}
+.addbtn{align-items:center;justify-content:center;gap:6px;width:100%;min-height:42px;margin-top:10px;
+  border:1.4px dashed var(--line2);border-radius:10px;background:rgba(255,253,248,.75);
+  color:var(--terra-d);font-size:12px;font-weight:700}
+.addrow{align-items:center;margin-top:8px}
+.chkrow{display:flex;align-items:flex-start;gap:6px}
+.chkrow .rchk{flex:1;min-width:0}
+.chk-tools{align-items:center;gap:4px;flex:none;padding-top:8px}
+.chk-tools .ebtn{min-height:28px;padding:0 7px}
+.emptytab{margin:18px 0;padding:16px;text-align:center;font-size:12px;color:var(--ink3);
+  border:1px dashed var(--line2);border-radius:var(--r);background:rgba(255,253,248,.6)}
+.emptycards{padding:16px;text-align:center;font-size:12px;color:var(--ink3);
+  border:1px dashed var(--line2);border-radius:var(--r)}
+.rbox.memo .lead{white-space:normal}
+.rbox.memo + .rbox.memo{margin-top:10px}
+
+/* ---------- 편집 시트 ---------- */
+body.sheet-open{overflow:hidden}
+.sheet{position:fixed;inset:0;z-index:200;display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none}
+.sheet-bg{position:absolute;inset:0;background:rgba(44,34,30,.45);
+  -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.sheet-card{position:relative;width:100%;max-width:520px;max-height:88vh;max-height:88dvh;overflow-y:auto;
+  -webkit-overflow-scrolling:touch;background:var(--paper);border:1px solid var(--line2);border-bottom:0;
+  border-radius:18px 18px 0 0;box-shadow:0 -14px 44px -14px rgba(44,34,30,.5);
+  padding:0 16px calc(18px + env(safe-area-inset-bottom))}
+.sheet-h{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;padding:14px 0 10px;
+  background:var(--paper);border-bottom:1px solid var(--line)}
+.sheet-h h2{flex:1;font-family:"Noto Serif KR",serif;font-size:16px;font-weight:600;color:var(--espresso)}
+.sheet-x{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--line2);
+  background:#FFFBF4;font-size:13px;color:var(--ink2)}
+.sheet-msg{margin:14px 0 0;font-size:12.8px;line-height:1.8;color:#4A3D36;word-break:keep-all}
+.sheet-note{margin:12px 0 0;font-size:10.8px;line-height:1.7;color:var(--ink3);word-break:keep-all}
+.sheet-tip{margin:12px 0 0;font-size:12px;line-height:1.7;color:var(--ink2)}
+.sf{display:block;margin-top:12px}
+.sf > span{display:block;margin-bottom:4px;font-size:11px;font-weight:700;color:var(--ink2)}
+.sf input[type=text], .sf textarea, .sf select{width:100%;border:1px solid var(--line2);border-radius:9px;
+  background:#FFFDF8;padding:9px 11px;font:inherit;font-size:13px;line-height:1.6;color:var(--espresso);outline:none}
+.sf textarea{resize:vertical;min-height:64px}
+.sf input[type=text]:focus, .sf textarea:focus, .sf select:focus{border-color:var(--terra);box-shadow:0 0 0 3px rgba(200,90,50,.1)}
+.sf .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sf .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.sf .hint{display:block;margin-top:4px;font-size:10.5px;color:var(--ink3);line-height:1.5}
+.checkline{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12.3px;color:var(--espresso)}
+.checkline input{width:18px;height:18px;accent-color:var(--terra);flex:none}
+.checkline small{color:var(--ink3);font-weight:400}
+.frow{display:grid;grid-template-columns:52px 92px 1fr 30px;gap:5px;margin-top:5px;align-items:center}
+.frow input[type=text]{padding:8px 8px;font-size:12px}
+.frow .ebtn{min-height:32px;padding:0;width:30px}
+.georow{display:flex;align-items:center;gap:8px;margin-top:7px;flex-wrap:wrap}
+.georow .hint{margin-top:0}
+.sheet-actions{display:flex;gap:8px;margin-top:18px}
+.sbtn{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--terra);background:var(--terra);
+  color:#FFF9F1;font-size:13px;font-weight:700;padding:0 10px}
+.sbtn.ghost{background:#FFFBF4;border-color:var(--line2);color:var(--espresso);font-weight:600}
+.sbtn.danger{background:#FFF3EC;border-color:#E0A893;color:#B2401F;font-weight:700}
+.mwrap{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.mrow{display:flex;align-items:center;gap:5px;padding:8px 8px;border:1px solid var(--line2);border-radius:10px;background:#FFFDF8}
+.mrow .me{flex:none;font-size:15px}
+.mrow .mn{flex:1;min-width:0;font-size:12.5px;font-weight:600;color:var(--espresso);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mrow .mn i{display:block;font-style:normal;font-family:"Playfair Display",serif;font-size:9px;color:var(--ink3);letter-spacing:.08em}
+.mrow .ebtn{min-height:30px;padding:0 8px}
+.synccard{margin-top:12px;border:1px solid var(--line2);border-radius:12px;background:#FFFDF8;padding:4px 12px}
+.syncrow{display:flex;align-items:baseline;gap:10px;padding:8px 0;font-size:12px;border-bottom:1px solid var(--line)}
+.syncrow:last-child{border-bottom:0}
+.syncrow span{flex:none;width:86px;color:var(--ink3)}
+.syncrow b{flex:1;font-weight:600;color:var(--espresso);word-break:keep-all}
+.swho{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:12px}
+.swho button{min-height:40px;border:1px solid var(--line2);border-radius:10px;background:#FFFBF4;font-size:12px;font-weight:600;color:var(--ink2)}
+.swho button.on{background:var(--olive);border-color:var(--olive);color:#FBFCF7}
+.roomkey{font-family:ui-monospace,Menlo,monospace;font-size:10px;background:#F4ECE0;border-radius:4px;padding:1px 5px}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));z-index:300;max-width:86vw;
+  padding:9px 15px;border-radius:999px;background:rgba(44,34,30,.92);color:#FFF9F1;font-size:12px;font-weight:500;
+  opacity:0;transform:translate(-50%,10px);transition:.22s;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (max-width:360px){ .frow{grid-template-columns:44px 78px 1fr 28px} }
+
 </style>
 </head>
 <body>
@@ -525,44 +651,49 @@ h1,h2,h3{margin:0}
 <div class="tricolore" aria-hidden="true"><i></i><i></i><i></i></div>
 
 <header class="hero wrap">
-  <span class="eyebrow">Italia · Honeymoon Guide</span>
-  <h1><span class="nm">김근우</span> <span class="he">♥</span> <span class="nm">한지연</span><br>이탈리아 신혼여행 가이드</h1>
-  <span class="lat2">Milano · Venezia · Firenze · Roma</span>
+  <span class="eyebrow" id="hEyebrow"></span>
+  <h1 id="hTitle"></h1>
+  <span class="lat2" id="hLat2"></span>
   <div class="rule"><i></i><span>◆</span><i></i></div>
-  <p class="sub">센니 &amp; 송현 부부의 밀라노·베네치아·피렌체 후기<br>+ 로마는 한국인 후기로 엄선한 숨은 명소·로컬 맛집</p>
-  <div class="progress" id="progress"><span>방문 기록</span> <b id="pv">0</b> / <span id="ptot">53</span> <span class="pv" id="pp">0%</span></div>
-  <div class="citypick">
-    <button type="button" data-jump="milano"><span class="e">🌷</span><span class="n">밀라노</span><span class="c">5 PLACES</span></button>
-    <button type="button" data-jump="venezia"><span class="e">🛶</span><span class="n">베네치아</span><span class="c">14 PLACES</span></button>
-    <button type="button" data-jump="firenze"><span class="e">🌇</span><span class="n">피렌체</span><span class="c">16 PLACES</span></button>
-    <button type="button" data-jump="roma"><span class="e">🏛️</span><span class="n">로마</span><span class="c">18 PLACES</span></button>
-  </div>
+  <p class="sub" id="hSub"></p>
+  <div class="progress" id="hProgress"><span id="hProgLbl">방문 기록</span> <b id="pv">0</b> / <span id="ptot">0</span> <span class="pv" id="pp">0%</span></div>
+  <div class="citypick" id="hCitypick"></div>
 </header>
 
-<nav class="tabs" aria-label="도시 선택">
-  <div class="tabs-in" role="tablist">
-    <button class="tab" role="tab" id="tab-all" aria-controls="c-all" aria-selected="false" data-city="all">전체<b>ALL</b></button>
-    <button class="tab" role="tab" id="tab-milano" aria-controls="c-milano" aria-selected="true" data-city="milano">밀라노<b>MILANO</b></button>
-    <button class="tab" role="tab" id="tab-venezia" aria-controls="c-venezia" aria-selected="false" data-city="venezia">베네치아<b>VENEZIA</b></button>
-    <button class="tab" role="tab" id="tab-firenze" aria-controls="c-firenze" aria-selected="false" data-city="firenze">피렌체<b>FIRENZE</b></button>
-    <button class="tab" role="tab" id="tab-roma" aria-controls="c-roma" aria-selected="false" data-city="roma">로마<b>ROMA</b></button>
-    <button class="tab" role="tab" id="tab-return" aria-controls="c-return" aria-selected="false" data-city="return">✈️ 귀국·쇼핑<b>FCO · SHOP</b></button>
+<div class="topdock">
+  <div class="guidebar wrap">
+    <button type="button" class="syncpill wait" id="syncPill" data-act="sync-open" aria-label="실시간 동기화 상태"><i class="dot"></i><span id="syncTxt">연결 중…</span></button>
+    <button type="button" class="editbtn" id="editToggle" data-act="edit-toggle" aria-pressed="false">✏️ 편집 모드</button>
   </div>
-</nav>
+  <nav class="tabs" aria-label="가이드 탭">
+    <div class="tabs-in" role="tablist" id="tabsIn"></div>
+  </nav>
+</div>
 
-<main class="wrap" id="main">
-  <section class="city" id="c-all" role="tabpanel" aria-labelledby="tab-all" data-city="all" hidden></section>
-  <section class="city" id="c-milano" role="tabpanel" aria-labelledby="tab-milano" data-city="milano"></section>
-  <section class="city" id="c-venezia" role="tabpanel" aria-labelledby="tab-venezia" data-city="venezia" hidden></section>
-  <section class="city" id="c-firenze" role="tabpanel" aria-labelledby="tab-firenze" data-city="firenze" hidden></section>
-  <section class="city" id="c-roma" role="tabpanel" aria-labelledby="tab-roma" data-city="roma" hidden></section>
-  <section class="city" id="c-return" role="tabpanel" aria-labelledby="tab-return" data-city="return" hidden></section>
-</main>
+<div class="wrap"><div class="editbar" id="editbar" aria-label="편집 도구">
+  <button type="button" class="ebtn primary" id="ebTab" data-act="tab-edit" data-key="">✏️ 이 탭 편집</button>
+  <button type="button" class="ebtn" data-act="tab-add">➕ 새 탭</button>
+  <button type="button" class="ebtn" data-act="tab-manage">🗂️ 탭 관리 · 순서</button>
+  <button type="button" class="ebtn" data-act="header-edit">🖼️ 상단 타이틀·안내문</button>
+  <button type="button" class="ebtn danger" data-act="reset">↩️ 초기 추천본으로 복원</button>
+</div></div>
+
+<main class="wrap" id="main"></main>
 
 <footer class="foot wrap">
-  <span class="sig">Senni &amp; Songhyun · Italia 2026</span>
-  <p>센니 &amp; 송현 부부의 실제 여행 메모 + 여행자 후기로 확인한 현지 정보예요.<br>가격·운영시간은 바뀔 수 있으니 카드의 <b>구글 지도</b>에서 최신 정보를 확인해 주세요.</p>
+  <span class="sig" id="hSig"></span>
+  <p id="hFoot"></p>
 </footer>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-bg" data-sheet-close></div>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-h"><h2 id="sheetTitle"></h2><button type="button" class="sheet-x" data-sheet-close aria-label="닫기">✕</button></div>
+    <div class="sheet-body" id="sheetBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
 <script>
@@ -570,10 +701,9 @@ h1,h2,h3{margin:0}
   "use strict";
 
   /* =========================================================
-     DATA — 센니 님 원문 후기 + 확인한 현지 꿀팁
-     좌표: OpenStreetMap Nominatim 확인값
+     0. 기본 시드 — 처음 배포한 추천본 그대로 (초기화 기준)
      ========================================================= */
-  var CITIES = [
+var CITIES = [
     {
       key:"milano", name:"밀라노", lat:"Milano", emoji:"🌷",
       intro:"밀라노는 볼거리가 <em>두오모 앞 한 블록</em>에 거의 다 몰려 있어요. 당일치기라면 대성당과 그 주변만 봐도 충분!",
@@ -1442,431 +1572,9 @@ h1,h2,h3{margin:0}
     }
   ];
 
-  var TOTAL = CITIES.reduce(function(a,c){ return a + c.stops.length; }, 0);
-  var TABS = ["all","milano","venezia","firenze","roma","return"];
-  var state = { city:"milano", filt:{} };
-  var maps = {}, markers = {}, selected = {};
-  var LF = { state:"idle", cbs:[] };
-  var VKEY = "italy-honeymoon-visited-v1";
-  var visited = loadVisited();
+  var TOTAL;
 
-  function $(id){ return document.getElementById(id); }
-  function cityOf(k){ for(var i=0;i<CITIES.length;i++){ if(CITIES[i].key===k) return CITIES[i]; } return null; }
-  function key(k,n){ return k + "-" + n; }
-  function ll(s){ return s.ll || null; }
-
-  function loadVisited(){
-    try{
-      var raw = window.localStorage.getItem(VKEY);
-      return raw ? JSON.parse(raw) || {} : {};
-    }catch(e){ return {}; }
-  }
-  function saveVisited(){
-    try{ window.localStorage.setItem(VKEY, JSON.stringify(visited)); }catch(e){}
-  }
-  function isDone(k,n){ return !!visited[key(k,n)]; }
-  function doneCount(list, k){
-    var c = 0;
-    list.forEach(function(s){ if(isDone(k,s.n)) c++; });
-    return c;
-  }
-  function paintProgress(){
-    var c = 0;
-    CITIES.forEach(function(ct){ c += doneCount(ct.stops, ct.key); });
-    var pv = $("pv"), pp = $("pp");
-    if(pv) pv.textContent = c;
-    if(pp) pp.textContent = Math.round(c / TOTAL * 100) + "%";
-  }
-
-  /* ---------- leaflet ---------- */
-  function withLeaflet(cb){
-    if(window.L && window.L.map){ cb(true); return; }
-    if(LF.state==="ok"){ cb(true); return; }
-    if(LF.state==="fail"){ cb(false); return; }
-    LF.cbs.push(cb);
-    if(LF.state==="loading") return;
-    LF.state="loading";
-    var done=function(ok){
-      if(LF.state!=="loading") return;
-      LF.state = ok ? "ok":"fail";
-      var q=LF.cbs.slice(); LF.cbs=[];
-      q.forEach(function(f){ try{ f(ok) }catch(e){} });
-    };
-    var tries=0;
-    var poll=function(){
-      if(window.L && window.L.map){ done(true); return; }
-      if(++tries>50){ done(false); return; }
-      setTimeout(poll,200);
-    };
-    poll();
-  }
-
-  /* ---------- filters ---------- */
-  function isPick(s){ return s.tags.some(function(t){ return t[1]==="hot" || t[1]==="star"; }); }
-  function isFood(s){ return s.tags.some(function(t){ return t[1]==="food"; }); }
-  function visibleStops(c){
-    var f = state.filt[c.key] || "all";
-    if(f==="pick") return c.stops.filter(isPick);
-    if(f==="food") return c.stops.filter(isFood);
-    return c.stops;
-  }
-  function gm(s){
-    var q = s.q || s.name;
-    return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
-  }
-
-  /* ---------- render ---------- */
-  function introHTML(c){
-    var facts = c.facts.map(function(f){
-      return '<div><span class="e">'+f[0]+'</span><span class="k">'+f[1]+'</span><span>'+f[2]+'</span></div>';
-    }).join("");
-    var route = c.route
-      ? '<div class="route"><span class="rl">추천 동선</span>'+
-          '<p>'+c.route.main.replace(/\s→\s/g,' <span class="ar">→</span> ')+'</p>'+
-          (c.route.sub ? '<span class="rsub">'+c.route.sub+'</span>' : '')+
-        '</div>'
-      : "";
-    return '<div class="card-intro">'+
-      '<span class="lbl"><i>'+c.lat+'</i><span class="dot"></span><span>도시 한마디</span></span>'+
-      '<p class="q">'+c.intro+'</p>'+
-      route +
-      '<div class="facts">'+facts+'</div>'+
-    '</div>';
-  }
-  function mapHTML(c){
-    return '<div class="maplbl"><span class="t">📍 한눈에 보는 지도</span><span class="s">번호는 정리 순서</span></div>'+
-      '<div class="mapbox" id="map-'+c.key+'"><div class="mapload" id="ml-'+c.key+'"><div class="sp"></div>지도를 불러오는 중</div><div class="mapnote" id="mn-'+c.key+'">'+c.lat+'</div></div>'+
-      '<p class="maphint">번호 핀을 누르면 아래 카드로 · <b>N곳</b>은 눌러서 확대 · 섬·외곽은 번호 칩으로</p>';
-  }
-  function filtHTML(c){
-    var pick = c.stops.filter(isPick).length;
-    var food = c.stops.filter(isFood).length;
-    return '<div class="filtrow" id="fl-'+c.key+'">'+
-      '<button class="fbtn" type="button" data-filt="all" data-key="'+c.key+'" aria-pressed="true">전체 <b>'+c.stops.length+'</b></button>'+
-      '<button class="fbtn" type="button" data-filt="pick" data-key="'+c.key+'" aria-pressed="false">🔥 강추만 <b>'+pick+'</b></button>'+
-      '<button class="fbtn" type="button" data-filt="food" data-key="'+c.key+'" aria-pressed="false">🍽️ 맛집·카페 <b>'+food+'</b></button>'+
-      '<span class="fcount" id="fc-'+c.key+'">'+c.stops.length+' PLACES</span>'+
-    '</div>';
-  }
-  function tagsHTML(s){
-    return s.tags.map(function(t){ return '<span class="tag '+t[1]+'">'+t[0]+'</span>'; }).join("");
-  }
-  function cardHTML(c,s){
-    var done = isDone(c.key, s.n);
-    var tips = s.tips.map(function(t){ return '<li>'+t+'</li>'; }).join("");
-    var noteLbl = s.noteLabel || "Senni\'s note";
-    var note = s.note ? '<div class="note"><span class="nl'+(s.noteLabel?' ko':'')+'">'+noteLbl+'</span><p>“'+s.note+'”</p></div>' : "";
-    var local = s.local && s.local.length
-      ? '<div class="local"><span class="ll">💡 현지 꿀팁</span><ul>'+
-          s.local.map(function(t){ return '<li>'+t+'</li>'; }).join("")+
-        '</ul></div>'
-      : "";
-    var addr = s.addr ? '<div class="addr">'+s.addr+'</div>' : "";
-    return '<article class="pcard'+(done?' done':'')+'" id="p-'+c.key+'-'+s.n+'" data-city="'+c.key+'" data-n="'+s.n+'" tabindex="0" role="button" aria-label="'+s.name+' — 지도에서 보기">'+
-      '<div class="pc-top">'+
-        '<span class="num">'+s.n+'</span>'+
-        '<div class="pc-name"><h3>'+s.name+'</h3><span class="en">'+s.en+'</span></div>'+
-      '</div>'+
-      '<div class="tags">'+tagsHTML(s)+(done?'<span class="stamp">✓ VISITED</span>':'')+'</div>'+
-      '<ul class="tips">'+tips+'</ul>'+
-      note + local + addr +
-      '<div class="acts">'+
-        '<a class="gm" href="'+gm(s)+'" target="_blank" rel="noopener" data-gm="1"><span>📍 구글 지도 열기</span><span class="ar">↗</span></a>'+
-        '<button class="vbtn" type="button" data-vkey="'+key(c.key,s.n)+'" aria-pressed="'+(done?'true':'false')+'"><span class="bx">✓</span><span class="vt">'+(done?'방문 완료':'방문 완료')+'</span></button>'+
-      '</div>'+
-    '</article>';
-  }
-  function chipsHTML(c,list){
-    return list.map(function(s){
-      var on = selected[c.key]===s.n;
-      var dn = isDone(c.key,s.n);
-      var cls = "schip" + (dn ? " is-done" : "");
-      return '<button class="'+cls+'"'+(on?' aria-current="true"':'')+' type="button" data-key="'+c.key+'" data-n="'+s.n+'">'+
-        '<u>'+s.n+'</u><span>'+s.short+'</span></button>';
-    }).join("");
-  }
-
-  function paint(c){
-    var list = visibleStops(c);
-    var cards = $("cards-"+c.key), chips = $("chips-"+c.key), cnt = $("fc-"+c.key);
-    if(cards) cards.innerHTML = list.map(function(s){ return cardHTML(c,s); }).join("");
-    if(chips) chips.innerHTML = chipsHTML(c,list);
-    if(cnt){
-      var d = doneCount(list, c.key);
-      cnt.innerHTML = list.length + ' PLACES' + (d? ' · <i>'+d+' 방문</i>':'');
-    }
-    if(maps[c.key] && maps[c.key].inited){
-      drawPins(c,list); fit(c,list);
-    }
-    paintProgress();
-  }
-
-  /* ---------- map ---------- */
-  function ensureMap(c){
-    var box = $("map-"+c.key);
-    if(!box) return;
-    if(maps[c.key] && maps[c.key].map){ maps[c.key].map.invalidateSize(); return; }
-    withLeaflet(function(ok){
-      if(!ok){ mapFail(c); return; }
-      if(maps[c.key] && maps[c.key].map){ maps[c.key].map.invalidateSize(); return; }
-      var load = $("ml-"+c.key); if(load) load.remove();
-      var m;
-      try{ m = L.map(box, { zoomControl:false, scrollWheelZoom:false, attributionControl:true }); }
-      catch(e){ mapFail(c); return; }
-      try{ m.attributionControl.setPrefix(false); }catch(e){}
-      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{
-        maxZoom:19, detectRetina:false, attribution:'&copy; OpenStreetMap'
-      }).addTo(m);
-      maps[c.key] = { map:m, layer:L.layerGroup().addTo(m), inited:true };
-      markers[c.key] = {};
-      m.on("zoomend", function(){
-        var cur = cityOf(c.key);
-        if(cur && maps[c.key]) drawPins(cur, visibleStops(cur));
-      });
-      var list = visibleStops(c);
-      drawPins(c,list); fit(c,list);
-      m.invalidateSize();
-    });
-  }
-  function mapFail(c){
-    var box = $("map-"+c.key); if(!box) return;
-    box.innerHTML = '<div class="mapfail">지도를 못 불러왔어요.<br>인터넷이 연결되면 다시 열어 주세요.<br>아래 카드는 그대로 쓸 수 있어요.</div>';
-  }
-  function fit(c,list){
-    var M = maps[c.key]; if(!M || !M.map) return;
-    var core = list.filter(function(s){ return ll(s) && !s.far; });
-    var use = core.length > 1 ? core : list;
-    var pts = use.filter(ll).map(ll);
-    if(!pts.length) return;
-    if(pts.length===1){ M.map.setView(pts[0], 14, { animate:false }); return; }
-    try{ M.map.fitBounds(L.latLngBounds(pts), { padding:[18,18], maxZoom:16, animate:false }); }
-    catch(e){ M.map.setView(pts[0], 13, { animate:false }); }
-  }
-  function drawPins(c,list){
-    var M = maps[c.key]; if(!M || !M.layer || !M.map) return;
-    M.layer.clearLayers();
-    markers[c.key] = {};
-    groupPins(c,list).forEach(function(g){
-      if(g.length===1){ addPin(c,g[0]); return; }
-      var lat=0, lon=0, nums=[], lls=[];
-      g.forEach(function(s){ lat+=s.ll[0]; lon+=s.ll[1]; nums.push(s.n); lls.push(s.ll); });
-      var on = g.some(function(s){ return selected[c.key]===s.n; });
-      var mk = L.marker([lat/g.length, lon/g.length], {
-        icon: L.divIcon({ className:"pinwrap",
-          html:'<div class="cl'+(on?' on':'')+'"><b>'+g.length+'</b></div>',
-          iconSize:[30,28], iconAnchor:[15,14] }),
-        zIndexOffset: on ? 620 : 420,
-        title: nums.join(" · ")
-      });
-      mk.on("click", function(){
-        try{ M.map.fitBounds(L.latLngBounds(lls), { padding:[46,46], maxZoom:18 }); }catch(e){}
-        setTimeout(function(){ if(maps[c.key]) drawPins(c, visibleStops(c)); }, 420);
-      });
-      mk.addTo(M.layer);
-    });
-  }
-  function addPin(c,s){
-    var M = maps[c.key]; if(!M || !M.layer) return;
-    var on = (selected[c.key] === s.n), dn = isDone(c.key,s.n);
-    var mk = L.marker(s.ll, {
-      icon: L.divIcon({ className:"pinwrap",
-        html:'<div class="pin'+(on?' on':'')+(dn?' done':'')+'"><i>'+s.n+'</i></div>',
-        iconSize:[28,28], iconAnchor:[14,14] }),
-      zIndexOffset: on ? 600 : 0,
-      title: s.n + ". " + s.name
-    });
-    mk.on("click", function(){ select(c.key, s.n, "pin"); });
-    mk.bindPopup('<span class="pt">'+s.n+'. '+s.name+'</span><span class="pc">'+s.short+'</span><a class="pl" href="'+gm(s)+'" target="_blank" rel="noopener">구글 지도 ↗</a>',
-      { className:"ipop", closeButton:false, offset:[0,-12], autoPan:false, minWidth:118 });
-    mk.addTo(M.layer);
-    markers[c.key][s.n] = mk;
-    if(on) mk.openPopup();
-  }
-  /* 화면에서 가까운 핀은 'N곳'으로 묶는다 — 누르면 그 동네로 당겨서 하나씩 보여준다 */
-  function groupPins(c,list){
-    var M = maps[c.key];
-    var items = list.filter(function(s){ return !!ll(s); });
-    var pts = items.map(function(s){ try{ return M.map.latLngToContainerPoint(s.ll); }catch(e){ return null; } });
-    var used = [], groups = [];
-    for(var i=0;i<items.length;i++){
-      if(used[i]) continue;
-      used[i] = 1;
-      var gi = [i];
-      for(var j=i+1;j<items.length;j++){
-        if(used[j]) continue;
-        if(pts[i] && pts[j] && Math.abs(pts[i].x-pts[j].x)<22 && Math.abs(pts[i].y-pts[j].y)<22){
-          used[j] = 1; gi.push(j);
-        }
-      }
-      groups.push(gi.map(function(k){ return items[k]; }));
-    }
-    return groups;
-  }
-
-  /* ---------- selection ---------- */
-  function scrollToEl(el){
-    if(!el) return;
-    var y = el.getBoundingClientRect().top + window.pageYOffset - 76;
-    try{ window.scrollTo({ top: Math.max(0,y), behavior:"smooth" }); }
-    catch(e){ window.scrollTo(0, Math.max(0,y)); }
-  }
-  function select(k,n,from){
-    var c = cityOf(k); if(!c) return;
-    var s = null;
-    c.stops.forEach(function(x){ if(x.n===n) s=x; });
-    if(!s) return;
-    selected[k] = n;
-    var chips = $("chips-"+k);
-    if(chips){
-      Array.prototype.forEach.call(chips.children, function(b){
-        if(Number(b.getAttribute("data-n"))===n) b.setAttribute("aria-current","true");
-        else b.removeAttribute("aria-current");
-      });
-    }
-    if(maps[k] && maps[k].inited){
-      // 묶인 핀('N곳') 안에 있으면 그 자리로 당겨서 따로 세운다
-      if(!markers[k][n] && ll(s)){
-        try{ maps[k].map.setView(s.ll, 17, { animate:false }); }catch(e){}
-      }
-      drawPins(c, visibleStops(c));
-      var mk = markers[k][n];
-      if(mk && mk.openPopup) mk.openPopup();
-      else if(ll(s)){ try{ maps[k].map.panTo(s.ll, { animate:true, duration:.32 }); }catch(e){} }
-    }
-    var cardsEl = $("cards-"+k);
-    if(cardsEl){
-      Array.prototype.forEach.call(cardsEl.children, function(el){ el.classList.remove("hl"); });
-      var card = $("p-"+k+"-"+n);
-      if(card) card.classList.add("hl");
-    }
-    if(from==="pin" || from==="chip"){
-      scrollToEl($("p-"+k+"-"+n));
-    } else if(from==="card"){
-      var box = $("map-"+k);
-      if(box){
-        var r = box.getBoundingClientRect();
-        var vis = r.top < window.innerHeight - 80 && r.bottom > 90;
-        if(!vis) scrollToEl(box);
-      }
-    }
-  }
-
-  /* ---------- visited ---------- */
-  function toggleVisited(k,n){
-    var id = key(k,n);
-    if(visited[id]) delete visited[id];
-    else visited[id] = 1;
-    saveVisited();
-    var c = cityOf(k);
-    var card = $("p-"+k+"-"+n);
-    var done = isDone(k,n);
-    if(c){
-      paint(c);
-      var fresh = $("p-"+k+"-"+n);
-      if(fresh && selected[k]===n) fresh.classList.add("hl");
-    }
-    paintProgress();
-    paintAllDone();
-  }
-
-  /* ---------- tabs ---------- */
-  function showCity(k, opts){
-    var c = cityOf(k);
-    state.city = k;
-    TABS.forEach(function(t){
-      var sec = $("c-"+t); if(sec) sec.hidden = (t!==k);
-      var tab = $("tab-"+t); if(tab) tab.setAttribute("aria-selected", t===k ? "true":"false");
-    });
-    if(c){
-      if(!$("cards-"+c.key).children.length) buildCity(c);
-      ensureMap(c);
-      paint(c);
-    }
-    if(!opts || !opts.keepScroll){
-      window.scrollTo({ top:0, behavior: (opts && opts.smooth) ? "smooth" : "auto" });
-    }
-  }
-  function buildCity(c){
-    var sec = $("c-"+c.key);
-    var resN = c.stops.filter(function(s){ return s.tags.some(function(t){ return t[0].indexOf("예약") >= 0; }); }).length;
-    var winter = '<div class="winter"><div class="wt">🧣 12월 이탈리아, 이것만 챙기면 돼요</div><div class="wr">'+
-      '<span>일몰 <b>16:30~16:50</b></span><span>유료 화장실 <b>1~2€</b></span><span>소매치기 주의</span><span>사전예약 <b>'+resN+'곳</b></span>'+
-    '</div></div>';
-    sec.innerHTML = introHTML(c) + filtHTML(c) + mapHTML(c) +
-      '<div class="chiprow" id="chips-'+c.key+'"></div>' +
-      '<div class="cards" id="cards-'+c.key+'"></div>' + winter;
-  }
-
-  /* ---------- all ---------- */
-  function buildAll(){
-    var sec = $("c-all");
-    var stats = '<div class="allstats">'+
-      '<div class="allstat"><b>4</b><span>도시</span></div>'+
-      '<div class="allstat"><b>'+TOTAL+'</b><span>장소 · 팁</span></div>'+
-      '<div class="allstat"><b id="allDone">0</b><span>방문 완료</span></div>'+
-    '</div>';
-    var sums = CITIES.map(function(c){
-      var picks = c.picks.map(function(p){ return '<span>'+p+'</span>'; }).join("");
-      return '<button class="citysum" type="button" data-jump="'+c.key+'">'+
-        '<span class="top"><span class="e">'+c.emoji+'</span>'+
-          '<span class="n">'+c.name+'<i>'+c.stops.length+' PLACES</i></span>'+
-          '<span class="go">보기 →</span></span>'+
-        '<p>'+c.summary+'</p>'+
-        '<span class="picks">'+picks+'</span>'+
-      '</button>';
-    }).join("");
-    var winter = '<div class="winterbox">'+
-      '<div class="h">🧣 12월 겨울 이탈리아 생존 팁</div>'+
-      '<p class="lead">해가 16시 반이면 지는 계절이에요. 순서만 바꿔도 하루가 두 배로 알차집니다.</p>'+
-      '<ol>'+
-        '<li><span class="e">🌇</span><span><b>해는 16:30~16:50에 져요.</b> 12월 21일 기준 베네치아 16:30 · 피렌체 16:40 · 로마 16:42 · 밀라노 16:42. 노을 명소(미켈란젤로 광장·베키오 다리·자니콜로·아벤티노)는 <b>16시 전후 도착</b>, 박물관·성당은 해 진 뒤로 배치하세요.</span></li>'+
-        '<li><span class="e">🚻</span><span><b>화장실은 유료, 보통 1~2€.</b> 동전이나 컨택리스 카드를 준비하세요. 카페에서 뭔가 마시면 무료로 쓰는 곳도 있어요.</span></li>'+
-        '<li><span class="e">🎒</span><span><b>소매치기 주의.</b> 기차역·산 마르코 광장·바포레토·리알토 다리처럼 붐비는 곳에서 특히. 가방은 몸 앞으로, 지퍼는 잠그고, 누가 부딪히면 먼저 소지품을 확인하세요.</span></li>'+
-        '<li><span class="e">🎫</span><span><b>사전예약 필수.</b> 최후의 만찬 · 산 마르코 대성당 · 피렌체 두오모 쿠폴라 · 우피치 · 로마 콜로세움(30일 전) · 바티칸 박물관. 달오스떼도 TheFork 예약이 할인·자리 둘 다 잡아요.</span></li>'+
-        '<li><span class="e">🎄</span><span><b>12/25·1/1은 박물관 대부분 휴관</b> — 콜로세움·판테온·바티칸 박물관·카스텔 산탄젤로. 12/27은 바티칸 박물관 무료 일요일(9:00~14:00, 12:30 마지막 입장). 로마 일식당들은 <b>일요일 휴무</b>가 많아요(I 수플리·Da Enzo·메리수 외 다수).</span></li>'+
-        '<li><span class="e">🧥</span><span><b>낮 10℃·밤 5℃ 안팎.</b> 성당은 어깨·무릎을 가려야 하니 얇은 스카프·겉옷을 가방에. 테라스·언덕은 바람이 세요.</span></li>'+
-        '<li><span class="e">🍽️</span><span><b>코페르토(자릿세) 1~3€.</b> 앉아서 먹으면 붙는 곳이 있어요. 메뉴판 아래 작은 글씨를 확인하세요.</span></li>'+
-      '</ol>'+
-    '</div>';
-    var cross = '<div class="crossbox"><div class="h">네 도시 공통 메모</div><ul>'+ 
-      '<li><span class="e">🚇</span><span><b>로마 대중교통</b> — BIT €1.50(100분) · ROMA 24H €8.50 · 48H €15 · 72H €22. 콘택트리스 카드로 타면 24시간 상한 €8.50 자동 캡. 트라스테베레는 <b>트램 8</b>, 바티칸은 <b>메트로 A Ottaviano</b>.</span></li>'+
-      '<li><span class="e">🔎</span><span><b>로마는 예약 2곳만</b> — 콜로세움(ticketing.colosseo.it, 30일 전)과 바티칸 박물관(tickets.museivaticani.va, €25). 아벤티노·캄피돌리오·산 이냐치오·자니콜로·카라바조 성당은 <b>전부 무료</b>.</span></li>'+
-      '<li><span class="e">🍝</span><span><b>로마 파스타는 짜고 꾸덕</b> — 까르보나라·까초에페페·그리챠는 맛이 비슷해서 둘이 두 접시 시키면 물려요. 하나는 파스타, 하나는 고기·전채로 나누기.</span></li>'+
-      '<li><span class="e">🎫</span><span><b>당일 인터넷 예매가 되는 곳이 많아요</b> — 밀라노 두오모, 두칼레 궁전, 산 마르코 종탑은 당일 예약으로 들어갔어요. 단, ‘최후의 만찬’은 거의 불가능.</span></li>'+
-      '<li><span class="e">🚤</span><span>베네치아는 <b>수상버스(바포레토) 기간권</b>이 편해요. 24시간 25€ · 48시간 35€ · 72시간 45€, 탑승 전마다 개찰 필수.</span></li>'+
-      '<li><span class="e">🌇</span><span>해질녘은 <b>피렌체 미켈란젤로 광장</b>과 베키오 다리 주변. 노을 보고 내려오면서 저녁 드세요.</span></li>'+
-      '<li><span class="e">🥩</span><span>티본은 <b>시간대별 할인</b>을 확인하고 가세요(달오스떼 · TheFork).</span></li>'+
-      '<li><span class="e">📸</span><span>정장·원피스·구두를 챙겨 <b>스냅 촬영</b>을 예약하면 신혼여행이 남달라져요. 리뷰 확인 + 사전 예약 필수.</span></li>'+
-      '<li><span class="e">📍</span><span>현지에서는 각 카드의 <b>구글 지도</b> 버튼으로 바로 길찾기 하세요.</span></li>'+
-    '</ul></div>';
-
-    sec.innerHTML = '<div class="allhd"><span class="k">Quattro Città</span><h2>네 도시 한눈에 보기</h2>'+
-      '<p>센니 &amp; 송현 부부가 실제로 걸어본 밀라노·베네치아·피렌체 후기에, 한국인 여행자 후기로 엄선한 로마를 더했어요. 도시를 누르면 지도와 카드가 열립니다.</p></div>'+
-      stats + sums + winter + cross;
-    paintAllDone();
-  }
-  function paintAllDone(){
-    var el = $("allDone");
-    if(!el) return;
-    var c = 0;
-    CITIES.forEach(function(ct){ c += doneCount(ct.stops, ct.key); });
-    el.textContent = c;
-  }
-
-  /* ---------- return tab (FCO · 귀국·쇼핑) ---------- */
-  var RCHK = "italy-honeymoon-return-check-v1";
-  function loadRchk(){ try{ var r = window.localStorage.getItem(RCHK); return r ? JSON.parse(r) || {} : {}; }catch(e){ return {}; } }
-  function toggleRchk(id){
-    var chk = loadRchk();
-    if(chk[id]) delete chk[id]; else chk[id] = 1;
-    try{ window.localStorage.setItem(RCHK, JSON.stringify(chk)); }catch(e){}
-    var b = document.querySelector('[data-rchk="'+id+'"]');
-    if(b) b.setAttribute("aria-pressed", chk[id] ? "true" : "false");
-  }
-  function gmLink(q){ return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q); }
-  function buildReturn(){
-    var sec = $("c-return"); if(!sec || sec.getAttribute("data-built")==="1") return;
-    var gifts = [
+var GIFTS_SEED = [
       { id:"pocket-coffee", img:"./images/pocket-coffee.jpg", tag:"🔥 겨울 한정", name:"포켓커피", en:"Ferrero Pocket Coffee · 3입 1통",
         price:"€2.8~4.5 / 3입 통",
         where:"<b>마트</b>: Conad(테르미니역 지하 1층, 05:30~23:30)·Carrefour·Esselunga가 가장 싸요. 동나면 FCO T3의 <b>Caffè Kimbo</b> 매대(€2.95~3.5). 공항 면세점엔 없는 경우가 많아요.",
@@ -1928,19 +1636,8 @@ h1,h2,h3{margin:0}
         locs:["마트","FCO 면세","식품점"],
         honest:"레몬 향 진하고 차갑게 얼려 마시는 리큐르. <b>500ml는 기내 반입 불가(위탁), 100ml 미니가 기내·선물용</b>. 가격차는 크지 않으니 공항 면세에서 사도 손해는 아님(E구역은 VAT 면세 가격). 한국 반입은 알코올 2L까지." }
     ];
-    var gHTML = gifts.map(function(g){
-      return '<article class="gcard" id="gift-'+g.id+'">'+
-        '<figure class="ph"><img src="'+g.img+'" alt="'+g.name+' 실물 사진" loading="lazy" decoding="async"><span class="tg">'+g.tag+'</span></figure>'+
-        '<div class="info">'+
-          '<h3>'+g.name+'</h3><span class="en">'+g.en+'</span>'+
-          '<span class="price">'+g.price+'</span>'+
-          '<p class="where">'+g.where+'</p>'+
-          '<div class="locs">'+g.locs.map(function(l){ return '<span>'+l+'</span>'; }).join("")+'</div>'+
-          '<p class="honest"><b>솔직평</b> · '+g.honest+'</p>'+
-        '</div>'+
-      '</article>';
-    }).join("");
-    var checks = [
+
+var CHECKS_TXT = [
       "여권 유효기간 6개월 이상 · 탑승권(모바일 QR) 캡처 저장",
       "텍스리펀 영수증 확인 — 같은 가게·같은 날 €70.01 이상, 여권번호·OTELLO 코드 일치",
       "텍스리펀 물건 분리 — 캐리어(체크인 전 검증) vs 기내 가방(보안 후 E구역 검증)",
@@ -1951,22 +1648,26 @@ h1,h2,h3{margin:0}
       "보조배터리·배터리류는 반드시 기내 가방",
       "T3 도착 순서: 세관·환급 검증 → 짐 부치기 → 보안 → 출국 심사 → E구역"
     ];
-    var chkHTML = checks.map(function(t,i){
-      return '<button class="rchk" type="button" data-rchk="c'+i+'" aria-pressed="false"><span class="bx">✓</span><span class="tx">'+t+'</span></button>';
-    }).join("");
-    sec.innerHTML =
-      '<div class="card-intro">'+
-        '<span class="lbl"><i>Ritorno · FCO</i><span class="dot"></span><span>귀국 한마디</span></span>'+
-        '<p class="q">로마에서 <em>피우미치노(FCO) T3</em>로 귀국하는 날 — 공항 가는 법, 텍스리펀, 기념품까지 한 번에 정리했어요.</p>'+
-        '<div class="facts">'+
-          '<div><span class="e">🚕</span><span class="k">택시</span><span>성벽 안 → FCO 정액 <b>€55</b> (1대·4명까지)</span></div>'+
-          '<div><span class="e">🚆</span><span class="k">기차</span><span>레오나르도 익스프레스 €14 · 32분 · 테르미니 23·24번 홈</span></div>'+
-          '<div><span class="e">🛫</span><span class="k">도착</span><span>국제선은 <b>출발 3시간 전</b> T3 도착</span></div>'+
-          '<div><span class="e">🎁</span><span class="k">쇼핑</span><span>식료품·커피는 시내 마트, 올리브오일은 공항 면세</span></div>'+
-        '</div>'+
-      '</div>'+
 
-      '<div class="rsec"><div class="rsec-h"><span class="e">🚕</span><h2>로마 시내 → FCO 공항</h2><span class="k">Andata</span></div>'+
+  var HEADER_SEED = {
+    eyebrow: "Italia · Honeymoon Guide",
+    title1: "김근우", heart: "♥", title2: "한지연",
+    titleMain: "이탈리아 신혼여행 가이드",
+    lat2: "Milano · Venezia · Firenze · Roma",
+    sub: "센니 & 송현 부부의 밀라노·베네치아·피렌체 후기<br>+ 로마는 한국인 후기로 엄선한 숨은 명소·로컬 맛집",
+    progLabel: "방문 기록",
+    footerSig: "Senni & Songhyun · Italia 2026",
+    footerNote: "센니 & 송현 부부의 실제 여행 메모 + 여행자 후기로 확인한 현지 정보예요.<br>가격·운영시간은 바뀔 수 있으니 카드의 <b>구글 지도</b>에서 최신 정보를 확인해 주세요."
+  };
+  var RETURN_INTRO_SEED = "로마에서 <em>피우미치노(FCO) T3</em>로 귀국하는 날 — 공항 가는 법, 텍스리펀, 기념품까지 한 번에 정리했어요.";
+  var RETURN_FACTS_SEED = [
+    ["🚕","택시","성벽 안 → FCO 정액 <b>€55</b> (1대·4명까지)"],
+    ["🚆","기차","레오나르도 익스프레스 €14 · 32분 · 테르미니 23·24번 홈"],
+    ["🛫","도착","국제선은 <b>출발 3시간 전</b> T3 도착"],
+    ["🎁","쇼핑","식료품·커피는 시내 마트, 올리브오일은 공항 면세"]
+  ];
+
+  var RET_TRAVEL_HTML = '<div class="rsec"><div class="rsec-h"><span class="e">🚕</span><h2>로마 시내 → FCO 공항</h2><span class="k">Andata</span></div>'+
         '<div class="rbox">'+
           '<div class="t">공식 화이트 택시 — 성벽 안이면 정액<span class="b">€55</span></div>'+
           '<p class="lead">2026년 6월 로마시 요금표 기준, <b>아우렐리아누스 성벽 안 주소 ↔ FCO 공항</b>은 편도 <b>€55 정액(차 1대, 4명까지)</b>. 짐·고속도로 통행료·모든 할증이 포함이에요. 5명째부터 6인승 차량 €5 추가.</p>'+
@@ -2039,12 +1740,8 @@ h1,h2,h3{margin:0}
             '<li>게이트 E는 멀어요 — 마지막 30분은 여유 있게 이동.</li>'+
           '</ul></div>'+
         '</div>'+
-      '</div>'+
-
-      '<div class="rsec"><div class="rsec-h"><span class="e">🎁</span><h2>광고 거른 기념품 12종</h2><span class="k">Souvenir</span></div>'+
-        '<div class="ghd"><span class="t">실물 사진 · 현지 가격 · 어디서 사야 싸요</span><span class="s">한국인 후기 + 현지 베스트셀러</span></div>'+
-        '<div class="ggrid">'+gHTML+'</div>'+
-        '<div class="rbox" style="margin-top:12px">'+
+      '</div>';
+  var RET_MART_HTML = '<div class="rbox" style="margin-top:12px">'+
           '<div class="t">마트 vs 면세점 — 어디서 사야 싸요?<span class="b">가성비</span></div>'+
           '<ul class="rlist">'+
             '<li><b>마트가 싼 것</b>(Conad·Carrefour·Esselunga·Eurospin): 포켓커피·원두·피스타치오 스프레드·트러플 소금·발사믹·마비스·올리브오일. 테르미니역 지하 Conad(05:30~23:30)와 피렌체 Eataly가 편해요.</li>'+
@@ -2054,53 +1751,1560 @@ h1,h2,h3{margin:0}
           '</ul>'+
           '<p class="imgcredit">사진: Pocket Coffee·Tazza d\'Oro(CC0, Wilfredor)·Caffè Sant\'Eustachio·Pallini·L\'Erbolario·Santa Maria Novella·Pistì·Giusti·Marvis·Savini·Venchi·Bialetti — 제품 판매 페이지 및 위키미디어 공용. 가격은 2026년 12월 시점 대략치입니다.</p>'+
         '</div>'+
-      '</div>'+
-
-      '<div class="rsec"><div class="rsec-h"><span class="e">✅</span><h2>출국 전 체크리스트</h2><span class="k">Check</span></div>'+
-        chkHTML +
       '</div>';
-    sec.setAttribute("data-built","1");
-    var chk = loadRchk();
-    Array.prototype.forEach.call(sec.querySelectorAll("[data-rchk]"), function(b){
-      var id = b.getAttribute("data-rchk");
-      b.setAttribute("aria-pressed", chk[id] ? "true" : "false");
+  var WINTERBOX_HTML = '<div class="winterbox">'+
+      '<div class="h">🧣 12월 겨울 이탈리아 생존 팁</div>'+
+      '<p class="lead">해가 16시 반이면 지는 계절이에요. 순서만 바꿔도 하루가 두 배로 알차집니다.</p>'+
+      '<ol>'+
+        '<li><span class="e">🌇</span><span><b>해는 16:30~16:50에 져요.</b> 12월 21일 기준 베네치아 16:30 · 피렌체 16:40 · 로마 16:42 · 밀라노 16:42. 노을 명소(미켈란젤로 광장·베키오 다리·자니콜로·아벤티노)는 <b>16시 전후 도착</b>, 박물관·성당은 해 진 뒤로 배치하세요.</span></li>'+
+        '<li><span class="e">🚻</span><span><b>화장실은 유료, 보통 1~2€.</b> 동전이나 컨택리스 카드를 준비하세요. 카페에서 뭔가 마시면 무료로 쓰는 곳도 있어요.</span></li>'+
+        '<li><span class="e">🎒</span><span><b>소매치기 주의.</b> 기차역·산 마르코 광장·바포레토·리알토 다리처럼 붐비는 곳에서 특히. 가방은 몸 앞으로, 지퍼는 잠그고, 누가 부딪히면 먼저 소지품을 확인하세요.</span></li>'+
+        '<li><span class="e">🎫</span><span><b>사전예약 필수.</b> 최후의 만찬 · 산 마르코 대성당 · 피렌체 두오모 쿠폴라 · 우피치 · 로마 콜로세움(30일 전) · 바티칸 박물관. 달오스떼도 TheFork 예약이 할인·자리 둘 다 잡아요.</span></li>'+
+        '<li><span class="e">🎄</span><span><b>12/25·1/1은 박물관 대부분 휴관</b> — 콜로세움·판테온·바티칸 박물관·카스텔 산탄젤로. 12/27은 바티칸 박물관 무료 일요일(9:00~14:00, 12:30 마지막 입장). 로마 일식당들은 <b>일요일 휴무</b>가 많아요(I 수플리·Da Enzo·메리수 외 다수).</span></li>'+
+        '<li><span class="e">🧥</span><span><b>낮 10℃·밤 5℃ 안팎.</b> 성당은 어깨·무릎을 가려야 하니 얇은 스카프·겉옷을 가방에. 테라스·언덕은 바람이 세요.</span></li>'+
+        '<li><span class="e">🍽️</span><span><b>코페르토(자릿세) 1~3€.</b> 앉아서 먹으면 붙는 곳이 있어요. 메뉴판 아래 작은 글씨를 확인하세요.</span></li>'+
+      '</ol>'+
+    '</div>';
+  var CROSSBOX_HTML = '<div class="crossbox"><div class="h">네 도시 공통 메모</div><ul>'+ 
+      '<li><span class="e">🚇</span><span><b>로마 대중교통</b> — BIT €1.50(100분) · ROMA 24H €8.50 · 48H €15 · 72H €22. 콘택트리스 카드로 타면 24시간 상한 €8.50 자동 캡. 트라스테베레는 <b>트램 8</b>, 바티칸은 <b>메트로 A Ottaviano</b>.</span></li>'+
+      '<li><span class="e">🔎</span><span><b>로마는 예약 2곳만</b> — 콜로세움(ticketing.colosseo.it, 30일 전)과 바티칸 박물관(tickets.museivaticani.va, €25). 아벤티노·캄피돌리오·산 이냐치오·자니콜로·카라바조 성당은 <b>전부 무료</b>.</span></li>'+
+      '<li><span class="e">🍝</span><span><b>로마 파스타는 짜고 꾸덕</b> — 까르보나라·까초에페페·그리챠는 맛이 비슷해서 둘이 두 접시 시키면 물려요. 하나는 파스타, 하나는 고기·전채로 나누기.</span></li>'+
+      '<li><span class="e">🎫</span><span><b>당일 인터넷 예매가 되는 곳이 많아요</b> — 밀라노 두오모, 두칼레 궁전, 산 마르코 종탑은 당일 예약으로 들어갔어요. 단, ‘최후의 만찬’은 거의 불가능.</span></li>'+
+      '<li><span class="e">🚤</span><span>베네치아는 <b>수상버스(바포레토) 기간권</b>이 편해요. 24시간 25€ · 48시간 35€ · 72시간 45€, 탑승 전마다 개찰 필수.</span></li>'+
+      '<li><span class="e">🌇</span><span>해질녘은 <b>피렌체 미켈란젤로 광장</b>과 베키오 다리 주변. 노을 보고 내려오면서 저녁 드세요.</span></li>'+
+      '<li><span class="e">🥩</span><span>티본은 <b>시간대별 할인</b>을 확인하고 가세요(달오스떼 · TheFork).</span></li>'+
+      '<li><span class="e">📸</span><span>정장·원피스·구두를 챙겨 <b>스냅 촬영</b>을 예약하면 신혼여행이 남달라져요. 리뷰 확인 + 사전 예약 필수.</span></li>'+
+      '<li><span class="e">📍</span><span>현지에서는 각 카드의 <b>구글 지도</b> 버튼으로 바로 길찾기 하세요.</span></li>'+
+    '</ul></div>';
+
+  /* =========================================================
+     1. 실시간 동기화 설정 — 김근우 ♥ 한지연 부부만의 별도 방
+        센니&송현 부부의 여행수첩·가계부·위시맵·위시템과는
+        소금(salt)이 달라 방 열쇠(64자 해시)가 완전히 따로 만들어져요.
+     ========================================================= */
+  var CFG = {
+    apiKey: "AIzaSyCqH1RfUzt1MQdm78oMQl6lgjgMx-qzYw4",
+    authDomain: "sennie-money.firebaseapp.com",
+    databaseURL: "https://sennie-money-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "sennie-money",
+    storageBucket: "sennie-money.firebasestorage.app",
+    messagingSenderId: "688361231451",
+    appId: "1:688361231451:web:9bcaeb2e96215701971b7e"
+  };
+  var SALT = "italy-honeymoon-geunwoo-jiyeon-v1:";
+  var ROOM_CODE = "igh-k7m3p9x2";
+  var ROOM_FALLBACK = "0962293f6f9580b0047d27c92415ae4383c939303e68edbd0ce445c1969ce5e3";
+  var SDK = "https://www.gstatic.com/firebasejs/10.12.5/";
+  var LS_GUIDE = "italy-ghj-guide-v1";
+  var LS_PENDING = "italy-ghj-pending-v1";
+  var LS_UID = "italy-ghj-uid-v1";
+  var LS_WHO = "italy-ghj-who-v1";
+  var WHO_NAME = { geunwoo:"근우", jiyeon:"지연" };
+
+  var G = null, SEED = null;
+  var state = { tab:"milano", filt:{}, editing:false };
+  var maps = {}, markers = {}, selected = {};
+  var LF = { state:"idle", cbs:[] };
+  var S = { uid:"", who:"geunwoo", status:"connecting", wsUp:false, ready:false, pendingPush:false, lastSync:0, members:{}, room:ROOM_FALLBACK };
+  var db = null, ref = null, gRef = null, connRef = null;
+  var connecting = false, pushTimer = null, pollTimer = null, toastTimer = null;
+  var sheetCtx = null;
+
+  /* ================= 공통 도우미 ================= */
+  function $(id){ return document.getElementById(id); }
+  function clone(o){ return JSON.parse(JSON.stringify(o)); }
+  function esc(s){
+    return String(s==null?"":s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function safeHTML(s){
+    return String(s==null?"":s)
+      .replace(/<\s*(script|iframe|object|embed|style|link|meta)\b[^>]*>[\s\S]*?<\s*\/\s*\1\s*>/gi, "")
+      .replace(/<\s*(script|iframe|object|embed|style|link|meta)\b[^>]*\/?>/gi, "")
+      .replace(/\son\w+\s*=\s*(".*?"|'.*?'|[^\s>]+)/gi, "")
+      .replace(/javascript\s*:/gi, "");
+  }
+  function richText(s){ return safeHTML(s).replace(/\*\*([^*\n]+)\*\*/g, "<b>$1</b>").replace(/\r?\n/g, "<br>"); }
+  function randId(n){
+    var abc = "abcdefghijkmnpqrstuvwxyz23456789", s = "";
+    n = n || 6;
+    for(var i=0;i<n;i++) s += abc.charAt(Math.floor(Math.random()*abc.length));
+    return s;
+  }
+  function splitLines(txt){
+    return String(txt||"").split(/\r?\n/).map(function(x){ return x.trim(); }).filter(function(x){ return !!x; });
+  }
+  function splitCsv(txt){
+    return String(txt||"").split(",").map(function(x){ return x.trim(); }).filter(function(x){ return !!x; });
+  }
+  function pad2(n){ return ("0"+n).slice(-2); }
+  function hm(ts){ var d = new Date(Number(ts)||Date.now()); return pad2(d.getHours())+":"+pad2(d.getMinutes()); }
+  function toast(msg){
+    var el = $("toast"); if(!el) return;
+    el.textContent = msg; el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove("show"); }, 2200);
+  }
+  function v(id){ var el = $(id); return el ? String(el.value||"") : ""; }
+  function ck(id){ var el = $(id); return !!(el && el.checked); }
+
+  /* ================= 기본 시드 만들기 · 정규화 ================= */
+  function buildSeed(){
+    var tabs = [];
+    tabs.push({ key:"all", kind:"all", emoji:"🗺️", name:"전체", heading:"네 도시 한눈에 보기", latin:"Quattro Città",
+      summary:"센니 & 송현 부부가 실제로 걸어본 밀라노·베네치아·피렌체 후기에, 한국인 여행자 후기로 엄선한 로마를 더했어요. 도시를 누르면 지도와 카드가 열립니다." });
+    CITIES.forEach(function(c){
+      var stops = (c.stops||[]).map(function(s){
+        var o = clone(s);
+        o.id = o.id || (c.key + "-" + o.n);
+        return o;
+      });
+      tabs.push({
+        key:c.key, kind:"city", name:c.name, latin:c.lat, emoji:c.emoji,
+        intro:c.intro || "", summary:c.summary || "",
+        route:{ main:(c.route && c.route.main) || "", sub:(c.route && c.route.sub) || "" },
+        picks:(c.picks || []).slice(),
+        facts:(c.facts || []).map(function(f){ return f.slice(); }),
+        stops: stops
+      });
+    });
+    tabs.push({
+      key:"return", kind:"return", emoji:"✈️", name:"귀국·쇼핑", latin:"FCO · SHOP",
+      intro: RETURN_INTRO_SEED,
+      facts: RETURN_FACTS_SEED.map(function(f){ return f.slice(); }),
+      gifts: clone(GIFTS_SEED),
+      checks: CHECKS_TXT.map(function(t,i){ return { id:"c"+i, text:t }; }),
+      memos: []
+    });
+    return { v:2, _u:0, _rev:0, header:clone(HEADER_SEED), tabs:tabs, checks:{}, visited:{} };
+  }
+
+  function normalizeGuide(g){
+    if(!g || typeof g!=="object") return null;
+    /* Firebase RTDB는 빈 배열 []을 저장하지 않아요 — 탭을 전부 지운 상태는 _emptyTabs 표시로 내려받아요 */
+    if(!Array.isArray(g.tabs)){
+      if(g._emptyTabs) g.tabs = [];
+      else if(g.tabs && typeof g.tabs==="object") g.tabs = Object.keys(g.tabs).map(function(k){ var t=g.tabs[k]; if(t && typeof t==="object" && !t.key) t.key=k; return t; });
+      else return null;
+    }
+    if(g._emptyTabs && g.tabs.length) delete g._emptyTabs;
+    if(!g.header || typeof g.header!=="object") g.header = clone(HEADER_SEED);
+    if(!g.checks || typeof g.checks!=="object") g.checks = {};
+    if(!g.visited || typeof g.visited!=="object") g.visited = {};
+    if(Array.isArray(g.checks)) g.checks = {};
+    if(Array.isArray(g.visited)) g.visited = {};
+    g.tabs.forEach(function(t){
+      if(!t.key) t.key = "t"+randId(5);
+      if(!t.kind) t.kind = (t.key==="return") ? "return" : (t.key==="all") ? "all" : "city";
+      if(t.kind==="all" && !t.heading) t.heading = t.name || "한눈에 보기";
+      if(t.kind==="city"){
+        if(!Array.isArray(t.stops)) t.stops = [];
+        if(!Array.isArray(t.picks)) t.picks = [];
+        if(!Array.isArray(t.facts)) t.facts = [];
+        if(!t.route || typeof t.route!=="object") t.route = { main:"", sub:"" };
+        t.stops.forEach(function(s,i){
+          if(!s.id) s.id = t.key + "-" + (s.n || (i+1));
+          if(!Array.isArray(s.tags)) s.tags = [];
+          if(!Array.isArray(s.tips)) s.tips = [];
+          if(!Array.isArray(s.local)) s.local = [];
+          s.n = i+1;
+        });
+      } else if(t.kind==="return"){
+        if(!Array.isArray(t.gifts)) t.gifts = [];
+        if(!Array.isArray(t.checks)) t.checks = [];
+        if(!Array.isArray(t.memos)) t.memos = [];
+        if(!Array.isArray(t.facts)) t.facts = [];
+        t.checks.forEach(function(c,i){ if(!c.id) c.id = "c"+i; });
+        t.memos.forEach(function(m,i){ if(!m.id) m.id = "m"+i; });
+        t.gifts.forEach(function(x,i){ if(!x.id) x.id = "g"+i; });
+      }
+    });
+    if(Array.isArray(g.tabs)) g.tabs = g.tabs.filter(function(t){ return t && typeof t==="object" && t.key; });
+    return g;
+  }
+
+  function tabOf(key){ for(var i=0;i<(G.tabs||[]).length;i++) if(G.tabs[i].key===key) return G.tabs[i]; return null; }
+  function cityTabs(){ return (G.tabs||[]).filter(function(t){ return t.kind==="city"; }); }
+  function totalStops(){ return cityTabs().reduce(function(a,t){ return a + (t.stops||[]).length; }, 0); }
+  function stopOf(t, id){ var out=null; (t.stops||[]).forEach(function(s){ if(s.id===id) out=s; }); return out; }
+  function defaultTabKey(){ if(tabOf("milano")) return "milano"; return G.tabs.length ? G.tabs[0].key : null; }
+
+  /* ================= 이 폰 저장 ================= */
+  function saveLocal(){ try{ localStorage.setItem(LS_GUIDE, JSON.stringify(G)); }catch(e){} }
+  function loadLocal(){
+    try{ var raw = localStorage.getItem(LS_GUIDE); if(!raw) return null; return normalizeGuide(JSON.parse(raw)); }
+    catch(e){ return null; }
+  }
+  function migrateLegacy(){
+    try{
+      if(typeof G._u==="number" && G._u===0){
+        var lv = JSON.parse(localStorage.getItem("italy-honeymoon-visited-v1") || "null");
+        if(lv && typeof lv==="object" && !Object.keys(G.visited||{}).length) G.visited = lv;
+        var lc = JSON.parse(localStorage.getItem("italy-honeymoon-return-check-v1") || "null");
+        if(lc && typeof lc==="object" && !Object.keys(G.checks||{}).length) G.checks = lc;
+      }
+    }catch(e){}
+  }
+  function touch(){ G._u = Date.now(); G._rev = (Number(G._rev)||0) + 1; }
+
+  /* =========================================================
+     2. 화면 그리기
+     ========================================================= */
+  function applyHeader(){
+    var h = G.header || {};
+    $("hEyebrow").textContent = h.eyebrow || "";
+    $("hTitle").innerHTML = '<span class="nm">'+esc(h.title1||"")+'</span> <span class="he">'+esc(h.heart||"♥")+'</span> <span class="nm">'+esc(h.title2||"")+'</span>' +
+      (h.titleMain ? '<br>'+esc(h.titleMain) : "");
+    $("hLat2").textContent = h.lat2 || "";
+    $("hSub").innerHTML = safeHTML(h.sub || "");
+    $("hProgLbl").textContent = h.progLabel || "방문 기록";
+    $("hSig").textContent = h.footerSig || "";
+    $("hFoot").innerHTML = safeHTML(h.footerNote || "");
+    document.title = ((h.title1||"")+" ♥ "+(h.title2||"")+" — "+(h.titleMain||"이탈리아 신혼여행 가이드")).trim();
+  }
+
+  function renderCityPick(){
+    var el = $("hCitypick"); if(!el) return;
+    var cities = cityTabs();
+    el.innerHTML = cities.map(function(t){
+      return '<button type="button" data-jump="'+esc(t.key)+'"><span class="e">'+esc(t.emoji||"📍")+'</span>'+
+        '<span class="n">'+esc(t.name||"")+'</span><span class="c">'+((t.stops||[]).length)+' PLACES</span></button>';
+    }).join("");
+    el.style.display = cities.length ? "" : "none";
+  }
+
+  function renderTabs(){
+    var el = $("tabsIn"); if(!el) return;
+    el.innerHTML = (G.tabs||[]).map(function(t){
+      var label = (t.emoji ? esc(t.emoji)+"\u2009" : "") + esc(t.name||"");
+      return '<button class="tab" role="tab" id="tab-'+esc(t.key)+'" aria-controls="c-'+esc(t.key)+'" aria-selected="'+(state.tab===t.key?"true":"false")+'" data-tab="'+esc(t.key)+'">'+
+        label + '<b>'+esc(t.latin||"")+'</b></button>';
+    }).join("");
+  }
+
+  function centerTab(tb){
+    var box = $("tabsIn"); if(!box || !tb) return;
+    try{
+      var br = box.getBoundingClientRect(), tr = tb.getBoundingClientRect();
+      var target = box.scrollLeft + (tr.left - br.left) - (box.clientWidth - tb.offsetWidth)/2;
+      box.scrollTo({ left: Math.max(0, target), behavior:"auto" });
+    }catch(e){}
+  }
+
+  function renderMain(){
+    Object.keys(maps).forEach(function(k){ try{ if(maps[k] && maps[k].map) maps[k].map.remove(); }catch(e){} });
+    maps = {}; markers = {};
+    var main = $("main"); if(!main) return;
+    if(!G.tabs.length){
+      main.innerHTML = '<div class="emptytab">탭이 없어요.<br>편집 모드의 <b>➕ 새 탭</b>으로 탭을 추가하거나 <b>↩️ 초기 추천본으로 복원</b>을 눌러 되돌릴 수 있어요.</div>';
+      return;
+    }
+    main.innerHTML = G.tabs.map(function(t){
+      var cls = "city" + (t.kind==="return" ? " ret" : "");
+      return '<section class="'+cls+'" id="c-'+esc(t.key)+'" role="tabpanel" aria-labelledby="tab-'+esc(t.key)+'" data-tab="'+esc(t.key)+'"'+(t.key===state.tab?"":" hidden")+'></section>';
+    }).join("");
+    G.tabs.forEach(function(t){ buildTab(t); });
+  }
+
+  function buildTab(t){
+    var sec = $("c-"+t.key); if(!sec) return;
+    if(t.kind==="all"){ sec.innerHTML = allHTML(t); }
+    else if(t.kind==="return"){ sec.innerHTML = returnHTML(t); }
+    else {
+      sec.innerHTML = introHTML(t) + filtHTML(t) +
+        '<div class="addrow editonly"><button class="ebtn primary" type="button" data-act="stop-add" data-tab="'+esc(t.key)+'">＋ 장소 추가</button></div>' +
+        mapHTML(t) +
+        '<div class="chiprow" id="chips-'+esc(t.key)+'"></div>' +
+        '<div class="cards" id="cards-'+esc(t.key)+'"></div>' +
+        '<button class="addbtn editonly" type="button" data-act="stop-add" data-tab="'+esc(t.key)+'">＋ 장소 추가</button>' +
+        winterHTML(t);
+      paint(t);
+    }
+  }
+
+  /* ---------- 도시 탭 조각 ---------- */
+  function isPick(s){ return (s.tags||[]).some(function(t){ return t[1]==="hot" || t[1]==="star"; }); }
+  function isFood(s){ return (s.tags||[]).some(function(t){ return t[1]==="food"; }); }
+  function visibleStops(c){
+    var f = state.filt[c.key] || "all";
+    if(f==="pick") return c.stops.filter(isPick);
+    if(f==="food") return c.stops.filter(isFood);
+    return c.stops;
+  }
+  function isDone(s){ return !!(G.visited && G.visited[s.id]); }
+  function doneCount(list){ var c=0; (list||[]).forEach(function(s){ if(isDone(s)) c++; }); return c; }
+  function ll(s){ return (s && Array.isArray(s.ll) && s.ll.length===2) ? s.ll : null; }
+  function gm(s){
+    if(s.url) return s.url;
+    if(s.q) return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(s.q);
+    if(ll(s)) return "https://www.google.com/maps/search/?api=1&query=" + s.ll[0] + "," + s.ll[1];
+    return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(s.name || "");
+  }
+  function gmLink(q){ return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q); }
+
+  function introHTML(c){
+    var facts = (c.facts||[]).map(function(f){
+      return '<div><span class="e">'+esc(f[0]||"")+'</span><span class="k">'+esc(f[1]||"")+'</span><span>'+safeHTML(f[2]||"")+'</span></div>';
+    }).join("");
+    var route = (c.route && (c.route.main || c.route.sub))
+      ? '<div class="route"><span class="rl">추천 동선</span>' +
+          (c.route.main ? '<p>'+safeHTML(c.route.main).replace(/\s→\s/g, ' <span class="ar">→</span> ') + '</p>' : "") +
+          (c.route.sub ? '<span class="rsub">'+safeHTML(c.route.sub)+'</span>' : "") +
+        '</div>'
+      : "";
+    return '<div class="card-intro">' +
+      '<button class="ebtn icon intro-edit editonly" type="button" data-act="tab-edit" data-key="'+esc(c.key)+'" aria-label="한마디·동선 편집">✏️</button>' +
+      '<span class="lbl"><i>'+esc(c.latin||"")+'</i><span class="dot"></span><span>도시 한마디</span></span>' +
+      '<p class="q">'+safeHTML(c.intro||"")+'</p>' +
+      route +
+      (facts ? '<div class="facts">'+facts+'</div>' : "") +
+    '</div>';
+  }
+  function mapHTML(c){
+    return '<div class="maplbl"><span class="t">📍 한눈에 보는 지도</span><span class="s">번호는 정리 순서</span></div>' +
+      '<div class="mapbox" id="map-'+esc(c.key)+'"><div class="mapload" id="ml-'+esc(c.key)+'"><div class="sp"></div>지도를 불러오는 중</div><div class="mapnote" id="mn-'+esc(c.key)+'">'+esc(c.latin||c.name||"")+'</div></div>' +
+      '<p class="maphint">번호 핀을 누르면 아래 카드로 · <b>N곳</b>은 눌러서 확대 · 섬·외곽은 번호 칩으로</p>';
+  }
+  function filtHTML(c){
+    var pick = (c.stops||[]).filter(isPick).length;
+    var food = (c.stops||[]).filter(isFood).length;
+    return '<div class="filtrow" id="fl-'+esc(c.key)+'">' +
+      '<button class="fbtn" type="button" data-filt="all" data-key="'+esc(c.key)+'" aria-pressed="true">전체 <b>'+(c.stops||[]).length+'</b></button>' +
+      '<button class="fbtn" type="button" data-filt="pick" data-key="'+esc(c.key)+'" aria-pressed="false">🔥 강추만 <b>'+pick+'</b></button>' +
+      '<button class="fbtn" type="button" data-filt="food" data-key="'+esc(c.key)+'" aria-pressed="false">🍽️ 맛집·카페 <b>'+food+'</b></button>' +
+      '<span class="fcount" id="fc-'+esc(c.key)+'"></span>' +
+    '</div>';
+  }
+  function tagsHTML(s){
+    return (s.tags||[]).map(function(t){
+      var cls = ["hot","star","food","warn","ref","tip","pass"].indexOf(t[1])>=0 ? t[1] : "tip";
+      return '<span class="tag '+cls+'">'+esc(t[0]||"")+'</span>';
+    }).join("");
+  }
+  function cardHTML(c, s){
+    var done = isDone(s);
+    var on = (selected[c.key] === s.id);
+    var tips = (s.tips||[]).map(function(t){ return '<li>'+safeHTML(t)+'</li>'; }).join("");
+    var noteLbl = s.noteLabel || "Senni's note";
+    var note = s.note ? '<div class="note"><span class="nl'+(s.noteLabel?' ko':'')+'">'+esc(noteLbl)+'</span><p>“'+safeHTML(s.note)+'”</p></div>' : "";
+    var local = (s.local && s.local.length)
+      ? '<div class="local"><span class="ll">💡 현지 꿀팁</span><ul>' +
+          s.local.map(function(t){ return '<li>'+safeHTML(t)+'</li>'; }).join("") +
+        '</ul></div>'
+      : "";
+    var addr = s.addr ? '<div class="addr">'+safeHTML(s.addr)+'</div>' : "";
+    var tools = '<div class="card-tools editonly">' +
+      '<button class="ebtn" type="button" data-act="stop-up" data-tab="'+esc(c.key)+'" data-id="'+esc(s.id)+'" aria-label="위로">↑</button>' +
+      '<button class="ebtn" type="button" data-act="stop-down" data-tab="'+esc(c.key)+'" data-id="'+esc(s.id)+'" aria-label="아래로">↓</button>' +
+      '<button class="ebtn primary" type="button" data-act="stop-edit" data-tab="'+esc(c.key)+'" data-id="'+esc(s.id)+'">✏️ 편집</button>' +
+      '<button class="ebtn danger" type="button" data-act="stop-del" data-tab="'+esc(c.key)+'" data-id="'+esc(s.id)+'">🗑 삭제</button>' +
+    '</div>';
+    return '<article class="pcard'+(done?' done':'')+(on?' hl':'')+'" id="p-'+esc(c.key)+'-'+esc(s.id)+'" data-city="'+esc(c.key)+'" data-id="'+esc(s.id)+'" tabindex="0" role="button" aria-label="'+esc(s.name)+' — 지도에서 보기">' +
+      '<div class="pc-top">' +
+        '<span class="num">'+s.n+'</span>' +
+        '<div class="pc-name"><h3>'+esc(s.name||"")+'</h3>'+(s.en ? '<span class="en">'+esc(s.en)+'</span>' : "")+'</div>' +
+      '</div>' +
+      '<div class="tags">'+tagsHTML(s)+(done?'<span class="stamp">✓ VISITED</span>':'')+'</div>' +
+      (tips ? '<ul class="tips">'+tips+'</ul>' : "") +
+      note + local + addr + tools +
+      '<div class="acts">' +
+        '<a class="gm" href="'+esc(gm(s))+'" target="_blank" rel="noopener" data-gm="1"><span>📍 구글 지도 열기</span><span class="ar">↗</span></a>' +
+        '<button class="vbtn" type="button" data-vkey="'+esc(s.id)+'" aria-pressed="'+(done?'true':'false')+'"><span class="bx">✓</span><span class="vt">방문 완료</span></button>' +
+      '</div>' +
+    '</article>';
+  }
+  function chipsHTML(c, list){
+    return list.map(function(s){
+      var on = (selected[c.key] === s.id);
+      var dn = isDone(s);
+      return '<button class="schip'+(dn?' is-done':'')+'"'+(on?' aria-current="true"':'')+' type="button" data-key="'+esc(c.key)+'" data-id="'+esc(s.id)+'">' +
+        '<u>'+s.n+'</u><span>'+esc(s.short||s.name||"")+'</span></button>';
+    }).join("");
+  }
+  function winterHTML(t){
+    var resN = (t.stops||[]).filter(function(s){ return (s.tags||[]).some(function(x){ return String(x[0]).indexOf("예약")>=0; }); }).length;
+    return '<div class="winter"><div class="wt">🧣 12월 이탈리아, 이것만 챙기면 돼요</div><div class="wr">' +
+      '<span>일몰 <b>16:30~16:50</b></span><span>유료 화장실 <b>1~2€</b></span><span>소매치기 주의</span><span>사전예약 <b>'+resN+'곳</b></span>' +
+    '</div></div>';
+  }
+
+  function paint(c){
+    if(!c || c.kind!=="city") return;
+    var list = visibleStops(c);
+    var cards = $("cards-"+c.key), chips = $("chips-"+c.key), cnt = $("fc-"+c.key);
+    if(cards) cards.innerHTML = list.length
+      ? list.map(function(s){ return cardHTML(c, s); }).join("")
+      : '<div class="emptycards">이 필터에 맞는 장소가 없어요.'+(state.editing ? ' <b>＋ 장소 추가</b>로 새 장소를 넣어보세요.' : '')+'</div>';
+    if(chips) chips.innerHTML = chipsHTML(c, list);
+    if(cnt){
+      var d = doneCount(list);
+      cnt.innerHTML = list.length + ' PLACES' + (d ? ' · <i>'+d+' 방문</i>' : '');
+    }
+    if(maps[c.key] && maps[c.key].inited){ drawPins(c, list); fit(c, list); }
+    paintProgress();
+  }
+  function paintProgress(){
+    var c = 0;
+    cityTabs().forEach(function(t){ c += doneCount(t.stops); });
+    var tot = totalStops();
+    var pv = $("pv"), pp = $("pp"), pt = $("ptot");
+    if(pv) pv.textContent = c;
+    if(pp) pp.textContent = (tot ? Math.round(c/tot*100) : 0) + "%";
+    if(pt) pt.textContent = tot;
+    paintAllDone();
+  }
+  function paintAllDone(){
+    var el = $("allDone"); if(!el) return;
+    var c = 0; cityTabs().forEach(function(t){ c += doneCount(t.stops); });
+    el.textContent = c;
+  }
+
+  /* ---------- 전체 요약 탭 ---------- */
+  function allHTML(t){
+    var cities = cityTabs();
+    var total = totalStops();
+    var stats = '<div class="allstats">' +
+      '<div class="allstat"><b>'+cities.length+'</b><span>도시</span></div>' +
+      '<div class="allstat"><b>'+total+'</b><span>장소 · 팁</span></div>' +
+      '<div class="allstat"><b id="allDone">0</b><span>방문 완료</span></div>' +
+    '</div>';
+    var sums = cities.map(function(c){
+      var picks = (c.picks||[]).map(function(p){ return '<span>'+esc(p)+'</span>'; }).join("");
+      return '<button class="citysum" type="button" data-jump="'+esc(c.key)+'">' +
+        '<span class="top"><span class="e">'+esc(c.emoji||"📍")+'</span>' +
+          '<span class="n">'+esc(c.name||"")+'<i>'+(c.stops||[]).length+' PLACES</i></span>' +
+          '<span class="go">보기 →</span></span>' +
+        '<p>'+safeHTML(c.summary||"")+'</p>' +
+        (picks ? '<span class="picks">'+picks+'</span>' : "") +
+      '</button>';
+    }).join("");
+    return '<div class="allhd">' +
+      '<button class="ebtn icon intro-edit editonly" type="button" data-act="tab-edit" data-key="'+esc(t.key)+'" aria-label="요약 탭 편집">✏️</button>' +
+      '<span class="k">'+esc(t.latin||"")+'</span><h2>'+esc(t.heading||t.name||"")+'</h2>' +
+      '<p>'+safeHTML(t.summary||"")+'</p></div>' +
+      stats +
+      (sums || '<p class="emptytab">아직 도시 탭이 없어요. 편집 모드에서 <b>➕ 새 탭</b>을 추가해 보세요.</p>') +
+      WINTERBOX_HTML + CROSSBOX_HTML;
+  }
+
+  /* ---------- 귀국·쇼핑 탭 ---------- */
+  function introReturnHTML(t){
+    var facts = (t.facts||[]).map(function(f){
+      return '<div><span class="e">'+esc(f[0]||"")+'</span><span class="k">'+esc(f[1]||"")+'</span><span>'+safeHTML(f[2]||"")+'</span></div>';
+    }).join("");
+    return '<div class="card-intro">' +
+      '<button class="ebtn icon intro-edit editonly" type="button" data-act="tab-edit" data-key="'+esc(t.key)+'" aria-label="한마디 편집">✏️</button>' +
+      '<span class="lbl"><i>'+esc(t.latin||"")+'</i><span class="dot"></span><span>한마디</span></span>' +
+      '<p class="q">'+safeHTML(t.intro||"")+'</p>' +
+      (facts ? '<div class="facts">'+facts+'</div>' : "") +
+    '</div>';
+  }
+  function giftHTML(t, g){
+    var locs = (g.locs||[]).map(function(l){ return '<span>'+esc(l)+'</span>'; }).join("");
+    var img = g.img
+      ? '<img src="'+esc(g.img)+'" alt="'+esc(g.name||"")+' 실물 사진" loading="lazy" decoding="async" onerror="this.style.display=\'none\'">'
+      : '<div class="noimg">🎁</div>';
+    return '<article class="gcard" id="gift-'+esc(g.id)+'">' +
+      '<figure class="ph">'+img+(g.tag ? '<span class="tg">'+esc(g.tag)+'</span>' : '')+'</figure>' +
+      '<div class="info">' +
+        '<h3>'+esc(g.name||"")+'</h3>' + (g.en ? '<span class="en">'+esc(g.en)+'</span>' : '') +
+        (g.price ? '<span class="price">'+esc(g.price)+'</span>' : '') +
+        (g.where ? '<p class="where">'+safeHTML(g.where)+'</p>' : '') +
+        (locs ? '<div class="locs">'+locs+'</div>' : '') +
+        (g.honest ? '<p class="honest"><b>솔직평</b> · '+safeHTML(g.honest)+'</p>' : '') +
+        '<div class="card-tools editonly">' +
+          '<button class="ebtn primary" type="button" data-act="gift-edit" data-tab="'+esc(t.key)+'" data-id="'+esc(g.id)+'">✏️ 편집</button>' +
+          '<button class="ebtn danger" type="button" data-act="gift-del" data-tab="'+esc(t.key)+'" data-id="'+esc(g.id)+'">🗑 삭제</button>' +
+        '</div>' +
+      '</div>' +
+    '</article>';
+  }
+  function checkHTML(t, item){
+    var on = !!(G.checks && G.checks[item.id]);
+    return '<div class="chkrow" data-chk="'+esc(item.id)+'">' +
+      '<button class="rchk" type="button" data-rchk="'+esc(item.id)+'" aria-pressed="'+(on?"true":"false")+'">' +
+        '<span class="bx">✓</span><span class="tx">'+safeHTML(item.text||"")+'</span></button>' +
+      '<span class="chk-tools editonly">' +
+        '<button class="ebtn" type="button" data-act="check-edit" data-tab="'+esc(t.key)+'" data-id="'+esc(item.id)+'" aria-label="수정">✏️</button>' +
+        '<button class="ebtn danger" type="button" data-act="check-del" data-tab="'+esc(t.key)+'" data-id="'+esc(item.id)+'" aria-label="삭제">🗑</button>' +
+      '</span>' +
+    '</div>';
+  }
+  function memoHTML(t, m){
+    return '<div class="rbox memo" id="memo-'+esc(m.id)+'">' +
+      '<div class="t">'+esc(m.title||"메모")+'</div>' +
+      '<p class="lead">'+richText(m.body||"")+'</p>' +
+      '<div class="card-tools editonly">' +
+        '<button class="ebtn primary" type="button" data-act="memo-edit" data-tab="'+esc(t.key)+'" data-id="'+esc(m.id)+'">✏️ 편집</button>' +
+        '<button class="ebtn danger" type="button" data-act="memo-del" data-tab="'+esc(t.key)+'" data-id="'+esc(m.id)+'">🗑 삭제</button>' +
+      '</div>' +
+    '</div>';
+  }
+  function returnHTML(t){
+    var gifts = t.gifts || [], checks = t.checks || [], memos = t.memos || [];
+    var gHTML = gifts.length
+      ? gifts.map(function(g){ return giftHTML(t, g); }).join("")
+      : '<div class="emptycards">'+(state.editing ? '＋ 기념품 추가로 첫 기념품을 넣어보세요.' : '아직 등록된 기념품이 없어요.')+'</div>';
+    var chkHTML = checks.map(function(item){ return checkHTML(t, item); }).join("");
+    var memoSec = (memos.length || state.editing)
+      ? '<div class="rsec"><div class="rsec-h"><span class="e">📝</span><h2>우리 메모</h2><span class="k">Memo</span></div>' +
+          memos.map(function(m){ return memoHTML(t, m); }).join("") +
+          '<button class="addbtn editonly" type="button" data-act="memo-add" data-tab="'+esc(t.key)+'">＋ 메모 추가</button>' +
+        '</div>'
+      : "";
+    return introReturnHTML(t) +
+      RET_TRAVEL_HTML +
+      '<div class="rsec"><div class="rsec-h"><span class="e">🎁</span><h2>광고 거른 기념품 '+gifts.length+'종</h2><span class="k">Souvenir</span></div>' +
+        '<div class="ghd"><span class="t">실물 사진 · 현지 가격 · 어디서 사야 싸요</span><span class="s">한국인 후기 + 현지 베스트셀러</span></div>' +
+        '<div class="ggrid">'+gHTML+'</div>' +
+        '<button class="addbtn editonly" type="button" data-act="gift-add" data-tab="'+esc(t.key)+'">＋ 기념품 추가</button>' +
+        RET_MART_HTML +
+      '</div>' +
+      memoSec +
+      '<div class="rsec"><div class="rsec-h"><span class="e">✅</span><h2>출국 전 체크리스트</h2><span class="k">Check</span></div>' +
+        chkHTML +
+        '<button class="addbtn editonly" type="button" data-act="check-add" data-tab="'+esc(t.key)+'">＋ 체크 항목 추가</button>' +
+      '</div>';
+  }
+
+  function showTab(key, opts){
+    var t = tabOf(key);
+    if(!t){ t = G.tabs[0] || null; key = t ? t.key : null; }
+    state.tab = key;
+    (G.tabs||[]).forEach(function(x){
+      var sec = $("c-"+x.key); if(sec) sec.hidden = (x.key !== key);
+      var tb = $("tab-"+x.key); if(tb) tb.setAttribute("aria-selected", x.key===key ? "true" : "false");
+    });
+    var eb = $("ebTab"); if(eb && t) eb.setAttribute("data-key", t.key);
+    if(t && t.kind==="city"){
+      if(!state.filt[t.key]) state.filt[t.key] = "all";
+      ensureMap(t); paint(t);
+    }
+    if(t) centerTab($("tab-"+t.key));
+    if(!opts || !opts.keepScroll) window.scrollTo({ top:0, behavior:(opts && opts.smooth) ? "smooth" : "auto" });
+  }
+
+  function renderAll(opts){
+    opts = opts || {};
+    var y = opts.keepScroll ? (window.pageYOffset || 0) : 0;
+    if(!G) return;
+    if(!tabOf(state.tab)) state.tab = defaultTabKey();
+    applyHeader();
+    renderCityPick();
+    renderTabs();
+    renderMain();
+    showTab(state.tab, { keepScroll:true });
+    paintProgress();
+    updateEditUI();
+    if(opts.keepScroll) window.scrollTo(0, y);
+  }
+  function updateEditUI(){
+    var b = $("editToggle");
+    if(b){
+      b.setAttribute("aria-pressed", state.editing ? "true" : "false");
+      b.textContent = state.editing ? "✅ 편집 끝내기" : "✏️ 편집 모드";
+    }
+    var eb = $("ebTab"); if(eb) eb.setAttribute("data-key", state.tab || "");
+    document.body.classList.toggle("editing", !!state.editing);
+  }
+  function setEditing(on){
+    state.editing = !!on;
+    document.body.classList.toggle("editing", state.editing);
+    renderAll({ keepScroll:true });
+    toast(state.editing ? "편집 모드 ON — ✏️·➕·🗑 로 자유롭게 고치고 저장은 자동!" : "편집 모드를 껐어요 · 변경사항은 자동 저장돼요");
+  }
+  function commit(msg){
+    touch(); saveLocal();
+    renderAll({ keepScroll:true });
+    schedulePush();
+    if(msg) toast(msg);
+  }
+
+  /* =========================================================
+     3. 지도 (Leaflet)
+     ========================================================= */
+  function withLeaflet(cb){
+    if(window.L && window.L.map){ cb(true); return; }
+    if(LF.state==="ok"){ cb(true); return; }
+    if(LF.state==="fail"){ cb(false); return; }
+    LF.cbs.push(cb);
+    if(LF.state==="loading") return;
+    LF.state = "loading";
+    var done = function(ok){
+      if(LF.state!=="loading") return;
+      LF.state = ok ? "ok" : "fail";
+      var q = LF.cbs.slice(); LF.cbs = [];
+      q.forEach(function(f){ try{ f(ok); }catch(e){} });
+    };
+    var tries = 0;
+    var poll = function(){
+      if(window.L && window.L.map){ done(true); return; }
+      if(++tries > 50){ done(false); return; }
+      setTimeout(poll, 200);
+    };
+    poll();
+  }
+  function ensureMap(c){
+    if(!c || c.kind!=="city") return;
+    var box = $("map-"+c.key); if(!box) return;
+    if(maps[c.key] && maps[c.key].map){ try{ maps[c.key].map.invalidateSize(); }catch(e){} return; }
+    withLeaflet(function(ok){
+      if(!ok){ mapFail(c); return; }
+      if(maps[c.key] && maps[c.key].map){ try{ maps[c.key].map.invalidateSize(); }catch(e){} return; }
+      var box2 = $("map-"+c.key); if(!box2) return;
+      var load = $("ml-"+c.key); if(load) load.remove();
+      var m;
+      try{ m = L.map(box2, { zoomControl:false, scrollWheelZoom:false, attributionControl:true }); }
+      catch(e){ mapFail(c); return; }
+      try{ m.attributionControl.setPrefix(false); }catch(e){}
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom:19, detectRetina:false, attribution:"&copy; OpenStreetMap"
+      }).addTo(m);
+      maps[c.key] = { map:m, layer:L.layerGroup().addTo(m), inited:true };
+      markers[c.key] = {};
+      m.on("zoomend", function(){
+        var cur = tabOf(c.key);
+        if(cur && maps[c.key]) drawPins(cur, visibleStops(cur));
+      });
+      var list = visibleStops(c);
+      drawPins(c, list); fit(c, list);
+      try{ m.invalidateSize(); }catch(e){}
+    });
+  }
+  function mapFail(c){
+    var box = $("map-"+c.key); if(!box) return;
+    box.innerHTML = '<div class="mapfail">지도를 못 불러왔어요.<br>인터넷이 연결되면 다시 열어 주세요.<br>아래 카드는 그대로 쓸 수 있어요.</div>';
+  }
+  function fit(c, list){
+    var M = maps[c.key]; if(!M || !M.map) return;
+    var core = list.filter(function(s){ return ll(s) && !s.far; });
+    var use = core.length > 1 ? core : list;
+    var pts = use.filter(ll).map(ll);
+    if(!pts.length) return;
+    if(pts.length===1){ try{ M.map.setView(pts[0], 14, { animate:false }); }catch(e){} return; }
+    try{ M.map.fitBounds(L.latLngBounds(pts), { padding:[18,18], maxZoom:16, animate:false }); }
+    catch(e){ try{ M.map.setView(pts[0], 13, { animate:false }); }catch(e2){} }
+  }
+  function drawPins(c, list){
+    var M = maps[c.key]; if(!M || !M.layer || !M.map) return;
+    M.layer.clearLayers();
+    markers[c.key] = {};
+    groupPins(c, list).forEach(function(g){
+      if(g.length===1){ addPin(c, g[0]); return; }
+      var lat=0, lon=0, nums=[], lls=[];
+      g.forEach(function(s){ lat+=s.ll[0]; lon+=s.ll[1]; nums.push(s.n); lls.push(s.ll); });
+      var on = g.some(function(s){ return selected[c.key]===s.id; });
+      var mk = L.marker([lat/g.length, lon/g.length], {
+        icon: L.divIcon({ className:"pinwrap", html:'<div class="cl'+(on?' on':'')+'"><b>'+g.length+'</b></div>', iconSize:[30,28], iconAnchor:[15,14] }),
+        zIndexOffset: on ? 620 : 420,
+        title: nums.join(" · ")
+      });
+      mk.on("click", function(){
+        try{ M.map.fitBounds(L.latLngBounds(lls), { padding:[46,46], maxZoom:18 }); }catch(e){}
+        setTimeout(function(){ if(maps[c.key]) drawPins(c, visibleStops(c)); }, 420);
+      });
+      mk.addTo(M.layer);
+    });
+  }
+  function addPin(c, s){
+    var M = maps[c.key]; if(!M || !M.layer) return;
+    var on = (selected[c.key] === s.id), dn = isDone(s);
+    var mk = L.marker(s.ll, {
+      icon: L.divIcon({ className:"pinwrap", html:'<div class="pin'+(on?' on':'')+(dn?' done':'')+'"><i>'+s.n+'</i></div>', iconSize:[28,28], iconAnchor:[14,14] }),
+      zIndexOffset: on ? 600 : 0,
+      title: s.n + ". " + (s.name||"")
+    });
+    mk.on("click", function(){ select(c.key, s.id, "pin"); });
+    mk.bindPopup('<span class="pt">'+s.n+'. '+esc(s.name||"")+'</span><span class="pc">'+esc(s.short||"")+'</span><a class="pl" href="'+esc(gm(s))+'" target="_blank" rel="noopener">구글 지도 ↗</a>',
+      { className:"ipop", closeButton:false, offset:[0,-12], autoPan:false, minWidth:118 });
+    mk.addTo(M.layer);
+    markers[c.key][s.id] = mk;
+    if(on) mk.openPopup();
+  }
+  function groupPins(c, list){
+    var M = maps[c.key];
+    var items = list.filter(function(s){ return !!ll(s); });
+    var pts = items.map(function(s){ try{ return M.map.latLngToContainerPoint(s.ll); }catch(e){ return null; } });
+    var used = [], groups = [];
+    for(var i=0;i<items.length;i++){
+      if(used[i]) continue;
+      used[i] = 1;
+      var gi = [i];
+      for(var j=i+1;j<items.length;j++){
+        if(used[j]) continue;
+        if(pts[i] && pts[j] && Math.abs(pts[i].x-pts[j].x)<22 && Math.abs(pts[i].y-pts[j].y)<22){
+          used[j] = 1; gi.push(j);
+        }
+      }
+      groups.push(gi.map(function(k){ return items[k]; }));
+    }
+    return groups;
+  }
+  function scrollToEl(el){
+    if(!el) return;
+    var y = el.getBoundingClientRect().top + window.pageYOffset - 76;
+    try{ window.scrollTo({ top: Math.max(0,y), behavior:"smooth" }); }
+    catch(e){ window.scrollTo(0, Math.max(0,y)); }
+  }
+  function select(k, id, from){
+    var c = tabOf(k); if(!c || c.kind!=="city") return;
+    var s = stopOf(c, id); if(!s) return;
+    selected[k] = id;
+    var chips = $("chips-"+k);
+    if(chips){
+      Array.prototype.forEach.call(chips.children, function(b){
+        if(b.getAttribute("data-id")===id) b.setAttribute("aria-current","true");
+        else b.removeAttribute("aria-current");
+      });
+    }
+    if(maps[k] && maps[k].inited){
+      if(!markers[k][id] && ll(s)){
+        try{ maps[k].map.setView(s.ll, 17, { animate:false }); }catch(e){}
+      }
+      drawPins(c, visibleStops(c));
+      var mk = markers[k][id];
+      if(mk && mk.openPopup) mk.openPopup();
+      else if(ll(s)){ try{ maps[k].map.panTo(s.ll, { animate:true, duration:.32 }); }catch(e){} }
+    }
+    var cardsEl = $("cards-"+k);
+    if(cardsEl){
+      Array.prototype.forEach.call(cardsEl.children, function(el){ el.classList.remove("hl"); });
+      var card = $("p-"+k+"-"+id);
+      if(card) card.classList.add("hl");
+    }
+    if(from==="pin" || from==="chip"){
+      scrollToEl($("p-"+k+"-"+id));
+    } else if(from==="card"){
+      var box = $("map-"+k);
+      if(box){
+        var r = box.getBoundingClientRect();
+        var vis = r.top < window.innerHeight - 80 && r.bottom > 90;
+        if(!vis) scrollToEl(box);
+      }
+    }
+  }
+
+  function toggleVisited(id){
+    if(G.visited[id]) delete G.visited[id]; else G.visited[id] = 1;
+    touch(); saveLocal();
+    var t = tabOf(state.tab);
+    if(t && t.kind==="city") paint(t);
+    paintProgress();
+    schedulePush();
+  }
+  function toggleCheck(id, btn){
+    if(G.checks[id]) delete G.checks[id]; else G.checks[id] = 1;
+    if(btn) btn.setAttribute("aria-pressed", G.checks[id] ? "true" : "false");
+    touch(); saveLocal(); schedulePush();
+  }
+
+  /* =========================================================
+     4. 편집 시트 (하단 팝업)
+     ========================================================= */
+  function openSheet(title, bodyHTML, ctx){
+    sheetCtx = ctx || null;
+    $("sheetTitle").textContent = title;
+    $("sheetBody").innerHTML = bodyHTML;
+    $("sheet").hidden = false;
+    document.body.classList.add("sheet-open");
+    try{ var card = document.querySelector(".sheet-card"); if(card) card.scrollTop = 0; }catch(e){}
+  }
+  function closeSheet(){
+    $("sheet").hidden = true;
+    sheetCtx = null;
+    document.body.classList.remove("sheet-open");
+  }
+  function openConfirm(title, msg, okLabel, cb){
+    openSheet(title,
+      '<p class="sheet-msg">'+msg+'</p>' +
+      '<div class="sheet-actions"><button class="sbtn ghost" type="button" data-sheet-close>취소</button>' +
+      '<button class="sbtn danger" type="button" data-act="confirm-ok">'+esc(okLabel||"삭제")+'</button></div>',
+      { type:"confirm", onOk:cb });
+  }
+  function fText(id, label, val, ph){
+    return '<label class="sf"><span>'+esc(label)+'</span><input id="'+id+'" type="text" value="'+esc(val||"")+'" placeholder="'+esc(ph||"")+'"></label>';
+  }
+  function fArea(id, label, val, ph, rows){
+    return '<label class="sf"><span>'+esc(label)+'</span><textarea id="'+id+'" rows="'+(rows||3)+'" placeholder="'+esc(ph||"")+'">'+esc(val||"")+'</textarea></label>';
+  }
+  function factsEditorHTML(label, facts){
+    var rows = (facts||[]).map(function(f){
+      return '<div class="frow">' +
+        '<input class="fx-e" type="text" value="'+esc(f[0]||"")+'" placeholder="📍" aria-label="이모지">' +
+        '<input class="fx-k" type="text" value="'+esc(f[1]||"")+'" placeholder="제목" aria-label="제목">' +
+        '<input class="fx-v" type="text" value="'+esc(f[2]||"")+'" placeholder="내용" aria-label="내용">' +
+        '<button type="button" class="ebtn danger" data-act="fact-del" aria-label="삭제">×</button>' +
+      '</div>';
+    }).join("");
+    return '<div class="sf"><span>'+esc(label)+'</span><div id="factsWrap">'+rows+'</div>' +
+      '<button type="button" class="ebtn" data-act="fact-add" style="margin-top:6px">＋ 정보 줄 추가</button></div>';
+  }
+  function addFactRow(){
+    var wrap = $("factsWrap"); if(!wrap) return;
+    var d = document.createElement("div"); d.className = "frow";
+    d.innerHTML = '<input class="fx-e" type="text" placeholder="📍" aria-label="이모지"><input class="fx-k" type="text" placeholder="제목" aria-label="제목"><input class="fx-v" type="text" placeholder="내용" aria-label="내용"><button type="button" class="ebtn danger" data-act="fact-del" aria-label="삭제">×</button>';
+    wrap.appendChild(d);
+    var first = d.querySelector("input"); if(first) first.focus();
+  }
+  function readFacts(){
+    var out = []; var wrap = $("factsWrap"); if(!wrap) return out;
+    Array.prototype.forEach.call(wrap.querySelectorAll(".frow"), function(r){
+      var e = r.querySelector(".fx-e").value.trim(), k = r.querySelector(".fx-k").value.trim(), x = r.querySelector(".fx-v").value.trim();
+      if(k || x) out.push([e, k, x]);
+    });
+    return out;
+  }
+
+  /* ---------- 상단 문구 편집 ---------- */
+  function openHeaderEditor(){
+    var h = G.header || {};
+    var body =
+      fText("f_eyebrow", "맨 위 작은 영문 (eyebrow)", h.eyebrow, "Italia · Honeymoon Guide") +
+      '<div class="sf"><span>메인 타이틀 (이름 · 하트 · 이름)</span><div class="row3">' +
+        '<input id="f_title1" type="text" value="'+esc(h.title1)+'" placeholder="신랑 이름" aria-label="이름 1">' +
+        '<input id="f_heart" type="text" value="'+esc(h.heart)+'" placeholder="♥" aria-label="가운데 기호">' +
+        '<input id="f_title2" type="text" value="'+esc(h.title2)+'" placeholder="신부 이름" aria-label="이름 2">' +
+      '</div></div>' +
+      fText("f_titleMain", "타이틀 둘째 줄", h.titleMain, "이탈리아 신혼여행 가이드") +
+      fText("f_lat2", "도시 라인 (이탤릭)", h.lat2, "Milano · Venezia · Firenze · Roma") +
+      fArea("f_sub", "서브 안내문", h.sub, "", 3) +
+      '<span class="hint" style="display:block;margin:-6px 0 0;font-size:10.5px;color:var(--ink3)">&lt;br&gt; 줄바꿈 · &lt;b&gt;굵게&lt;/b&gt; · &lt;em&gt;형광펜&lt;/em&gt; 태그를 그대로 쓸 수 있어요.</span>' +
+      fText("f_progLabel", "진행 배지 이름", h.progLabel, "방문 기록") +
+      fText("f_footerSig", "맨 아래 서명", h.footerSig, "Senni & Songhyun · Italia 2026") +
+      fArea("f_footerNote", "맨 아래 안내문", h.footerNote, "", 3) +
+      sheetActions("상단 문구 저장");
+    openSheet("🖼️ 상단 타이틀 · 안내문 편집", body, { type:"header" });
+  }
+  function sheetActions(label, extra){
+    return '<div class="sheet-actions">' + (extra||"") + '<button class="sbtn" type="button" data-act="sheet-save">'+esc(label||"저장")+'</button></div>';
+  }
+
+  /* ---------- 탭 편집 · 관리 · 추가 ---------- */
+  function openTabEditor(key){
+    var t = tabOf(key); if(!t) return;
+    var body =
+      '<div class="sf"><span>아이콘 · 탭 이름 · 영문 라벨</span><div class="row3">' +
+        '<input id="f_emoji" type="text" value="'+esc(t.emoji||"")+'" placeholder="📍" aria-label="아이콘">' +
+        '<input id="f_name" type="text" value="'+esc(t.name||"")+'" placeholder="탭 이름" aria-label="탭 이름">' +
+        '<input id="f_latin" type="text" value="'+esc(t.latin||"")+'" placeholder="LATIN" aria-label="영문 라벨">' +
+      '</div></div>';
+    if(t.kind==="city"){
+      body +=
+        fArea("f_intro", "도시 한마디", t.intro||"", "", 3) +
+        '<span class="hint" style="display:block;margin:-6px 0 0;font-size:10.5px;color:var(--ink3)">&lt;br&gt; 줄바꿈 · &lt;b&gt;굵게&lt;/b&gt; · &lt;em&gt;형광펜&lt;/em&gt; 태그를 그대로 쓸 수 있어요.</span>' +
+        fArea("f_summary", "전체 탭 요약 한 줄", t.summary||"", "", 2) +
+        fArea("f_routeMain", "추천 동선 — 본선", (t.route && t.route.main)||"", "두오모 → 갤러리아 → … (→ 로 구간 구분)", 2) +
+        fArea("f_routeSub", "추천 동선 — 보충 설명", (t.route && t.route.sub)||"", "", 2) +
+        fText("f_picks", "전체 탭 강조 태그 (쉼표로 구분)", (t.picks||[]).join(", ")) +
+        factsEditorHTML("핵심 정보 (이모지 · 제목 · 내용)", t.facts||[]);
+    } else if(t.kind==="return"){
+      body +=
+        fArea("f_intro", "탭 한마디", t.intro||"", "", 3) +
+        '<span class="hint" style="display:block;margin:-6px 0 0;font-size:10.5px;color:var(--ink3)">&lt;br&gt; 줄바꿈 · &lt;b&gt;굵게&lt;/b&gt; · &lt;em&gt;형광펜&lt;/em&gt; 태그를 그대로 쓸 수 있어요.</span>' +
+        factsEditorHTML("핵심 정보 (이모지 · 제목 · 내용)", t.facts||[]);
+    } else {
+      body += fText("f_heading", "요약 탭 큰 제목", t.heading||t.name||"", "예: 네 도시 한눈에 보기") +
+        fArea("f_summary", "요약 탭 설명", t.summary||"", "", 3);
+    }
+    body +=
+      '<div class="sheet-actions">' +
+        '<button class="sbtn ghost" type="button" data-act="tab-del" data-tab="'+esc(t.key)+'" style="flex:.8">🗑 이 탭 삭제</button>' +
+        '<button class="sbtn" type="button" data-act="sheet-save">저장</button>' +
+      '</div>' +
+      '<p class="sheet-note">'+(t.kind==="city"
+        ? "장소 카드는 각 카드의 ✏️ 편집 · 🗑 삭제 버튼으로 추가·수정·삭제할 수 있어요."
+        : t.kind==="return"
+          ? "기념품·체크리스트·메모는 각 섹션의 ✏️·🗑·＋ 버튼으로 자유롭게 고칠 수 있어요."
+          : "도시 탭의 이름·요약을 바꾸면 여기 요약 카드에도 바로 반영돼요.")+'</p>';
+    openSheet("✏️ 탭 편집 — "+((t.emoji||"")+" "+(t.name||"")).trim(), body, { type:"tab", tabKey:t.key });
+  }
+
+  function openTabManager(){
+    var rows = (G.tabs||[]).map(function(t,i){
+      return '<div class="mrow">' +
+        '<span class="me">'+esc(t.emoji||"📍")+'</span>' +
+        '<span class="mn">'+esc(t.name||"")+'<i>'+esc(t.latin||"")+'</i></span>' +
+        '<button class="ebtn" type="button" data-act="tab-move-up" data-key="'+esc(t.key)+'" aria-label="위로"'+(i===0?' disabled':'')+'>↑</button>' +
+        '<button class="ebtn" type="button" data-act="tab-move-down" data-key="'+esc(t.key)+'" aria-label="아래로"'+(i===G.tabs.length-1?' disabled':'')+'>↓</button>' +
+        '<button class="ebtn primary" type="button" data-act="tab-edit" data-key="'+esc(t.key)+'">✏️</button>' +
+        '<button class="ebtn danger" type="button" data-act="tab-del" data-key="'+esc(t.key)+'">🗑</button>' +
+      '</div>';
+    }).join("");
+    var body =
+      '<p class="sheet-tip">기본 탭을 포함한 <b>모든 탭</b>의 순서·이름·아이콘을 바꾸거나 삭제할 수 있어요. 새 탭도 얼마든지 추가돼요.</p>' +
+      '<div class="mwrap">'+(rows || '<p class="emptytab">탭이 없어요.</p>')+'</div>' +
+      '<div class="sheet-actions"><button class="sbtn" type="button" data-act="tab-add">＋ 새 탭 추가</button></div>' +
+      '<p class="sheet-note">실수로 지웠다면 편집 바의 <b>↩️ 초기 추천본으로 복원</b>으로 처음 상태로 되돌릴 수 있어요.</p>';
+    openSheet("🗂️ 탭 관리 · 순서", body, { type:"tabs" });
+  }
+
+  function openTabAdd(){
+    var body =
+      '<p class="sheet-tip">어떤 탭을 만들까요?</p>' +
+      '<label class="sf"><span>탭 종류</span><select id="f_kind">' +
+        '<option value="city">도시·장소 탭 (지도 · 장소 카드 · 추천 동선)</option>' +
+        '<option value="all">전체 요약 탭 (도시 카드 한눈에 보기)</option>' +
+        '<option value="return">귀국·쇼핑 탭 (체크리스트 · 기념품 · 메모)</option>' +
+      '</select></label>' +
+      '<div class="sf"><span>아이콘 · 탭 이름 · 영문 라벨</span><div class="row3">' +
+        '<input id="f_emoji" type="text" value="📍" aria-label="아이콘">' +
+        '<input id="f_name" type="text" value="" placeholder="예: 나폴리" aria-label="탭 이름">' +
+        '<input id="f_latin" type="text" value="" placeholder="NAPOLI" aria-label="영문 라벨">' +
+      '</div></div>' +
+      '<p class="sheet-note">만든 뒤에 한마디·추천 동선·장소를 바로 채울 수 있어요.</p>' +
+      '<div class="sheet-actions"><button class="sbtn ghost" type="button" data-sheet-close>취소</button>' +
+      '<button class="sbtn" type="button" data-act="sheet-save">탭 만들기</button></div>';
+    openSheet("➕ 새 탭 추가", body, { type:"tab-add" });
+  }
+
+  function saveTabAdd(){
+    var kind = v("f_kind") || "city";
+    var name = v("f_name").trim();
+    if(!name){ toast("탭 이름을 넣어줘"); return; }
+    var prefix = kind==="city" ? "ct" : kind==="return" ? "rt" : "at";
+    var key = prefix + randId(4);
+    while(tabOf(key)) key = prefix + randId(4);
+    var t;
+    if(kind==="city"){
+      t = { key:key, kind:"city", emoji:v("f_emoji").trim()||"📍", name:name, latin:v("f_latin").trim(),
+        intro:"", summary:"", route:{ main:"", sub:"" }, picks:[], facts:[], stops:[] };
+    } else if(kind==="all"){
+      t = { key:key, kind:"all", emoji:v("f_emoji").trim()||"🗺️", name:name, latin:v("f_latin").trim(), summary:"" };
+    } else {
+      t = { key:key, kind:"return", emoji:v("f_emoji").trim()||"🧳", name:name, latin:v("f_latin").trim(),
+        intro:"", facts:[], gifts:[], checks:[], memos:[] };
+    }
+    G.tabs.push(t);
+    state.tab = key;
+    closeSheet();
+    commit("새 탭 ‘"+name+"’을(를) 만들었어요");
+    openTabEditor(key);
+  }
+
+  function confirmTabDel(key){
+    var t = tabOf(key); if(!t) return;
+    var what = t.kind==="city"
+      ? ("장소 " + (t.stops||[]).length + "곳")
+      : t.kind==="return"
+        ? ("기념품 " + (t.gifts||[]).length + "개 · 체크 " + (t.checks||[]).length + "개 · 메모 " + (t.memos||[]).length + "개")
+        : "요약 카드";
+    openConfirm("🗑 탭 삭제",
+      "‘"+esc(t.name||"")+"’ 탭과 그 안의 "+what+"이(가) 함께 지워져요.<br>두 분 폰에서 모두 사라지고, 필요하면 편집 바의 <b>↩️ 초기 추천본으로 복원</b>으로 되돌릴 수 있어요.",
+      "탭 삭제", function(){
+        var idx = -1; G.tabs.forEach(function(x,i){ if(x.key===key) idx = i; });
+        if(idx < 0) return;
+        G.tabs.splice(idx, 1);
+        if(state.tab === key) state.tab = G.tabs.length ? G.tabs[Math.min(idx, G.tabs.length-1)].key : null;
+        delete state.filt[key]; selected[key] = null;
+        commit("탭을 삭제했어요");
+      });
+  }
+
+  function moveTab(key, dir){
+    var i = -1; G.tabs.forEach(function(x,ix){ if(x.key===key) i = ix; });
+    var j = i + dir;
+    if(i < 0 || j < 0 || j >= G.tabs.length) return;
+    var tmp = G.tabs[i]; G.tabs[i] = G.tabs[j]; G.tabs[j] = tmp;
+    commit("탭 순서를 바꿨어요");
+    if(sheetCtx && sheetCtx.type==="tabs") openTabManager();
+  }
+
+  /* ---------- 장소 편집 ---------- */
+  function buildTags(old, data){
+    var oldTags = old || [];
+    function pick(types, defLabel, defType){
+      var t = null; oldTags.forEach(function(x){ if(!t && types.indexOf(x[1])>=0) t = x; });
+      return t ? [t[0], t[1]] : [defLabel, defType];
+    }
+    var tags = [];
+    if(data.hot) tags.push(pick(["hot"], "🔥 강추", "hot"));
+    if(data.star) tags.push(pick(["star"], "⭐ 필수", "star"));
+    if(data.food) tags.push(pick(["food"], "🍽️ 맛집·카페", "food"));
+    if(data.warn) tags.push(pick(["warn"], "⚠️ 예약·주의", "warn"));
+    if(data.pass) tags.push(pick(["pass"], "💡 패스", "pass"));
+    var oldExtras = oldTags.filter(function(x){ return ["tip","ref"].indexOf(x[1])>=0; });
+    splitCsv(data.extra).forEach(function(lbl, i){
+      var ot = oldExtras[i];
+      var type = ot ? ot[1] : (/^💡/.test(lbl) ? "ref" : "tip");
+      tags.push([lbl, type]);
+    });
+    return tags;
+  }
+  function parseCoordsFromUrl(u){
+    if(!u) return null;
+    var m = u.match(/[?&](?:q|query)=(-?\d+\.?\d*)(?:%2C|,)\s*(-?\d+\.?\d*)/i)
+      || u.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/)
+      || u.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/)
+      || u.match(/\/(-?\d+\.\d+),(-?\d+\.\d+)/);
+    if(!m) return null;
+    var a = parseFloat(m[1]), b = parseFloat(m[2]);
+    if(isNaN(a) || isNaN(b) || Math.abs(a) > 90 || Math.abs(b) > 180) return null;
+    return [a, b];
+  }
+  function openStopEditor(tabKey, stopId){
+    var t = tabOf(tabKey); if(!t || t.kind!=="city") return;
+    var s = stopId ? stopOf(t, stopId) : null;
+    if(stopId && !s) return;
+    var tmp = s || {};
+    var tags = tmp.tags || [];
+    function has(types){ return tags.some(function(x){ return types.indexOf(x[1])>=0; }); }
+    var extras = tags.filter(function(x){ return ["tip","ref"].indexOf(x[1])>=0; }).map(function(x){ return x[0]; }).join(", ");
+    var body =
+      fText("f_name", "장소 이름 *", tmp.name||"", "예: 밀라노 대성당") +
+      '<div class="sf"><span>영문명 · 짧은 이름(번호 칩)</span><div class="row2">' +
+        '<input id="f_en" type="text" value="'+esc(tmp.en||"")+'" placeholder="Duomo di Milano" aria-label="영문명">' +
+        '<input id="f_short" type="text" value="'+esc(tmp.short||"")+'" placeholder="두오모" aria-label="짧은 이름">' +
+      '</div></div>' +
+      '<div class="sf"><span>뱃지 · 카테고리 (여러 개 선택 가능)</span>' +
+        '<label class="checkline"><input type="checkbox" id="f_hot"'+(has(["hot"])?" checked":"")+'> 🔥 강추 배지 <small>— 강추만 필터에 나와요</small></label>' +
+        '<label class="checkline"><input type="checkbox" id="f_star"'+(has(["star"])?" checked":"")+'> ⭐ 필수 배지 <small>— 강추만 필터에 나와요</small></label>' +
+        '<label class="checkline"><input type="checkbox" id="f_food"'+(has(["food"])?" checked":"")+'> 🍽️ 맛집·카페 <small>— 맛집 필터에 나와요</small></label>' +
+        '<label class="checkline"><input type="checkbox" id="f_warn"'+(has(["warn"])?" checked":"")+'> ⚠️ 예약·주의 배지</label>' +
+        '<label class="checkline"><input type="checkbox" id="f_pass"'+(has(["pass"])?" checked":"")+'> 💡 패스 배지</label>' +
+      '</div>' +
+      fText("f_extra", "기타 뱃지 (쉼표로 구분)", extras, "예: 🎫 당일예매 OK, 📸 사진") +
+      fArea("f_tips", "소개 · 꿀팁 (한 줄에 하나씩)", (tmp.tips||[]).join("\n"), "", 4) +
+      '<div class="sf"><span>솔직평 라벨</span>' +
+        '<input id="f_noteLabel" type="text" value="'+esc(tmp.noteLabel||"")+'" placeholder="비우면 Senni\'s note"></div>' +
+      fArea("f_note", "솔직평 (한마디)", tmp.note||"", "예: 여긴 진짜 또 가고 싶다.", 2) +
+      fArea("f_local", "현지 꿀팁 (한 줄에 하나씩)", (tmp.local||[]).join("\n"), "", 4) +
+      fText("f_addr", "주소 메모", tmp.addr||"", "예: Piazza del Duomo, Milano") +
+      fText("f_q", "구글맵 검색어", tmp.q||"", "예: Duomo di Milano") +
+      fText("f_gm", "구글맵 링크 직접 붙여넣기 (선택)", tmp.url||"", "https://maps.app.goo.gl/…") +
+      '<div class="sf"><span>좌표 (지도 핀) — 비우면 핀 없이 카드만 보여요</span><div class="row2">' +
+        '<input id="f_lat" type="text" inputmode="decimal" value="'+esc(ll(tmp) ? tmp.ll[0] : "")+'" placeholder="위도 45.46417" aria-label="위도">' +
+        '<input id="f_lng" type="text" inputmode="decimal" value="'+esc(ll(tmp) ? tmp.ll[1] : "")+'" placeholder="경도 9.19161" aria-label="경도">' +
+      '</div>' +
+        '<div class="georow"><button type="button" class="ebtn" data-act="geo-find">🔎 검색어·링크로 좌표 찾기</button><span id="geoMsg" class="hint"></span></div>' +
+        '<label class="checkline"><input type="checkbox" id="f_far"'+(tmp.far?" checked":"")+'> 외곽(섬·교외) — 지도 자동 맞춤에서 제외</label>' +
+      '</div>' +
+      '<div class="sheet-actions">' +
+        (s ? '<button class="sbtn ghost" type="button" data-act="stop-del" data-tab="'+esc(tabKey)+'" data-id="'+esc(s.id)+'" style="flex:.7">🗑 삭제</button>' : '') +
+        '<button class="sbtn" type="button" data-act="sheet-save">'+(s ? "저장" : "장소 추가")+'</button>' +
+      '</div>';
+    openSheet((s ? "✏️ 장소 편집" : "➕ 장소 추가") + " — " + (t.name||""), body, { type:"stop", tabKey:tabKey, id:stopId||null });
+  }
+  function geoFind(){
+    var msg = $("geoMsg");
+    var gmVal = v("f_gm").trim(), q = v("f_q").trim();
+    var cc = parseCoordsFromUrl(gmVal);
+    if(cc){
+      $("f_lat").value = cc[0].toFixed(5); $("f_lng").value = cc[1].toFixed(5);
+      if(msg) msg.textContent = "링크에서 좌표를 찾았어요 ✓";
+      return;
+    }
+    if(!gmVal && !q){ if(msg) msg.textContent = "검색어나 구글맵 링크를 먼저 넣어줘"; return; }
+    var query = q || gmVal;
+    if(msg) msg.textContent = "찾는 중…";
+    fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&accept-language=ko&q=" + encodeURIComponent(query), { cache:"no-store" })
+      .then(function(r){ return r.json(); })
+      .then(function(arr){
+        if(arr && arr.length){
+          $("f_lat").value = Number(arr[0].lat).toFixed(5);
+          $("f_lng").value = Number(arr[0].lon).toFixed(5);
+          if(msg) msg.textContent = "좌표를 찾았어요 ✓ " + String(arr[0].display_name||"").slice(0, 36);
+        } else if(msg){ msg.textContent = "못 찾았어요 — 검색어를 더 자세히 써보세요"; }
+      })
+      .catch(function(){ if(msg) msg.textContent = "네트워크 문제로 못 찾았어요 — 좌표를 직접 넣어줘"; });
+  }
+  function saveStop(){
+    var t = tabOf(sheetCtx.tabKey); if(!t) return;
+    var name = v("f_name").trim();
+    if(!name){ toast("장소 이름을 넣어줘"); return; }
+    var old = sheetCtx.id ? stopOf(t, sheetCtx.id) : null;
+    var s = old || { id: t.key + "-x" + randId(4), tags:[], tips:[], local:[] };
+    var lat = parseFloat(v("f_lat")), lng = parseFloat(v("f_lng"));
+    var good = isFinite(lat) && isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180;
+    s.name = name;
+    s.en = v("f_en").trim();
+    s.short = v("f_short").trim() || name;
+    s.tags = buildTags(old ? old.tags : [], { hot:ck("f_hot"), star:ck("f_star"), food:ck("f_food"), warn:ck("f_warn"), pass:ck("f_pass"), extra:v("f_extra") });
+    s.tips = splitLines(v("f_tips"));
+    s.note = v("f_note").trim();
+    s.noteLabel = v("f_noteLabel").trim();
+    if(!s.noteLabel) delete s.noteLabel;
+    s.local = splitLines(v("f_local"));
+    s.addr = v("f_addr").trim();
+    if(!s.addr) delete s.addr;
+    s.q = v("f_q").trim() || name;
+    s.url = v("f_gm").trim();
+    if(!s.url) delete s.url;
+    if(good) s.ll = [Math.round(lat*1e5)/1e5, Math.round(lng*1e5)/1e5]; else delete s.ll;
+    if(ck("f_far")) s.far = 1; else delete s.far;
+    if(!old) t.stops.push(s);
+    t.stops.forEach(function(x,i){ x.n = i+1; });
+    selected[t.key] = s.id;
+    closeSheet();
+    commit(old ? "장소를 저장했어요" : "장소를 추가했어요");
+    setTimeout(function(){ var el = $("p-"+t.key+"-"+s.id); if(el) scrollToEl(el); }, 80);
+  }
+  function confirmStopDel(tabKey, id){
+    var t = tabOf(tabKey); if(!t) return;
+    var s = stopOf(t, id); if(!s) return;
+    openConfirm("🗑 장소 삭제",
+      "‘"+esc(s.name||"")+"’ 카드를 지울까요?<br>방문 완료 기록도 함께 지워지고, 두 분 폰에서 모두 사라져요.",
+      "삭제", function(){
+        var i = -1; t.stops.forEach(function(x,ix){ if(x.id===id) i = ix; });
+        if(i >= 0) t.stops.splice(i, 1);
+        t.stops.forEach(function(x,ix){ x.n = ix+1; });
+        delete G.visited[id];
+        if(selected[tabKey]===id) selected[tabKey] = null;
+        commit("장소를 삭제했어요");
+      });
+  }
+  function moveStop(tabKey, id, dir){
+    var t = tabOf(tabKey); if(!t || t.kind!=="city") return;
+    var i = -1; t.stops.forEach(function(s,ix){ if(s.id===id) i = ix; });
+    var j = i + dir;
+    if(i < 0 || j < 0 || j >= t.stops.length) return;
+    var tmp = t.stops[i]; t.stops[i] = t.stops[j]; t.stops[j] = tmp;
+    t.stops.forEach(function(x,ix){ x.n = ix+1; });
+    commit("순서를 바꿨어요");
+  }
+
+  /* ---------- 기념품 · 체크리스트 · 메모 편집 ---------- */
+  function openGiftEditor(tabKey, giftId){
+    var t = tabOf(tabKey); if(!t || t.kind!=="return") return;
+    var g = null; (t.gifts||[]).forEach(function(x){ if(x.id===giftId) g = x; });
+    if(giftId && !g) return;
+    var tmp = g || {};
+    var body =
+      fText("f_name", "기념품 이름 *", tmp.name||"", "예: 포켓커피") +
+      '<div class="sf"><span>영문명 · 가격</span><div class="row2">' +
+        '<input id="f_en" type="text" value="'+esc(tmp.en||"")+'" placeholder="Ferrero Pocket Coffee" aria-label="영문명">' +
+        '<input id="f_price" type="text" value="'+esc(tmp.price||"")+'" placeholder="€2.8~4.5" aria-label="가격">' +
+      '</div></div>' +
+      fText("f_tag", "뱃지 (사진 위 작은 라벨)", tmp.tag||"", "예: 🔥 겨울 한정") +
+      fText("f_img", "사진 경로 · 주소 (비워도 됨)", tmp.img||"", "./images/pocket-coffee.jpg 또는 https://…") +
+      fArea("f_where", "어디서 사요?", tmp.where||"", "", 3) +
+      fText("f_locs", "판매처 태그 (쉼표로 구분)", (tmp.locs||[]).join(", ")) +
+      fArea("f_honest", "솔직평", tmp.honest||"", "", 3) +
+      '<div class="sheet-actions">' +
+        (g ? '<button class="sbtn ghost" type="button" data-act="gift-del" data-tab="'+esc(tabKey)+'" data-id="'+esc(g.id)+'" style="flex:.7">🗑 삭제</button>' : '') +
+        '<button class="sbtn" type="button" data-act="sheet-save">'+(g ? "저장" : "기념품 추가")+'</button>' +
+      '</div>';
+    openSheet(g ? "✏️ 기념품 편집" : "➕ 기념품 추가", body, { type:"gift", tabKey:tabKey, id:giftId||null });
+  }
+  function saveGift(){
+    var t = tabOf(sheetCtx.tabKey); if(!t) return;
+    var name = v("f_name").trim();
+    if(!name){ toast("기념품 이름을 넣어줘"); return; }
+    var g = null; if(sheetCtx.id){ (t.gifts||[]).forEach(function(x){ if(x.id===sheetCtx.id) g = x; }); }
+    var item = g || { id: "g" + randId(5) };
+    item.name = name; item.en = v("f_en").trim(); item.price = v("f_price").trim();
+    item.tag = v("f_tag").trim(); item.img = v("f_img").trim();
+    item.where = v("f_where"); item.locs = splitCsv(v("f_locs")); item.honest = v("f_honest");
+    if(!g) t.gifts.push(item);
+    closeSheet();
+    commit(g ? "기념품을 저장했어요" : "기념품을 추가했어요");
+  }
+  function confirmGiftDel(tabKey, id){
+    var t = tabOf(tabKey); if(!t) return;
+    var g = null; (t.gifts||[]).forEach(function(x){ if(x.id===id) g = x; });
+    if(!g) return;
+    openConfirm("🗑 기념품 삭제", "‘"+esc(g.name||"")+"’ 기념품을 지울까요?", "삭제", function(){
+      var i = -1; t.gifts.forEach(function(x,ix){ if(x.id===id) i = ix; });
+      if(i >= 0) t.gifts.splice(i, 1);
+      commit("기념품을 삭제했어요");
+    });
+  }
+  function openCheckEditor(tabKey, checkId){
+    var t = tabOf(tabKey); if(!t || t.kind!=="return") return;
+    var ckItem = null; (t.checks||[]).forEach(function(x){ if(x.id===checkId) ckItem = x; });
+    if(checkId && !ckItem) return;
+    var body =
+      fArea("f_text", "체크리스트 항목", ckItem ? ckItem.text : "", "예: 여권 유효기간 6개월 이상 확인", 2) +
+      '<div class="sheet-actions">' +
+        (ckItem ? '<button class="sbtn ghost" type="button" data-act="check-del" data-tab="'+esc(tabKey)+'" data-id="'+esc(ckItem.id)+'" style="flex:.7">🗑 삭제</button>' : '') +
+        '<button class="sbtn" type="button" data-act="sheet-save">'+(ckItem ? "저장" : "항목 추가")+'</button>' +
+      '</div>' +
+      '<p class="sheet-note">체크한 순간 두 분 폰의 체크 상태가 함께 맞춰져요.</p>';
+    openSheet(ckItem ? "✏️ 체크 항목 편집" : "➕ 체크 항목 추가", body, { type:"check", tabKey:tabKey, id:checkId||null });
+  }
+  function saveCheck(){
+    var t = tabOf(sheetCtx.tabKey); if(!t) return;
+    var text = v("f_text").trim();
+    if(!text){ toast("내용을 넣어줘"); return; }
+    var ckItem = null; if(sheetCtx.id){ (t.checks||[]).forEach(function(x){ if(x.id===sheetCtx.id) ckItem = x; }); }
+    if(ckItem) ckItem.text = text;
+    else t.checks.push({ id: "ck" + randId(5), text: text });
+    closeSheet();
+    commit(ckItem ? "체크 항목을 저장했어요" : "체크 항목을 추가했어요");
+  }
+  function confirmCheckDel(tabKey, id){
+    var t = tabOf(tabKey); if(!t) return;
+    var ckItem = null; (t.checks||[]).forEach(function(x){ if(x.id===id) ckItem = x; });
+    if(!ckItem) return;
+    openConfirm("🗑 체크 항목 삭제", "‘"+esc(ckItem.text||"")+"’ 항목을 지울까요?", "삭제", function(){
+      var i = -1; t.checks.forEach(function(x,ix){ if(x.id===id) i = ix; });
+      if(i >= 0) t.checks.splice(i, 1);
+      delete G.checks[id];
+      commit("체크 항목을 삭제했어요");
+    });
+  }
+  function openMemoEditor(tabKey, memoId){
+    var t = tabOf(tabKey); if(!t || t.kind!=="return") return;
+    var m = null; (t.memos||[]).forEach(function(x){ if(x.id===memoId) m = x; });
+    if(memoId && !m) return;
+    var body =
+      fText("f_title", "메모 제목", m ? m.title : "", "예: 지연이 생일 선물 아이디어") +
+      fArea("f_body", "메모 내용", m ? m.body : "", "한 줄에 하나씩 — **굵게**도 돼요", 4) +
+      '<div class="sheet-actions">' +
+        (m ? '<button class="sbtn ghost" type="button" data-act="memo-del" data-tab="'+esc(tabKey)+'" data-id="'+esc(m.id)+'" style="flex:.7">🗑 삭제</button>' : '') +
+        '<button class="sbtn" type="button" data-act="sheet-save">'+(m ? "저장" : "메모 추가")+'</button>' +
+      '</div>';
+    openSheet(m ? "✏️ 메모 편집" : "➕ 메모 추가", body, { type:"memo", tabKey:tabKey, id:memoId||null });
+  }
+  function saveMemo(){
+    var t = tabOf(sheetCtx.tabKey); if(!t) return;
+    var title = v("f_title").trim(), body = v("f_body").trim();
+    if(!title && !body){ toast("제목이나 내용을 넣어줘"); return; }
+    var m = null; if(sheetCtx.id){ (t.memos||[]).forEach(function(x){ if(x.id===sheetCtx.id) m = x; }); }
+    if(m){ m.title = title; m.body = body; }
+    else t.memos.push({ id: "m" + randId(5), title: title || "메모", body: body });
+    closeSheet();
+    commit(m ? "메모를 저장했어요" : "메모를 추가했어요");
+  }
+  function confirmMemoDel(tabKey, id){
+    var t = tabOf(tabKey); if(!t) return;
+    var m = null; (t.memos||[]).forEach(function(x){ if(x.id===id) m = x; });
+    if(!m) return;
+    openConfirm("🗑 메모 삭제", "‘"+esc(m.title||"메모")+"’ 메모를 지울까요?", "삭제", function(){
+      var i = -1; t.memos.forEach(function(x,ix){ if(x.id===id) i = ix; });
+      if(i >= 0) t.memos.splice(i, 1);
+      commit("메모를 삭제했어요");
     });
   }
 
-  /* ---------- events ---------- */
+  /* ---------- 초기 추천본으로 복원 ---------- */
+  function openResetConfirm(){
+    openSheet("↩️ 초기 추천본으로 복원",
+      '<p class="sheet-msg">지금까지 수정한 <b>탭 · 한마디 · 추천 동선 · 장소 · 기념품 · 체크리스트 · 메모 · 상단 문구</b>가 모두 지워지고, 처음 배포한 <b>추천본(밀라노 5 · 베네치아 14 · 피렌체 16 · 로마 18 = 53곳 + 귀국·쇼핑)</b>으로 되돌아가요.<br>두 분 폰 모두 함께 초기화돼요.</p>' +
+      '<div class="sheet-actions"><button class="sbtn ghost" type="button" data-sheet-close>취소</button>' +
+      '<button class="sbtn danger" type="button" data-act="confirm-ok">추천본으로 복원</button></div>',
+      { type:"confirm", onOk: doReset });
+  }
+  function doReset(){
+    G = buildSeed();
+    G._rev = 1; G._u = Date.now();
+    state.filt = {}; selected = {};
+    state.tab = defaultTabKey();
+    saveLocal();
+    renderAll({ keepScroll:false });
+    schedulePush(20);
+    toast("초기 추천본으로 복원했어요");
+  }
+
+  /* ---------- 시트 저장 라우터 ---------- */
+  function saveSheet(){
+    if(!sheetCtx) return;
+    var type = sheetCtx.type;
+    if(type==="header"){
+      G.header = {
+        eyebrow: v("f_eyebrow").trim(), title1: v("f_title1").trim(), heart: v("f_heart").trim() || "♥",
+        title2: v("f_title2").trim(), titleMain: v("f_titleMain").trim(), lat2: v("f_lat2").trim(),
+        sub: v("f_sub"), progLabel: v("f_progLabel").trim() || "방문 기록",
+        footerSig: v("f_footerSig").trim(), footerNote: v("f_footerNote")
+      };
+      closeSheet(); commit("상단 문구를 저장했어요");
+    } else if(type==="tab"){
+      var t = tabOf(sheetCtx.tabKey); if(!t) return;
+      var name = v("f_name").trim();
+      if(!name){ toast("탭 이름을 넣어줘"); return; }
+      t.emoji = v("f_emoji").trim(); t.name = name; t.latin = v("f_latin").trim();
+      if(t.kind==="city"){
+        t.intro = v("f_intro"); t.summary = v("f_summary");
+        t.route = { main: v("f_routeMain"), sub: v("f_routeSub") };
+        t.picks = splitCsv(v("f_picks"));
+        t.facts = readFacts();
+      } else if(t.kind==="return"){
+        t.intro = v("f_intro"); t.facts = readFacts();
+      } else {
+        t.heading = v("f_heading").trim() || name;
+        t.summary = v("f_summary");
+      }
+      closeSheet(); commit("탭을 저장했어요");
+    } else if(type==="tab-add"){
+      saveTabAdd();
+    } else if(type==="stop"){
+      saveStop();
+    } else if(type==="gift"){
+      saveGift();
+    } else if(type==="check"){
+      saveCheck();
+    } else if(type==="memo"){
+      saveMemo();
+    }
+  }
+
+  /* =========================================================
+     5. 실시간 동기화 (Firebase RTDB · REST 폴백)
+     ========================================================= */
+  function loadJS(src){
+    var reg = window.__fbSdkP = window.__fbSdkP || {};
+    if(reg[src]) return reg[src];
+    return (reg[src] = new Promise(function(res, rej){
+      var s = document.createElement("script");
+      s.src = src; s.async = true;
+      s.onload = function(){ res(); };
+      s.onerror = function(){ delete reg[src]; rej(new Error("sdk")); };
+      document.head.appendChild(s);
+    }));
+  }
+  function ensureSDK(){
+    if(window.firebase && window.firebase.database) return Promise.resolve();
+    return loadJS(SDK + "firebase-app-compat.js").then(function(){ return loadJS(SDK + "firebase-database-compat.js"); });
+  }
+  function restBase(){ return String(CFG.databaseURL).replace(/\/+$/, "") + "/rooms/" + S.room; }
+  function cleanJSON(o){ return JSON.parse(JSON.stringify(o)); }
+
+  function restPull(quiet){
+    if(!window.fetch) return Promise.resolve(false);
+    return fetch(restBase() + "/guide.json?t=" + Date.now(), { cache:"no-store", credentials:"omit" })
+      .then(function(r){ if(!r.ok) throw new Error("http " + r.status); return r.json(); })
+      .then(function(x){
+        recoverLink();
+        if(x && ((x.tabs && Array.isArray(x.tabs)) || x._emptyTabs)){ applyRemote(x); return true; }
+        if(!quiet) toast("아직 서버에 저장된 내용이 없어요 — 첫 편집이 저장돼요");
+        return false;
+      })
+      .catch(function(){
+        if(S.status === "connecting"){ S.status = "offline"; paintSync(); }
+        return false;
+      });
+  }
+  function restPut(body, ok){
+    if(!window.fetch) return;
+    fetch(restBase() + "/guide.json", {
+      method:"PUT", cache:"no-store", credentials:"omit",
+      headers:{ "Content-Type":"application/json" }, body:JSON.stringify(body)
+    }).then(function(r){ if(r.ok){ recoverLink(); if(ok) ok(); } }, function(){});
+  }
+  /* 인터넷이 돌아와 REST가 다시 통하면, SDK·실시간 연결도 다시 붙여봐요 */
+  function recoverLink(){
+    if(S.status === "online") return;
+    if(!connecting){
+      if(!db) connect();
+      else { try{ db.goOnline(); }catch(e){} }
+    }
+    if(!connecting && S.status === "offline"){ S.status = "connecting"; paintSync(); }
+  }
+  function applyRemote(x){
+    if(!x || (!Array.isArray(x.tabs) && !x._emptyTabs)) return;
+    S.lastSync = Date.now();
+    var ru = Number(x._u) || 0, lu = Number(G._u) || 0;
+    if(ru < lu){ if(S.pendingPush) schedulePush(30); return; }
+    if(ru === lu){ paintSync(); return; }
+    var ng = normalizeGuide(clone(x));
+    if(!ng) return;
+    G = ng;
+    saveLocal();
+    if(!tabOf(state.tab)) state.tab = defaultTabKey();
+    renderAll({ keepScroll:true });
+    paintSync();
+  }
+  function schedulePush(ms){
+    S.pendingPush = true;
+    try{ localStorage.setItem(LS_PENDING, "1"); }catch(e){}
+    clearTimeout(pushTimer);
+    pushTimer = setTimeout(pushNow, ms == null ? 150 : ms);
+  }
+  function pushBody(){
+    var body = cleanJSON(G);
+    if(!body.tabs || !body.tabs.length){ delete body.tabs; body._emptyTabs = 1; }
+    else delete body._emptyTabs;
+    return body;
+  }
+  function pushNow(){
+    if(!S.pendingPush) return;
+    var body = pushBody();
+    var ok = function(){
+      S.pendingPush = false; S.lastSync = Date.now();
+      try{ localStorage.removeItem(LS_PENDING); }catch(e){}
+      paintSync();
+    };
+    if(S.wsUp && gRef){
+      gRef.set(body).then(ok, function(){ restPut(body, ok); });
+    } else {
+      restPut(body, ok);
+    }
+  }
+  function partner(){
+    var ids = Object.keys(S.members || {});
+    for(var i=0;i<ids.length;i++){
+      if(ids[i] === S.uid) continue;
+      var m = S.members[ids[i]] || {};
+      var at = Number(m.at) || 0;
+      if(Date.now() - at < 10*60*1000) return { who: m.who, at: at };
+    }
+    return null;
+  }
+  function paintSync(){
+    var pill = $("syncPill"), txt = $("syncTxt"); if(!pill) return;
+    var st = S.status;
+    pill.className = "syncpill " + (st==="online" ? "on" : st==="connecting" ? "wait" : st==="offline" ? "off" : "err");
+    if(txt) txt.textContent = st==="online" ? "실시간 동기화" : st==="connecting" ? "연결 중…" : st==="offline" ? "오프라인 · 이 폰에 저장" : "동기화 오류";
+    var p = st==="online" ? partner() : null;
+    pill.setAttribute("title", "김근우 ♥ 한지연 부부 공유방" + (p ? (" · " + (WHO_NAME[p.who]||"상대") + " 폰 접속 중") : ""));
+  }
+  function startPoll(){
+    if(pollTimer) return;
+    pollTimer = setInterval(function(){
+      if(document.hidden) return;
+      if(S.wsUp) return;
+      restPull(true);
+    }, 8000);
+  }
+  function stopPoll(){ if(pollTimer){ clearInterval(pollTimer); pollTimer = null; } }
+  function announce(){
+    if(!ref || !window.firebase) return;
+    try{
+      var r = ref.child("members/" + S.uid);
+      r.onDisconnect().remove();
+      r.set({ who: S.who, at: window.firebase.database.ServerValue.TIMESTAMP });
+    }catch(e){}
+  }
+  function connect(){
+    if(connecting) return; connecting = true;
+    ensureSDK().then(function(){
+      if(!window.firebase || !window.firebase.database) throw new Error("sdk");
+      if(!window.firebase.apps || !window.firebase.apps.length) window.firebase.initializeApp(CFG);
+      db = window.firebase.database();
+      ref = db.ref("rooms/" + S.room);
+      gRef = ref.child("guide");
+      gRef.on("value", function(snap){
+        var x = snap.val();
+        if(x) applyRemote(x);
+        else S.ready = true;
+        paintSync();
+      }, function(){});
+      ref.child("members").on("value", function(snap){
+        S.members = snap.val() || {};
+        paintSync();
+      });
+      if(connRef){ try{ connRef.off(); }catch(e){} }
+      connRef = db.ref(".info/connected");
+      connRef.on("value", function(snap){
+        if(snap.val()){
+          S.wsUp = true;
+          if(S.status !== "online"){ S.status = "online"; paintSync(); }
+          announce();
+          if(S.pendingPush) schedulePush(30);
+          stopPoll();
+        } else {
+          S.wsUp = false;
+          if(S.status === "online"){ S.status = "connecting"; paintSync(); }
+          setTimeout(function(){ if(!S.wsUp && S.status !== "online") restPull(true); }, 1800);
+          startPoll();
+        }
+      });
+      startPoll();
+    }).catch(function(){
+      S.status = "offline"; paintSync();
+      startPoll();
+    }).then(function(){ connecting = false; });
+  }
+
+  /* ---------- 동기화 정보 시트 ---------- */
+  function openSyncSheet(){
+    var stTxt = S.status==="online" ? "🟢 실시간 동기화 중"
+      : S.status==="connecting" ? "🟡 연결 중…"
+      : S.status==="offline" ? "🟠 오프라인 — 이 폰에 저장 후 다시 연결되면 올려요"
+      : "🔴 동기화 오류 — 이 폰에 저장 중";
+    var p = partner();
+    var pTxt = p ? ((WHO_NAME[p.who]||"상대") + " 폰 접속 중 (" + hm(p.at) + ")") : "지금은 다른 폰이 안 보여요";
+    var body =
+      '<div class="synccard">' +
+        '<div class="syncrow"><span>연결 상태</span><b>'+stTxt+'</b></div>' +
+        '<div class="syncrow"><span>마지막 동기화</span><b>'+(S.lastSync ? hm(S.lastSync) : "—")+'</b></div>' +
+        '<div class="syncrow"><span>같이 보는 폰</span><b>'+esc(pTxt)+'</b></div>' +
+        '<div class="syncrow"><span>이 폰</span><b>'+(S.who==="jiyeon" ? "👰 지연" : "🤵 근우")+'</b></div>' +
+      '</div>' +
+      '<div class="swho">' +
+        '<button type="button" class="'+(S.who==="geunwoo"?"on":"")+'" data-act="who-set" data-who="geunwoo">🤵 내가 근우</button>' +
+        '<button type="button" class="'+(S.who==="jiyeon"?"on":"")+'" data-act="who-set" data-who="jiyeon">👰 내가 지연</button>' +
+      '</div>' +
+      '<button class="sbtn ghost" type="button" data-act="sync-pull" style="margin-top:10px;width:100%">⟳ 지금 최신 내용 불러오기</button>' +
+      '<p class="sheet-note">김근우 ♥ 한지연 부부만 쓰는 <b>별도 공유방</b>이에요. 센니&amp;송현 부부의 여행수첩·가계부·위시맵 등 다른 앱과 데이터가 섞이지 않아요. 편집한 내용은 바꾸는 즉시 다른 폰에 반영돼요.</p>' +
+      '<p class="sheet-note" style="margin-top:6px">방 열쇠 <code class="roomkey">'+esc(String(S.room).slice(0,10))+'…</code></p>';
+    openSheet("🔄 실시간 동기화", body, { type:"sync" });
+  }
+  function saveWho(){ try{ localStorage.setItem(LS_WHO, S.who); }catch(e){} }
+
+  /* =========================================================
+     6. 클릭 · 키보드 이벤트
+     ========================================================= */
+  function handleAct(act, el){
+    var tabKey = el.getAttribute("data-tab") || el.getAttribute("data-key") || state.tab;
+    var id = el.getAttribute("data-id");
+    if(act==="edit-toggle"){ setEditing(!state.editing); return; }
+    if(act==="sync-open"){ openSyncSheet(); return; }
+    if(act==="header-edit"){ openHeaderEditor(); return; }
+    if(act==="tab-edit"){ openTabEditor(el.getAttribute("data-key") || state.tab); return; }
+    if(act==="tab-add"){ openTabAdd(); return; }
+    if(act==="tab-manage"){ openTabManager(); return; }
+    if(act==="tab-del"){ confirmTabDel(tabKey); return; }
+    if(act==="tab-move-up"){ moveTab(tabKey, -1); return; }
+    if(act==="tab-move-down"){ moveTab(tabKey, 1); return; }
+    if(act==="reset"){ openResetConfirm(); return; }
+    if(act==="stop-add"){ openStopEditor(tabKey, null); return; }
+    if(act==="stop-edit"){ openStopEditor(tabKey, id); return; }
+    if(act==="stop-del"){ confirmStopDel(tabKey, id); return; }
+    if(act==="stop-up"){ moveStop(tabKey, id, -1); return; }
+    if(act==="stop-down"){ moveStop(tabKey, id, 1); return; }
+    if(act==="gift-add"){ openGiftEditor(tabKey, null); return; }
+    if(act==="gift-edit"){ openGiftEditor(tabKey, id); return; }
+    if(act==="gift-del"){ confirmGiftDel(tabKey, id); return; }
+    if(act==="check-add"){ openCheckEditor(tabKey, null); return; }
+    if(act==="check-edit"){ openCheckEditor(tabKey, id); return; }
+    if(act==="check-del"){ confirmCheckDel(tabKey, id); return; }
+    if(act==="memo-add"){ openMemoEditor(tabKey, null); return; }
+    if(act==="memo-edit"){ openMemoEditor(tabKey, id); return; }
+    if(act==="memo-del"){ confirmMemoDel(tabKey, id); return; }
+    if(act==="fact-add"){ addFactRow(); return; }
+    if(act==="fact-del"){ var row = el.closest(".frow"); if(row && row.parentNode) row.parentNode.removeChild(row); return; }
+    if(act==="geo-find"){ geoFind(); return; }
+    if(act==="sheet-save"){ saveSheet(); return; }
+    if(act==="confirm-ok"){ var cb = sheetCtx && sheetCtx.onOk; closeSheet(); if(cb) cb(); return; }
+    if(act==="who-set"){ S.who = el.getAttribute("data-who")==="jiyeon" ? "jiyeon" : "geunwoo"; saveWho(); announce(); openSyncSheet(); toast("이 폰은 "+(WHO_NAME[S.who])+"로 설정했어요"); return; }
+    if(act==="sync-pull"){ restPull(false); toast("최신 내용을 불러오는 중…"); return; }
+  }
+
   document.addEventListener("click", function(e){
     var t = e.target;
 
+    if(t.closest && t.closest("[data-sheet-close]")){ closeSheet(); return; }
+
+    var actEl = t.closest ? t.closest("[data-act]") : null;
+    if(actEl){ handleAct(actEl.getAttribute("data-act"), actEl); return; }
+
     var rc = t.closest("[data-rchk]");
-    if(rc){ toggleRchk(rc.getAttribute("data-rchk")); return; }
+    if(rc){ toggleCheck(rc.getAttribute("data-rchk"), rc); return; }
 
     var vb = t.closest("[data-vkey]");
-    if(vb){
-      e.preventDefault(); e.stopPropagation();
-      var parts = vb.getAttribute("data-vkey").split("-");
-      toggleVisited(parts[0], Number(parts[1]));
-      return;
-    }
+    if(vb){ e.preventDefault(); e.stopPropagation(); toggleVisited(vb.getAttribute("data-vkey")); return; }
 
     var jump = t.closest("[data-jump]");
-    if(jump){ showCity(jump.getAttribute("data-jump"), {smooth:true}); return; }
+    if(jump){ showTab(jump.getAttribute("data-jump"), { smooth:true }); return; }
 
     var tab = t.closest(".tab");
-    if(tab){ showCity(tab.getAttribute("data-city")); return; }
+    if(tab){ showTab(tab.getAttribute("data-tab")); return; }
 
     var chip = t.closest(".schip");
-    if(chip){ select(chip.getAttribute("data-key"), Number(chip.getAttribute("data-n")), "chip"); return; }
+    if(chip){ select(chip.getAttribute("data-key"), chip.getAttribute("data-id"), "chip"); return; }
 
     var fb = t.closest(".fbtn");
     if(fb){
       var k = fb.getAttribute("data-key");
       state.filt[k] = fb.getAttribute("data-filt");
-      Array.prototype.forEach.call($("fl-"+k).children, function(b){
+      var fl = $("fl-"+k);
+      if(fl) Array.prototype.forEach.call(fl.children, function(b){
         if(b.classList && b.classList.contains("fbtn"))
-          b.setAttribute("aria-pressed", b.getAttribute("data-filt")===state.filt[k] ? "true":"false");
+          b.setAttribute("aria-pressed", b.getAttribute("data-filt")===state.filt[k] ? "true" : "false");
       });
       selected[k] = null;
-      paint(cityOf(k));
+      var tc = tabOf(k); if(tc) paint(tc);
       return;
     }
 
@@ -2108,38 +3312,84 @@ h1,h2,h3{margin:0}
 
     var card = t.closest(".pcard");
     if(card){
-      select(card.getAttribute("data-city"), Number(card.getAttribute("data-n")), "card");
+      select(card.getAttribute("data-city"), card.getAttribute("data-id"), "card");
       return;
     }
   });
 
   document.addEventListener("keydown", function(e){
-    if(e.key!=="Enter" && e.key!==" ") return;
+    if(e.key === "Escape" && $("sheet") && !$("sheet").hidden){ closeSheet(); return; }
+    if(e.key !== "Enter" && e.key !== " ") return;
+    if(e.target.closest && e.target.closest("input,textarea,select,button,a")) return;
     var card = e.target.closest && e.target.closest(".pcard");
-    if(card && !e.target.closest(".vbtn")){
+    if(card){
       e.preventDefault();
-      select(card.getAttribute("data-city"), Number(card.getAttribute("data-n")), "card");
+      select(card.getAttribute("data-city"), card.getAttribute("data-id"), "card");
     }
   });
 
   window.addEventListener("resize", function(){
-    Object.keys(maps).forEach(function(k){ if(maps[k].map) maps[k].map.invalidateSize(); });
+    Object.keys(maps).forEach(function(k){ if(maps[k] && maps[k].map){ try{ maps[k].map.invalidateSize(); }catch(e){} } });
   });
 
+  /* =========================================================
+     7. 시작
+     ========================================================= */
   function boot(){
-    buildAll();
-    CITIES.forEach(buildCity);
-    buildReturn();
-    paintProgress();
-    var tot = $("ptot"); if(tot) tot.textContent = TOTAL;
-    showCity("milano");
-    withLeaflet(function(ok){ if(ok) ensureMap(cityOf(state.city)); });
-    var h = (location.hash || "").replace("#","");
-    if(h && TABS.indexOf(h) >= 0) showCity(h);
+    try{
+      S.uid = localStorage.getItem(LS_UID) || "";
+      if(!S.uid){ S.uid = "d" + randId(8); localStorage.setItem(LS_UID, S.uid); }
+      var w = localStorage.getItem(LS_WHO) || "geunwoo";
+      S.who = (w === "jiyeon") ? "jiyeon" : "geunwoo";
+      S.pendingPush = (localStorage.getItem(LS_PENDING) === "1");
+    }catch(e){ if(!S.uid) S.uid = "d" + randId(8); }
+
+    SEED = buildSeed();
+    var cached = loadLocal();
+    G = cached || SEED;
+    migrateLegacy();
+    state.editing = false;
+    state.tab = defaultTabKey();
+
+    var h = (location.hash || "").replace("#", "");
+    if(h && tabOf(h)) state.tab = h;
+
+    renderAll({});
+    paintSync();
+
+    restPull(true);
+    connect();
+
+    document.addEventListener("visibilitychange", function(){
+      if(document.hidden) return;
+      if(S.status === "offline") restPull(true);
+      if(S.pendingPush) schedulePush(30);
+      if(S.wsUp) announce();
+    });
+    window.addEventListener("online", function(){
+      if(!S.wsUp) restPull(true);
+      if(S.pendingPush) schedulePush(30);
+    });
+    window.addEventListener("pageshow", function(){ if(S.status === "offline") restPull(true); });
+    setInterval(function(){ if(S.wsUp) announce(); }, 4 * 60 * 1000);
+    if(S.pendingPush) schedulePush(400);
   }
-  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", boot);
+
+  window.ITALY = {
+    guide: function(){ return G; },
+    info: function(){
+      return { tab:state.tab, editing:state.editing, tabs:(G.tabs||[]).length, stops:totalStops(),
+        status:S.status, wsUp:S.wsUp, pending:S.pendingPush, u:G._u, rev:G._rev, room:S.room, uid:S.uid, who:S.who };
+    },
+    showTab: function(k){ showTab(k); },
+    setEditing: function(on){ setEditing(!!on); },
+    pull: function(){ return restPull(false); }
+  };
+
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
 })();
+
 </script>
 </body>
 </html>
