@@ -2677,8 +2677,11 @@ var CHECKS_TXT = [
       });
     }
     if(maps[k] && maps[k].inited){
-      if(!markers[k][id] && ll(s)){
-        try{ maps[k].map.setView(s.ll, 17, { animate:false }); }catch(e){}
+      var mv = ll(s), outView = true;
+      if(mv){ try{ outView = !maps[k].map.getBounds().contains(mv); }catch(e){} }
+      if(mv && (from==="chip" || !markers[k][id] || outView)){
+        var mz = (from==="chip" || outView) ? Math.max(maps[k].map.getZoom(), 16) : 17;
+        try{ maps[k].map.setView(mv, mz, { animate:false }); }catch(e){}
       }
       drawPins(c, visibleStops(c));
       var mk = markers[k][id];
