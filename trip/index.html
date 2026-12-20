@@ -760,6 +760,30 @@ input,select,textarea{font-family:"Gowun Dodum",sans-serif}
   justify-content:center;font-size:10.5px;font-weight:700;color:var(--faint);letter-spacing:-.02em}
 .maperr{height:100%;display:flex;align-items:center;justify-content:center;text-align:center;
   font-size:10.5px;line-height:1.7;font-weight:700;color:var(--sub);letter-spacing:-.02em}
+/* 📍 내 위치 (실시간 GPS) — 지도 위 파란 점 + 반투명 오차 원 */
+.geoctl{position:absolute;right:8px;top:8px;z-index:900;display:flex;align-items:center;gap:4px}
+.geobtn{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:31px;padding:0 10px;
+  border-radius:999px;background:var(--card);border:2px solid var(--cocoa);color:var(--cocoa);
+  font-family:"Jua",sans-serif;font-size:11px;letter-spacing:-.02em;box-shadow:0 2px 0 var(--cocoa);
+  white-space:nowrap}
+.geobtn:active{transform:translateY(1px);box-shadow:0 1px 0 var(--cocoa)}
+.geobtn.on{background:#CFE8FF;border-color:#1D5F8A;color:#124463;box-shadow:0 2px 0 #1D5F8A}
+.geobtn .pulse{width:7px;height:7px;border-radius:50%;background:#2F80ED;box-shadow:0 0 0 0 rgba(47,128,237,.6);animation:mpulse 1.8s infinite}
+.geostop{display:inline-flex;align-items:center;justify-content:center;width:31px;height:31px;padding:0;
+  border-radius:50%;background:var(--card);border:2px solid var(--cocoa);color:var(--cocoa);
+  font-size:11px;font-weight:800;font-family:"Gowun Dodum",sans-serif;box-shadow:0 2px 0 var(--cocoa)}
+.geostop[hidden]{display:none}
+@keyframes mpulse{0%{box-shadow:0 0 0 0 rgba(47,128,237,.55)}70%{box-shadow:0 0 0 7px rgba(47,128,237,0)}100%{box-shadow:0 0 0 0 rgba(47,128,237,0)}}
+.mewrap{background:none!important;border:0!important}
+.mewrap .me{position:relative;width:18px;height:18px}
+.mewrap .me i{position:absolute;inset:0;border-radius:50%;background:#2F80ED;border:2.5px solid #fff;
+  box-shadow:0 0 0 1.5px rgba(61,44,41,.55),0 2px 6px rgba(47,128,237,.45)}
+.mewrap .me i:before{content:"";position:absolute;inset:-8px;border-radius:50%;background:rgba(47,128,237,.24);
+  animation:mring 1.9s ease-out infinite}
+.mewrap .me b{position:absolute;left:50%;top:24px;transform:translateX(-50%);white-space:nowrap;
+  font-family:"Jua",sans-serif;font-size:9.5px;font-weight:400;color:#fff;background:#2F80ED;
+  padding:1px 6px;border-radius:999px;letter-spacing:-.02em;box-shadow:0 1px 4px rgba(29,95,138,.4);pointer-events:none}
+@keyframes mring{0%{transform:scale(.55);opacity:.9}100%{transform:scale(1.55);opacity:0}}
 /* 번호 핀 */
 .mpinwrap{background:none;border:0}
 .mclwrap{background:none;border:0}
@@ -1563,6 +1587,8 @@ function postRender(){
   if(state.view==="map"){
     var mm=currentMeta();
     if(mm&&document.getElementById("tripMap")) mountMap(mm);
+  }else if(GEO.on||GEO.watch!=null){
+    stopGeo(true);                      /* 다른 탭으로 가면 실시간 위치는 잠시 꺼 둔다 (배터리) */
   }
   try{ if(window.TRIPSyncPaint) window.TRIPSyncPaint(); }catch(e){}
 }
@@ -2223,7 +2249,105 @@ function ensureLeaflet(cb){
   document.head.appendChild(s);
   setTimeout(function(){ if(LF.state==="loading") finish(!!(window.L&&window.L.map)); },9000);
 }
-var MS={m:null,map:null,layer:null,stops:[],sel:null};
+var MS={m:null,map:null,layer:null,meLayer:null,stops:[],sel:null};
+/* ── 📍 내 위치 (실시간 GPS) ──
+   동선 지도를 열면 watchPosition(high accuracy)으로 지금 내 좌표를 받아
+   선명한 파란 점 + 반투명 오차 원으로 표시하고 이동에 따라 갱신한다.
+   다른 탭으로 가면 배터리를 아끼려고 잠시 꺼 둔다. */
+var GEO={watch:null,on:false,denied:false,ll:null,acc:0,manual:false,fitPending:false,timeouts:0,marker:null,circle:null};
+function geoSupported(){ return !!(navigator.geolocation&&navigator.geolocation.watchPosition); }
+function geoCtlHTML(){
+  return '<button type="button" class="geobtn" id="geoBtn" aria-pressed="false">📍 내 위치</button>'+
+    '<button type="button" class="geostop" id="geoStop" aria-label="실시간 위치 끄기" hidden>✕</button>';
+}
+function geoBtnPaint(){
+  var b=document.getElementById("geoBtn"), s=document.getElementById("geoStop");
+  if(b){
+    b.classList.toggle("on",GEO.on);
+    b.setAttribute("aria-pressed",GEO.on?"true":"false");
+    b.innerHTML=(GEO.on?'<span class="pulse"></span>':'')+"📍 "+(GEO.on?"내 위치 ON":"내 위치");
+  }
+  if(s) s.hidden=!GEO.on;
+}
+function meIcon(){
+  return L.divIcon({className:"mewrap",html:'<div class="me"><i></i><b>내 위치</b></div>',iconSize:[18,18],iconAnchor:[9,9]});
+}
+function paintMe(){
+  if(!MS.map||!MS.meLayer||!GEO.ll||!window.L) return;
+  if(!GEO.marker){
+    GEO.marker=L.marker(GEO.ll,{icon:meIcon(),interactive:false,keyboard:false,zIndexOffset:1200}).addTo(MS.meLayer);
+  }else GEO.marker.setLatLng(GEO.ll);
+  var acc=Math.max(8,Math.min(3000,Number(GEO.acc)||25));
+  if(!GEO.circle){
+    GEO.circle=L.circle(GEO.ll,{radius:acc,color:"#2F80ED",weight:1.2,opacity:.55,fillColor:"#4D9BFF",fillOpacity:.16,interactive:false}).addTo(MS.meLayer);
+  }else{ GEO.circle.setLatLng(GEO.ll); GEO.circle.setRadius(acc); }
+}
+function fitMe(){
+  if(!MS.map) return;
+  if(!GEO.ll){ GEO.fitPending=true; toast("내 위치 찾는 중… 잠시만 기다려줘"); return; }
+  var lls=filterStops(MS.stops||[],state.mapDay).filter(function(s){return s.ll}).map(function(s){return s.ll});
+  lls.push(GEO.ll);
+  try{
+    if(lls.length===1) MS.map.setView(GEO.ll,15,{animate:true});
+    else MS.map.fitBounds(L.latLngBounds(lls),{padding:[34,34],maxZoom:15,animate:true});
+  }catch(e){ try{ MS.map.setView(GEO.ll,14,{animate:true}) }catch(_){} }
+}
+function startGeo(manual){
+  if(GEO.watch!=null){ if(manual) toast("이미 내 위치를 따라가는 중이야"); return; }
+  if(!geoSupported()){ toast("이 브라우저는 위치를 못 읽어 🥲 · Safari나 크롬에서 열어줘"); return; }
+  if(window.isSecureContext===false){ toast("위치는 https에서만 돼 · 주소창을 확인해줘"); return; }
+  GEO.denied=false; GEO.timeouts=0;
+  if(manual) toast("내 위치 찾는 중… 🛰️");
+  try{
+    GEO.watch=navigator.geolocation.watchPosition(geoOk,geoErr,{enableHighAccuracy:true,maximumAge:4000,timeout:15000});
+    GEO.on=true;
+  }catch(e){ GEO.on=false; geoErr({code:2}); return; }
+  geoBtnPaint();
+}
+function stopGeo(quiet){
+  if(GEO.watch!=null&&navigator.geolocation){
+    try{ navigator.geolocation.clearWatch(GEO.watch); }catch(e){}
+  }
+  GEO.watch=null; GEO.on=false; GEO.manual=false; GEO.fitPending=false; GEO.timeouts=0;
+  GEO.ll=null; GEO.acc=0;
+  if(MS.meLayer){ try{ MS.meLayer.clearLayers(); }catch(e){} }
+  GEO.marker=null; GEO.circle=null;
+  geoBtnPaint();
+  if(!quiet) toast("실시간 위치를 껐어");
+}
+function geoPress(){
+  if(!geoSupported()){ toast("이 브라우저는 위치를 못 읽어 🥲 · Safari나 크롬에서 열어줘"); return; }
+  GEO.manual=true;
+  if(!GEO.on){ GEO.fitPending=true; startGeo(true); return; }   /* 꺼져 있으면 켜고, 첫 좌표가 오면 한 화면에 맞춘다 */
+  if(GEO.ll){ GEO.fitPending=false; fitMe(); }                    /* 켜져 있으면 내 위치+핀 다시 한 화면 */
+  else { GEO.fitPending=true; toast("내 위치 찾는 중… 잠시만 기다려줘"); }
+}
+function geoOk(pos){
+  if(GEO.watch==null) return;              /* 끈 뒤에 늦게 온 값은 무시 */
+  var c=pos&&pos.coords; if(!c) return;
+  var la=Number(c.latitude), lo=Number(c.longitude);
+  if(!isFinite(la)||!isFinite(lo)) return;
+  GEO.timeouts=0; GEO.denied=false;
+  GEO.ll=[la,lo]; GEO.acc=Number(c.accuracy)||25; GEO.on=true;
+  paintMe(); geoBtnPaint();
+  if(GEO.fitPending){ GEO.fitPending=false; GEO.manual=false; fitMe(); }
+}
+function geoErr(err){
+  var code=Number(err&&err.code);
+  if(code===1){                            /* 권한 거부 */
+    stopGeo(true); GEO.denied=true;
+    toast("위치 권한이 꺼져 있어 · 브라우저 설정에서 위치를 허용해 주면 바로 표시될게 🥲");
+    return;
+  }
+  /* 실내·지하의 일시적 지연 — watch 는 살려 두고 몇 번 더 기다린다 */
+  GEO.timeouts=(GEO.timeouts||0)+1;
+  if(GEO.timeouts<=3){
+    if(!GEO.ll&&(GEO.manual||code===2)) toast("위치를 못 잡았어 · 실내면 잠깐 창가로 가서 다시 눌러줘 🥲");
+    return;
+  }
+  stopGeo(true);
+  toast("위치가 계속 안 잡혀서 추적을 잠깐 껐어 · 다시 눌러줘");
+}
 function applyGeo(s,m){
   var g=knownGeo(s.p||{name:s.name});
   if(g){ s.ll=g.ll; s.approx=!!g.approx; s.pending=false; return; }
@@ -2289,11 +2413,27 @@ function buildMap(m,list,sel){
   }).addTo(map);
   MS.map=map;
   MS.layer=L.layerGroup().addTo(map);
+  MS.meLayer=L.layerGroup().addTo(map);
+  GEO.marker=null; GEO.circle=null;     /* 지도를 새로 그렸으니 내 위치 마커도 새로 붙인다 */
+  /* 📍 내 위치 버튼 — 지도 우측 상단에 얹는다 */
+  var ctl=document.createElement("div");
+  ctl.className="geoctl"; ctl.id="geoCtl";
+  ctl.innerHTML=geoCtlHTML();
+  box.appendChild(ctl);
+  try{ L.DomEvent.disableClickPropagation(ctl); L.DomEvent.disableScrollPropagation(ctl); }catch(e){}
+  ctl.addEventListener("click",function(e){
+    var b=e.target.closest?e.target.closest("button"):null; if(!b) return;
+    e.preventDefault(); e.stopPropagation();
+    if(b.id==="geoStop") stopGeo(false); else geoPress();
+  });
+  geoBtnPaint();
   map.on("zoomend",function(){
     if(MS.map&&MS.map===map) drawPins(MS.list||list,MS.sel);
   });
   fitPins(list);
   drawPins(list,sel);
+  paintMe();
+  if(!GEO.denied) startGeo(false);     /* 동선 탭을 열면 바로 실시간 위치를 따라간다 */
 }
 function fitPins(list){
   if(!MS.map) return;
