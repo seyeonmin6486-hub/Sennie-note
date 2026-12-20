@@ -1,5 +1,5 @@
 /* 센니&쿵야 위시맵 service worker */
-const CACHE = 'senni-places-v19';
+const CACHE = 'senni-places-v20';
 const ASSETS = [
   './',
   './index.html',
@@ -10,6 +10,7 @@ const ASSETS = [
   './icons/apple-touch-icon.png',
   './icons/icon-maskable-512.png',
   './img/p-guryangri-ginkgo.jpg',
+  './img/p-nokcheon-hotel.jpg',
   './assets/ag-coffee.jpg',
   './assets/busan-3006.jpg'
 ];

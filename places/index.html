@@ -976,7 +976,23 @@ var SEED21={
   tags:["부산","영도","해운대","3006번","바다뷰","버스코스"],
   done:false
 };
-var SEEDS=[SEED,SEED2,SEED3,SEED4,SEED5,SEED6,SEED7,SEED8,SEED9,SEED10,SEED11,SEED12,SEED13,SEED14,SEED15,SEED16,SEED17,SEED18,SEED19,SEED20,SEED21];
+/* 22호 시드 — 녹천온천호텔 (부산 동래구 금강공원로26번길 31 · 카카오맵 14563613 / 35.22052, 129.08090) */
+var SEED22={
+  id:"p-nokcheon-hotel", photo:"img/p-nokcheon-hotel.jpg",
+  name:"녹천온천호텔",
+  region:"부산", cat:"etc",
+  addr:"부산 동래구 금강공원로26번길 31",
+  lat:35.22052, lng:129.08090,
+  hours:"당일 가족탕 09:00~22:00 (연중무휴) · 숙박 체크인 평일 15:00 / 주말 17:00 · 체크아웃 11:00",
+  fee:"당일 가족탕(대실·2인) 기본객실 42,000원 / 온돌디럭스·트윈 45,000원 (4인 패밀리 80,000원)\n숙박(2인) 더블·온돌 주중 80,000원 · 금 100,000원 · 토 120,000원 (디럭스 주중 100,000원~)",
+  park:"호텔 지상·지하 무료주차 (대실 차량 혼잡 · 지하주차장 진입구 협소하므로 관리인 안내 따라 주차)",
+  memo:"동래온천 50년 역사 · 자연 수온 65℃ 약알칼리성 온천수 가족탕·숙박 호텔 (2026.12 기준)",
+  tips:"• 예약·이용 방법: 당일 가족탕은 예약 불가·100% 현장 결제 선착순 (평일 3시간 / 주말·공휴일 2시간)\n• 숙박은 네이버예약 또는 전화(051-553-1005)로 사전 예약 가능\n• 동래온천 50년 역사 · 자연 수온 65℃ 약알칼리성 온천수로 물이 진짜 매끈함\n• 수압이 세서 7~10분이면 욕조 물이 꽉 참 (동백전 결제 가능)\n• 치약·칫솔·생수 2병·수건 4장 기본 제공 + 로비 편의점에서 때밀이·사이다·계란 구매 가능",
+  cons:"• 기본 2인실 욕조는 1인이 들어가면 꽉 차 성인 2명이 다리 뻗고 같이 들어가긴 좁음 (번갈아 이용 또는 4인 패밀리룸은 욕조 2개)\n• 바닥이 매우 미끄럽고 수건에서 락스 냄새가 강할 수 있음\n• 주말 당일 가족탕은 대기·조기 마감 주의 (조식은 2026년 7월부터 미운영)",
+  tags:["부산동래","온천","호텔","가족탕","동래온천"],
+  done:false
+};
+var SEEDS=[SEED,SEED2,SEED3,SEED4,SEED5,SEED6,SEED7,SEED8,SEED9,SEED10,SEED11,SEED12,SEED13,SEED14,SEED15,SEED16,SEED17,SEED18,SEED19,SEED20,SEED21,SEED22];
 
 /* ================= 📸 장소 사진 =================
    시드 사진은 센니 님이 보내준 캡처에서 장소 사진 영역만 잘라 900px·JPEG로 줄여 둔 파일.
@@ -996,7 +1012,8 @@ var SEED_PHOTO={
   "p-millennium-forest":"img/p-millennium-forest.jpg",
   "p-guryangri-ginkgo":"img/p-guryangri-ginkgo.jpg",
   "p-agcoffee":"assets/ag-coffee.jpg",
-  "p-busan-3006":"assets/busan-3006.jpg"
+  "p-busan-3006":"assets/busan-3006.jpg",
+  "p-nokcheon-hotel":"img/p-nokcheon-hotel.jpg"
 };
 function seedPhoto(id){ return SEED_PHOTO[id]||""; }
 function photoOf(p){
@@ -1051,7 +1068,8 @@ var SEASON_META={
   "p-queen-therapy":{months:[1,2,3,4,5,6,7,8,9,10,11,12], note:"💆 사계절 심야 경락·림프", flat:30},
   "p-jungderm":{months:[1,2,3,4,5,6,7,8,9,10,11,12], note:"🏥 평일 연중 진료", flat:20},
   "p-agcoffee":{months:[1,2,3,4,5,6,7,8,9,10,11,12], note:"☕ 사계절 스페셜티 핸드드립", flat:40},
-  "p-busan-3006":{months:[1,2,3,4,5,6,7,8,9,10,11,12], note:"🌉 사계절 바다다리 버스뷰", flat:35}
+  "p-busan-3006":{months:[1,2,3,4,5,6,7,8,9,10,11,12], note:"🌉 사계절 바다다리 버스뷰", flat:35},
+  "p-nokcheon-hotel":{months:[12,1,2], note:"♨️ 겨울 65℃ 자연 온천수 가족탕", star:{winter:82}}
 };
 function curMonth(){ return new Date().getMonth()+1; }
 function seasonOfMonth(m){
