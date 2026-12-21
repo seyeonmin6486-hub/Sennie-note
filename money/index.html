@@ -4393,6 +4393,9 @@ function saveExpense(){
     setProxyFlag(false);
     setNbFlag(false);
     if(inputMode !== "expense") setInputMode("expense");
+    /* 날짜도 오늘로 되돌린다 — 수정했던 날짜가 다음 새 기록에 남지 않게 */
+    selDate = todayStr();
+    refreshDateBtn();
     renderAll();
     closeInputSheet();
     toast("수정 완료 · " + fmt(cur.amount) + "원 🐾");
@@ -4455,7 +4458,7 @@ function setInputMode(mode){
   }
   var memoEl = $("#memoInput");
   if(memoEl) memoEl.placeholder = inc ? "받은 곳 · 메모 (선택)" : "사용처 · 메모 (선택)";
-  var ins = $("#inputSheet"); if(ins) ins.setAttribute("aria-label", inc ? "입금 수정" : "지출 수정");
+  var ins = $("#inputSheet"); if(ins) ins.setAttribute("aria-label", editingExpId ? (inc ? "입금 수정" : "지출 수정") : (inc ? "입금 적기" : "지출 적기"));
   if(inc){
     setDiningFlag(false);
     setSpecialFlag(false);
@@ -4803,7 +4806,10 @@ function openInputSheet(ds){
   renderTagPick();
   inputOpen = true;
   var s = $("#inputSheet");
-  if(!editingExpId) s.classList.remove("editing");
+  if(!editingExpId){
+    s.classList.remove("editing");
+    s.setAttribute("aria-label", inputMode === "income" ? "입금 적기" : "지출 적기");
+  }
   s.classList.add("on");
   s.setAttribute("aria-hidden", "false");
   $("#inBackdrop").classList.add("on");
