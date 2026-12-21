@@ -992,7 +992,24 @@ var SEED22={
   tags:["부산동래","온천","호텔","가족탕","동래온천"],
   done:false
 };
-var SEEDS=[SEED,SEED2,SEED3,SEED4,SEED5,SEED6,SEED7,SEED8,SEED9,SEED10,SEED11,SEED12,SEED13,SEED14,SEED15,SEED16,SEED17,SEED18,SEED19,SEED20,SEED21,SEED22];
+/* 23호 시드 — 스타벅스 더남산서울타워점 (서울 용산구 남산공원길 105 N서울타워 4~5층 · 카카오맵 1442953318 / 37.55115, 126.98815) */
+var SEED23={
+  id:"p-starbucks-namsan", photo:"img/p-starbucks-namsan.jpg",
+  name:"스타벅스 더남산서울타워점",
+  region:"서울", cat:"cafe",
+  addr:"서울 용산구 남산공원길 105 (N서울타워·서울타워플라자 4~5층)",
+  lat:37.55115, lng:126.98815,
+  hours:"매일 09:30~22:00 (연중무휴)",
+  fee:"아메리카노 4,700원\n사랑채 누룽지 카페라떼 9,000원 · 누룽지 라떼 8,500원 · 남산 블루밍·스노우 바움쿠헨 8,500원 · 유자·현미약과 3,900원\n남산 월백 칵테일 13,000원 (8% · 신분증 필수 · 테이크아웃·사이렌오더 불가)",
+  park:"자차·택시 정상 진입 및 주차 불가 (충무로역 2번 출구·남산예장 버스환승주차장에서 남산 순환버스 01A·01B 탑승 · 카드 전용)",
+  memo:"2026-11-27 오픈한 15번째 스페셜 스토어 '남산별서' · 남산타워 4~5층 한옥 대문 입구 카페 (2026.12 기준)",
+  tips:"• 이용·이동 방법: 5층 한옥 대문 입구(전용 굿즈 10종 존) → 계단 아래 4층 주문·좌석(약 300평·200여 석) · 전화 1522-3232\n• 가는 법: 충무로역 2번 출구 또는 남산예장 버스환승주차장에서 남산 순환버스 01A·01B(카드 전용) 탑승, 또는 명동역에서 도보 10분 → 남산 케이블카(왕복 15,000원·편도 12,000원, 10:00~23:00)\n• 전망대 티켓(29,000원) 없이 4~5층 매장만 무료 입장 가능! 2027년 1~3월 YTN서울타워 전망대 리뉴얼 휴장 기간에도 본관동 4~5층 스벅은 정상 운영\n• 2026-11-27 오픈한 15번째 스페셜 스토어 '남산별서' · 전용 메뉴(사랑채 누룽지 카페라떼·남산 월백 칵테일·남산 블루밍·스노우 바움쿠헨)와 전용 굿즈 10종\n• 평일 오전(09:30~10:00)은 전망대 오픈 전이라 야외 테라스·창가 선점 유리, 일몰(17:15 전후) 뷰도 추천",
+  cons:"• 정상까지 차량·택시 진입 불가라 걷거나 순환버스·케이블카 환승 필수 (겨울 주말 케이블카 웨이팅 최대 1시간)\n• 야외 테라스·창가 좌석 경쟁이 치열함\n• 남산 월백 칵테일은 주문 시 신분증 필수, 논알코올 변경·포장 불가",
+  route:"남산예장공원 환승주차장 주차 → 01A 순환버스 → 팔각정·남산 산책 → 스타벅스 더남산서울타워점 → 01B 버스 하산",
+  tags:["서울남산","스타벅스","남산타워","카페","남산별서"],
+  done:false
+};
+var SEEDS=[SEED,SEED2,SEED3,SEED4,SEED5,SEED6,SEED7,SEED8,SEED9,SEED10,SEED11,SEED12,SEED13,SEED14,SEED15,SEED16,SEED17,SEED18,SEED19,SEED20,SEED21,SEED22,SEED23];
 
 /* ================= 📸 장소 사진 =================
    시드 사진은 센니 님이 보내준 캡처에서 장소 사진 영역만 잘라 900px·JPEG로 줄여 둔 파일.
@@ -1013,7 +1030,8 @@ var SEED_PHOTO={
   "p-guryangri-ginkgo":"img/p-guryangri-ginkgo.jpg",
   "p-agcoffee":"assets/ag-coffee.jpg",
   "p-busan-3006":"assets/busan-3006.jpg",
-  "p-nokcheon-hotel":"img/p-nokcheon-hotel.jpg"
+  "p-nokcheon-hotel":"img/p-nokcheon-hotel.jpg",
+  "p-starbucks-namsan":"img/p-starbucks-namsan.jpg"
 };
 function seedPhoto(id){ return SEED_PHOTO[id]||""; }
 function photoOf(p){
@@ -1069,7 +1087,8 @@ var SEASON_META={
   "p-jungderm":{months:[1,2,3,4,5,6,7,8,9,10,11,12], note:"🏥 평일 연중 진료", flat:20},
   "p-agcoffee":{months:[1,2,3,4,5,6,7,8,9,10,11,12], note:"☕ 사계절 스페셜티 핸드드립", flat:40},
   "p-busan-3006":{months:[1,2,3,4,5,6,7,8,9,10,11,12], note:"🌉 사계절 바다다리 버스뷰", flat:35},
-  "p-nokcheon-hotel":{months:[12,1,2], note:"♨️ 겨울 65℃ 자연 온천수 가족탕", star:{winter:82}}
+  "p-nokcheon-hotel":{months:[12,1,2], note:"♨️ 겨울 65℃ 자연 온천수 가족탕", star:{winter:82}},
+  "p-starbucks-namsan":{months:[1,2,3,4,5,6,7,8,9,10,11,12], note:"☕ 사계절 남산타워 뷰 한옥 스페셜 스토어", flat:38}
 };
 function curMonth(){ return new Date().getMonth()+1; }
 function seasonOfMonth(m){
