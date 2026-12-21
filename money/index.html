@@ -1400,6 +1400,19 @@ textarea,input,select{font-family:"Gowun Dodum",sans-serif}
 .snav-in{display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}
 .snav-in::-webkit-scrollbar{display:none}
 .snav-a{flex:0 0 auto;padding:0 11px}
+
+/* ✏️ 2026-12-21 내역 아무데서나 수정 — 항목을 누르면 상세 시트 → 수정·삭제 */
+.item[data-open],.frow3[data-open],.dayItem[data-open]{cursor:pointer}
+.item[data-open]:active,.frow3[data-open]:active,.dayItem[data-open]:active{background:var(--card2)}
+#inputSheet.editing #pasteBox,#inputSheet.editing #quickChips,#inputSheet.editing #nbToggle{display:none!important}
+.whoRow{display:flex;align-items:center;gap:6px;margin-top:6px}
+.whoRow[hidden]{display:none!important}
+.whoRow .whoLab{flex:none;font-family:"Jua",sans-serif;font-size:10.5px;color:var(--ink3);margin-right:2px;white-space:nowrap}
+.whoRow .whoChip{flex:1;height:34px;min-width:0;border-radius:999px;border:1.5px solid var(--line2);background:var(--card2);
+  font-family:"Jua",sans-serif;font-size:12px;color:var(--ink2);white-space:nowrap}
+.whoRow .whoChip.on{background:var(--candy);border-color:var(--cocoa);color:var(--cocoa)}
+.whoHint{font-size:10px;font-weight:700;color:var(--ink3);margin:4px 3px 0;line-height:1.4}
+.whoHint[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -1556,6 +1569,7 @@ textarea,input,select{font-family:"Gowun Dodum",sans-serif}
     </div>
     <div class="tchips" id="tagRow"></div>
     <div id="dayFilterWrap"></div>
+    <div class="hintline" style="margin:2px 2px 10px">내역을 누르면 ✏️ 수정·삭제할 수 있어 🐾</div>
     <div id="fullList"></div>
   </section>
 
@@ -1604,7 +1618,7 @@ textarea,input,select{font-family:"Gowun Dodum",sans-serif}
       <div class="fsubchips" id="fixedCatChips"></div>
     </div>
     <div class="sec"><h2>고정지출 목록</h2><button type="button" id="addFixed">+ 추가</button></div>
-    <div class="hintline">오른쪽 <b>＋</b> 를 누르면 이번 달 지출로 바로 기록돼. <b>↺</b> 는 취소. 고정지출은 생활비 예산에 안 들어가.</div>
+    <div class="hintline">오른쪽 <b>＋</b> 를 누르면 이번 달 지출로 바로 기록돼. <b>↺</b> 는 취소. 항목을 누르면 이름·금액·결제일·분류·결제수단을 ✏️ 수정하거나 삭제할 수 있어. 고정지출은 생활비 예산에 안 들어가.</div>
     <div id="fixedList"></div>
   </section>
 
@@ -1762,6 +1776,12 @@ textarea,input,select{font-family:"Gowun Dodum",sans-serif}
       <button class="dinToggle prT" id="prToggle" type="button" aria-pressed="false">🤝 대신결제 (지출외)</button>
       <button class="dinToggle nbT" id="nbToggle" type="button" aria-pressed="false">🍕 N빵</button>
     </div>
+    <div class="whoRow" id="whoRow" hidden>
+      <span class="whoLab">누가 썼어?</span>
+      <button class="whoChip" type="button" data-who="me">👩 센니</button>
+      <button class="whoChip" type="button" data-who="husband">👨 쿵야</button>
+    </div>
+    <div class="whoHint" id="whoHint" hidden></div>
     <div class="payRow" id="prRow" hidden></div>
     <div class="nbRow" id="nbRow" hidden>
       <button class="nbChip" type="button" data-nb="2">1/2</button>
@@ -2645,6 +2665,8 @@ var WHO_META = {
   shared:{emoji:"👥", label:"공통"}
 };
 function spenderOf(e){
+  /* 2026-12-21 수정 시트에서 직접 고른 ‘누가’(whoSet)가 있으면 그걸 우선 */
+  if(e && (e.whoSet === "me" || e.whoSet === "husband")) return e.whoSet;
   var p = methodOf(e.pay);
   if(p && p.kind === "card") return p.owner === "husband" ? "husband" : "me";
   /* 카드가 아닌 수단(울산페이·현금·계좌)은 부부 공유에서 적은 사람(bw), 없으면 이 폰의 주인 */
@@ -3118,7 +3140,7 @@ function flowRowHTML(e){
   if(kind === "income"){
     var ic = incCatOf(e), ip = methodOf(e.pay);
     var imemo = (e.memo || "").trim() || ic.label;
-    return '<div class="frow3" data-id="' + e.id + '">' +
+    return '<div class="frow3" data-open="' + e.id + '" data-id="' + e.id + '">' +
       '<span class="ico" style="--c:#10B981">💰</span>' +
       '<span class="fm"><b>' + esc(imemo) + '</b>' +
         '<span>💰 ' + esc(ic.label) + ' · ' + esc(ip.short || ip.name) + ' · ' + md + '</span></span>' +
@@ -3131,8 +3153,7 @@ function flowRowHTML(e){
   var badge = kind === "special" ? '<em class="fb sp">특별</em>'
     : (kind === "fixed" ? '<em class="fb">고정</em>'
     : (kind === "proxy" ? (e.settled ? '<em class="fb ok">✅ 정산완료</em>' : '<em class="fb pr">⏳ 정산대기</em>') : ""));
-  var tap = kind === "proxy" ? ' data-tap="' + e.id + '"' : "";
-  return '<div class="frow3"' + tap + ' data-id="' + e.id + '">' +
+  return '<div class="frow3" data-open="' + e.id + '" data-id="' + e.id + '">' +
     '<span class="ico" style="--c:' + c.color + '">' + c.emoji + '</span>' +
     '<span class="fm"><b>' + esc(memo) + '</b>' +
       '<span><i class="who ' + who + '">' + w.emoji + " " + w.label + '</i> · ' + esc(p.short || p.name) + " · " + md + badge + '</span></span>' +
@@ -3302,7 +3323,7 @@ function itemHTML(e){
 
   if(kind === "income"){
     var ic = incCatOf(e);
-    return '<div class="item" data-id="' + e.id + '">' +
+    return '<div class="item" data-open="' + e.id + '" data-id="' + e.id + '">' +
       '<span class="ico" style="--c:#10B981">💰</span>' +
       '<span class="it-main"><b>' + esc(memo || ic.label) + '<em class="fb ok">💰 입금</em></b>' +
         '<span>' + esc(ic.label) + ' · ' + esc(p.name) + bwBadge + '</span>' +
@@ -3319,8 +3340,7 @@ function itemHTML(e){
   var badge = kind === "special" ? '<em class="fb sp">특별지출</em>'
     : (kind === "fixed" ? '<em class="fb">고정</em>'
     : (kind === "proxy" ? (e.settled ? '<em class="fb ok">✅ 정산완료</em>' : '<em class="fb pr">⏳ 정산대기</em>') : ''));
-  var tap = kind === "proxy" ? ' data-tap="' + e.id + '"' : "";
-  return '<div class="item"' + tap + ' data-id="' + e.id + '">' +
+  return '<div class="item" data-open="' + e.id + '" data-id="' + e.id + '">' +
     '<span class="ico" style="--c:' + c.color + '">' + c.emoji + '</span>' +
     '<span class="it-main"><b>' + c.name + badge + '</b><span>' + esc(sub) + tagHtml + bwBadge + '</span>' +
       (note ? '<span class="it-note">' + esc(note) + '</span>' : '') + '</span>' +
@@ -3626,16 +3646,20 @@ function renderBank(){
   bankChips();
   var hint = $("#bankHint");
   if(hint) hint.innerHTML = rows.length
-    ? '줄을 누르면 그 결제를 자세히 볼 수 있어 · TELLER <b>SN</b> 센니 / <b>KY</b> 쿵야 🐾'
+    ? '줄을 누르면 자세히 보고 ✏️ 수정·삭제할 수 있어 · TELLER <b>SN</b> 센니 / <b>KY</b> 쿵야 🐾'
     : '이 달엔 이 조건의 통장 기록이 없어 · ＋로 지출을 적으면 여기에 바로 찍혀 🐾';
 }
 
-/* ── 통장 상세 시트 (수정·정산·삭제) ── */
-function openBankDetail(id){
-  var e = state.expenses.filter(function(x){ return x && x.id === id; })[0];
+/* ── 내역 상세 시트 (어느 화면에서든 항목을 누르면 열림 · 수정·정산·삭제) ── */
+function findExp(id){
+  return state.expenses.filter(function(x){ return x && x.id === id; })[0];
+}
+function openExpenseDetail(id){
+  var e = findExp(id);
   if(!e) return;
   var income = isIncome(e), kind = expKindOf(e), pay = methodOf(e.pay), who = spenderOf(e);
-  var w = PAY_OWNERS[who], c = catOf(e.cat);
+  var c = catOf(e.cat);
+  var whoTxt = who === "husband" ? "👨 쿵야" : "👩 센니";
   var kindTxt = income ? "💰 입금"
     : kind === "fixed" ? "🏠 고정지출"
     : kind === "special" ? "✨ 특별지출 (예산 제외)"
@@ -3649,29 +3673,37 @@ function openBankDetail(id){
   }else{
     rows += '<div class="csrow"><span>' + (income ? "받은 금액" : "결제 금액") + '</span><b>' + fmt(e.amount) + '원</b></div>';
   }
-  rows += '<div class="csrow"><span>결제수단</span><b>' + esc(pay.short || pay.name) + '</b></div>' +
-          '<div class="csrow"><span>누가</span><b>' + w.emoji + " " + esc(w.label) + '</b></div>' +
+  rows += '<div class="csrow"><span>날짜</span><b>' + esc(e.date) + '</b></div>' +
+          '<div class="csrow"><span>구분</span><b>' + kindTxt + '</b></div>' +
           '<div class="csrow"><span>분류</span><b>' + esc(income ? incCatOf(e).label : (c.emoji + " " + c.name)) + '</b></div>' +
-          '<div class="csrow"><span>통장 구분</span><b>' + kindTxt + '</b></div>';
+          '<div class="csrow"><span>결제수단</span><b>' + esc(pay.short || pay.name) + '</b></div>' +
+          '<div class="csrow"><span>누가</span><b>' + whoTxt + '</b></div>';
   var memo = bankMemoOf(e), tg = tagsOf(e);
+  var title = income ? "💰 입금 내역"
+    : kind === "proxy" ? "🤝 대신결제 내역"
+    : kind === "special" ? "✨ 특별지출 내역"
+    : kind === "fixed" ? "🏠 고정지출 기록"
+    : "🧾 지출 내역";
   sheetOpen(
-    '<h3>📒 통장 상세</h3>' +
+    '<h3>' + title + '</h3>' +
     '<p class="sub">' + esc(shortDate(e.date)) + ' · ' + esc(memo || (income ? incCatOf(e).label : c.name)) + '</p>' +
     '<div class="calSum" style="margin:0 0 12px;padding:2px 12px;box-shadow:none">' + rows + '</div>' +
     (memo ? '<p class="sub" style="margin:0 0 4px">📝 ' + esc(memo) + '</p>' : '') +
     (tg.length ? '<p class="sub" style="margin:0 0 4px">' + tg.map(function(t){ return "#" + esc(t); }).join(" ") + '</p>' : '') +
-    (e.note ? '<p class="sub" style="margin:0;color:var(--ink3)">' + esc(e.note) + '</p>' : '') +
-    (isProxyExp(e) ? '<button class="primary" type="button" id="pbSettle" style="margin-top:14px">' + (e.settled ? "✅ 정산 취소·되돌리기" : "⏳ 정산하기") + '</button>' : '') +
-    (!isProxyExp(e) ? '<button class="primary" type="button" id="pbEdit" style="margin-top:14px">✏️ 수정하기</button>' : '') +
+    (e.note ? '<p class="sub" style="margin:0 0 4px;color:var(--ink3)">' + esc(e.note) + '</p>' : '') +
+    (isProxyExp(e) ? '<button class="ghost" type="button" id="pbSettle" style="margin-top:14px">' + (e.settled ? "✅ 정산 취소·되돌리기" : "⏳ 정산하기") + '</button>' : '') +
+    '<button class="primary" type="button" id="pbEdit" style="margin-top:' + (isProxyExp(e) ? "8px" : "14px") + '">✏️ 수정하기</button>' +
     '<button class="ghost dangerbtn" type="button" id="pbDel">🗑 이 기록 지우기</button>'
   );
   var ed = $("#pbEdit");
-  if(ed) ed.addEventListener("click", function(){ openBankEdit(e.id); });
+  if(ed) ed.addEventListener("click", function(){ sheetClose(); openExpenseEdit(e.id); });
   var st = $("#pbSettle");
   if(st) st.addEventListener("click", function(){ sheetClose(); openSettleSheet(e.id); });
   var dl = $("#pbDel");
   if(dl) dl.addEventListener("click", function(){ bankDelete(e.id); });
 }
+/* 통장 탭에서 부르던 이름 그대로 */
+function openBankDetail(id){ openExpenseDetail(id); }
 function bankDelete(id){
   var idx = state.expenses.findIndex(function(x){ return x && x.id === id; });
   if(idx < 0) return;
@@ -3688,13 +3720,45 @@ function bankDelete(id){
     save(); renderAll(); toast("되살렸어 🐾");
   });
 }
-/* 통장 상세 → 입력 시트를 수정 모드로 연다. 저장하면 새 줄을 만들지 않고 그 줄을 고친다. */
-var editingBankId = null;
-function openBankEdit(id){
-  var e = state.expenses.filter(function(x){ return x && x.id === id; })[0];
-  if(!e || isProxyExp(e)) return;
+/* ── ✏️ 수정 모드 (2026-12-21) — 어느 화면에서 ‘수정하기’를 눌러도 이 길로 입력 시트를 다시 채운다.
+   저장하면 새 줄을 만들지 않고 그 줄 하나만 고친다. 지출↔입금 전환, 대신결제·특별지출,
+   포인트·쿠페이, 누가(센니/쿵야), 날짜·카테고리·결제수단·메모까지 모두 여기서 바뀐다. */
+var editingExpId = null;
+var whoSel = "me";
+function autoWhoOfMethod(payId){
+  var m = methodOf(payId);
+  if(m && m.kind === "card") return m.owner === "husband" ? "husband" : "me";
+  return null;
+}
+function renderWhoChips(){
+  var row = $("#whoRow"), hint = $("#whoHint");
+  var show = !!(editingExpId && inputMode === "expense");
+  if(row) row.hidden = !show;
+  if(hint) hint.hidden = !show;
+  if(!show) return;
+  document.querySelectorAll("#whoRow [data-who]").forEach(function(b){
+    b.classList.toggle("on", b.dataset.who === whoSel);
+  });
+  if(hint){
+    var auto = autoWhoOfMethod(state.lastPay);
+    hint.textContent = auto
+      ? "카드는 카드 주인으로 자동 지정돼요 (지금 " + (auto === "husband" ? "👨 쿵야" : "👩 센니") + ") · 바꾸려면 눌러줘"
+      : "현금·계좌·지역화폐는 이 칸으로 ‘누가’를 정해요";
+  }
+}
+if($("#whoRow")){
+  $("#whoRow").addEventListener("click", function(ev){
+    var b = ev.target.closest ? ev.target.closest("[data-who]") : null;
+    if(!b) return;
+    whoSel = b.dataset.who === "husband" ? "husband" : "me";
+    renderWhoChips();
+  });
+}
+function openExpenseEdit(id){
+  var e = findExp(id);
+  if(!e) return;
   var income = isIncome(e);
-  editingBankId = e.id;
+  editingExpId = e.id;
   selDate = e.date;
   if(income){
     incCat = INCMAP[e.incCat] ? e.incCat : "etc";
@@ -3707,22 +3771,34 @@ function openBankEdit(id){
   }
   sheetClose();
   openInputSheet();
+  var sh = $("#inputSheet");
+  if(sh) sh.classList.add("editing");
   refreshDateBtn();
   renderChips();
   if(income) renderIncomeChips();
-  setAmount(e.amount + (e.pts || 0));
-  setPts(e.pts || 0);
-  $("#memoInput").value = bankMemoOf(e).slice(0, 60);
+  var gross = (e.gross && e.gross >= e.amount) ? e.gross : (e.amount + (e.pts || 0));
+  setAmount(gross);
+  setPts(income ? 0 : (e.pts || 0));
+  $("#memoInput").value = (bankMemoOf(e) || "").slice(0, 60);
+  whoSel = spenderOf(e);
   if(!income){
     setDiningFlag(!!e.dining);
     setSpecialFlag(!!e.isSpecial);
-    setProxyFlag(false);
     setNbFlag(false);
+    setProxyFlag(isProxyExp(e));
+    if(isProxyExp(e)){
+      proxyWho = PROXYMAP[e.proxyWho] ? e.proxyWho : "etc";
+      renderProxyChips();
+    }
   }
+  renderWhoChips();
   $("#inSheetTitle").textContent = income ? "💰 입금 수정" : "✏️ 지출 수정";
   $("#inTitleTx").textContent = income ? "입금 수정" : "지출 수정";
-  $("#saveBtn").textContent = "저장";
+  $("#saveBtn").textContent = "수정 저장";
 }
+/* 예전 이름(통장 상세에서 부르던 함수) */
+function openBankEdit(id){ openExpenseEdit(id); }
+
 var bankPage = $("#page-bank");
 if(bankPage){
   bankPage.addEventListener("click", function(ev){
@@ -3803,7 +3879,7 @@ function dayItemHTML(e){
   var memo = (e.memo || "").trim();
   if(kind === "income"){
     var ic = incCatOf(e);
-    return '<div class="dayItem">' +
+    return '<div class="dayItem" data-open="' + e.id + '">' +
       '<span class="ico" style="--c:#10B981">💰</span>' +
       '<span class="di-main"><b>' + esc(memo || ic.label) + ' <em class="fb ok">💰 입금</em></b><span>' + esc(ic.label + " · " + (p.short || p.name)) + '</span></span>' +
       '<span class="di-amt num" style="color:var(--brand-ink)">+' + fmt(e.amount) + '원</span></div>';
@@ -3812,8 +3888,7 @@ function dayItemHTML(e){
   var badge = kind === "special" ? ' <em class="fb sp">특별지출</em>'
     : (kind === "fixed" ? ' <em class="fb">고정</em>'
     : (kind === "proxy" ? (e.settled ? ' <em class="fb ok">✅ 정산완료</em>' : ' <em class="fb pr">⏳ 정산대기</em>') : ''));
-  var tap = kind === "proxy" ? ' data-daytap="' + e.id + '" style="cursor:pointer"' : '';
-  return '<div class="dayItem"' + tap + '>' +
+  return '<div class="dayItem" data-open="' + e.id + '">' +
     '<span class="ico" style="--c:' + c.color + '">' + c.emoji + '</span>' +
     '<span class="di-main"><b>' + esc(memo || c.name) + badge + '</b><span>' + esc(c.name + " · " + (p.short || p.name)) + '</span></span>' +
     '<span class="di-amt num">-' + fmt(e.amount) + '원</span></div>';
@@ -3842,10 +3917,6 @@ function openDaySheet(ds){
     '<button class="primary" type="button" id="dayAdd">이 날로 지출 적기</button>' +
     (list.length ? '<button class="ghost" type="button" id="dayToList">이 날 내역만 보기</button>' : '')
   );
-  var tapEls = document.querySelectorAll("#sheetBody [data-daytap]");
-  tapEls.forEach(function(el){
-    el.addEventListener("click", function(){ openSettleSheet(el.getAttribute("data-daytap")); });
-  });
   $("#dayAdd").addEventListener("click", function(){
     sheetClose();
     showTab("home");
@@ -4068,6 +4139,12 @@ $("#payRow").addEventListener("click", function(ev){
   state.lastPay = b.dataset.pay;
   save();
   document.querySelectorAll("#payRow .pay").forEach(function(x){ x.classList.toggle("on", x === b); });
+  /* 수정 모드에서 카드를 골랐으면 ‘누가’도 카드 주인으로 따라 바뀐다 */
+  if(editingExpId){
+    var autoW = autoWhoOfMethod(state.lastPay);
+    if(autoW) whoSel = autoW;
+    renderWhoChips();
+  }
 });
 
 /* ================= amount input ================= */
@@ -4248,34 +4325,74 @@ function saveExpense(){
       records.push(one);
     }
   }
-  /* 통장 상세에서 ‘수정’으로 연 경우 — 새 줄을 만들지 않고 그 줄을 고친다 */
-  if(editingBankId){
-    var cur = state.expenses.filter(function(x){ return x && x.id === editingBankId; })[0];
+  /* 어느 화면에서든 ‘수정하기’로 연 경우 — 새 줄을 만들지 않고 그 줄 하나만 고친다 */
+  if(editingExpId){
+    var cur = findExp(editingExpId);
     var upd = records[0];
-    if(!cur || !upd){ editingBankId = null; closeInputSheet(); return; }
+    editingExpId = null;
+    if(!cur || !upd){ closeInputSheet(); return; }
+    var wasIncome = isIncome(cur);
+    var nowIncome = inputMode === "income";
+    var wasProxy = isProxyExp(cur);
     cur.date = upd.date;
     cur.amount = upd.amount;
     cur.pay = upd.pay;
     cur.memo = upd.memo;
     cur.ts = Date.now();
-    if(inputMode === "income"){
+    if(nowIncome){
+      /* 지출 → 입금으로 바꾸면 지출 전용 필드는 모두 정리 */
+      if(wasProxy && cur.settled && cur.settleIncomeId){
+        var sid0 = cur.settleIncomeId;
+        state.expenses = state.expenses.filter(function(x){ return x && x.id !== sid0; });
+      }
       cur.type = "income";
       cur.incCat = upd.incCat;
       delete cur.cat; delete cur.dining; delete cur.isSpecial;
+      delete cur.proxy; delete cur.proxyWho; delete cur.settled; delete cur.settledDate; delete cur.settleIncomeId;
+      delete cur.pts; delete cur.gross; delete cur.ptsNote;
+      delete cur.whoSet;
+      cur.bw = whoSel === "husband" ? "husband" : "me";
     }else{
+      /* 입금이었던 걸 지출로 바꾸면 정산 입금 연결만 정리 */
+      if(wasIncome && cur.settleFor){
+        var tgt = findExp(cur.settleFor);
+        if(tgt){ tgt.settled = false; delete tgt.settledDate; delete tgt.settleIncomeId; }
+        delete cur.settleFor;
+      }
       cur.cat = upd.cat;
       cur.dining = !!upd.dining;
       delete cur.type; delete cur.incCat;
       if(upd.isSpecial) cur.isSpecial = true; else delete cur.isSpecial;
+      if(upd.proxy){
+        cur.proxy = true;
+        cur.proxyWho = upd.proxyWho;
+        if(!(wasProxy && cur.settled)){ cur.settled = false; delete cur.settledDate; delete cur.settleIncomeId; }
+      }else{
+        /* 대신결제를 풀면 함께 붙어 있던 정산 입금도 같이 정리 */
+        if(wasProxy && cur.settled && cur.settleIncomeId){
+          var sid1 = cur.settleIncomeId;
+          state.expenses = state.expenses.filter(function(x){ return x && x.id !== sid1; });
+        }
+        delete cur.proxy; delete cur.proxyWho; delete cur.settled; delete cur.settledDate; delete cur.settleIncomeId;
+      }
+      if(pts > 0){ cur.pts = pts; cur.gross = gross; cur.ptsNote = ptsNoteFor(gross, pts); }
+      else { delete cur.pts; delete cur.gross; delete cur.ptsNote; }
+      /* 누가 썼어? — 카드 주인과 다를 때만 수동 지정(whoSet)을 남긴다 */
+      var autoW = autoWhoOfMethod(cur.pay);
+      cur.bw = whoSel === "husband" ? "husband" : "me";
+      if(autoW && whoSel !== autoW) cur.whoSet = whoSel; else delete cur.whoSet;
     }
-    if(pts > 0){ cur.pts = pts; cur.gross = gross; cur.ptsNote = ptsNoteFor(gross, pts); }
-    else { delete cur.pts; delete cur.gross; delete cur.ptsNote; }
-    editingBankId = null;
     save();
     if(ymOf(cur.date) !== viewYM) viewYM = ymOf(cur.date);
     setAmount(0);
     setPts(0);
     $("#memoInput").value = "";
+    /* 다음 새 기록에 수정할 때 켰던 토글이 남지 않게 되돌린다 */
+    setDiningFlag(false);
+    setSpecialFlag(false);
+    setProxyFlag(false);
+    setNbFlag(false);
+    if(inputMode !== "expense") setInputMode("expense");
     renderAll();
     closeInputSheet();
     toast("수정 완료 · " + fmt(cur.amount) + "원 🐾");
@@ -4330,9 +4447,15 @@ function setInputMode(mode){
   var ttl = $("#inSheetTitle"); if(ttl) ttl.textContent = inc ? "💰 입금 적기" : "✏️ 지출 적기";
   var tx = $("#inTitleTx"); if(tx) tx.textContent = inc ? "입금 적기" : "직접 적기";
   var sb = $("#saveBtn"); if(sb){ sb.textContent = inc ? "입금" : "기록"; sb.disabled = curAmount <= 0; }
+  if(editingExpId){
+    if(ttl) ttl.textContent = inc ? "💰 입금 수정" : "✏️ 지출 수정";
+    if(tx) tx.textContent = inc ? "입금 수정" : "지출 수정";
+    if(sb) sb.textContent = "수정 저장";
+    syncSaveState();
+  }
   var memoEl = $("#memoInput");
   if(memoEl) memoEl.placeholder = inc ? "받은 곳 · 메모 (선택)" : "사용처 · 메모 (선택)";
-  var ins = $("#inputSheet"); if(ins) ins.setAttribute("aria-label", inc ? "입금 적기" : "지출 적기");
+  var ins = $("#inputSheet"); if(ins) ins.setAttribute("aria-label", inc ? "입금 수정" : "지출 수정");
   if(inc){
     setDiningFlag(false);
     setSpecialFlag(false);
@@ -4343,6 +4466,7 @@ function setInputMode(mode){
   }else{
     renderTagPick();
   }
+  renderWhoChips();
 }
 $("#modeSeg").addEventListener("click", function(ev){
   var b = ev.target.closest("[data-mode]");
@@ -4656,20 +4780,20 @@ function renderDue(){
     showTab("list");
   });
 }
-/* ⏳ 정산대기 줄을 누르면 1탭 정산 시트 */
+/* 🧾 어느 화면에서든(홈 최근 내역 · 내역 · 달력 날짜 시트) 항목을 누르면 상세 → 수정·정산·삭제 */
 document.addEventListener("click", function(ev){
   if(!ev.target.closest) return;
   if(ev.target.closest("[data-del]")) return;
-  var row = ev.target.closest("[data-tap]");
+  var row = ev.target.closest("[data-open]");
   if(!row) return;
-  openSettleSheet(row.getAttribute("data-tap"));
+  openExpenseDetail(row.getAttribute("data-open"));
 });
 
 /* ================= ＋ 지출 적기 시트 ================= */
 var inputOpen = false;
 function openInputSheet(ds){
   if(ds && /^\d{4}-\d{2}-\d{2}$/.test(ds)){ selDate = ds; refreshDateBtn(); setInputMode("expense"); }
-  if(!editingBankId){
+  if(!editingExpId){
     /* 수정 모드가 아니면 입력 모드의 기본 모습으로 맞춘다(제목·버튼·금액 잔재 정리) */
     var ttl = $("#inSheetTitle"); if(ttl) ttl.textContent = inputMode === "income" ? "💰 입금 적기" : "✏️ 지출 적기";
     var tx2 = $("#inTitleTx"); if(tx2) tx2.textContent = inputMode === "income" ? "입금 적기" : "직접 적기";
@@ -4679,6 +4803,7 @@ function openInputSheet(ds){
   renderTagPick();
   inputOpen = true;
   var s = $("#inputSheet");
+  if(!editingExpId) s.classList.remove("editing");
   s.classList.add("on");
   s.setAttribute("aria-hidden", "false");
   $("#inBackdrop").classList.add("on");
@@ -4694,15 +4819,24 @@ function closeInputSheet(){
   var other = $("#sheet");
   if(!other || !other.classList.contains("on")) document.body.style.overflow = "";
   $("#fab").classList.remove("hide");
-  /* 통장에서 ‘수정’으로 열었는데 저장 없이 닫았으면, 다음 기록에 남지 않게 깨끗이 된다 */
-  var wasEdit = !!editingBankId;
-  editingBankId = null;
+  /* ‘수정’으로 열었는데 저장 없이 닫았으면, 다음 기록에 남지 않게 깨끗이 된다 */
+  var wasEdit = !!editingExpId;
+  editingExpId = null;
+  s.classList.remove("editing");
+  var wr = $("#whoRow"), wh = $("#whoHint");
+  if(wr) wr.hidden = true;
+  if(wh) wh.hidden = true;
   if(wasEdit){
     setAmount(0);
     setPts(0);
     var mm = $("#memoInput"); if(mm) mm.value = "";
     selDate = todayStr();
     refreshDateBtn();
+    setDiningFlag(false);
+    setSpecialFlag(false);
+    setProxyFlag(false);
+    setNbFlag(false);
+    if(inputMode !== "expense") setInputMode("expense");
   }
   /* 수정 모드였다면 제목·버튼 글자를 ‘적기’로 돌려 놓는다 */
   var tt = $("#inSheetTitle"); if(tt) tt.textContent = inputMode === "income" ? "💰 입금 적기" : "✏️ 지출 적기";
@@ -5678,7 +5812,7 @@ window.SM = {
 window.SMNotify = null;
 })();
 </script>
-<script src="sync.js?v=56"></script>
+<script src="sync.js?v=57"></script>
 <script>
 /* 🖼 스티커 사진 슬롯 — 폰에서 고른 사진을 줄여서 이 폰(localStorage)에 저장한다.
    부부 공유(sync.js)를 쓰고 있으면 같은 사진을 방(rooms/<방>/photos)에도 올려서
