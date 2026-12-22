@@ -1,5 +1,5 @@
 /* 센니&쿵야 위시템 service worker */
-const CACHE = 'senni-items-v3';
+const CACHE = 'senni-items-v4';
 const ASSETS = [
   './',
   './index.html',

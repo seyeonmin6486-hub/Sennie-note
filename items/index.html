@@ -100,6 +100,19 @@ a{text-decoration:none}
 
 /* ── 필터 ── */
 .filterbox{margin-top:2px}
+.modebar{display:flex;gap:6px;padding:1px 1px 6px}
+.modebtn{
+  flex:1;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:5px;height:40px;
+  border-radius:13px;border:2px solid var(--cocoa);background:var(--card);color:var(--cocoa);
+  font-family:"Jua",sans-serif;font-size:13px;letter-spacing:-.02em;white-space:nowrap;
+  box-shadow:0 2px 0 var(--cocoa);
+}
+.modebtn b{font-family:"Jua",sans-serif;font-weight:400;font-size:11px;color:var(--sub)}
+.modebtn.on{background:var(--candy)}
+.modebtn.on b{color:#7C4A55}
+.modebtn.daiso.on{background:#FFD9DB;color:#7E1712}
+.modebtn.daiso.on b{color:#A1261F}
+.modebtn:active{transform:translateY(1px);box-shadow:0 1px 0 var(--cocoa)}
 .chiprow{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:1px 1px 3px}
 .chiprow::-webkit-scrollbar{display:none}
 .chip{
@@ -161,6 +174,7 @@ a{text-decoration:none}
 .pc-chip.passc{background:#F1ECEA;border-color:#E3D8D3;color:#7C645D}
 .pc-chip.goal{background:#E8F6F1;border-color:#C3E4D9;color:#2E6E58}
 .pc-chip.own{background:#F4EEFB;border-color:#E2D3F3;color:#5C4382}
+.pc-chip.daiso{background:#FFE1E2;border-color:#F2C1C3;color:#A1261F}
 .pc-memo{
   margin:4px 0 0;font-size:10.5px;color:var(--sub);letter-spacing:-.02em;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis
@@ -179,6 +193,33 @@ a{text-decoration:none}
 }
 .abtn.buy{background:var(--candy)}
 .abtn:active{transform:translateY(1px)}
+/* 다이소 카드 한 줄 동작 */
+.dcard-acts{display:flex;gap:5px;margin-top:7px}
+.dbtn{
+  flex:1;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:3px;height:36px;padding:0 6px;
+  border-radius:10px;border:1.5px solid var(--cocoa);background:var(--card);color:var(--cocoa);
+  font-family:"Jua",sans-serif;font-size:11px;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.dbtn:active{transform:translateY(1px)}
+.dbtn.copy{background:#FFF1C9}
+.dbtn.mall{background:#FFE1E2}
+.dbtn.bought{background:var(--grn-soft);border-color:#8FC7A3;color:#2C6B46}
+.dbtn.done{border-style:dashed;border-color:#8FC7A3;background:#F4FBF6;color:#4E8C6B;font-size:10.5px}
+
+/* 다이소 전용 탭 요약 바 */
+.dsum{
+  margin-top:11px;padding:11px 12px;border-radius:16px;background:#FFF0F0;
+  border:2px solid var(--cocoa);box-shadow:0 2px 0 var(--cocoa)
+}
+.dsum-top{display:flex;align-items:flex-start;gap:8px}
+.dsum-ico{flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:17px;background:#FFD2D4;border:1.5px solid var(--cocoa)}
+.dsum-txt{flex:1;min-width:0}
+.dsum-txt .t{font-family:"Jua",sans-serif;font-size:11.5px;color:#9B201B;letter-spacing:-.02em;line-height:1.2}
+.dsum-txt .m{font-family:"Jua",sans-serif;font-size:16px;color:var(--cocoa);letter-spacing:-.03em;margin-top:2px;line-height:1.25}
+.dsum-txt .m b{color:#B3261E;font-size:20px}
+.dsum-sub{margin-top:4px;font-size:10.5px;font-weight:700;color:#8A5A56;letter-spacing:-.02em;line-height:1.5}
+.dsum .btn{margin-top:9px;min-height:42px;background:#FFD3D5;font-size:12.5px}
+.dsum .btn:active{transform:translateY(2px);box-shadow:none}
 .empty{
   margin:16px 0 0;padding:22px 16px;text-align:center;border-radius:var(--r);
   border:2px dashed var(--line2);background:rgba(255,253,249,.7);color:var(--sub);font-size:12px;line-height:1.7
@@ -306,6 +347,15 @@ a{text-decoration:none}
 .dbox.cons>b{background:#FFC9BF;color:#7A2A1E}
 .dbox.passbox{background:#F3F1F0;border-color:#3D2C29;color:#4A3B36}
 .dbox.passbox>b{background:#E4DEDA;color:#5C4A43}
+.dbox.daisobox{background:#FFF0F0;border-color:var(--cocoa);color:#5A2926}
+.dbox.daisobox>b{background:#FFD2D4;color:#7E1712}
+.daisorow{display:flex;align-items:center;gap:6px;margin-bottom:7px}
+.daisorow .k{flex:none;font-size:10.5px;font-weight:800;color:#9B5A56}
+.daisorow .v{flex:1;min-width:0}
+.daisorow .code{font-family:"Jua",sans-serif;font-weight:400;font-size:15px;color:#B3261E;letter-spacing:.02em}
+.daisorow .none{font-size:11px;font-weight:700;color:#A57E7A}
+.daisorow .cp{flex:none;height:30px;padding:0 10px;border-radius:9px;border:1.5px solid var(--cocoa);background:#FFF1C9;color:var(--cocoa);font-size:10.5px;font-weight:800;white-space:nowrap}
+.daisorow .cp:active{transform:translateY(1px)}
 .dbox.passbox textarea{
   width:100%;min-height:54px;margin-top:2px;border:1.5px solid var(--line2);background:#FFFDFC;
   border-radius:10px;padding:8px 9px;font-size:12px;outline:none;resize:vertical;line-height:1.55
@@ -406,13 +456,16 @@ a{text-decoration:none}
   </header>
 
   <section class="filterbox">
+    <div class="modebar" id="modeTabs" role="tablist" aria-label="위시템 보기"></div>
     <div class="chiprow" id="statChips" role="tablist" aria-label="상태"></div>
     <div class="chiprow" id="catChips" role="tablist" aria-label="카테고리" style="margin-top:5px"></div>
     <div class="chiprow" id="ownChips" role="tablist" aria-label="누구 물건" style="margin-top:5px"></div>
   </section>
 
+  <div id="daisoBar" hidden></div>
+
   <div class="listhead">
-    <span>담은 상품 <b id="listCount">0</b></span>
+    <span><span id="listTitle">담은 상품</span> <b id="listCount">0</b></span>
     <span class="sp"></span>
     <span class="selwrap">
       <select class="qsel" id="sortSel" aria-label="정렬">
@@ -474,7 +527,7 @@ var PFX="item_";
 var SEEDFLAG="items_seeded";
 
 var st={
-  stat:"all", cat:"all", own:"all", sort:"new",
+  mode:"all", stat:"all", cat:"all", own:"all", sort:"new",
   sel:null, sheet:"", draft:null, ready:false
 };
 
@@ -631,6 +684,59 @@ function catOf(k){ return CATMAP[k]||CATMAP.etc; }
 function ownOf(k){ return OWNMAP[k]||OWNMAP.senni; }
 function statOf(k){ return STATMAP[k]||STATMAP.wish; }
 function num(n){ var v=Number(String(n==null?"":n).replace(/[^\d.-]/g,"")); return isFinite(v)?v:0; }
+
+/* ================= 다이소 판별 ================= */
+function isDaisoItem(p){
+  if(!p) return false;
+  if(p.isDaiso===true) return true;
+  var ch=p.channel||p.shop||p.store||"";
+  if(typeof ch==="string" && (ch.toLowerCase().indexOf("daiso")>=0 || ch.indexOf("다이소")>=0)) return true;
+  if(String(p.name||"").indexOf("다이소")>=0) return true;
+  if(String(p.memo||"").indexOf("다이소")>=0) return true;
+  if(/daiso/i.test(String(p.url||""))) return true;
+  return false;
+}
+function codeOf(p){
+  if(!p) return "";
+  var raw=String(p.code||p.pdNo||"").trim();
+  if(raw) return raw;
+  var m=String(p.memo||"").match(/품번\s*[:：]?\s*(\d{5,})/);
+  if(m) return m[1];
+  m=String(p.url||"").match(/[?&]pdNo=(\d+)/);
+  if(m) return m[1];
+  return "";
+}
+function daisoStockURL(code){
+  return "https://www.daisomall.co.kr/ms/msg/SCR_MSG_0015?pdNo="+encodeURIComponent(code);
+}
+function daisoSearchURL(p){
+  var q=String((p&&p.name)||"").replace(/^\s*다이소\s*/,"").trim();
+  if(!q) return "https://www.daisomall.co.kr/ms/msg/SCR_MSG_0015";
+  return "https://www.daisomall.co.kr/ds/dst/SCR_DST_0015?searchTerm="+encodeURIComponent(q);
+}
+/* 카드의 한 줄 바로가기 — 품번이 있으면 다이소몰 매장 재고, 없으면 상품명 검색 */
+function daisoLinkFor(p){
+  var code=codeOf(p);
+  if(code) return {href:daisoStockURL(code), label:"🔎 재고 확인"};
+  return {href:daisoSearchURL(p), label:"🔎 다이소몰 검색"};
+}
+function copyText(text,msg){
+  function fb(){
+    try{
+      var ta=document.createElement("textarea");
+      ta.value=text; ta.setAttribute("readonly","");
+      ta.style.cssText="position:fixed;top:-999px;left:-999px;opacity:0";
+      document.body.appendChild(ta);
+      ta.select(); ta.setSelectionRange(0,text.length);
+      var ok=document.execCommand("copy");
+      document.body.removeChild(ta);
+      toast(ok?msg:"복사가 안 됐어 · 품번 "+text);
+    }catch(e){ toast("복사가 안 됐어 · 품번 "+text); }
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(String(text)).then(function(){ toast(msg); },fb);
+  }else fb();
+}
 function shipInfo(p){
   var s=String(p.shipping||"");
   var pickup=s.indexOf("매장픽업")===0;
@@ -680,6 +786,7 @@ function filtered(){
     if(st.stat!=="all" && p.status!==st.stat) return false;
     if(st.cat!=="all" && p.cat!==st.cat) return false;
     if(st.own!=="all" && p.owner!==st.own) return false;
+    if(st.mode==="daiso" && !isDaisoItem(p)) return false;
     return true;
   }));
 }
@@ -687,6 +794,10 @@ function filtered(){
 /* ================= 뱃지 ================= */
 function badgesHTML(p){
   var out=[], d=daysSince(p.addedAt);
+  if(isDaisoItem(p)){
+    var cd=codeOf(p);
+    out.push({c:"daiso",t:"🔴 다이소"+(cd?" "+cd:"")});
+  }
   if(p.status==="bought") out.push({c:"done",t:"✅ 샀음"});
   else if(p.status==="pass") out.push({c:"passc",t:"🙅 안 삼"});
   else if(d!=null&&d>=30) out.push({c:"ice",t:"🧊 "+d+"일 묵힘 · 패스할까?"});
@@ -716,6 +827,17 @@ function cardHTML(p){
   }
   var memo=String(p.memo||"").split("\n")[0];
   if(p.status==="pass" && String(p.passReason||"").trim()) memo="🙅 "+String(p.passReason).split("\n")[0];
+  var isD=isDaisoItem(p), dActs="";
+  if(isD){
+    var dcode=codeOf(p), dlink=daisoLinkFor(p);
+    dActs='<div class="dcard-acts">'+
+      (dcode?'<button type="button" class="dbtn copy" data-act="copycode" data-id="'+esc(p.id)+'">📋 품번 '+esc(dcode)+'</button>':'')+
+      '<a class="dbtn mall" href="'+esc(dlink.href)+'" target="_blank" rel="noopener">'+esc(dlink.label)+'</a>'+
+      (p.status==="bought"
+        ? '<span class="dbtn done">✅ 샀음 완료</span>'
+        : '<button type="button" class="dbtn bought" data-act="daisobought" data-id="'+esc(p.id)+'">✅ 샀음</button>')+
+    '</div>';
+  }
   return '<article class="pcard'+(p.status==="pass"?" pass":"")+'" data-id="'+esc(p.id)+'">'+
     '<div class="pc-top">'+
       (ph
@@ -736,11 +858,19 @@ function cardHTML(p){
       '</div>'+
       '<a class="abtn buy" href="'+esc(p.url||"#")+'" target="_blank" rel="noopener">🛒 판매처</a>'+
     '</div>'+
+    dActs+
   '</article>';
 }
 
 /* ================= 렌더 ================= */
 function renderChips(all){
+  var dList=all.filter(isDaisoItem);
+  var mt=$("#modeTabs");
+  if(mt){
+    mt.innerHTML=
+      '<button class="modebtn'+(st.mode==="all"?" on":"")+'" type="button" role="tab" aria-selected="'+(st.mode==="all"?"true":"false")+'" data-mode="all">🛍️ 전체 위시 <b>'+all.length+'</b></button>'+
+      '<button class="modebtn daiso'+(st.mode==="daiso"?" on":"")+'" type="button" role="tab" aria-selected="'+(st.mode==="daiso"?"true":"false")+'" data-mode="daiso">🔴 다이소 <b>'+dList.length+'</b></button>';
+  }
   var sc=$("#statChips");
   var sh='<button class="chip'+(st.stat==="all"?" on":"")+'" type="button" data-stat="all">전체 <b>'+all.length+'</b></button>';
   STATS.forEach(function(s){
@@ -772,15 +902,59 @@ function paintCounts(all){
   var sub=$("#subline");
   if(sub) sub.innerHTML="찜 <b>"+w+"</b> · 샀음 <b>"+b+"</b> · 패스 <b>"+x+"</b>";
 }
+function paintDaisoBar(all){
+  var bar=$("#daisoBar");
+  if(!bar) return;
+  if(st.mode!=="daiso"){ bar.hidden=true; bar.innerHTML=""; return; }
+  bar.hidden=false;
+  var ds=all.filter(isDaisoItem);
+  var wish=ds.filter(function(p){ return p.status==="wish"; });
+  var bought=ds.filter(function(p){ return p.status==="bought"; });
+  var total=0, unknown=0;
+  wish.forEach(function(p){ var v=num(p.price); if(v>0) total+=v; else unknown++; });
+  var msg, sub="";
+  if(!ds.length){
+    msg='아직 다이소 템이 없어';
+    sub='매장 갈 때 까먹지 않게 아래 버튼으로 바로 담아둬!';
+  }else if(!wish.length){
+    if(bought.length){
+      var bt=0; bought.forEach(function(p){ bt+=num(p.price); });
+      msg='다이소 살 것 다 샀어 🎉';
+      sub='샀음 '+bought.length+'개'+(bt>0?' · '+won(bt):'');
+    }else{
+      msg='지금은 살 다이소 템이 없어';
+      sub='다음에 살 게 생기면 바로 담아둬!';
+    }
+  }else{
+    msg='남은 살 것 <b>'+wish.length+'</b>개 · 예상 <b>'+won(total)+'</b>';
+    sub='바구니에 담으면 카드의 ✅ 샀음만 눌러줘'+(unknown>0?' · 가격 미확인 '+unknown+'개는 합계에서 뺐어':'');
+  }
+  bar.innerHTML=
+    '<div class="dsum">'+
+      '<div class="dsum-top">'+
+        '<div class="dsum-ico" aria-hidden="true">🔴</div>'+
+        '<div class="dsum-txt">'+
+          '<div class="t">다이소 가서 살 것 · 매장 체크리스트</div>'+
+          '<div class="m">'+msg+'</div>'+
+          (sub?'<div class="dsum-sub">'+esc(sub)+'</div>':'')+
+        '</div>'+
+      '</div>'+
+      '<button class="btn" type="button" data-act="daisoadd">＋ 다이소 템 바로 추가</button>'+
+    '</div>';
+}
 function render(){
   var all=eachItem();
   paintCounts(all);
   renderChips(all);
+  paintDaisoBar(all);
   var list=filtered();
-  $(".listhead b") && ($("#listCount").textContent=list.length);
+  var lt=$("#listTitle"); if(lt) lt.textContent=st.mode==="daiso"?"다이소 목록":"담은 상품";
+  var lc=$("#listCount"); if(lc) lc.textContent=list.length;
   var el=$("#list");
   if(!list.length){
-    el.innerHTML='<div class="empty"><b>여기엔 아직 비었어 🛍️</b>필터를 풀거나 ＋ 상품 추가로 하나 담아볼까?</div>';
+    el.innerHTML = st.mode==="daiso"
+      ? '<div class="empty"><b>조건에 맞는 다이소 템이 없어 🔴</b>위의 ＋ 다이소 템 바로 추가로 담아두면 매장에서 안 까먹어!</div>'
+      : '<div class="empty"><b>여기엔 아직 비었어 🛍️</b>필터를 풀거나 ＋ 상품 추가로 하나 담아볼까?</div>';
   }else{
     el.innerHTML=list.map(cardHTML).join("");
   }
@@ -826,6 +1000,7 @@ function drawDetail(p){
   var conText=String(p.cons==null?"":p.cons).trim();
   var ph=photoOf(p);
   var gap=num(p.targetPrice)>0 ? num(p.price)-num(p.targetPrice) : 0;
+  var isD=isDaisoItem(p), dcode=isD?codeOf(p):"";
   var gapHTML="";
   if(num(p.targetPrice)>0){
     if(gap<=0) gapHTML='<div class="pb-gap">🎯 목표가 이하야 · 지금이 살 때!</div>';
@@ -865,6 +1040,13 @@ function drawDetail(p){
       '</div>'+
       gapHTML+
     '</div>'+
+    (isD?'<div class="dbox daisobox"><b><span class="e">🔴</span>다이소 매장 정보</b>'+
+      '<div class="daisorow"><span class="k">품번</span><span class="v">'+(dcode?'<span class="code">'+esc(dcode)+'</span>':'<span class="none">아직 없음 · ✏️ 수정에서 넣을 수 있어</span>')+'</span>'+
+        (dcode?'<button class="cp" type="button" data-act="copycode" data-id="'+esc(p.id)+'">📋 복사</button>':'')+'</div>'+
+      '<div class="dcard-acts">'+
+        (dcode?'<a class="dbtn mall" href="'+esc(daisoStockURL(dcode))+'" target="_blank" rel="noopener">🔎 매장 재고 확인</a>':'')+
+        '<a class="dbtn mall" href="'+esc(daisoSearchURL(p))+'" target="_blank" rel="noopener">🔎 다이소몰 검색</a>'+
+      '</div></div>':'')+
     (p.memo?'<div class="dmemobox"><b>📝 내 메모</b>'+esc(p.memo)+'</div>':'')+
     (tipText?'<div class="dbox tips"><b><span class="e">💡</span>찐 꿀팁 · 사는 방법</b><span class="tx">'+esc(tipText)+'</span></div>':'')+
     (conText?'<div class="dbox cons"><b><span class="e">👎</span>솔직 비추 · 주의</b><span class="tx">'+esc(conText)+'</span></div>':'')+
@@ -893,6 +1075,8 @@ function pickerHTML(kind,list,cur){
 }
 function drawForm(d){
   var s=$("#sheet");
+  var isD=!!(d.isDaiso===true||d.isDaiso==="1");
+  var dcode=String(d.code||"").trim();
   var statBtns=STATS.map(function(x){
     return '<button type="button" data-pick="status" data-val="'+x.k+'" aria-pressed="'+((d.status||"wish")===x.k?"true":"false")+'">'+x.e+" "+x.n+'</button>';
   }).join("");
@@ -916,6 +1100,13 @@ function drawForm(d){
     '</div>'+
     field("배송비 · 무배 조건","fShip",d.shipping,"예) 배송비 3,000원 (45,000원↑ 무배)")+
     field("판매처 링크","fUrl",d.url,"https://…")+
+    '<div class="f"><span>매장 구분</span><div class="catpick" id="fIsDaiso" data-val="'+(isD?"1":"0")+'">'+
+      '<button type="button" data-pick="daiso" data-val="0" aria-pressed="'+(!isD?"true":"false")+'">🛍️ 일반 쇼핑</button>'+
+      '<button type="button" data-pick="daiso" data-val="1" aria-pressed="'+(isD?"true":"false")+'" style="--catc:#FFD9DB">🔴 다이소 품목</button>'+
+    '</div></div>'+
+    '<label class="f"><span>다이소 품번 <em style="font-style:normal;color:#8A6E78">(선택)</em></span>'+
+      '<input id="fCode" type="text" inputmode="numeric" value="'+esc(dcode)+'" placeholder="예) 1047686" autocomplete="off">'+
+      '<div class="hint">품번을 넣어두면 매장에서 1탭 복사·다이소몰 재고 확인이 돼요</div></label>'+
     '<label class="f"><span>📝 내 메모</span><textarea id="fMemo" placeholder="왜 담았는지 한 줄">'+esc(d.memo||"")+'</textarea></label>'+
     '<label class="f"><span>💡 찐 꿀팁 · 사는 방법</span><textarea id="fTips" class="tall" placeholder="한 줄에 하나씩 적으면 그대로 나뉘어 보여요">'+esc(d.tips||"")+'</textarea></label>'+
     '<label class="f"><span>👎 솔직 비추 · 주의</span><textarea id="fCons" class="tall" placeholder="단점·주의할 점을 한 줄씩">'+esc(d.cons||"")+'</textarea></label>'+
@@ -942,7 +1133,9 @@ function readForm(){
     memo:val("fMemo"),
     tips:val("fTips"),
     cons:val("fCons"),
-    passReason:val("fPass")
+    passReason:val("fPass"),
+    isDaiso:pick("fIsDaiso","0")==="1",
+    code:val("fCode").trim()
   };
   if(st.draft){
     if(st.draft.photo) d.photo=st.draft.photo;
@@ -1084,6 +1277,10 @@ function openAdd(){
   st.draft={cat:st.cat!=="all"?st.cat:"beauty",owner:st.own!=="all"?st.own:"senni",urgency:"slow",status:"wish"};
   openSheet("form",st.draft);
 }
+function openAddDaiso(){
+  st.draft={cat:st.cat!=="all"?st.cat:"beauty",owner:st.own!=="all"?st.own:"senni",urgency:"slow",status:"wish",isDaiso:true};
+  openSheet("form",st.draft);
+}
 function saveForm(){
   var d=readForm();
   if(!d.name.trim()){ toast("상품 이름은 꼭 넣어줘"); var n=$("#fName"); if(n) n.focus(); return; }
@@ -1093,6 +1290,8 @@ function saveForm(){
   p.price=d.price; p.targetPrice=d.targetPrice;
   p.shipping=d.shipping.trim(); p.url=d.url.trim();
   p.memo=d.memo.trim(); p.tips=d.tips.trim(); p.cons=d.cons.trim(); p.passReason=d.passReason.trim();
+  if(d.isDaiso) p.isDaiso=true; else delete p.isDaiso;
+  if(d.code) p.code=d.code; else delete p.code;
   if(!p.addedAt) p.addedAt=new Date().toISOString().slice(0,10);
   if(d.photo){ p.photo=d.photo; delete p.noPhoto; }
   else if(d.noPhoto){ p.photo=""; p.noPhoto=true; }
@@ -1111,11 +1310,24 @@ document.addEventListener("click",function(e){
   if(actEl){
     var a=actEl.getAttribute("data-act");
     if(a==="close"){ closeSheet(); return; }
+    if(a==="daisoadd"){ openAddDaiso(); return; }
+    if(a==="copycode"){
+      var cp=getItem(actEl.getAttribute("data-id"));
+      var cc=codeOf(cp);
+      if(cc) copyText(cc,"📋 품번 "+cc+" 복사했어!");
+      return;
+    }
+    if(a==="daisobought"){ setStatus(actEl.getAttribute("data-id"),"bought"); return; }
     if(a==="status"){ setStatus(actEl.getAttribute("data-id"),actEl.getAttribute("data-status")); return; }
     if(a==="del"){ removeItem(actEl.getAttribute("data-id")); return; }
     if(a==="edit"){
       var id=actEl.getAttribute("data-id"), p=getItem(id);
-      if(p){ st.draft=JSON.parse(JSON.stringify(p)); openSheet("form",st.draft); }
+      if(p){
+        st.draft=JSON.parse(JSON.stringify(p));
+        if(isDaisoItem(st.draft)) st.draft.isDaiso=true;
+        if(!st.draft.code) st.draft.code=codeOf(st.draft);
+        openSheet("form",st.draft);
+      }
       return;
     }
     if(a==="save"){ saveForm(); return; }
@@ -1144,6 +1356,7 @@ document.addEventListener("click",function(e){
     else if(kind==="owner") wrap=$("#fOwner");
     else if(kind==="urgency") wrap=$("#fUrg");
     else if(kind==="status") wrap=$("#fStatus");
+    else if(kind==="daiso") wrap=$("#fIsDaiso");
     if(wrap) wrap.setAttribute("data-val",pk.getAttribute("data-val"));
     if(wrap) Array.prototype.forEach.call(wrap.querySelectorAll("[data-pick]"),function(b){
       b.setAttribute("aria-pressed",b===pk?"true":"false");
@@ -1155,6 +1368,8 @@ document.addEventListener("click",function(e){
     setStatus(sbtn.getAttribute("data-id"),sbtn.getAttribute("data-status"));
     return;
   }
+  var md=t.closest?t.closest("[data-mode]"):null;
+  if(md){ st.mode=md.getAttribute("data-mode"); render(); return; }
   var sc=t.closest?t.closest("[data-stat]"):null;
   if(sc){ st.stat=sc.getAttribute("data-stat"); render(); return; }
   var cg=t.closest?t.closest("[data-cat]") : null;
@@ -1162,7 +1377,7 @@ document.addEventListener("click",function(e){
   var og=t.closest?t.closest("[data-own]") : null;
   if(og){ st.own=og.getAttribute("data-own"); render(); return; }
   var card=t.closest?t.closest(".pcard[data-id]"):null;
-  if(card&&!t.closest(".abtn")&&!t.closest(".seg3")){ openDetail(card.getAttribute("data-id")); return; }
+  if(card&&!t.closest(".abtn")&&!t.closest(".seg3")&&!t.closest(".dcard-acts")){ openDetail(card.getAttribute("data-id")); return; }
 });
 
 $("#btnSync").addEventListener("click",function(){ openSheet("sync"); });
@@ -1202,7 +1417,8 @@ window.ITEMS={
   items:eachItem, filtered:filtered,
   add:function(p){ saveItem(p); render(); },
   setStatus:setStatus,
-  shipInfo:shipInfo
+  shipInfo:shipInfo,
+  isDaiso:isDaisoItem, codeOf:codeOf
 };
 
 /* ================= 시작 ================= */
