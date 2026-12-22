@@ -2297,7 +2297,7 @@ document.addEventListener("click",function(e){
     });
     return;
   }
-  var mb=t.closest?t.closest("[data-mode]"):null;
+  var mb=t.closest?t.closest("#modeSeg [data-mode]"):null;
   if(mb){ setMode(mb.getAttribute("data-mode")); return; }
   var ab=t.closest?t.closest("[data-area]"):null;
   if(ab){ st.area=ab.getAttribute("data-area"); render(); if(st.area==="전체"&&!st.zone&&!st.flags.length) viewKorea(); else viewPins(); return; }
