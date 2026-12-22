@@ -465,7 +465,7 @@ a{text-decoration:none}
   <div id="daisoBar" hidden></div>
 
   <div class="listhead">
-    <span><span id="listTitle">담은 상품</span> <b id="listCount">0</b></span>
+    <span><span id="listTitle">위시템 목록</span> <b id="listCount">0</b></span>
     <span class="sp"></span>
     <span class="selwrap">
       <select class="qsel" id="sortSel" aria-label="정렬">
@@ -781,12 +781,18 @@ function sorted(list){
   });
   return arr;
 }
+/* 탭별 목록: 위시템 탭 = 일반 위시템만(다이소 제외) · 다이소 탭 = 다이소 품목만 */
+function tabItems(all,mode){
+  var m=mode||st.mode;
+  return all.filter(function(p){ return m==="daiso" ? isDaisoItem(p) : !isDaisoItem(p); });
+}
 function filtered(){
   return sorted(eachItem().filter(function(p){
+    var d=isDaisoItem(p);
+    if(st.mode==="daiso" ? !d : d) return false;
     if(st.stat!=="all" && p.status!==st.stat) return false;
     if(st.cat!=="all" && p.cat!==st.cat) return false;
     if(st.own!=="all" && p.owner!==st.own) return false;
-    if(st.mode==="daiso" && !isDaisoItem(p)) return false;
     return true;
   }));
 }
@@ -865,16 +871,18 @@ function cardHTML(p){
 /* ================= 렌더 ================= */
 function renderChips(all){
   var dList=all.filter(isDaisoItem);
+  var wList=all.filter(function(p){ return !isDaisoItem(p); });
+  var scope=st.mode==="daiso"?dList:wList;
   var mt=$("#modeTabs");
   if(mt){
     mt.innerHTML=
-      '<button class="modebtn'+(st.mode==="all"?" on":"")+'" type="button" role="tab" aria-selected="'+(st.mode==="all"?"true":"false")+'" data-mode="all">🛍️ 전체 위시 <b>'+all.length+'</b></button>'+
+      '<button class="modebtn'+(st.mode==="all"?" on":"")+'" type="button" role="tab" aria-selected="'+(st.mode==="all"?"true":"false")+'" data-mode="all">🛍️ 위시템 <b>'+wList.length+'</b></button>'+
       '<button class="modebtn daiso'+(st.mode==="daiso"?" on":"")+'" type="button" role="tab" aria-selected="'+(st.mode==="daiso"?"true":"false")+'" data-mode="daiso">🔴 다이소 <b>'+dList.length+'</b></button>';
   }
   var sc=$("#statChips");
-  var sh='<button class="chip'+(st.stat==="all"?" on":"")+'" type="button" data-stat="all">전체 <b>'+all.length+'</b></button>';
+  var sh='<button class="chip'+(st.stat==="all"?" on":"")+'" type="button" data-stat="all">전체 <b>'+scope.length+'</b></button>';
   STATS.forEach(function(s){
-    var n=all.filter(function(p){ return p.status===s.k; }).length;
+    var n=scope.filter(function(p){ return p.status===s.k; }).length;
     sh+='<button class="chip'+(st.stat===s.k?" on":"")+'" type="button" data-stat="'+s.k+'">'+s.e+" "+s.n+' <b>'+n+'</b></button>';
   });
   sc.innerHTML=sh;
@@ -882,7 +890,7 @@ function renderChips(all){
   var cc=$("#catChips");
   var ch='<button class="chip cat'+(st.cat==="all"?" on":"")+'" type="button" data-cat="all">전체</button>';
   CATS.forEach(function(c){
-    var n=all.filter(function(p){ return p.cat===c.k; }).length;
+    var n=scope.filter(function(p){ return p.cat===c.k; }).length;
     ch+='<button class="chip cat'+(st.cat===c.k?" on":"")+'" type="button" data-cat="'+c.k+'" style="--catc:'+c.chip+'">'+c.e+" "+c.n+' <b>'+n+'</b></button>';
   });
   cc.innerHTML=ch;
@@ -890,17 +898,18 @@ function renderChips(all){
   var oc=$("#ownChips");
   var oh='<button class="chip'+(st.own==="all"?" on":"")+'" type="button" data-own="all">누구든</button>';
   OWNS.forEach(function(o){
-    var n=all.filter(function(p){ return p.owner===o.k; }).length;
+    var n=scope.filter(function(p){ return p.owner===o.k; }).length;
     oh+='<button class="chip'+(st.own===o.k?" on":"")+'" type="button" data-own="'+o.k+'">'+o.e+" "+o.n+' <b>'+n+'</b></button>';
   });
   oc.innerHTML=oh;
 }
 function paintCounts(all){
-  var w=all.filter(function(p){ return p.status==="wish"; }).length;
-  var b=all.filter(function(p){ return p.status==="bought"; }).length;
-  var x=all.filter(function(p){ return p.status==="pass"; }).length;
+  var scope=tabItems(all);
+  var w=scope.filter(function(p){ return p.status==="wish"; }).length;
+  var b=scope.filter(function(p){ return p.status==="bought"; }).length;
+  var x=scope.filter(function(p){ return p.status==="pass"; }).length;
   var sub=$("#subline");
-  if(sub) sub.innerHTML="찜 <b>"+w+"</b> · 샀음 <b>"+b+"</b> · 패스 <b>"+x+"</b>";
+  if(sub) sub.innerHTML=(st.mode==="daiso"?"다이소 · ":"")+"찜 <b>"+w+"</b> · 샀음 <b>"+b+"</b> · 패스 <b>"+x+"</b>";
 }
 function paintDaisoBar(all){
   var bar=$("#daisoBar");
@@ -948,13 +957,22 @@ function render(){
   renderChips(all);
   paintDaisoBar(all);
   var list=filtered();
-  var lt=$("#listTitle"); if(lt) lt.textContent=st.mode==="daiso"?"다이소 목록":"담은 상품";
+  var lt=$("#listTitle"); if(lt) lt.textContent=st.mode==="daiso"?"다이소 목록":"위시템 목록";
   var lc=$("#listCount"); if(lc) lc.textContent=list.length;
+  var fab=$("#fabAdd"); if(fab) fab.textContent=st.mode==="daiso"?"＋ 다이소 템 추가":"＋ 상품 추가";
   var el=$("#list");
   if(!list.length){
-    el.innerHTML = st.mode==="daiso"
-      ? '<div class="empty"><b>조건에 맞는 다이소 템이 없어 🔴</b>위의 ＋ 다이소 템 바로 추가로 담아두면 매장에서 안 까먹어!</div>'
-      : '<div class="empty"><b>여기엔 아직 비었어 🛍️</b>필터를 풀거나 ＋ 상품 추가로 하나 담아볼까?</div>';
+    var scopeAll=tabItems(all);
+    var otherAll=tabItems(all, st.mode==="daiso"?"all":"daiso");
+    var emptyHTML;
+    if(st.mode==="daiso"){
+      emptyHTML='<div class="empty"><b>조건에 맞는 다이소 템이 없어 🔴</b>'+(scopeAll.length?'필터를 풀어보거나 위의 ＋ 다이소 템 바로 추가로 담아둬!':'위의 ＋ 다이소 템 바로 추가로 담아두면 매장에서 안 까먹어!')+'</div>';
+    }else if(!scopeAll.length && otherAll.length){
+      emptyHTML='<div class="empty"><b>일반 위시템은 아직 비었어 🛍️</b>다이소 템은 🔴 다이소 탭에 따로 모아뒀어 · ＋ 상품 추가로 하나 담아볼까?</div>';
+    }else{
+      emptyHTML='<div class="empty"><b>여기엔 아직 비었어 🛍️</b>필터를 풀거나 ＋ 상품 추가로 하나 담아볼까?</div>';
+    }
+    el.innerHTML=emptyHTML;
   }else{
     el.innerHTML=list.map(cardHTML).join("");
   }
@@ -1274,7 +1292,7 @@ function openDetail(id){
   render();
 }
 function openAdd(){
-  st.draft={cat:st.cat!=="all"?st.cat:"beauty",owner:st.own!=="all"?st.own:"senni",urgency:"slow",status:"wish"};
+  st.draft={cat:st.cat!=="all"?st.cat:"beauty",owner:st.own!=="all"?st.own:"senni",urgency:"slow",status:"wish",isDaiso:false};
   openSheet("form",st.draft);
 }
 function openAddDaiso(){
@@ -1299,6 +1317,8 @@ function saveForm(){
   st.draft=null;
   closeSheet();
   st.sel=p.id;
+  /* 저장한 품목이 보이도록 매장 구분에 맞는 탭으로 맞춰준다 */
+  st.mode=isDaisoItem(p)?"daiso":"all";
   render();
   toast("저장했어 🛍️ "+p.name);
 }
@@ -1381,7 +1401,7 @@ document.addEventListener("click",function(e){
 });
 
 $("#btnSync").addEventListener("click",function(){ openSheet("sync"); });
-$("#fabAdd").addEventListener("click",openAdd);
+$("#fabAdd").addEventListener("click",function(){ if(st.mode==="daiso") openAddDaiso(); else openAdd(); });
 $("#backdrop").addEventListener("click",closeSheet);
 $("#lightbox").addEventListener("click",closeLightbox);
 $("#sortSel").addEventListener("change",function(e){ st.sort=e.target.value; render(); });
