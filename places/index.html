@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>센니&amp;쿵야 위시맵 · 전국 스페셜티 커피맵</title>
-<meta name="description" content="센니&쿵야 위시맵 — 가고 싶은 맛집·쇼핑·놀거리·카페를 지도에 꽂아두고, 둘이 실시간으로 같이 쓰는 위시 리스트">
+<meta name="description" content="센니&쿵야 위시맵 — 가고 싶은 맛집·카페·쇼핑·놀거리·숙소·온천·마사지·의료·명소를 지도에 꽂아두고, 둘이 실시간으로 같이 쓰는 위시 리스트">
 <meta name="theme-color" content="#FFF6F8">
 <meta name="color-scheme" content="light">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -631,13 +631,19 @@ function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){
   return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 
 /* ================= 카테고리·지역 =================
-   맛집=코랄 · 쇼핑=핫핑크 · 놀거리=라벤더 · 카페=라떼 · 기타=레몬+스카이 */
+   10개 세부 카테고리 — 맛집=코랄 · 카페=라떼 · 쇼핑=핫핑크 · 놀거리=라벤더 · 숙소=민트
+   · 온천·사우나=앰버 · 마사지=오키드 · 의료=소프트레드 · 명소·산책=리프그린 · 기타=스카이 */
 var CATS=[
-  {k:"food", n:"맛집",  e:"🍽️", c:"#FFB49B", chip:"#FFE2D6", ink:"#8A3F26"},
-  {k:"shop", n:"쇼핑",  e:"🛍️", c:"#FFA3C7", chip:"#FFDFEB", ink:"#8A2A4F"},
-  {k:"play", n:"놀거리",e:"🎡", c:"#C9B6F5", chip:"#ECE4FF", ink:"#4A3A82"},
-  {k:"cafe", n:"카페",  e:"☕", c:"#DCB68F", chip:"#F6E7D6", ink:"#6B4A2A"},
-  {k:"etc",  n:"기타",  e:"✨", c:"#A9D9F2", chip:"#E4F2FB", ink:"#255A76"}
+  {k:"food",   n:"맛집",       e:"🍽️", c:"#FFB49B", chip:"#FFE2D6", ink:"#8A3F26"},
+  {k:"cafe",   n:"카페",       e:"☕", c:"#DCB68F", chip:"#F6E7D6", ink:"#6B4A2A"},
+  {k:"shop",   n:"쇼핑",       e:"🛍️", c:"#FFA3C7", chip:"#FFDFEB", ink:"#8A2A4F"},
+  {k:"play",   n:"놀거리",     e:"🎡", c:"#C9B6F5", chip:"#ECE4FF", ink:"#4A3A82"},
+  {k:"stay",   n:"숙소",       e:"🏨", c:"#97D8C4", chip:"#DFF5EE", ink:"#1B5E50"},
+  {k:"sauna",  n:"온천·사우나",e:"♨️", c:"#FFD06B", chip:"#FFF0C4", ink:"#7A5200"},
+  {k:"massage",n:"마사지",     e:"💆‍♀️", c:"#E3A9E8", chip:"#F9E0FA", ink:"#6B2B70"},
+  {k:"medical",n:"의료",       e:"🏥", c:"#FF9AA0", chip:"#FFE0E2", ink:"#8A2630"},
+  {k:"spot",   n:"명소·산책",  e:"🌿", c:"#A8DB8F", chip:"#E5F5DA", ink:"#2E6325"},
+  {k:"etc",    n:"기타",       e:"✨", c:"#A9D9F2", chip:"#E4F2FB", ink:"#255A76"}
 ];
 var CATMAP={}; CATS.forEach(function(c){ CATMAP[c.k]=c; });
 var REGIONS=["서울","울산","부산","경기","제주","강원","경북","경남","기타"];
@@ -771,7 +777,7 @@ var SEED3={
 var SEED4={
   id:"p-potalaka", photo:"img/p-potalaka.jpg",
   name:"포타라카 낙산비치웰니스",
-  region:"강원", cat:"etc",
+  region:"강원", cat:"stay",
   addr:"강원 양양군 강현면 낙산사로 73",
   lat:38.12348, lng:128.63077,
   hours:"체크인 15:00 · 체크아웃 11:00 (조식 07:00~12:00)",
@@ -787,7 +793,7 @@ var SEED4={
 var SEED5={
   id:"p-slowocean", photo:"img/p-slowocean.jpg",
   name:"슬로우오션&히든포레스트 풀빌라",
-  region:"경북", cat:"etc",
+  region:"경북", cat:"stay",
   addr:"경북 포항시 북구 송라면 동해대로3218번길 39",
   lat:36.25143, lng:129.37254,
   hours:"입실 15:00 · 퇴실 11:00 (야외풀 15:00~20:00, 금·토 성인 22:00)",
@@ -851,7 +857,7 @@ var SEED8={
 var SEED9={
   id:"p-supaeseo", photo:"img/p-supaeseo.jpg",
   name:"양산 숲애서",
-  region:"경남", cat:"play",
+  region:"경남", cat:"sauna",
   addr:"경남 양산시 탑골길 248",
   lat:35.41705, lng:129.20626,
   hours:"당일형 10:00~17:00 (운영 수~월 · 매주 화요일 정기휴관·공휴일은 운영 · 055-379-8520)",
@@ -867,7 +873,7 @@ var SEED9={
 var SEED10={
   id:"p-jungderm", photo:"img/p-jungderm.jpg",
   name:"정피부과의원 (구 정민자피부과)",
-  region:"울산", cat:"etc",
+  region:"울산", cat:"medical",
   addr:"울산 남구 삼산로 272, 1201호 (삼산동)",
   lat:35.53890, lng:129.33688,
   hours:"평일 10:00~20:00 (접수마감 19:30 · 점심 12:30~14:00 · 토/일/공휴일 휴진 · 052-707-1234)",
@@ -899,7 +905,7 @@ var SEED11={
 var SEED12={
   id:"p-byeongyeongseong", photo:"img/p-byeongyeongseong.jpg",
   name:"울산 경상좌도병영성",
-  region:"울산", cat:"etc",
+  region:"울산", cat:"spot",
   addr:"울산 중구 서동 149-8 외 (동동·서동·남외동 일원)",
   lat:35.57676, lng:129.34361,
   hours:"연중무휴 24시간 (야간 조명 점등)",
@@ -916,7 +922,7 @@ var SEED12={
 var SEED13={
   id:"p-byeolnansup", photo:"img/p-byeolnansup.jpg",
   name:"입화산 별난숲 산림휴양관",
-  region:"울산", cat:"etc",
+  region:"울산", cat:"stay",
   addr:"울산 중구 입화1길 2-22 (다운동 8)",
   lat:35.57693, lng:129.27732,
   hours:"입실 14:00 · 퇴실 11:00 (매주 화요일 휴장)",
@@ -933,7 +939,7 @@ var SEED13={
 var SEED14={
   id:"p-millennium-forest", photo:"img/p-millennium-forest.jpg",
   name:"경북천년숲정원",
-  region:"경북", cat:"etc",
+  region:"경북", cat:"spot",
   addr:"경북 경주시 통일로 366-4 (남산동)",
   lat:35.81190, lng:129.24215,
   hours:"동절기(11~2월) 10:00~16:00 (입장마감 15:30) / 하절기(3~10월) 10:00~17:00 (입장마감 16:30) · 1/1·설·추석 당일 휴무",
@@ -950,7 +956,7 @@ var SEED14={
 var SEED15={
   id:"p-guryangri-ginkgo", photo:"img/p-guryangri-ginkgo.jpg",
   name:"울주 구량리 은행나무",
-  region:"울산", cat:"etc",
+  region:"울산", cat:"spot",
   addr:"울산 울주군 두서면 구량리 860",
   lat:35.62122, lng:129.13501,
   hours:"상시 개방 · 연중무휴 (오전~15시 이전 추천)",
@@ -967,7 +973,7 @@ var SEED15={
 var SEED16={
   id:"p-vitamin-anma",
   name:"비타민안마원",
-  region:"울산", cat:"etc",
+  region:"울산", cat:"massage",
   addr:"울산 남구 화합로 175, 5층 (삼산동 1524-8)",
   lat:35.54032, lng:129.33920,
   hours:"월~금 10:00~21:00 (휴게 12:00~13:00) · 토 10:00~20:00 · 일 휴무",
@@ -984,7 +990,7 @@ var SEED16={
 var SEED17={
   id:"p-beijing-therapy",
   name:"베이징테라피",
-  region:"울산", cat:"etc",
+  region:"울산", cat:"massage",
   addr:"울산 남구 왕생로128번길 5, 2층 (달동 1315-9)",
   lat:35.54470, lng:129.32928,
   hours:"매일 10:00~22:00 (일요일 14:00 오픈)",
@@ -1001,7 +1007,7 @@ var SEED17={
 var SEED18={
   id:"p-woman-for-you",
   name:"우먼포유",
-  region:"울산", cat:"etc",
+  region:"울산", cat:"massage",
   addr:"울산 남구 화합로194번길 22, 2층 (삼산동 1560-1)",
   lat:35.54165, lng:129.34205,
   hours:"월~토 09:00~19:00 (100% 예약제)",
@@ -1018,7 +1024,7 @@ var SEED18={
 var SEED19={
   id:"p-queen-therapy",
   name:"퀸테라피",
-  region:"울산", cat:"etc",
+  region:"울산", cat:"massage",
   addr:"울산 동구 녹수길 80, 3층 (전하동 550-165)",
   lat:35.51380, lng:129.42671,
   hours:"11:00~익일 01:00/02:00 (화요일 휴무 표기 있어 사전 확인 필수)",
@@ -1068,7 +1074,7 @@ var SEED21={
 var SEED22={
   id:"p-nokcheon-hotel", photo:"img/p-nokcheon-hotel.jpg",
   name:"녹천온천호텔",
-  region:"부산", cat:"etc",
+  region:"부산", cat:"sauna",
   addr:"부산 동래구 금강공원로26번길 31",
   lat:35.22052, lng:129.08090,
   hours:"당일 가족탕 09:00~22:00 (연중무휴) · 숙박 체크인 평일 15:00 / 주말 17:00 · 체크아웃 11:00",
@@ -1163,7 +1169,7 @@ function seedCoffeeIfNeeded(force){
     if(added && window.PLACENotify) window.PLACENotify();
   }catch(e){}
 }
-window.RESEED_AFTER_ADOPT=function(){ seedCoffeeIfNeeded(true); };
+window.RESEED_AFTER_ADOPT=function(){ seedCoffeeIfNeeded(true); if(migrateSeedCats(true)) render(); };
 function seedIfNeeded(){
   try{
     if(LS.getItem("wish_seeded")) return;
@@ -1176,6 +1182,47 @@ function seedIfNeeded(){
     LS.setItem("wish_seeded","1");
     if(window.PLACENotify) window.PLACENotify();
   }catch(e){}
+}
+
+/* ================= 카테고리 10종 개편 마이그레이션 (v24) =================
+   이미 폰·Firebase에 저장된 13개 시드가 구 카테고리(etc, 숲애서=play)로 남아 있으면
+   새 세부 카테고리로 1회 바꿔 저장한다. 사용자 커스텀 장소나 이미 다른 카테고리로
+   바꾼 기록은 건드리지 않는다. RTDB에서 늦게 내려온 구 기록도 다시 잡도록
+   render()에서 확인한다. */
+var CAT_MIGRATED_KEY="cat_migrated_v24";
+var CAT_MIGRATE=[
+  {id:"p-potalaka", from:"etc", to:"stay"},
+  {id:"p-slowocean", from:"etc", to:"stay"},
+  {id:"p-supaeseo", from:"play", to:"sauna"},
+  {id:"p-jungderm", from:"etc", to:"medical"},
+  {id:"p-byeongyeongseong", from:"etc", to:"spot"},
+  {id:"p-byeolnansup", from:"etc", to:"stay"},
+  {id:"p-millennium-forest", from:"etc", to:"spot"},
+  {id:"p-guryangri-ginkgo", from:"etc", to:"spot"},
+  {id:"p-vitamin-anma", from:"etc", to:"massage"},
+  {id:"p-beijing-therapy", from:"etc", to:"massage"},
+  {id:"p-woman-for-you", from:"etc", to:"massage"},
+  {id:"p-queen-therapy", from:"etc", to:"massage"},
+  {id:"p-nokcheon-hotel", from:"etc", to:"sauna"}
+];
+function migrateSeedCats(force){
+  var n=0;
+  try{
+    if(!force && LS.getItem(CAT_MIGRATED_KEY)==="1") return 0;
+    if(window.PLACEApplying) return 0;
+    CAT_MIGRATE.forEach(function(m){
+      var raw=LS.getItem(PFX+m.id);
+      if(!raw) return;
+      var p=null;
+      try{ p=JSON.parse(raw); }catch(e){ p=null; }
+      if(!p || p.cat!==m.from) return;
+      p.cat=m.to;
+      savePlace(p);
+      n++;
+    });
+    LS.setItem(CAT_MIGRATED_KEY,"1");
+  }catch(e){}
+  return n;
 }
 
 /* ================= 🗓️ 시즌 추천 메타 =================
@@ -1252,14 +1299,14 @@ function filtered(){
     if(!inMode(p)) return false;
     if(m==="wish"){
       if(st.region!=="전체" && p.region!==st.region) return false;
-      if(st.cat!=="all" && p.cat!==st.cat) return false;
+      if(st.cat!=="all" && catOf(p.cat).k!==st.cat) return false;
     }else{
       var a=areaOf(p);
       if(st.area==="전체"){ /* 전체 */ }
       else if(st.area==="기타"){ if(a!=="기타") return false; }
       else if(a!==st.area) return false;
       if(st.zone && !(isC(p) && (p.zones||[]).indexOf(st.zone)>=0)) return false;
-      if(st.cat!=="all" && m==="both" && p.cat!==st.cat) return false;
+      if(st.cat!=="all" && m==="both" && catOf(p.cat).k!==st.cat) return false;
     }
     if(st.flags.length){
       if(!isC(p)) return false;
@@ -1586,8 +1633,7 @@ function renderChips(all){
     ct.hidden=false;
     var h2='<button class="chip cat'+(st.cat==="all"?" on":"")+'" type="button" data-cat="all">전체</button>';
     CATS.forEach(function(c){
-      var n=pool.filter(function(p){ return p.cat===c.k; }).length;
-      if(!n && st.cat!==c.k) return;
+      var n=pool.filter(function(p){ return catOf(p.cat).k===c.k; }).length;
       h2+='<button class="chip cat'+(st.cat===c.k?" on":"")+'" type="button" data-cat="'+c.k+'" style="--catc:'+c.chip+'">'+c.e+" "+c.n+' <b>'+n+'</b></button>';
     });
     ct.innerHTML=h2;
@@ -1595,8 +1641,7 @@ function renderChips(all){
     ct.hidden=false;
     var h3='<button class="chip cat'+(st.cat==="all"?" on":"")+'" type="button" data-cat="all">전체</button>';
     CATS.forEach(function(c){
-      var n=pool.filter(function(p){ return p.cat===c.k; }).length;
-      if(!n && st.cat!==c.k) return;
+      var n=pool.filter(function(p){ return catOf(p.cat).k===c.k; }).length;
       h3+='<button class="chip cat'+(st.cat===c.k?" on":"")+'" type="button" data-cat="'+c.k+'" style="--catc:'+c.chip+'">'+c.e+" "+c.n+' <b>'+n+'</b></button>';
     });
     ct.innerHTML=h3;
@@ -1752,6 +1797,7 @@ function renderBanner(){
     '<div class="sb-chips">'+chips+'</div>';
 }
 function render(){
+  try{ if(LS.getItem(CAT_MIGRATED_KEY)==="1") migrateSeedCats(true); }catch(e){}
   var all=eachPlace();
   paintCounts(all);
   renderChips(all);
@@ -1880,8 +1926,9 @@ function drawForm(d){
   var regionOpts=REGIONS.map(function(r){
     return '<option value="'+esc(r)+'"'+(d.region===r?" selected":"")+'>'+esc(r)+'</option>';
   }).join("");
+  var dcat=catOf(d.cat).k;
   var catBtns=CATS.map(function(c){
-    return '<button type="button" data-catpick="'+c.k+'" aria-pressed="'+(d.cat===c.k?"true":"false")+'" style="--catc:'+c.chip+'">'+c.e+" "+c.n+'</button>';
+    return '<button type="button" data-catpick="'+c.k+'" aria-pressed="'+(dcat===c.k?"true":"false")+'" style="--catc:'+c.chip+'">'+c.e+" "+c.n+'</button>';
   }).join("");
   var isCF=(d.kind==="coffee");
   var areaOpts=COFFEE_AREAS.map(function(a){
@@ -1906,10 +1953,8 @@ function drawForm(d){
         '<button class="pb" type="button" data-act="fphoto">'+(d.photo?"바꾸기":"고르기")+'</button>'+
         (d.photo?'<button class="pb" type="button" data-act="fphotodel">빼기</button>':'')+
       '</div></div>'+
-    '<div class="row2">'+
-      '<label class="f"><span>지역</span><select id="fRegion">'+regionOpts+'</select></label>'+
-      '<div class="f"><span>카테고리</span><div class="catpick" id="fCat" data-val="'+(d.cat||"food")+'">'+catBtns+'</div></div>'+
-    '</div>'+
+    '<label class="f"><span>지역</span><select id="fRegion">'+regionOpts+'</select></label>'+
+    '<div class="f"><span>카테고리</span><div class="catpick" id="fCat" data-val="'+dcat+'">'+catBtns+'</div></div>'+
     '<label class="f"><span>주소</span><input id="fAddr" type="text" value="'+esc(d.addr||"")+'" placeholder="예) 서울 중구 마장로 30 Team204" autocomplete="off"></label>'+
     '<div class="coordline'+(has?" has":"")+'" id="coordLine">'+
       '<span id="coordTxt">'+(has?'📍 '+Number(d.lat).toFixed(5)+", "+Number(d.lng).toFixed(5):'좌표 없이도 저장돼 · 주소로 찾거나 지도에서 찍어줘')+'</span>'+
@@ -2410,6 +2455,7 @@ window.PLACES={
 function boot(){
   seedIfNeeded();
   seedCoffeeIfNeeded();
+  migrateSeedCats(false);
   try{ var sm=LS.getItem("wish_mode"); if(sm==="coffee"||sm==="both"||sm==="wish") st.mode=sm; }catch(e){}
   syncModeUI();
   renderLegend();
