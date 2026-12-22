@@ -985,7 +985,7 @@ var SEED=[{
     booking:"현대차 복지 휴양소 당첨 · 0원 (휴포탈 당첨 내역 확인)",
     address:"서귀포시 표선면 민속해안로 537",
     budgetNote:"항공 160,800원(복지포인트) + 김해 리무진 35,200원 = 약 19.6만 원. 식비·사우나·택시는 별도.",
-    routes:JEJU_ROUTES,alerts:JEJU_ALERTS,frev:2,
+    routes:JEJU_ROUTES,alerts:JEJU_ALERTS,frev:3,
     flights:JEJU_FLIGHTS,
     flightPrice:JEJU_FARE,
     notes:JEJU_NOTES
@@ -1042,6 +1042,8 @@ var SEED=[{
     {k:"food",name:"표선 해녀의집",note:"아침 08:30 오픈 · 해산물·전복죽 해장",more:"전복죽 12,000원~",tags:["아침"]},
     {k:"food",name:"마고 베이커리",note:"호텔 1층 · 커피·디저트 테이크아웃",more:"",phone:"064-780-8387",move:"호텔 내",tags:["호텔 내"]},
     {k:"food",name:"표선하다",note:"오션뷰 카페 · 젤라또·소금빵 · 도보 3~5분",more:"",tags:["카페","바다뷰"]},
+    {k:"food",name:"커피모",note:"표선 로스터리 · 대전 15년 로스터 장인 · 싱글오리진 핸드드립·생초콜릿 · 아침 8시 오픈\n1/31(토) 체크인 날 추천(토 10:00~17:00) · 일요일 휴무",more:"아메리카노 4,500 · 싱글오리진 5,000~ · 생초콜릿",phone:"0507-1384-9226",move:"해비치에서 차 5분",tags:["카페","일 휴무","표선 로스터리"]},
+    {k:"food",name:"택하다, 커피",note:"표선 가시리 숲속 로스터리 · 매일 직접 로스팅 · 하프 핸드드립 반값 리필 · 11:00~18:00(목 휴무)\n14세 이상 입장 · 가시리사무소 경유로 길 안내",more:"핸드드립 8,000 내외 · 리필 반값",phone:"010-6799-1031",move:"해비치에서 택시 15분",tags:["카페","목 휴무","표선 로스터리"]},
     {k:"see",name:"표선해수욕장 · 올레 4코스",note:"해비치 바로 앞 백사장·해안도로 · 아침 러닝 코스",more:"무료",tags:["도보","러닝"]},
     {k:"see",name:"제주민속촌",note:"해비치 도보 3분 · 투숙객 30% 할인",more:"10,500원",phone:"064-787-4501",move:"도보 3분",tags:["할인"]},
     {k:"see",name:"성산일출봉",note:"표선에서 급행 101번 34분 · 성인 5,000원",more:"입장 5,000원",phone:"064-783-0959",move:"101번 34분",tags:["06:00~18:00","첫째 월 휴무"]},
@@ -1211,6 +1213,7 @@ function upgradeTrip(m){
   if(ch) setMeta(m);
   upgradeJejuFlights();
   upgradeJejuStaff();
+  upgradeJejuPyoseon();
 }
 /* ---- 2026-12-08 제주 항공권 발권 확정 → 이미 받아둔 폰·쿵야 폰에도 반영 ---- */
 function upgradeJejuFlights(){
@@ -1382,6 +1385,19 @@ function upgradeJejuStaff(){
   });
 
   m.frev=2;
+  setMeta(m);
+}
+/* ---- 2026-12-22 표선 스페셜티 로스터리 2곳(커피모·택하다 커피) → 이미 받아둔 폰에도 반영 ---- */
+function upgradeJejuPyoseon(){
+  var m=getMeta("jeju");
+  if(!m||Number(m.frev)>=3) return;
+  function has(name){ return all("plc","jeju").some(function(o){ return (o.name||"")===name; }); }
+  /* 맛집 탭에 표선 스페셜티 로스터리 2곳 — 없는 폰에만 넣고 기존 일정·예산·항공은 건드리지 않는다 */
+  if(!has("커피모"))
+    add("plc","jeju",{k:"food",name:"커피모",note:"표선 로스터리 · 대전 15년 로스터 장인 · 싱글오리진 핸드드립·생초콜릿 · 아침 8시 오픈\n1/31(토) 체크인 날 추천(토 10:00~17:00) · 일요일 휴무",more:"아메리카노 4,500 · 싱글오리진 5,000~ · 생초콜릿",phone:"0507-1384-9226",move:"해비치에서 차 5분",tags:["카페","일 휴무","표선 로스터리"]});
+  if(!has("택하다, 커피"))
+    add("plc","jeju",{k:"food",name:"택하다, 커피",note:"표선 가시리 숲속 로스터리 · 매일 직접 로스팅 · 하프 핸드드립 반값 리필 · 11:00~18:00(목 휴무)\n14세 이상 입장 · 가시리사무소 경유로 길 안내",more:"핸드드립 8,000 내외 · 리필 반값",phone:"010-6799-1031",move:"해비치에서 택시 15분",tags:["카페","목 휴무","표선 로스터리"]});
+  m.frev=3;
   setMeta(m);
 }
 function migrateMemos(id){

@@ -620,7 +620,7 @@ body[data-mode="coffee"] #catChips{display:none}
 <input type="file" id="photoInput" accept="image/*" hidden>
 <div class="toast" id="toast" hidden></div>
 
-<script src="coffee-data.js?v=1"></script>
+<script src="coffee-data.js?v=2"></script>
 <script src="sync.js?v=4"></script>
 <script>
 (function(){
@@ -648,6 +648,8 @@ var COFFEE_AREAS=window.COFFEE_AREAS||["서울·수도권","부산·울산","대
 var COFFEE_ZONES=window.COFFEE_ZONES||[];
 var COFFEE_FLAGS=window.COFFEE_FLAGS||[];
 var CSEED_KEY="coffee_seeded_v1";
+var CSEED_IDS="coffee_seeded_ids_v2";
+var CSEED_OLD_N=41; /* v1(2026-12-22 오전)에 들어 있던 41곳 — 이 기기에서 이미 시드한 것으로 간주해 지운 곳을 되살리지 않는다 */
 function isC(p){ return !!(p&&p.kind==="coffee"); }
 function areaOf(p){
   if(isC(p)) return p.area||"기타";
@@ -1125,25 +1127,40 @@ function photoOf(p){
   if(p.noPhoto) return "";                       /* 센니 님이 🗑️로 뻔 곳은 다시 안 살아난다 */
   return p.photo||seedPhoto(p.id);
 }
-/* 커피 시드는 위시맵 시드와 따로 — 이미 위시 데이터가 있는 폰에서도 한 번만 넣는다 */
+/* 커피 시드는 위시맵 시드와 따로 — 이미 coffee_seeded_v1 이 실행된 폰에서도
+   새로 추가된 곳(coffee_seeded_ids_v2 에 아직 없는 id)만 안전하게 보충한다.
+   이미 있는 항목(visited·star·fav·memo·photo 포함)은 절대 덮어쓰지 않고,
+   사용자가 지운 곳은 id 기록을 남겨 다시 살아나지 않게 한다. */
 function seedCoffeeIfNeeded(force){
   try{
-    var has=false;
-    eachPlace().forEach(function(p){ if(isC(p)) has=true; });
-    if(LS.getItem(CSEED_KEY) && !(force&&!has)) return;
-    if(has){ LS.setItem(CSEED_KEY,"1"); return; }
     if(!COFFEE_SEEDS.length) return;
     var now=Date.now();
+    var reg=null;
+    try{ reg=JSON.parse(LS.getItem(CSEED_IDS)||"null"); }catch(e){ reg=null; }
+    var v1=LS.getItem(CSEED_KEY)==="1";
+    if(!Array.isArray(reg)){
+      /* v1 기기: 기존 41곳은 '이미 시드함'으로 등록(지운 곳 되살리기 방지) — 새로 붙인 21곳만 보충 */
+      reg=v1?COFFEE_SEEDS.slice(0,CSEED_OLD_N).map(function(s){return s.id;}):[];
+    }
+    var have={};
+    eachPlace().forEach(function(p){ if(isC(p)) have[p.id]=1; });
+    var added=0;
     COFFEE_SEEDS.forEach(function(s,i){
-      if(LS.getItem(PFX+s.id)) return;
+      if(reg.indexOf(s.id)>=0) return;
+      reg.push(s.id);
+      if(have[s.id]) return;              /* 이미 있으면 손대지 않음 (사용자 기록 보존) */
+      if(LS.getItem(PFX+s.id)) return;    /* 로컬에 흔적이 있으면 덮어쓰지 않음 */
       var p=JSON.parse(JSON.stringify(s));
       p.photo="img/coffee-"+s.id.slice(2)+".jpg";
       p.seed=1;
       p.u=now-i;
-      LS.setItem(PFX+p.id, JSON.stringify(p));
+      if(typeof savePlace==="function") savePlace(p);
+      else LS.setItem(PFX+p.id, JSON.stringify(p));
+      added++;
     });
+    LS.setItem(CSEED_IDS, JSON.stringify(reg));
     LS.setItem(CSEED_KEY,"1");
-    if(window.PLACENotify) window.PLACENotify();
+    if(added && window.PLACENotify) window.PLACENotify();
   }catch(e){}
 }
 window.RESEED_AFTER_ADOPT=function(){ seedCoffeeIfNeeded(true); };
