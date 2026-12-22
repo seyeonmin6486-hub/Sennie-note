@@ -1,5 +1,5 @@
 /* 센니 노트 서비스워커 — 오프라인에서도 열리고, 업데이트는 다음 실행에 반영 */
-var CACHE = 'senni-note-v22';
+var CACHE = 'senni-note-v23';
 var ASSETS = [
   './',
   './index.html',
@@ -8,7 +8,7 @@ var ASSETS = [
   './assets/library.css?v=8',
   './assets/app.js?v=11',
   './assets/library.js?v=6',
-  './assets/data.js?v=13',
+  './assets/data.js?v=14',
   './icons/icon.svg',
   './icons/icon-192.png',
   './icons/icon-512.png',
