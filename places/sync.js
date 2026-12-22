@@ -495,6 +495,7 @@ function adopt(remote){
   S.synced=true;
   saveStore();
   rerender();
+  try{ if(window.RESEED_AFTER_ADOPT) window.RESEED_AFTER_ADOPT(); }catch(e){}
 }
 
 /* ================= 초대 링크 ================= */

@@ -1,9 +1,10 @@
 /* 센니&쿵야 위시맵 service worker */
-const CACHE = 'senni-places-v21';
+const CACHE = 'senni-places-v22';
 const ASSETS = [
   './',
   './index.html',
-  './sync.js?v=3',
+  './sync.js?v=4',
+  './coffee-data.js?v=1',
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png',
@@ -13,7 +14,13 @@ const ASSETS = [
   './img/p-nokcheon-hotel.jpg',
   './img/p-starbucks-namsan.jpg',
   './assets/ag-coffee.jpg',
-  './assets/busan-3006.jpg'
+  './assets/busan-3006.jpg',
+  './img/coffee-coffeelibre.jpg',
+  './img/coffee-momos.jpg',
+  './img/coffee-bohemian.jpg',
+  './img/coffee-centercoffee.jpg',
+  './img/coffee-rule.jpg',
+  './img/coffee-finder.jpg'
 ];
 
 self.addEventListener('install', e => {
