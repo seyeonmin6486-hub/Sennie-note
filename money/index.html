@@ -1545,6 +1545,40 @@ textarea,input,select{font-family:"Gowun Dodum",sans-serif}
   font-family:"Jua",sans-serif;font-size:10px;color:var(--cocoa);white-space:nowrap}
 .vUseLive{flex:1;min-width:0;font-size:10px;font-weight:700;color:var(--brand-ink);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vUseLive.warn{color:#C0392B}
+
+/* =========================================================
+   🎟️ 2026-12-23 v69 — 기프티콘 사진 · D-day 배지 · 라이트박스 · 사용완료
+   ========================================================= */
+.vw-item .vi-thumb{flex:none;width:34px;height:34px;border-radius:9px;border:1.5px solid var(--line2);overflow:hidden;background:#fff;display:grid;place-items:center}
+.vw-item .vi-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.vw-item .vi-side{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.vw-dday{display:inline-flex;align-items:center;justify-content:center;height:17px;padding:0 6px;border-radius:7px;border:1.5px solid var(--line2);background:var(--card);font-family:"Jua",sans-serif;font-size:9.5px;color:var(--ink2);letter-spacing:-.02em;white-space:nowrap}
+.vw-dday.mint{background:#CBEEDF;border-color:#3E8E72;color:#1F6B52}
+.vw-dday.warm{background:#FFE9C7;border-color:#E0A33E;color:#8A5A12}
+.vw-dday.hot{background:#FFC2D2;border-color:#C0426A;color:#8E2748}
+.vw-dday.exp{background:#F3ECE7;border-color:#C9B8B0;color:#8A716D}
+.dd-sb.exp{background:#F3ECE7;color:#8A716D;border-color:#C9B8B0}
+.dd-b.exp{background:#F3ECE7;color:#8A716D;border-color:#C9B8B0}
+.dd-sb.warm{background:#FFE9C7;color:#8A5A12;border-color:#E0A33E}
+.dd-b.warm{background:#FFE9C7;color:#8A5A12;border-color:#E0A33E}
+.dd-item.vrow{cursor:pointer}
+.dd-item.vrow:active{transform:scale(.99)}
+/* 기프티콘 상세 시트 — 바코드 사진 크게 보기 */
+.vphoto-wrap{position:relative;margin:2px 0 8px;border-radius:16px;border:2px solid var(--cocoa);overflow:hidden;background:#fff;cursor:zoom-in;box-shadow:0 2px 0 var(--cocoa)}
+.vphoto-wrap img{display:block;width:100%;max-height:44vh;object-fit:contain;background:#fff}
+.vphoto-wrap .vp-zoom{position:absolute;right:8px;bottom:8px;font-family:"Jua",sans-serif;font-size:10px;color:var(--cocoa);background:rgba(255,246,248,.94);border:1.5px solid var(--cocoa);border-radius:999px;padding:2px 8px}
+.vphoto-btns{display:flex;gap:6px;margin:0 0 10px}
+.vphoto-btn{flex:1;height:42px;border-radius:12px;border:2px dashed var(--cocoa);background:var(--candy);color:var(--cocoa);font-family:"Jua",sans-serif;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.vphoto-btn:active{transform:scale(.985)}
+.vphoto-btn.del{flex:none;width:auto;padding:0 11px;border-style:solid;background:#FFF1F4;color:#C0426A;border-color:#F0C3CE;font-size:11px}
+.vphoto-hint{font-size:10px;color:var(--ink3);font-weight:700;margin:0 2px 10px;line-height:1.4}
+.vDoneBtn{display:block;width:100%;height:50px;margin-top:10px;border-radius:14px;border:2px solid #2E7D5B;background:#D6F5E5;color:#1F6B52;font-family:"Jua",sans-serif;font-size:15px;box-shadow:0 2px 0 #2E7D5B;cursor:pointer}
+.vDoneBtn:active{transform:scale(.985)}
+/* 전체 화면 라이트박스 (바코드 크게 보기) */
+.vlight{position:fixed;inset:0;z-index:70;background:rgba(20,12,10,.95);display:flex;align-items:center;justify-content:center;padding:10px;box-sizing:border-box}
+.vlight img{max-width:100%;max-height:100%;object-fit:contain;border-radius:12px;background:#fff}
+.vlight .vl-close{position:absolute;top:calc(10px + env(safe-area-inset-top));right:12px;width:40px;height:40px;border-radius:999px;border:2px solid #FFF6F8;background:rgba(61,44,41,.6);color:#FFF6F8;font-size:16px;line-height:1}
+.vlight .vl-cap{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:#FFF6F8;font-family:"Jua",sans-serif;font-size:12px;opacity:.92;pointer-events:none}
 </style>
 </head>
 <body>
@@ -1625,7 +1659,7 @@ textarea,input,select{font-family:"Gowun Dodum",sans-serif}
     </div>
 
     <div class="card vwallet" id="voucherCard">
-      <div class="vw-head"><b>🎟️ 보유 상품권 · 포인트</b><button type="button" id="voucherAdd">+ 상품권 추가</button></div>
+      <div class="vw-head"><b>🎟️ 보유 상품권 · 포인트</b><button type="button" id="voucherAdd">+ 상품권·기프티콘 추가</button></div>
       <div class="vw-total" id="vwTotal"></div>
       <div class="vw-list" id="voucherList"></div>
     </div>
@@ -3128,21 +3162,60 @@ function ddSorted(done){
     .sort(function(a, b){ return a.date < b.date ? -1 : (a.date > b.date ? 1 : (a.at || 0) - (b.at || 0)); });
 }
 
+/* 🎟️ 만료 임박 기프티콘(D-7 이내 · 오늘 · 만료)을 D-day 보드의 가상 일정으로 합친다 (v69) */
+function ddVouchersSoon(){
+  var out = [];
+  if(typeof vSorted !== "function" || typeof vDD !== "function") return out;
+  vSorted().forEach(function(it){
+    if(!it || !it.expire) return;
+    var n = vDD(it.expire);
+    if(n === null || n > 7) return;
+    out.push({ vid:it.id, name:it.name, date:it.expire, balance:Number(it.balance) || 0, memo:it.memo || "", n:n });
+  });
+  out.sort(function(a, b){ return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); });
+  return out;
+}
+/* 날짜 순으로 합친 목록: { k:"dd", it } 또는 { k:"v", v } */
+function ddCombinedOpen(){
+  var open = ddSorted(false), vs = ddVouchersSoon(), all = [];
+  open.forEach(function(it){ all.push({ k:"dd", it:it, date:it.date, at:it.at || 0 }); });
+  vs.forEach(function(v){ all.push({ k:"v", v:v, date:v.date, at:0 }); });
+  all.sort(function(a, b){
+    if(a.date !== b.date) return a.date < b.date ? -1 : 1;
+    if(a.k !== b.k) return a.k === "v" ? -1 : 1;      /* 같은 날이면 기프티콘 만료를 먼저 */
+    return (a.at || 0) - (b.at || 0);
+  });
+  return all;
+}
+
 /* ── 홈 1줄 띠 ── */
 function renderDDStrip(){
   var el = $("#ddStrip");
   if(!el) return;
-  if(!Object.keys(dd.items).length){ el.innerHTML = ""; return; }
-  var open = ddSorted(false);
-  if(!open.length){
+  var all = ddCombinedOpen();
+  if(!Object.keys(dd.items).length && !all.length){ el.innerHTML = ""; return; }
+  if(!all.length){
     el.innerHTML = '<button class="ddstrip okd" type="button" id="ddOpen">' +
       '<span class="pin">📌</span><span class="dd-st">환급·마감 일정 모두 완료</span><span class="go">✓</span></button>';
   }else{
-    var f = open[0], d = ddDays(f.date), rest = open.length - 1;
+    var f = all[0], rest = all.length - 1, badge, cls, label;
+    /* D-7 이내(오늘 포함) 기프티콘이 있으면 그걸 먼저 띄워 놓치지 않게 */
+    for(var ii = 0; ii < all.length; ii++){
+      if(all[ii].k === "v" && all[ii].v.n >= 0 && all[ii].v.n <= 7){ f = all[ii]; break; }
+    }
+    if(f.k === "v"){
+      var di = vDdayInfo(f.v.date);
+      badge = di.text; cls = di.cls;
+      label = "🎟️ " + esc(f.v.name) + (f.v.balance ? " · " + fmt(f.v.balance) + "원" : "");
+    }else{
+      var d = ddDays(f.it.date);
+      badge = ddBadgeText(d); cls = d <= 7 ? "hot" : "mint";
+      label = esc(f.it.short || f.it.title) + (f.it.amt ? " +" + fmt(f.it.amt) + "원" : "");
+    }
     el.innerHTML = '<button class="ddstrip" type="button" id="ddOpen">' +
       '<span class="pin">📌</span>' +
-      '<span class="dd-sb ' + (d <= 7 ? "hot" : "mint") + '">' + ddBadgeText(d) + '</span>' +
-      '<span class="dd-st">' + esc(f.short || f.title) + (f.amt ? " +" + fmt(f.amt) + "원" : "") + '</span>' +
+      '<span class="dd-sb ' + cls + '">' + badge + '</span>' +
+      '<span class="dd-st">' + label + '</span>' +
       (rest > 0 ? '<span class="dd-sm">· 외 ' + rest + '건</span>' : '') +
       '<span class="go">›</span></button>';
   }
@@ -3169,6 +3242,18 @@ function ddItemHTML(it){
     ((!done && it.amt > 0) ? '<button class="dd-pay" type="button" data-dd-pay="' + id + '">' + "+" + fmt(it.amt) + '원 입금 기록</button>' : '') +
   '</div>';
 }
+function ddVoucherItemHTML(v){
+  var di = vDdayInfo(v.date);
+  var sub = ["잔액 " + fmt(v.balance) + "원", shortDate(v.date)];
+  if(v.memo) sub.push(v.memo);
+  sub.push("🎟️ 기프티콘 만료 임박");
+  return '<div class="dd-item soon vrow" data-vvopen="' + esc(v.vid) + '" role="button" tabindex="0">' +
+    '<div class="dd-row">' +
+      '<span class="dd-b ' + di.cls + '">' + esc(di.text) + '</span>' +
+      '<span class="dd-main"><b class="dd-tt">🎟️ ' + esc(v.name) + '</b><span class="dd-sub">' + esc(sub.join(" · ")) + '</span></span>' +
+      '<span class="dd-chk" aria-hidden="true">🎟️</span>' +
+    '</div></div>';
+}
 function ddFormHTML(){
   return '<div class="dd-form">' +
     '<label class="field"><span>제목</span><input id="ddTitle" type="text" maxlength="30" autocomplete="off" placeholder="예) 실비 청구"></label>' +
@@ -3192,13 +3277,15 @@ function ddConfirmHTML(){
     '</div></div>';
 }
 function ddSheetHTML(){
-  var open = ddSorted(false), done = ddSorted(true);
+  var done = ddSorted(true);
+  var all = ddCombinedOpen();
+  var openHtml = all.map(function(x){ return x.k === "v" ? ddVoucherItemHTML(x.v) : ddItemHTML(x.it); }).join("");
   return '<div class="ddsheet">' +
     '<div class="dd-hd"><h3>📌 환급·마감 D-day</h3>' +
       '<button class="dd-edit' + (ddEdit ? " on" : "") + '" type="button" data-dd-edit="1">' + (ddEdit ? "완료" : "편집") + '</button></div>' +
-    '<p class="sub">돈 들어오는 날 · 신청 마감만 모았어 🐾</p>' +
+    '<p class="sub">돈 들어오는 날 · 신청 마감 · 기프티콘 만료를 모았어 🐾</p>' +
     (ddConfirm ? ddConfirmHTML() : "") +
-    '<div class="dd-list">' + (open.length ? open.map(ddItemHTML).join("") : '<div class="dd-empty">남은 일정이 없어 ✓</div>') + '</div>' +
+    '<div class="dd-list">' + (openHtml ? openHtml : '<div class="dd-empty">남은 일정이 없어 ✓</div>') + '</div>' +
     '<button class="dd-addbtn' + (ddFormOn ? " on" : "") + '" type="button" data-dd-add="1">' + (ddFormOn ? "− 접기" : "＋ 일정 추가") + '</button>' +
     (ddFormOn ? ddFormHTML() : "") +
     (done.length ? '<details class="dd-done"><summary>✅ 완료됨 <b>' + done.length + '</b></summary>' +
@@ -3298,8 +3385,9 @@ function ddSaveNew(){
 
 /* 시트 안 조작은 위임으로 한 번만 건다 */
 $("#sheetBody").addEventListener("click", function(ev){
-  var t = ev.target.closest ? ev.target.closest("[data-dd-chk],[data-dd-pay],[data-dd-del],[data-dd-add],[data-dd-save],[data-dd-edit],[data-dd-inc-ok],[data-dd-inc-no]") : null;
+  var t = ev.target.closest ? ev.target.closest("[data-vvopen],[data-dd-chk],[data-dd-pay],[data-dd-del],[data-dd-add],[data-dd-save],[data-dd-edit],[data-dd-inc-ok],[data-dd-inc-no]") : null;
   if(!t) return;
+  if(t.hasAttribute("data-vvopen")){ openVoucherSheet(t.getAttribute("data-vvopen")); return; }
   if(t.hasAttribute("data-dd-chk")){ ddToggle(t.getAttribute("data-dd-chk")); return; }
   if(t.hasAttribute("data-dd-pay")){ ddConfirm = t.getAttribute("data-dd-pay"); ddFormOn = false; ddDraw(); return; }
   if(t.hasAttribute("data-dd-del")){ ddDelete(t.getAttribute("data-dd-del")); return; }
@@ -3420,7 +3508,11 @@ function vLoad(){
   }
 }
 function vSave(){
-  try{ localStorage.setItem(V_LS, JSON.stringify({ items:vw.items, del:vw.del, pushed:vw.pushed })); }catch(e){}
+  try{
+    var items = {}, k;
+    for(k in vw.items){ if(vw.items[k] && !vw.items[k].tmp) items[k] = vw.items[k]; }   /* tmp = 지출 수정 중 잠깐 되살린 항목 — 저장 안 함 */
+    localStorage.setItem(V_LS, JSON.stringify({ items:items, del:vw.del, pushed:vw.pushed }));
+  }catch(e){}
 }
 function vValidItem(x, key){
   if(!x || typeof x !== "object") return null;
@@ -3440,7 +3532,7 @@ function voucherById(id){
   return (id && vw.items && vw.items[id]) ? vw.items[id] : null;
 }
 function vSorted(){
-  return Object.keys(vw.items).map(function(id){ return vw.items[id]; }).filter(Boolean)
+  return Object.keys(vw.items).map(function(id){ return vw.items[id]; }).filter(function(it){ return it && !it.tmp; })
     .sort(function(a, b){
       var ae = a.expire ? 0 : 1, be = b.expire ? 0 : 1;
       if(ae !== be) return ae - be;
@@ -3451,6 +3543,67 @@ function vSorted(){
 function vRoom(){
   try{ return (window.SMSYNC && window.SMSYNC.info && window.SMSYNC.info().room) || ""; }catch(e){ return ""; }
 }
+/* ── 🎟️ 기프티콘 사진 (부부 공유 rooms/<방>/photos/voucher_<id>) · 만료 D-day (v69) ── */
+function vPhotoSlot(id){ return "voucher_" + id; }
+function vPhotoGet(id){
+  try{ return (window.SM_VPHOTO && window.SM_VPHOTO.get(vPhotoSlot(id))) || ""; }catch(e){ return ""; }
+}
+function vPhotoSet(id, url){
+  try{ if(window.SM_VPHOTO) window.SM_VPHOTO.set(vPhotoSlot(id), url || null); }catch(e){}
+}
+function vPhotoDel(id){
+  try{ if(window.SM_VPHOTO) window.SM_VPHOTO.del(vPhotoSlot(id)); }catch(e){}
+}
+/* 만료일까지 남은 일수 — 오늘이면 0, 지났으면 음수 */
+function vDD(exp){
+  if(!exp || !/^\d{4}-\d{2}-\d{2}$/.test(exp)) return null;
+  var today = todayStr();
+  var a = exp.split("-").map(Number), b = today.split("-").map(Number);
+  if(a.length !== 3 || b.length !== 3) return null;
+  return Math.round((Date.UTC(a[0], a[1] - 1, a[2]) - Date.UTC(b[0], b[1] - 1, b[2])) / 86400000);
+}
+function vDdayInfo(exp){
+  var n = vDD(exp);
+  if(n === null) return null;
+  if(n < 0) return { n:n, text:"만료됨", cls:"exp" };
+  if(n === 0) return { n:n, text:"D-DAY", cls:"hot" };
+  if(n <= 3) return { n:n, text:"D-" + n, cls:"hot" };
+  if(n <= 7) return { n:n, text:"D-" + n, cls:"warm" };
+  return { n:n, text:"D-" + n, cls:"mint" };
+}
+/* 전체 화면 라이트박스 — 매장에서 바코드를 한 번 더 크게 */
+function vPhotoLightbox(url, cap){
+  if(!url) return;
+  var old = document.getElementById("vLightBox");
+  if(old && old.parentNode) old.parentNode.removeChild(old);
+  var lb = document.createElement("div");
+  lb.id = "vLightBox"; lb.className = "vlight";
+  lb.setAttribute("role", "dialog"); lb.setAttribute("aria-label", "기프티콘 사진 크게 보기");
+  lb.innerHTML = '<img src="' + url + '" alt="기프티콘 바코드">' +
+    '<button type="button" class="vl-close" aria-label="닫기">✕</button>' +
+    '<div class="vl-cap">' + (cap ? esc(cap) + ' · ' : '') + '탭하면 닫혀</div>';
+  function close(){
+    if(lb.parentNode) lb.parentNode.removeChild(lb);
+    document.removeEventListener("keydown", onKey);
+  }
+  function onKey(e){ if(e.key === "Escape") close(); }
+  lb.addEventListener("click", function(e){ e.stopPropagation(); close(); });
+  document.addEventListener("keydown", onKey);
+  document.body.appendChild(lb);
+}
+/* 잔액이 0원이 된 기프티콘은 다 쓴 것 — 목록·공유 사진 정리 */
+function vDropZero(id){
+  var it = voucherById(id);
+  if(!it) return "";
+  if((Number(it.balance) || 0) > 0) return "";
+  var nm = it.name || "기프티콘";
+  delete vw.items[id];
+  vw.del[id] = Date.now();
+  vSave(); vPush();
+  if(vPhotoGet(id)) vPhotoDel(id);
+  return nm;
+}
+
 function vDraw(){
   var listEl = $("#voucherList"), totEl = $("#vwTotal");
   if(!listEl) return;
@@ -3458,24 +3611,28 @@ function vDraw(){
   var total = items.reduce(function(s, it){ return s + (Number(it.balance) || 0); }, 0);
   if(totEl) totEl.innerHTML = items.length ? ("잔액 합계 <b class=\"num\">" + fmt(total) + "원</b> · " + items.length + "개") : "";
   if(!items.length){
-    listEl.innerHTML = '<div class="vw-empty">아직 등록한 상품권 · 포인트가 없어 🐾<br>+ 상품권 추가로 밀양사랑상품권 · 기프트카드 · 네이버페이 포인트를 넣어둬</div>';
-    return;
+    listEl.innerHTML = '<div class="vw-empty">아직 등록한 상품권 · 기프티콘이 없어 🐾<br>+ 상품권·기프티콘 추가로 밀양사랑상품권 · 기프티콘 사진 · 네이버페이 포인트를 넣어둬</div>';
+  }else{
+    var today = todayStr();
+    listEl.innerHTML = items.map(function(it){
+      var exp = it.expire || "";
+      var di = exp ? vDdayInfo(exp) : null;
+      var subParts = [];
+      if(it.memo) subParts.push(it.memo);
+      if(exp) subParts.push("~" + exp.slice(5).replace("-", "/") + " 만료");
+      var photo = vPhotoGet(it.id);
+      var thumb = photo ? '<span class="vi-thumb"><img src="' + photo + '" alt=""></span>' : '<span class="vi-em">🎟️</span>';
+      var expired = exp && exp < today;
+      return '<button class="vw-item' + (expired ? " expired" : "") + '" type="button" data-vitem="' + esc(it.id) + '">' +
+        thumb +
+        '<span class="vi-main"><b>' + esc(it.name) + '</b>' + (subParts.length ? '<span>' + esc(subParts.join(" · ")) + '</span>' : '') + '</span>' +
+        '<span class="vi-side">' + (di ? '<span class="vw-dday ' + di.cls + '">' + di.text + '</span>' : '') +
+          '<span class="vi-amt num">' + fmt(it.balance) + '원</span></span></button>';
+    }).join("");
   }
-  var today = todayStr();
-  listEl.innerHTML = items.map(function(it){
-    var exp = it.expire || "";
-    var dday = "";
-    if(exp){
-      var ddLeft = Math.round((new Date(exp + "T00:00:00").getTime() - new Date(today + "T00:00:00").getTime()) / 86400000);
-      dday = ddLeft < 0 ? "만료됨" : (ddLeft === 0 ? "오늘 만료" : ("D-" + ddLeft));
-    }
-    var sub = [it.memo, exp ? ("~" + exp.slice(5).replace("-", "/") + " " + dday) : ""].filter(Boolean).join(" · ");
-    var expired = exp && exp < today;
-    return '<button class="vw-item' + (expired ? " expired" : "") + '" type="button" data-vitem="' + esc(it.id) + '">' +
-      '<span class="vi-em">🎟️</span>' +
-      '<span class="vi-main"><b>' + esc(it.name) + '</b>' + (sub ? '<span>' + esc(sub) + '</span>' : '') + '</span>' +
-      '<span class="vi-amt num">' + fmt(it.balance) + '원</span></button>';
-  }).join("");
+  /* 📌 홈 D-day 띠·시트에도 만료 임박 기프티콘을 함께 반영 */
+  try{ if(typeof renderDDStrip === "function") renderDDStrip(); }catch(e){}
+  try{ var sb = $("#sheetBody"); if(sb && sb.querySelector(".ddsheet") && typeof ddDraw === "function") ddDraw(); }catch(e){}
 }
 function vMerge(remote){
   var changed = 0;
@@ -3514,7 +3671,7 @@ function vPush(){
   var upd = {}, ids = [];
   Object.keys(vw.items).forEach(function(id){
     var it = vw.items[id];
-    if(!it || (vw.pushed[id] || 0) >= it.at) return;
+    if(!it || it.tmp || (vw.pushed[id] || 0) >= it.at) return;   /* tmp = 수정 중 잠깐 되살린 항목이므로 서버로 안 올림 */
     upd["vouchers/" + id] = { id:id, name:it.name, balance:it.balance, memo:it.memo || "", expire:it.expire || "", at:it.at };
     ids.push(id);
   });
@@ -3581,7 +3738,11 @@ function vStart(){
   });
 }
 
-/* 지출 저장·수정 때 상품권 잔액을 한 번에 맞춘다: 예전 사용액은 되돌리고 새 사용액만 차감 */
+/* 🖼 사진 슬롯 스크립트(SM_VPHOTO)가 사진을 받아오거나 바꿀 때 목록 썸네일을 다시 그린다 */
+window.VOUCHER_PHOTO_CHANGED = function(){ try{ vDraw(); }catch(e){} };
+
+/* 지출 저장·수정 때 상품권 잔액을 한 번에 맞춘다: 예전 사용액은 되돌리고 새 사용액만 차감.
+   잔액이 0원이 된 기프티콘은 다 쓴 것 → 자동 정리하고, 정리한 이름을 돌려준다(토스트 문구용). */
 function adjustVoucherUsage(oldId, oldUse, newId, newUse){
   var changed = false, now = Date.now();
   if(oldId && oldUse > 0 && oldId !== newId){
@@ -3596,7 +3757,25 @@ function adjustVoucherUsage(oldId, oldUse, newId, newUse){
       if(delta !== 0){ b.balance = Math.max(0, (Number(b.balance) || 0) - delta); b.at = now; changed = true; }
     }
   }
-  if(changed){ vSave(); vPush(); vDraw(); renderVoucherChips(); }
+  if(!changed){
+    /* 잔액 변화가 없으면(수정만 하고 저장) 수정 화면에서 잠깐 되살렸던 tmp 항목은 조용히 치운다 */
+    [oldId, newId].forEach(function(id){
+      var it = id ? voucherById(id) : null;
+      if(it && it.tmp && !((Number(it.balance) || 0) > 0)) delete vw.items[id];
+    });
+    return "";
+  }
+  var doneNames = [];
+  [oldId, newId].forEach(function(id){
+    if(!id) return;
+    var it = voucherById(id);
+    if(!it) return;
+    if((Number(it.balance) || 0) > 0){ if(it.tmp) delete it.tmp; return; }   /* 잔액이 남았으면 정상 항목으로 */
+    var nm = vDropZero(id);
+    if(nm && doneNames.indexOf(nm) < 0) doneNames.push(nm);
+  });
+  vSave(); vPush(); vDraw(); renderVoucherChips();
+  return doneNames.join(", ");
 }
 
 /* 입력 시트의 🎟️ 상품권 칸 */
@@ -3604,6 +3783,9 @@ function renderVoucherChips(){
   var chips = $("#vChips");
   if(!chips) return;
   var items = vSorted().filter(function(it){ return (Number(it.balance) || 0) > 0; });
+  /* 지출 수정 중 잠깐 되살린 기프티콘(tmp)은 고른 것일 때만 칩에 보여준다 */
+  var curTmp = curVoucherId ? voucherById(curVoucherId) : null;
+  if(curTmp && curTmp.tmp && items.indexOf(curTmp) < 0) items.unshift(curTmp);
   if(curVoucherId && !voucherById(curVoucherId)){ curVoucherId = ""; curVoucherUse = 0; }
   var html = '<button class="vchip none' + (!curVoucherId ? " on" : "") + '" type="button" data-vnone="1">사용 안 함</button>';
   html += items.map(function(it){
@@ -3626,10 +3808,14 @@ function syncVoucherUI(){
   var vIn = $("#vUseInput");
   if(vIn && document.activeElement !== vIn) vIn.value = curVoucherUse ? fmt(curVoucherUse) : "";
   if(live){
-    if(!curVoucherUse){ live.textContent = "잔액 " + fmt(it.balance) + "원"; live.className = "vUseLive"; }
-    else if(curVoucherUse > it.balance){ live.textContent = "잔액이 " + fmt(curVoucherUse - it.balance) + "원 모자라요"; live.className = "vUseLive warn"; }
-    else if(curAmount > 0 && curPts + curVoucherUse >= curAmount){ live.textContent = "실결제가 0원이에요"; live.className = "vUseLive warn"; }
-    else { live.textContent = "잔액 " + fmt(it.balance) + " → " + fmt(it.balance - curVoucherUse) + "원"; live.className = "vUseLive"; }
+    /* 수정 중이면 그 내역에서 이 상품권에 썼던 금액만큼은 되돌아와 있는 것으로 쳐준다 (v69) */
+    var editingCur = editingExpId ? findExp(editingExpId) : null;
+    var avail = (Number(it.balance) || 0) + ((editingCur && editingCur.voucherId === it.id) ? (editingCur.voucherUse || 0) : 0);
+    if(!curVoucherUse){ live.textContent = "잔액 " + fmt(avail) + "원"; live.className = "vUseLive"; }
+    else if(curVoucherUse > avail){ live.textContent = "잔액이 " + fmt(curVoucherUse - avail) + "원 모자라요"; live.className = "vUseLive warn"; }
+    else if(curAmount > 0 && curPts + curVoucherUse === curAmount){ live.textContent = "실결제 0원 · 전액 사용"; live.className = "vUseLive"; }
+    else if(curAmount > 0 && curPts + curVoucherUse > curAmount){ live.textContent = "차감이 금액보다 커요"; live.className = "vUseLive warn"; }
+    else { live.textContent = "잔액 " + fmt(avail) + " → " + fmt(avail - curVoucherUse) + "원"; live.className = "vUseLive"; }
   }
   syncPtsLive();
   syncSaveState();
@@ -3641,23 +3827,76 @@ function setVoucherUse(n){
   syncVoucherUI();
 }
 
-/* 상품권 추가·수정·삭제 시트 */
+/* 상품권 · 기프티콘 추가·수정·사용완료 시트 (v69 — 사진 첨부 · 바코드 크게 보기 · 다 썼어) */
 function openVoucherSheet(id){
   var isEdit = !!id, it = isEdit ? voucherById(id) : null;
   if(isEdit && !it) return;
+  var origPhoto = isEdit ? vPhotoGet(id) : "";
+  var curPhoto = origPhoto;
+
+  function photoHTML(){
+    if(curPhoto){
+      return '<div class="vphoto-wrap" id="vPhotoWrap" role="button" tabindex="0" aria-label="기프티콘 사진 크게 보기">' +
+        '<img id="vPhotoImg" src="' + curPhoto + '" alt="기프티콘 사진">' +
+        '<span class="vp-zoom">🔍 탭하면 크게 보기</span></div>';
+    }
+    return "";
+  }
+  function photoZoneHTML(){
+    return '<div id="vPhotoBox">' + photoHTML() + '</div>' +
+      '<div class="vphoto-btns">' +
+        '<button type="button" class="vphoto-btn" id="vPhotoPick">' + (curPhoto ? "📸 사진 바꾸기" : "📸 기프티콘 이미지 첨부") + '</button>' +
+        (curPhoto ? '<button type="button" class="vphoto-btn del" id="vPhotoDel">사진 빼기</button>' : '') +
+      '</div>' +
+      '<input type="file" id="vPhotoFile" accept="image/*" hidden>' +
+      '<p class="vphoto-hint">바코드·번호가 선명한 사진을 첨부해 둬 · 쿵야 폰에도 같이 보여 🐾</p>';
+  }
+
   sheetOpen(
-    '<h3>' + (isEdit ? "🎟️ 상품권 · 포인트 수정" : "🎟️ 상품권 · 포인트 추가") + '</h3>' +
+    '<h3>' + (isEdit ? "🎟️ 기프티콘 · 상품권 수정" : "🎟️ 기프티콘 · 상품권 추가") + '</h3>' +
     '<p class="sub">지출을 적을 때 이 상품권을 고르면 잔액이 자동으로 차감돼요</p>' +
-    '<label class="field"><span>이름</span><input id="vName" type="text" maxlength="30" placeholder="예: 밀양사랑상품권" value="' + (isEdit ? esc(it.name) : "") + '"></label>' +
+    '<div id="vPhotoZone">' + photoZoneHTML() + '</div>' +
+    '<label class="field"><span>이름</span><input id="vName" type="text" maxlength="30" placeholder="예: 스타벅스 아메리카노" value="' + (isEdit ? esc(it.name) : "") + '"></label>' +
     '<label class="field"><span>잔액</span><span class="wonwrap"><input id="vBal" type="text" inputmode="numeric" placeholder="0" value="' + (isEdit ? fmt(it.balance) : "") + '"><em>원</em></span></label>' +
     '<div class="row2">' +
       '<label class="field"><span>만료일 (선택)</span><input id="vExp" type="date" value="' + (isEdit ? esc(it.expire || "") : "") + '"></label>' +
-      '<label class="field"><span>메모 (선택)</span><input id="vMemo" type="text" maxlength="50" placeholder="예: 밀양 여행 환급" value="' + (isEdit ? esc(it.memo || "") : "") + '"></label>' +
+      '<label class="field"><span>메모 (선택)</span><input id="vMemo" type="text" maxlength="50" placeholder="예: 생일 선물" value="' + (isEdit ? esc(it.memo || "") : "") + '"></label>' +
     '</div>' +
     '<button class="primary" type="button" id="vSave">' + (isEdit ? "저장하기" : "추가하기") + '</button>' +
-    (isEdit ? '<button class="ghost dangerbtn" type="button" id="vDel">이 상품권 지우기</button>' : '')
+    (isEdit ? '<button class="vDoneBtn" type="button" id="vDone">✅ 다 썼어 (사용완료 · 삭제)</button>' +
+              '<button class="ghost dangerbtn" type="button" id="vDel">이 상품권 지우기</button>' : '')
   );
   bindNum($("#vBal"));
+
+  function bindPhotoZone(){
+    var wrap = $("#vPhotoWrap"), pick = $("#vPhotoPick"), file = $("#vPhotoFile"), del = $("#vPhotoDel");
+    if(wrap) wrap.addEventListener("click", function(){
+      var nm = $("#vName") ? $("#vName").value.trim() : "";
+      vPhotoLightbox(curPhoto, nm || "기프티콘");
+    });
+    if(pick && file){
+      pick.addEventListener("click", function(){ file.value = ""; file.click(); });
+      file.addEventListener("change", function(){
+        var f = file.files && file.files[0];
+        if(!f) return;
+        if(!window.SM_VPHOTO || !window.SM_VPHOTO.shrinkVoucher){ toast("사진 기능을 불러오는 중이야 🐾 잠시 뒤 다시 눌러줘"); return; }
+        toast("사진을 줄이는 중…");
+        window.SM_VPHOTO.shrinkVoucher(f, function(url){
+          if(!url) return;
+          curPhoto = url;
+          var z = $("#vPhotoZone");
+          if(z){ z.innerHTML = photoZoneHTML(); bindPhotoZone(); }
+        });
+      });
+    }
+    if(del) del.addEventListener("click", function(){
+      curPhoto = "";
+      var z = $("#vPhotoZone");
+      if(z){ z.innerHTML = photoZoneHTML(); bindPhotoZone(); }
+    });
+  }
+  bindPhotoZone();
+
   $("#vSave").addEventListener("click", function(){
     var name = $("#vName").value.trim();
     if(!name){ $("#vName").focus(); return; }
@@ -3670,15 +3909,41 @@ function openVoucherSheet(id){
     vw.items[item.id] = item;
     delete vw.del[item.id];
     vSave(); vPush();
+    /* 사진 — 새로 고른 것 / 뺀 것만 방(photos/voucher_<id>)에 반영 */
+    if(curPhoto !== origPhoto){
+      if(curPhoto) vPhotoSet(item.id, curPhoto); else vPhotoDel(item.id);
+    }
     sheetClose();
     vDraw(); renderVoucherChips();
-    toast((isEdit ? "상품권 수정 완료" : "상품권 추가 완료") + " · " + name + " " + fmt(bal) + "원 🐾");
+    toast((isEdit ? "기프티콘 수정 완료" : "기프티콘 추가 완료") + " · " + name + " " + fmt(bal) + "원 🐾");
   });
   if(isEdit){
+    /* ✅ 다 썼어 — 1탭으로 목록·공유 사진 정리 (실행취소 가능) */
+    $("#vDone").addEventListener("click", function(){
+      var saved = {}, k;
+      for(k in it) saved[k] = it[k];
+      var savedPhoto = curPhoto || origPhoto;
+      delete vw.items[id];
+      vw.del[id] = Date.now();
+      vSave(); vPush();
+      if(savedPhoto) vPhotoDel(id);
+      sheetClose();
+      vDraw(); renderVoucherChips();
+      toast("🎟️ " + saved.name + " 다 썼어! 목록에서 정리했어 ✅", "실행취소", function(){
+        delete vw.del[id];
+        saved.at = Date.now();
+        vw.items[id] = saved;
+        vw.pushed[id] = 0;
+        if(savedPhoto) vPhotoSet(id, savedPhoto);
+        vSave(); vPush(); vDraw(); renderVoucherChips();
+        toast("되살렸어 🐾");
+      });
+    });
     $("#vDel").addEventListener("click", function(){
       delete vw.items[id];
       vw.del[id] = Date.now();
       vSave(); vPush();
+      if(origPhoto || curPhoto) vPhotoDel(id);
       sheetClose();
       vDraw(); renderVoucherChips();
       toast("상품권을 지웠어 🐾");
@@ -3900,7 +4165,7 @@ function flowRowHTML(e){
     '<span class="ico" style="--c:' + c.color + '">' + c.emoji + '</span>' +
     '<span class="fm"><b>' + esc(memo) + '</b>' +
       '<span><i class="who ' + who + '">' + w.emoji + " " + w.label + '</i> · ' + esc(p.short || p.name) + " · " + md + badge + '</span></span>' +
-    '<span class="fa num">-' + fmt(e.amount) + '원</span>' +
+    '<span class="fa num">' + (e.amount === 0 && e.pts > 0 ? '0원' : ('-' + fmt(e.amount) + '원')) + '</span>' +
   '</div>';
 }
 function renderFlow(t){
@@ -4087,7 +4352,7 @@ function itemHTML(e){
     '<span class="ico" style="--c:' + c.color + '">' + c.emoji + '</span>' +
     '<span class="it-main"><b>' + c.name + badge + '</b><span>' + esc(sub) + tagHtml + bwBadge + '</span>' +
       (note ? '<span class="it-note">' + esc(note) + '</span>' : '') + '</span>' +
-    '<span class="it-right"><span class="it-amt num">-' + fmt(e.amount) + '원</span>' + delBtn + '</span>' +
+    '<span class="it-right"><span class="it-amt num">' + (e.amount === 0 && e.pts > 0 ? '0원' : ('-' + fmt(e.amount) + '원')) + '</span>' + delBtn + '</span>' +
   '</div>';
 }
 
@@ -4520,6 +4785,10 @@ function openExpenseEdit(id){
   renderChips();
   if(income) renderIncomeChips();
   var gross = (e.gross && e.gross >= e.amount) ? e.gross : (e.amount + (e.pts || 0));
+  /* v69: 다 써서 자동 정리된 기프티콘 — 이 내역을 고칠 때만 잠깐 되살려 사용액(0원 전액 결제)을 유지한다 */
+  if(!income && e.voucherId && !voucherById(e.voucherId) && (e.voucherUse || 0) > 0 && e.voucherName){
+    vw.items[e.voucherId] = { id:e.voucherId, name:String(e.voucherName).slice(0, 30), balance:0, memo:"", expire:"", at:Date.now(), tmp:1 };
+  }
   setAmount(gross);
   setPts(income ? 0 : Math.max(0, (e.pts || 0) - (e.voucherUse || 0)));
   curVoucherId = (!income && e.voucherId && voucherById(e.voucherId)) ? e.voucherId : "";
@@ -4915,11 +5184,12 @@ function setAmount(n){
    (예: "총 36,000원 중 포인트 32,115원 사용"). */
 var ptsIn = null;
 function ptsNoteFor(gross, pts, vName, ptsOnly, vUse){
+  var full = pts >= gross;          /* v69: 전액 사용(실결제 0원)이면 메모를 "○○ 전액 사용"으로 */
   if(vName && vUse > 0){
     var part = (ptsOnly > 0) ? ("포인트 " + fmt(ptsOnly) + "원 + " + vName + " " + fmt(vUse) + "원") : (vName + " " + fmt(vUse) + "원");
-    return "총 " + fmt(gross) + "원 중 " + part + " 사용";
+    return full ? (part + " 전액 사용") : ("총 " + fmt(gross) + "원 중 " + part + " 사용");
   }
-  return "총 " + fmt(gross) + "원 중 포인트 " + fmt(pts) + "원 사용";
+  return full ? ("포인트 " + fmt(pts) + "원 전액 사용") : ("총 " + fmt(gross) + "원 중 포인트 " + fmt(pts) + "원 사용");
 }
 function applyPtsNote(memo, gross, pts, vName, ptsOnly, vUse){
   if(!pts) return memo;
@@ -4931,7 +5201,11 @@ function totalDeduction(){ return (inputMode === "income" ? 0 : (curPts + curVou
 function syncSaveState(){
   var sb = $("#saveBtn");
   if(!sb) return;
-  sb.disabled = (inputMode === "income" ? curAmount : Math.max(0, curAmount - totalDeduction())) <= 0;
+  if(inputMode === "income"){ sb.disabled = curAmount <= 0; return; }
+  var ded = totalDeduction();
+  var after = curAmount - ded;
+  /* v69: 상품권·포인트로 전액을 채워 실결제가 0원이어도 기록할 수 있다 (차감이 금액을 넘을 때만 막음) */
+  sb.disabled = curAmount <= 0 || after < 0 || (after === 0 && ded <= 0);
 }
 function syncPtsLive(){
   var el = $("#ptsLive"), wrap = $("#ptsFieldWrap");
@@ -4939,9 +5213,12 @@ function syncPtsLive(){
   if(!el) return;
   var ded = totalDeduction();
   if(!ded){ el.textContent = ""; el.className = "ptsLive"; return; }
-  if(ded >= curAmount){
+  if(ded > curAmount){
     el.textContent = "차감이 금액보다 커요";
     el.className = "ptsLive warn";
+  }else if(curAmount > 0 && ded === curAmount){
+    el.textContent = "실결제 0원 · 전액 사용";
+    el.className = "ptsLive";
   }else{
     el.textContent = "실결제 " + fmt(curAmount - ded) + "원";
     el.className = "ptsLive";
@@ -5048,7 +5325,8 @@ function saveExpense(){
     return;
   }
   var pts = ptsOnly + vUse;
-  if(inputMode === "expense" && pts > 0 && gross - pts <= 0){
+  /* v69: 상품권·포인트로 전액을 채우면 실결제 0원으로 기록 (차감이 결제금액을 넘을 때만 막음) */
+  if(inputMode === "expense" && pts > 0 && gross - pts < 0){
     toast("포인트·상품권 차감이 결제금액보다 커요 🐾");
     return;
   }
@@ -5157,7 +5435,7 @@ function saveExpense(){
       if(autoW && whoSel !== autoW) cur.whoSet = whoSel; else delete cur.whoSet;
     }
     save();
-    adjustVoucherUsage(prevVoucherId, prevVoucherUse, (vUse > 0 && vIt) ? vIt.id : "", vUse);
+    var clearedEdit = adjustVoucherUsage(prevVoucherId, prevVoucherUse, (vUse > 0 && vIt) ? vIt.id : "", vUse);
     if(ymOf(cur.date) !== viewYM) viewYM = ymOf(cur.date);
     setAmount(0);
     setPts(0);
@@ -5174,7 +5452,7 @@ function saveExpense(){
     refreshDateBtn();
     renderAll();
     closeInputSheet();
-    toast("수정 완료 · " + fmt(cur.amount) + "원 🐾");
+    toast(clearedEdit ? ("🎟️ " + clearedEdit + " 다 써서 정리했어요! · 수정 완료 🐾") : ("수정 완료 · " + fmt(cur.amount) + "원 🐾"));
     return;
   }
   records.forEach(function(r, ri){
@@ -5186,7 +5464,7 @@ function saveExpense(){
   var e = records[0];
   var split = records.length > 1;
   save();
-  adjustVoucherUsage("", 0, (vUse > 0 && vIt) ? vIt.id : "", vUse);
+  var clearedNew = adjustVoucherUsage("", 0, (vUse > 0 && vIt) ? vIt.id : "", vUse);
   if(ymOf(e.date) !== viewYM) viewYM = ymOf(e.date);
   setAmount(0);
   setPts(0);
@@ -5200,8 +5478,9 @@ function saveExpense(){
   renderAll();
   closeInputSheet();
   toast(isIncome(e) ? ("입금 기록 · +" + fmt(e.amount) + "원 🐾")
+    : (clearedNew ? ("🎟️ " + clearedNew + " 다 써서 정리했어요! ✅ · " + fmt(e.amount) + "원 기록 🐾")
     : (split ? ("🍕 N빵 · 내 " + fmt(records[0].amount) + "원 + 받을 돈 " + fmt(records[1].amount) + "원")
-    : (e.proxy ? ("대신결제 기록 · ⏳ 정산대기 " + fmt(e.amount) + "원") : ("기록 완료 · " + fmt(e.amount) + "원 🐾"))));
+    : (e.proxy ? ("대신결제 기록 · ⏳ 정산대기 " + fmt(e.amount) + "원") : ("기록 완료 · " + fmt(e.amount) + "원 🐾")))));
   var hero = $(".hero");
   hero.style.transform = "scale(1.015)";
   setTimeout(function(){ hero.style.transform = ""; }, 160);
@@ -6648,7 +6927,7 @@ window.SM = {
 window.SMNotify = null;
 })();
 </script>
-<script src="sync.js?v=60"></script>
+<script src="sync.js?v=61"></script>
 <script>
 /* 🖼 스티커 사진 슬롯 — 폰에서 고른 사진을 줄여서 이 폰(localStorage)에 저장한다.
    부부 공유(sync.js)를 쓰고 있으면 같은 사진을 방(rooms/<방>/photos)에도 올려서
@@ -6854,6 +7133,7 @@ window.SMNotify = null;
         if(slot === "head") return;
         if(url){ store[slot] = url; } else { delete store[slot]; }
         persist(); paint();
+        notifyVoucher(slot);
       },
       toast: hint
     });
@@ -6889,6 +7169,68 @@ window.SMNotify = null;
     };
     fr.readAsDataURL(file);
   }
+  /* ===== 🎟️ 기프티콘(상품권) 사진 슬롯 — voucher_<id> (v69) =====
+     store의 다른 사진 슬롯과 같은 곳(localStorage)에 두고, PHOTO_SYNC가 rooms/<방>/photos/voucher_<id>로
+     두 폰을 맞춘다. 긴 변 960px JPEG 0.85로 줄여 바코드·번호가 읽히면서도 용량은 가볍게. */
+  function notifyVoucher(slot){
+    if(typeof slot === "string" && slot.indexOf("voucher_") === 0 && typeof window.VOUCHER_PHOTO_CHANGED === "function"){
+      try{ window.VOUCHER_PHOTO_CHANGED(); }catch(e){}
+    }
+  }
+  function shrinkVoucher(file, cb){
+    var fr = new FileReader();
+    fr.onload = function(){
+      var img = new Image();
+      img.onload = function(){
+        try{
+          var MAX = 960, w = img.naturalWidth || img.width || 1, h = img.naturalHeight || img.height || 1;
+          var k = Math.min(1, MAX / Math.max(w, h));
+          var cw = Math.max(1, Math.round(w * k)), ch = Math.max(1, Math.round(h * k));
+          var c = document.createElement("canvas");
+          c.width = cw; c.height = ch;
+          var cx = c.getContext("2d");
+          cx.fillStyle = "#FFFFFF"; cx.fillRect(0, 0, cw, ch);   /* PNG 투명 배경도 흰 바탕으로 */
+          cx.drawImage(img, 0, 0, cw, ch);
+          var url = c.toDataURL("image/jpeg", 0.85);
+          /* 너무 크면 한 번 더 줄여서 방 공유 한도(1.5MB) 안으로 */
+          if(url.length > 1200 * 1024){
+            var k2 = 800 / Math.max(cw, ch), cw2 = Math.max(1, Math.round(cw * k2)), ch2 = Math.max(1, Math.round(ch * k2));
+            var c2 = document.createElement("canvas"); c2.width = cw2; c2.height = ch2;
+            var cx2 = c2.getContext("2d"); cx2.fillStyle = "#FFFFFF"; cx2.fillRect(0, 0, cw2, ch2);
+            cx2.drawImage(img, 0, 0, cw2, ch2);
+            url = c2.toDataURL("image/jpeg", 0.8);
+          }
+          cb(url);
+        }catch(e){ cb(""); hint("사진을 줄이지 못했어요 😿"); }
+      };
+      img.onerror = function(){ cb(""); hint("사진을 불러오지 못했어요 😿"); };
+      img.src = fr.result;
+    };
+    fr.onerror = function(){ cb(""); hint("사진을 불러오지 못했어요 😿"); };
+    fr.readAsDataURL(file);
+  }
+  window.SM_VPHOTO = {
+    get: function(slot){ return (typeof slot === "string" && store[slot]) ? store[slot] : ""; },
+    set: function(slot, url){
+      if(!slot) return false;
+      if(typeof url === "string" && url){ store[slot] = url; } else { delete store[slot]; }
+      var ok = persist();
+      paint();
+      sharePhoto(slot);
+      notifyVoucher(slot);
+      if(!ok && typeof url === "string" && url) hint("사진이 커서 이 폰 저장 공간이 부족해요 😿 공유는 계속 돼요");
+      return ok;
+    },
+    del: function(slot){
+      if(!slot) return;
+      delete store[slot];
+      persist(); paint();
+      sharePhoto(slot);
+      notifyVoucher(slot);
+    },
+    shrinkVoucher: shrinkVoucher
+  };
+
   /* 사진이 있으면 탭했을 때 작은 선택지: 다른 사진 / 기본 아이콘. 사진 위에는 아무 배지도 겹치지 않는다. */
   var sheetEl = null;
   function closeSheet(){
@@ -6969,6 +7311,8 @@ window.SMNotify = null;
   SH.boot();
   if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", paint);
   else paint();
+  /* v69: 방에서 받아 둔 기프티콘 사진이 있으면 목록 썸네일도 이때 그린다 */
+  try{ if(typeof window.VOUCHER_PHOTO_CHANGED === "function") window.VOUCHER_PHOTO_CHANGED(); }catch(e){}
 })();
 </script>
 </body>
