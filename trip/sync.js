@@ -542,7 +542,10 @@ function handleEvent(k, rec){
   if(!ready){ bootBuf.push([k,rec]); return; }
   if(applyRecord(k, rec)){ saveStore(); rerender(); paint(); }
 }
-function rerender(){ try{ if(window.TRIPAPP) window.TRIPAPP.render(); }catch(e){} }
+function rerender(){
+  try{ if(window.TRIPAPP && window.TRIPAPP.ensureMigrated) window.TRIPAPP.ensureMigrated(); }catch(e){}
+  try{ if(window.TRIPAPP) window.TRIPAPP.render(); }catch(e){}
+}
 
 /* 방에 이미 누가 쌓아둔 기록이 있으면, 처음 붙는 폰은 그 방을 그대로 따라간다 */
 function adopt(remote){
