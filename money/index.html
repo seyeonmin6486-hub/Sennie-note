@@ -1588,7 +1588,7 @@ textarea,input,select{font-family:"Gowun Dodum",sans-serif}
 .vlight .vl-cap{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:#FFF6F8;font-family:"Jua",sans-serif;font-size:12px;opacity:.92;pointer-events:none}
 
 /* =========================================================
-   🍽️💊 2026-12-23 v71 — 큰 외식(3만 원↑) 카운터 · 예산 2트랙 특별지출 힌트
+   🍽️💊 2026-12-23 v71 — 큰 외식(5만 원↑) 카운터 · 외식/배달 소분류 · 예산 2트랙 특별지출 힌트
    ========================================================= */
 .bigdine{display:flex;align-items:center;gap:6px;width:100%;margin-top:9px;padding:8px 12px;
   border-radius:999px;border:2px solid var(--cocoa);background:var(--card);box-shadow:0 2px 0 var(--cocoa);
@@ -1612,6 +1612,21 @@ textarea,input,select{font-family:"Gowun Dodum",sans-serif}
   font-size:10.5px;font-weight:700;color:#9C4F6B;line-height:1.45}
 .spHint[hidden]{display:none!important}
 .spHint.on{border-style:solid;background:#EFE7FB;border-color:#CDB8EE;color:#6D4A9E}
+/* 🍽️ 외식/배달 소분류 칩 (🍽️ 외식 / 🛵 배달) */
+.subCatRow{display:flex;align-items:center;gap:5px;margin-top:6px}
+.subCatRow[hidden]{display:none!important}
+.subCatRow .scLab{flex:none;font-family:"Jua",sans-serif;font-size:10px;color:var(--ink3);margin-right:1px;white-space:nowrap}
+.subChip{flex:0 0 auto;height:28px;padding:0 11px;border-radius:999px;border:1.5px solid var(--line2);background:var(--card2);
+  font-family:"Jua",sans-serif;font-size:11px;color:var(--ink2);white-space:nowrap}
+.subChip:active{transform:scale(.96)}
+.subChip.on{background:var(--candy);border-color:var(--cocoa);color:var(--cocoa)}
+/* 카테고리 TOP — 외식/배달 소분류 합계 한 줄 */
+.tc-foodsub{display:flex;align-items:center;gap:4px;flex-wrap:wrap;width:100%;text-align:left;
+  margin:-2px 0 5px 14px;padding:1px 0;font-family:"Gowun Dodum",sans-serif;font-size:10px;font-weight:700;
+  color:var(--ink2);line-height:1.45}
+.tc-foodsub b{font-family:"Jua",sans-serif;font-weight:400;font-size:10.5px;color:var(--cocoa)}
+.tc-foodsub .sep{color:var(--ink3)}
+.tc-foodsub:active{opacity:.6}
 </style>
 </head>
 <body>
@@ -1669,7 +1684,7 @@ textarea,input,select{font-family:"Gowun Dodum",sans-serif}
       <div class="kkomi"><span class="kk">🐾</span><span id="kkomiLine">오늘도 알뜰살뜰하게!</span></div>
     </div>
 
-    <button class="bigdine ok" id="bigDineBar" type="button" hidden aria-label="3만 원 이상 큰 외식 내역 보기"></button>
+    <button class="bigdine ok" id="bigDineBar" type="button" hidden aria-label="5만 원 이상 큰 외식 내역 보기"></button>
 
     <div id="limitWarn"></div>
     <div id="ddStrip"></div>
@@ -2016,6 +2031,11 @@ textarea,input,select{font-family:"Gowun Dodum",sans-serif}
     </div>
 
     <div class="catGrid" id="catGrid"></div>
+    <div class="subCatRow" id="subCatRow" hidden>
+      <span class="scLab">종류</span>
+      <button class="subChip" type="button" data-subcat="dine">🍽️ 외식</button>
+      <button class="subChip" type="button" data-subcat="delivery">🛵 배달</button>
+    </div>
     <div class="payRow" id="payRow"></div>
     <div class="flagRow" id="flagRow">
       <button class="dinToggle" id="dinToggle" type="button">🍽️ 외식한 날</button>
@@ -2209,6 +2229,7 @@ var curPts = 0;   /* 🎟️ 포인트·쿠페이로 낸 금액 (금액에서 �
 var curVoucherId = "", curVoucherUse = 0;   /* 🎟️ 상품권 지갑에서 고른 상품권과 사용액 (v68) */
 var diningFlag = false;
 var specialFlag = false;
+var subCatFlag = "dine";   /* 🍽️ 외식/배달 소분류: dine(기본) | delivery */
 var donutSel = null;
 var listQuery = "";
 var listType = "all";
@@ -4144,6 +4165,17 @@ $("#trBars").addEventListener("click", function(ev){
 /* ================= 📊 이번 달 카테고리 TOP =================
    순수 생활비만(특별지출·고정지출·🤝 대신결제·💰 입금 제외) 카테고리별로 모아
    상위 4개 + 나머지로 보여주고, 탭하면 그 카테고리 내역만 보여준다. */
+/* 🍽️ 외식/배달 소분류 합계 — 생활비 중 food를 subCat(없으면 dine)으로 나눠 센다 */
+function foodSubInfo(t){
+  var r = { dine:0, dineN:0, delivery:0, deliveryN:0 };
+  ((t && t.living) || []).forEach(function(e){
+    if(!e || e.cat !== "food") return;
+    if(e.subCat === "delivery"){ r.delivery += e.amount; r.deliveryN++; }
+    else { r.dine += e.amount; r.dineN++; }
+  });
+  r.count = r.dineN + r.deliveryN;
+  return r;
+}
 function renderTopCat(t){
   var rowsEl = $("#tcRows");
   if(!rowsEl) return;
@@ -4163,17 +4195,30 @@ function renderTopCat(t){
   var total = rawTotal;
   var top = arr.slice(0, 4);
   var rest = arr.slice(4);
+  /* 외식/배달 소분류 한 줄: 🍽️ 외식 567,780원(17) · 🛵 배달 59,626원(4) */
+  var fs = foodSubInfo(t);
+  var foodSub = fs.count
+    ? '<button class="tc-foodsub" type="button" data-tcat="food" aria-label="외식·배달 소분류 내역 보기">' +
+        '<span>🍽️ 외식 <b class="num">' + fmt(fs.dine) + '원</b>(' + fs.dineN + ')</span>' +
+        '<span class="sep">·</span>' +
+        '<span>🛵 배달 <b class="num">' + fmt(fs.delivery) + '원</b>(' + fs.deliveryN + ')</span>' +
+      '</button>'
+    : "";
+  var foodInTop = top.some(function(a){ return a.key === "food"; });
   var html = top.map(function(a){
     var c = catOf(a.key);
     var pct = a.amt / total * 100;
-    return '<button class="tc-row" type="button" data-tcat="' + a.key + '" aria-label="' + esc(c.name) + ' 내역 보기">' +
+    var row = '<button class="tc-row" type="button" data-tcat="' + a.key + '" aria-label="' + esc(c.name) + ' 내역 보기">' +
       '<span class="tc-l1"><i class="cdot" style="background:' + c.color + '"></i>' +
         '<span class="cn">' + c.emoji + ' ' + esc(c.name) + '</span>' +
         '<b class="ca num">' + fmt(a.amt) + '원</b>' +
         '<em class="cp num">' + pctText(pct) + '</em></span>' +
       '<span class="tc-bar"><i style="width:' + Math.max(2, Math.min(100, pct)).toFixed(1) + '%;background:' + c.color + '"></i></span>' +
     '</button>';
+    if(a.key === "food" && foodSub) row += foodSub;
+    return row;
   }).join("");
+  if(!foodInTop && foodSub) html += foodSub;
   if(rest.length){
     var topSum = top.reduce(function(s,x){ return s + x.amt; }, 0);
     var restSum = total - topSum;
@@ -4209,11 +4254,11 @@ function renderTopCat(t){
   });
 }
 
-/* ================= 🍽️ 큰 외식(3만 원↑) 카운터 (v71) =================
-   해당 달 생활비 중 외식/배달(cat === "food")이면서 결제 금액이 3만 원 이상인 건만 센다.
+/* ================= 🍽️ 큰 외식(5만 원↑) 카운터 (v71) =================
+   해당 달 생활비 중 외식/배달(cat === "food")이면서 결제 금액이 5만 원 이상인 건만 센다.
    (특별지출·고정지출·대신결제·입금은 생활비가 아니라서 빠진다 — 카테고리 TOP과 같은 기준)
    목표 4회 이하면 민트(안심), 넘으면 핑크(주의) 톤. 누르면 내역 탭의 외식/배달 필터로 이동. */
-var BIG_DINE_MIN = 30000;
+var BIG_DINE_MIN = 50000;
 var BIG_DINE_GOAL = 4;
 function bigDineInfo(t){
   var items = ((t && t.living) || []).filter(function(e){
@@ -4230,12 +4275,12 @@ function renderBigDine(t){
   el.hidden = false;
   el.className = "bigdine " + (over ? "warn" : "ok");
   el.innerHTML =
-    '<span class="bd-t">🍽️ 3만 원↑ 큰 외식 <b class="num">' + info.count + '</b> / ' + info.goal + '회</span>' +
+    '<span class="bd-t">🍽️ ' + fmtShort(BIG_DINE_MIN) + ' 원↑ 큰 외식 <b class="num">' + info.count + '</b> / ' + info.goal + '회</span>' +
     '<span class="bd-n">' + (over ? "⚠️ 초과" : "🐾 안심") + '</span>' +
     '<span class="bd-amt num">' + fmt(info.sum) + '원</span>' +
     '<span class="go">›</span>';
   el.title = "외식/배달 중 " + fmt(BIG_DINE_MIN) + "원 이상 결제 기준 · 누르면 외식/배달 내역이 열려요";
-  el.setAttribute("aria-label", "3만 원 이상 큰 외식 " + info.count + "건 / 목표 " + info.goal + "회 · " + fmt(info.sum) + "원 · 외식/배달 내역 보기");
+  el.setAttribute("aria-label", BIG_DINE_MIN / 10000 + "만 원 이상 큰 외식 " + info.count + "건 / 목표 " + info.goal + "회 · " + fmt(info.sum) + "원 · 외식/배달 내역 보기");
 }
 $("#bigDineBar").addEventListener("click", function(){
   listCat = "food";
@@ -4897,6 +4942,7 @@ function openExpenseEdit(id){
   }else{
     state.lastCat = CATMAP[e.cat] ? e.cat : "etc";
     if(hasMethod(e.pay)) state.lastPay = e.pay;
+    subCatFlag = e.subCat === "delivery" ? "delivery" : "dine";
     setInputMode("expense");
   }
   sheetClose();
@@ -5258,6 +5304,7 @@ function renderChips(){
     return '<button class="cat' + (c.key === state.lastCat ? " on" : "") + '" type="button" data-cat="' + c.key + '">' +
       '<span>' + c.emoji + '</span>' + c.short + '</button>';
   }).join("");
+  renderSubCat();
   $("#payRow").innerHTML = visibleMethods().map(function(p){
     return '<button class="pay' + (p.id === state.lastPay ? " on" : "") + '" type="button" data-pay="' + p.id + '" style="--pc:' + p.color + '">' +
       '<i></i><span class="pn">' + esc(p.short || p.name) + '</span>' +
@@ -5273,6 +5320,7 @@ $("#catGrid").addEventListener("click", function(ev){
   save();
   document.querySelectorAll("#catGrid .cat").forEach(function(x){ x.classList.toggle("on", x === b); });
   if(b.dataset.cat === "food") setDiningFlag(true);
+  renderSubCat();
   updateSpHint();
   blurAmount();
 });
@@ -5498,6 +5546,10 @@ function saveExpense(){
       }
       records.push(one);
     }
+    /* 🍽️ v71 소분류: 외식/배달(food)이면 dine(기본) | delivery를 같이 저장한다 */
+    records.forEach(function(r){
+      if(r.cat === "food") r.subCat = (subCatFlag === "delivery" ? "delivery" : "dine");
+    });
   }
   /* 어느 화면에서든 ‘수정하기’로 연 경우 — 새 줄을 만들지 않고 그 줄 하나만 고친다 */
   if(editingExpId){
@@ -5522,6 +5574,7 @@ function saveExpense(){
       cur.type = "income";
       cur.incCat = upd.incCat;
       delete cur.cat; delete cur.dining; delete cur.isSpecial;
+      delete cur.subCat;
       delete cur.proxy; delete cur.proxyWho; delete cur.settled; delete cur.settledDate; delete cur.settleIncomeId;
       delete cur.pts; delete cur.gross; delete cur.ptsNote;
       delete cur.voucherId; delete cur.voucherName; delete cur.voucherUse;
@@ -5536,6 +5589,7 @@ function saveExpense(){
       }
       cur.cat = upd.cat;
       cur.dining = !!upd.dining;
+      if(upd.cat === "food") cur.subCat = (upd.subCat === "delivery" ? "delivery" : "dine"); else delete cur.subCat;
       delete cur.type; delete cur.incCat;
       if(upd.isSpecial) cur.isSpecial = true; else delete cur.isSpecial;
       if(upd.proxy){
@@ -5571,6 +5625,7 @@ function saveExpense(){
     setSpecialFlag(false);
     setProxyFlag(false);
     setNbFlag(false);
+    setSubCat("dine");
     if(inputMode !== "expense") setInputMode("expense");
     /* 날짜도 오늘로 되돌린다 — 수정했던 날짜가 다음 새 기록에 남지 않게 */
     selDate = todayStr();
@@ -5598,6 +5653,7 @@ function saveExpense(){
   setSpecialFlag(false);
   setProxyFlag(false);
   setNbFlag(false);
+  setSubCat("dine");
   $("#memoInput").value = "";
   if(document.activeElement === amt) amt.blur();
   renderAll();
@@ -5653,6 +5709,7 @@ function setInputMode(mode){
     renderTagPick();
   }
   updateSpHint();
+  renderSubCat();
   renderWhoChips();
   syncVoucherUI();
 }
@@ -5800,6 +5857,7 @@ function applyQuick(q){
   save();
   renderChips();
   setDiningFlag(state.lastCat === "food");
+  renderSubCat();
   updateSpHint();
   var m = $("#memoInput");
   if(m && q.memo) m.value = q.memo.slice(0, 60);
@@ -5992,6 +6050,7 @@ function openInputSheet(ds){
   renderQuick();
   renderTagPick();
   renderVoucherChips();
+  if(!editingExpId){ subCatFlag = "dine"; renderSubCat(); }
   inputOpen = true;
   var s = $("#inputSheet");
   if(!editingExpId){
@@ -6030,6 +6089,7 @@ function closeInputSheet(){
     setSpecialFlag(false);
     setProxyFlag(false);
     setNbFlag(false);
+    setSubCat("dine");
     if(inputMode !== "expense") setInputMode("expense");
   }
   /* 수정 모드였다면 제목·버튼 글자를 ‘적기’로 돌려 놓는다 */
@@ -6688,6 +6748,30 @@ function updateSpHint(){
   el.hidden = !show;
   el.classList.toggle("on", specialFlag);
   if(show) el.textContent = "예산 밖 의료·여행비는 특별지출로 빼면 생활비가 정확해져요 🐾";
+}
+
+/* 🍽️ v71 외식/배달 소분류 칩 — 외식/배달(food)을 고르면 바로 아래에 🍽️ 외식 / 🛵 배달이 보인다 */
+function renderSubCat(){
+  var row = $("#subCatRow");
+  if(!row) return;
+  var isFood = inputMode === "expense" && state.lastCat === "food";
+  row.hidden = !isFood;
+  if(!isFood) return;
+  document.querySelectorAll("#subCatRow [data-subcat]").forEach(function(b){
+    b.classList.toggle("on", b.dataset.subcat === subCatFlag);
+  });
+}
+function setSubCat(v){
+  subCatFlag = v === "delivery" ? "delivery" : "dine";
+  renderSubCat();
+}
+if($("#subCatRow")){
+  $("#subCatRow").addEventListener("click", function(ev){
+    var b = ev.target.closest("[data-subcat]");
+    if(!b) return;
+    setSubCat(b.dataset.subcat);
+    blurAmount();
+  });
 }
 
 function diningNoteFor(date){
