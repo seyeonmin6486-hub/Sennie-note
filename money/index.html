@@ -2938,7 +2938,7 @@ function renderHeroMore(t){
   t.list.forEach(function(e){ if(isIncome(e)){ incN++; incSum += e.amount; } });
   el.innerHTML =
     '<div class="hm-cell"><span>생활비 순지출</span><b class="num">' + fmt(t.sum) + '원 <small>' + t.count + '건</small></b></div>' +
-    (t.offsetSum > 0 ? '<div class="hm-cell"><span>🥕 환급·정산 차감</span><b class="num">-' + fmt(t.offsetSum) + '원 <small>' + t.offsetCount + '건 · 차감 전 ' + fmt(t.rawSum) + '원</small></b></div>' : '') +
+    (t.offsetSum > 0 ? '<div class="hm-cell"><span>🥕 환급·정산 차감</span><b class="num">-' + fmt(t.offsetSum) + '원 <small>' + t.offsetCount + '건</small></b></div>' : '') +
     '<div class="hm-cell"><span>최고 지출일</span><b class="num">' +
       (topDate ? ((+topDate.slice(5, 7)) + "/" + (+topDate.slice(8)) + " · " + fmt(topAmt) + "원") : "—") + '</b></div>' +
     '<div class="hm-cell"><span>최근 3개월 월평균</span><b class="num">' +
