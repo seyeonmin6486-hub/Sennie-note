@@ -69,6 +69,12 @@ function loadStore(){
   });
   if(d.ts && typeof d.ts.meta === "number") S.ts.meta = d.ts.meta;
   if(d.pushed && typeof d.pushed.meta === "string") S.pushed.meta = d.pushed.meta;
+  /* 2026-12-23 달별 예산(monthBudgets)이 생기기 전 형식의 meta 기록은 버리고,
+     다음 pull에서 서버 meta를 통째로(달별 예산까지) 다시 받게 한다 */
+  if(S.pushed.meta && S.pushed.meta.indexOf('"monthBudgets"') < 0){
+    S.ts.meta = 0;
+    S.pushed.meta = "";
+  }
   if(d.photoTs && typeof d.photoTs === "object") S.photoTs = d.photoTs;
   if(d.photoPushed && typeof d.photoPushed === "object") S.photoPushed = d.photoPushed;
   if(d.photoDirty && typeof d.photoDirty === "object") S.photoDirty = d.photoDirty;
