@@ -1103,7 +1103,24 @@ var SEED23={
   tags:["서울남산","스타벅스","남산타워","카페","남산별서"],
   done:false
 };
-var SEEDS=[SEED,SEED2,SEED3,SEED4,SEED5,SEED6,SEED7,SEED8,SEED9,SEED10,SEED11,SEED12,SEED13,SEED14,SEED15,SEED16,SEED17,SEED18,SEED19,SEED20,SEED21,SEED22,SEED23];
+/* 24호 시드 — 소노캄 경주 (경북 경주시 보문로 402-12 · 보문호 앞 · 카카오맵 329576189 / 35.846774, 129.281829) */
+var SEED24={
+  id:"p-sonocam-gyeongju", photo:"img/p-sonocam-gyeongju.jpg",
+  name:"소노캄 경주",
+  region:"경북", cat:"sauna",
+  addr:"경북 경주시 보문로 402-12",
+  lat:35.846774, lng:129.281829,
+  hours:"겨울(로우시즌) 풀앤스파 실내 주중 10:00~19:00 / 주말 09:00~20:00 · 야외 주중 11:00~18:00 / 주말 10:00~19:00 · 온천 사우나 06:00~21:00 · 체크인 15:00 / 체크아웃 11:00",
+  fee:"풀앤스파 (로우시즌 12~6월) 성인·청소년 50,000원 · 어린이 35,000원 (하이시즌 6/20~8/30 60,000원)\n투숙객·제휴카드(신한·KB국민·NH농협·하나) 20% 할인 → 40,000원 · 온천 사우나 단독 17,000원 (어린이 12,000원)",
+  park:"투숙객 객실별 무료(패밀리·디럭스 스위트 A 1대 / 스위트·디럭스 스위트 B 2대) · 비투숙객 스파·사우나 이용 시 4시간 무료",
+  memo:"보문호 바로 앞 · 2025년 9월 옛 소노벨 경주를 전면 리뉴얼한 5성급 리조트. 지하 680m 약알칼리성 온천수의 야외 노천스파 (2026.12 기준)",
+  tips:"• 예약 방법: 스파가 목적이면 소노 공식몰(sonohotelsresorts.com/calm_gju) [Wellness Spa Moments] 패키지(객실+웰니스 풀앤스파 2인, 235,000원~)가 따로 결제보다 저렴 · 당일치기 스파만도 가능 · 문의 054-778-8363\n• 울산 우정동에서 자차 약 50분 — 당일치기·1박 모두 좋은 거리\n• 야외 풀이 실내보다 1시간 먼저 닫아(주중 18:00) 해 지기 전 오후 타임에 야외 인피니티풀·파빌리온풀부터 먼저 도는 게 동선 꿀팁\n• 스파 입장 시 수영복 필수(면 티·바지 불가) · 바닥·계단이 돌이라 아쿠아슈즈 챙기면 발이 편함\n• 객실 취사는 패밀리·스위트만 가능(디럭스 스위트 A·B는 미취사 '클린' 객실) · 레이크 객실은 보문호 전망\n• 제휴카드(신한·KB국민·NH농협·하나) 현장 결제 시 본인+동반 3인 20% 할인(중복 불가) · 경북 지역주민 20%는 울산 제외",
+  cons:"• 스레드 \"1박 23만 원대\"는 객실 단품 기준 — 스파 2인(할인가 8만 원)을 별도 결제하면 총액이 확 뜀 → 패키지 필수 비교\n• 풀앤스파·온천 사우나는 투숙객도 객실료에 미포함 · 온천 사우나(17,000원)는 실내 냉·온탕·편백 사우나만이라 사진 속 야외 노천스파(풀앤스파 구역)는 못 들어감\n• 2026-11-25부터 야외 크리프 풀 휴장 중(나머지 야외·실내풀 정상 운영) · 3월 초 정기점검 예정이라 방문 전 공홈 공지 재확인 필요",
+  route:"• 🚶 도보 10분: 보문호 호반길 산책(둘레길 약 8km 중 가볍게 한 바퀴) — 체크인 전후·저녁 산책 코스\n• 🏮 차 10분: 동궁과 월지 야경 · 경주월드(1.8km)",
+  tags:["경주보문","온천","풀앤스파","노천스파","리조트"],
+  done:false
+};
+var SEEDS=[SEED,SEED2,SEED3,SEED4,SEED5,SEED6,SEED7,SEED8,SEED9,SEED10,SEED11,SEED12,SEED13,SEED14,SEED15,SEED16,SEED17,SEED18,SEED19,SEED20,SEED21,SEED22,SEED23,SEED24];
 
 /* ================= 📸 장소 사진 =================
    시드 사진은 센니 님이 보내준 캡처에서 장소 사진 영역만 잘라 900px·JPEG로 줄여 둔 파일.
@@ -1125,7 +1142,8 @@ var SEED_PHOTO={
   "p-agcoffee":"assets/ag-coffee.jpg",
   "p-busan-3006":"assets/busan-3006.jpg",
   "p-nokcheon-hotel":"img/p-nokcheon-hotel.jpg",
-  "p-starbucks-namsan":"img/p-starbucks-namsan.jpg"
+  "p-starbucks-namsan":"img/p-starbucks-namsan.jpg",
+  "p-sonocam-gyeongju":"img/p-sonocam-gyeongju.jpg"
 };
 function seedPhoto(id){ if(SEED_PHOTO[id]) return SEED_PHOTO[id]; if(id&&id.indexOf("c-")===0) return "img/coffee-"+id.slice(2)+".jpg"; return ""; }
 function photoOf(p){
@@ -1260,7 +1278,8 @@ var SEASON_META={
   "p-agcoffee":{months:[1,2,3,4,5,6,7,8,9,10,11,12], note:"☕ 사계절 스페셜티 핸드드립", flat:40},
   "p-busan-3006":{months:[1,2,3,4,5,6,7,8,9,10,11,12], note:"🌉 사계절 바다다리 버스뷰", flat:35},
   "p-nokcheon-hotel":{months:[12,1,2], note:"♨️ 겨울 65℃ 자연 온천수 가족탕", star:{winter:82}},
-  "p-starbucks-namsan":{months:[1,2,3,4,5,6,7,8,9,10,11,12], note:"☕ 사계절 남산타워 뷰 한옥 스페셜 스토어", flat:38}
+  "p-starbucks-namsan":{months:[1,2,3,4,5,6,7,8,9,10,11,12], note:"☕ 사계절 남산타워 뷰 한옥 스페셜 스토어", flat:38},
+  "p-sonocam-gyeongju":{months:[12,1,2], note:"♨️ 겨울 설경 야외 노천스파", star:{winter:88}}
 };
 function curMonth(){ return new Date().getMonth()+1; }
 function seasonOfMonth(m){
