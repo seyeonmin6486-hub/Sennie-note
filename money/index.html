@@ -1116,6 +1116,13 @@ textarea,input,select{font-family:"Gowun Dodum",sans-serif}
 .hero-cell b.hot{color:var(--brand-ink)}
 .hero-pill span{background:var(--card);border:2px solid var(--cocoa);color:var(--cocoa)}
 .hero-pill span b{color:var(--brand-ink)}
+.hero-refund{position:relative;display:inline-flex;align-items:center;gap:4px;margin-top:7px;padding:4px 9px;max-width:100%;
+  border-radius:999px;background:#FFF3F8;border:2px solid var(--cocoa);color:var(--cocoa);box-shadow:0 2px 0 var(--cocoa);
+  font-size:10.5px;font-weight:800;letter-spacing:-.02em}
+.hero-refund b{color:var(--brand-ink);font-weight:800;white-space:nowrap}
+.hero-refund i{font-style:normal;font-weight:700;color:#8A6660;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hero-refund[hidden]{display:none}
+.hm-cell.span2{grid-column:1/-1}
 .kkomi{background:var(--card);border:2px solid var(--cocoa);color:#5C4340;border-radius:12px;
   font-family:"Gaegu","Gowun Dodum",sans-serif;font-size:12.5px;font-weight:700}
 
@@ -1620,6 +1627,7 @@ textarea,input,select{font-family:"Gowun Dodum",sans-serif}
       <div class="hero-amt num" id="heroAmtWrap"><span id="heroTotal">0</span><small>원</small></div>
       <div class="gauge"><i id="gaugeFill"></i></div>
       <div class="hero-meta"><span id="heroPct">예산의 0% 사용</span><b id="heroDelta"></b></div>
+      <div class="hero-refund" id="heroRefund" hidden></div>
       <div class="hero-pill" id="heroPill" hidden></div>
       <div class="hero-row hero-row4">
         <div class="hero-cell"><span>예산</span><b class="num" id="heroBudget">200만원</b></div>
@@ -1629,7 +1637,7 @@ textarea,input,select{font-family:"Gowun Dodum",sans-serif}
       </div>
       <div class="hero-basis" id="heroBasis"></div>
       <details class="hero-more" id="heroMore">
-        <summary>상세 지표 <em>실지출 · 최고 지출일 · 월평균 · 입금/환불</em><i>▼</i></summary>
+        <summary>상세 지표 <em>순지출 · 환급차감 · 최고 지출일 · 월평균 · 입금</em><i>▼</i></summary>
         <div class="hm-grid" id="heroMoreBody"></div>
       </details>
       <div class="kkomi"><span class="kk">🐾</span><span id="kkomiLine">오늘도 알뜰살뜰하게!</span></div>
@@ -2005,7 +2013,7 @@ textarea,input,select{font-family:"Gowun Dodum",sans-serif}
     <div id="incomeBlock" hidden>
       <div class="catGrid" id="incCatGrid"></div>
       <div class="payRow" id="incPayRow"></div>
-      <div class="incHint">입금은 <b>지출·카드 실적에 안 섮이고</b> 입금으로만 따로 집계돼 🐾</div>
+      <div class="incHint">입금은 <b>카드 실적에 안 섞여</b> · 🥕 환급·어머님·성준 정산은 <b>생활비에서 자동 차감</b>, 월급·기타 수입은 차감 없이 입금으로만 집계돼 🐾</div>
     </div>
     <div class="memoRow">
       <input class="memo" id="memoInput" type="text" maxlength="60" placeholder="사용처 · 메모 (선택)" enterkeyhint="done">
@@ -2619,7 +2627,9 @@ function catOf(key){ return CATMAP[key] || CATMAP.etc; }
 function isFixedExp(e){ return !!(e.fixedId || e.cat === "fixed"); }
 function isSpecialExp(e){ return !!(e && e.isSpecial); }
 /* ================= 💰 입금 · 🤝 대신결제(지출외) =================
-   · 입금: type:"income" — 생활비·카드 실적에 섮이지 않고 따로 집계.
+   · 입금: type:"income" — 카드 실적에는 안 섞이고 따로 집계.
+     v70: 🥕 환급·어머님 정산·성준 정산(incCat !== "etc")은 ‘다시 돌려받은 돈’이라
+     생활비 총지출에서 자동 차감(offset)한다. 월급 같은 기타 수입(etc)은 차감하지 않는다.
    · 대신결제: proxy:true — 돈은 나갔지만(카드 실적엔 산입) 생활비 예산에는 안 잡히고,
      settled:true가 되면 같은 금액의 입금 내역이 자동 생성된다(1탭 정산).
    · 예전 데이터에는 이 필드들이 없어도 그대로 보통 지출로 동작한다. */
@@ -2632,7 +2642,7 @@ var INC_CATS = [
   {key:"mom", label:"어머님 정산", emoji:"👩"},
   {key:"seongjun", label:"성준 정산", emoji:"🧑"},
   {key:"refund", label:"당근·환급", emoji:"🥕"},
-  {key:"etc", label:"기타 입금", emoji:"💸"}
+  {key:"etc", label:"월급·기타 수입", emoji:"💸"}
 ];
 var PROXYMAP = {}, INCMAP = {};
 PROXY_WHO.forEach(function(w){ PROXYMAP[w.key] = w; });
@@ -2642,6 +2652,11 @@ function isProxyExp(e){ return !!(e && e.proxy && !isIncome(e)); }
 function isPendingProxy(e){ return isProxyExp(e) && !e.settled; }
 function proxyWhoOf(e){ return PROXYMAP[e && e.proxyWho] || PROXYMAP.etc; }
 function incCatOf(e){ return INCMAP[e && e.incCat] || INCMAP.etc; }
+/* v70: 다시 들어온 돈(환급·어머님 정산·성준 정산)은 생활비 총지출에서 차감한다.
+   월급 같은 기타 수입(incCat === "etc")은 차감하지 않는다. */
+function isOffsetIncome(e){
+  return isIncome(e) && (e.incCat === "refund" || e.incCat === "mom" || e.incCat === "seongjun");
+}
 /* ================= 🏷 #태그 =================
    메모에 적은 #태그를 그때그때 뽑아 쓴다 — 저장 구조를 바꾸지 않아 예전 기록도 그대로 호환. */
 var TAG_RE = /#([0-9A-Za-z가-힣_]{1,16})/g;
@@ -2777,10 +2792,16 @@ function totalsFor(ym){
   var fixedSum = 0, specialSum = 0, liveByDay = {}, spByDay = {};
   var proxySum = 0, pendingSum = 0, pendingCount = 0, proxyByDay = {}, pendingByDay = {};
   var incomeSum = 0, incByDay = {};
+  var offsetSum = 0, offsetCount = 0, offsetByDay = {}, offsetList = [];
   list.forEach(function(e){
     if(isIncome(e)){
       incomeSum += e.amount;
       incByDay[e.date] = (incByDay[e.date] || 0) + e.amount;
+      if(isOffsetIncome(e)){                    /* v70: 환급·어머님/성준 정산은 생활비에서 차감 */
+        offsetSum += e.amount; offsetCount++;
+        offsetByDay[e.date] = (offsetByDay[e.date] || 0) + e.amount;
+        offsetList.push(e);
+      }
       return;                                   /* 입금은 지출 합계·카드 실적에 안 들어간다 */
     }
     var kind = expKindOf(e);
@@ -2807,7 +2828,12 @@ function totalsFor(ym){
   });
   var liveByCat = {};
   living.forEach(function(e){ liveByCat[e.cat] = (liveByCat[e.cat] || 0) + e.amount; });
-  return {list:list, sum:livingSum, allSum:sum, living:living, byCat:liveByCat, byDay:liveByDay,
+  /* v70: 생활비 순지출 = 실지출 − 차감용 입금(환급·정산). byCat/byDay는 차감 전 실지출 기준. */
+  var rawSum = livingSum;
+  var netSum = Math.max(0, rawSum - offsetSum);
+  return {list:list, sum:netSum, rawSum:rawSum, offsetSum:offsetSum, offsetCount:offsetCount,
+          offsetByDay:offsetByDay, offsetList:offsetList,
+          allSum:sum, living:living, byCat:liveByCat, byDay:liveByDay,
           allByDay:byDay, fixedSum:fixedSum, specialSum:specialSum, spByDay:spByDay,
           proxySum:proxySum, proxyByDay:proxyByDay, pendingSum:pendingSum, pendingCount:pendingCount, pendingByDay:pendingByDay,
           incomeSum:incomeSum, incByDay:incByDay,
@@ -2868,6 +2894,16 @@ function renderHome(){
   $("#kkomiLine").textContent = kkomiComment(t.sum, left, todaySpent, todayRec, isThisMonth, t.count, budget);
 
   $("#heroPct").textContent = "예산의 " + Math.round(t.sum / budget * 100) + "% 사용";
+  var hrEl = $("#heroRefund");
+  if(hrEl){
+    if(t.offsetSum > 0){
+      hrEl.hidden = false;
+      hrEl.innerHTML = '🥕 환급 <b>-' + fmt(t.offsetSum) + '원</b> 반영 <i>· 차감 전 ' + fmt(t.rawSum) + '원</i>';
+    }else{
+      hrEl.hidden = true;
+      hrEl.innerHTML = "";
+    }
+  }
   renderHeroDelta(t, isThisMonth);
   renderHeroPill(t, isThisMonth);
   renderHeroMore(t);
@@ -2883,7 +2919,7 @@ function renderHome(){
   renderInstallTip();
 }
 
-/* ① 상세 지표 아코디언 — 생활비 실지출 / 최고 지출일 / 최근 3개월 월평균 / 입금·환불 합계 */
+/* ① 상세 지표 아코디언 — 생활비 순지출 / 환급·정산 차감 / 최고 지출일 / 최근 3개월 월평균 / 입금 합계 */
 function renderHeroMore(t){
   var el = $("#heroMoreBody");
   if(!el) return;
@@ -2901,12 +2937,13 @@ function renderHeroMore(t){
   var incN = 0, incSum = 0;
   t.list.forEach(function(e){ if(isIncome(e)){ incN++; incSum += e.amount; } });
   el.innerHTML =
-    '<div class="hm-cell"><span>생활비 실지출</span><b class="num">' + fmt(t.sum) + '원 <small>' + t.count + '건</small></b></div>' +
+    '<div class="hm-cell"><span>생활비 순지출</span><b class="num">' + fmt(t.sum) + '원 <small>' + t.count + '건</small></b></div>' +
+    (t.offsetSum > 0 ? '<div class="hm-cell"><span>🥕 환급·정산 차감</span><b class="num">-' + fmt(t.offsetSum) + '원 <small>' + t.offsetCount + '건 · 차감 전 ' + fmt(t.rawSum) + '원</small></b></div>' : '') +
     '<div class="hm-cell"><span>최고 지출일</span><b class="num">' +
       (topDate ? ((+topDate.slice(5, 7)) + "/" + (+topDate.slice(8)) + " · " + fmt(topAmt) + "원") : "—") + '</b></div>' +
     '<div class="hm-cell"><span>최근 3개월 월평균</span><b class="num">' +
       (cntM ? (fmt(monthAvg) + '원 <small>' + cntM + '개월</small>') : '—') + '</b></div>' +
-    '<div class="hm-cell"><span>입금·환불 합계</span><b class="num">' +
+    '<div class="hm-cell"><span>입금 합계 (월급 포함)</span><b class="num">' +
       (incN ? ('+' + fmt(incSum) + '원 <small>' + incN + '건</small>') : '0원') + '</b></div>';
 }
 
@@ -4083,16 +4120,17 @@ function renderTopCat(t){
   var totalEl = $("#tcTotal");
   if(totalEl) totalEl.textContent = fmt(t.sum);
   var labEl = $("#tcLab");
-  if(labEl) labEl.textContent = monthLabel(viewYM) + " 생활비";
+  if(labEl) labEl.textContent = monthLabel(viewYM) + " 생활비" + (t.offsetSum > 0 ? " · 🥕 환급 -" + fmt(t.offsetSum) + "원 반영" : "");
   var noteEl = $("#tcNote");
-  if(!t.sum || !t.living.length){
+  var rawTotal = t.rawSum || 0;                 /* v70: 항목 비중은 환급 차감 전 실지출 기준 */
+  if(!rawTotal || !t.living.length){
     rowsEl.innerHTML = '<div class="tc-empty">이 달 생활비 기록이 아직 없어 — ＋로 한 건 적으면 여기에 바로 보여 🐾</div>';
     if(noteEl) noteEl.textContent = "";
     return;
   }
   var arr = Object.keys(t.byCat).map(function(k){ return {key:k, amt:t.byCat[k]}; })
     .sort(function(a,b){ return b.amt - a.amt; });
-  var total = t.sum;
+  var total = rawTotal;
   var top = arr.slice(0, 4);
   var rest = arr.slice(4);
   var html = top.map(function(a){
@@ -4122,7 +4160,8 @@ function renderTopCat(t){
   if(noteEl){
     var first = catOf(top[0].key);
     noteEl.textContent = "1위 " + first.emoji + " " + first.name + " " + pctText(top[0].amt / total * 100) +
-      " · 대신결제·고정·특별·입금은 빼고 순수 생활비만";
+      " · 대신결제·고정·특별·입금은 빼고 순수 생활비만" +
+      (t.offsetSum > 0 ? " · 항목 비중은 환급 차감 전 실지출 기준" : "");
   }
   rowsEl.querySelectorAll("[data-tcat]").forEach(function(b){
     b.addEventListener("click", function(){
@@ -4227,14 +4266,18 @@ function renderDonut(t){
     var bits = [];
     if(fPlan > 0) bits.push("고정 " + fmt(fPlan) + "원");
     if(t.specialSum > 0) bits.push("특별 " + fmt(t.specialSum) + "원");
-    noteEl.textContent = bits.length ? "생활비 비중에서 빼면 · " + bits.join(" · ") : "";
+    var dnTxt = bits.length ? "생활비 비중에서 빼면 · " + bits.join(" · ") : "";
+    if(t.offsetSum > 0) dnTxt += (dnTxt ? " · " : "") + "🥕 환급·정산 " + fmt(t.offsetSum) + "원 차감 후";
+    noteEl.textContent = dnTxt;
   }
 
+  /* v70: 항목 비중·도넛은 차감 전 실지출(rawSum) 기준으로 나눈다(합이 100%가 되도록). */
+  var rawTotal = t.rawSum || 0;
   var arr = Object.keys(t.byCat).map(function(k){
-    return {key:k, amt:t.byCat[k], pct:t.byCat[k] / t.sum * 100};
+    return {key:k, amt:t.byCat[k], pct: rawTotal ? t.byCat[k] / rawTotal * 100 : 0};
   }).sort(function(a,b){ return b.amt - a.amt; });
 
-  if(!t.sum || !arr.length){
+  if(!rawTotal || !arr.length){
     donutSel = null;
     ringEl.innerHTML = '<circle cx="80" cy="80" r="64" fill="none" style="stroke:var(--line2)" stroke-width="13" stroke-dasharray="3 10" stroke-linecap="round"/>';
     midEl.innerHTML = '<span>이 달 생활비</span><b class="num">0원</b><em>비중 없음</em>';
@@ -4250,7 +4293,7 @@ function renderDonut(t){
   var acc = 0;
   arr.forEach(function(a){
     var c = catOf(a.key);
-    var frac = a.amt / t.sum;
+    var frac = a.amt / rawTotal;
     var gap = arr.length > 1 ? 2.4 : 0;
     var dash = Math.max(frac * DONUT_C - gap, 0.8);
     var sel = donutSel === a.key;
@@ -4299,6 +4342,10 @@ function renderHeroDelta(t, isThisMonth){
     var cutoff = new Date().getDate();
     base = pv.living.filter(function(e){ return +e.date.slice(8) <= cutoff; })
       .reduce(function(s,e){ return s + e.amount; }, 0);
+    /* v70: 지난달도 같은 날짜까지 들어온 환급·정산을 빼고 공정하게 비교 */
+    var offPrev = 0;
+    Object.keys(pv.offsetByDay || {}).forEach(function(ds){ if(+ds.slice(8) <= cutoff) offPrev += pv.offsetByDay[ds]; });
+    base = Math.max(0, base - offPrev);
   }else{
     base = pv.sum;
   }
@@ -4508,7 +4555,7 @@ function renderFullList(){
     : (fmt(sum) + "원 · " + list.length + "건" + (incSum ? " · 입금 +" + fmt(incSum) : ""));
   var extraEl = $("#listExtra");
   if(extraEl){
-    var bits = ["생활비 " + fmt(t.sum) + "원"];
+    var bits = ["생활비 " + fmt(t.sum) + "원" + (t.offsetSum > 0 ? " (환급 -" + fmt(t.offsetSum) + " 차감)" : "")];
     if(t.fixedSum > 0) bits.push("고정 " + fmt(t.fixedSum) + "원");
     if(t.specialSum > 0) bits.push("특별 " + fmt(t.specialSum) + "원");
     if(t.proxySum > 0) bits.push("🤝 대신 " + fmt(t.proxySum) + "원");
@@ -4530,7 +4577,7 @@ function renderFullList(){
 /* ================= 📒 통장 (빈티지 종이통장) =================
    2026-12-16 센니 님 요청으로 생긴 6번째 탭. 저장 구조·부부 공유는 그대로 두고
    state.expenses를 읽어서 종이통장처럼 그린다(입력/수정/삭제하면 즉시 다시 그려진다).
-   · 생활비만: 생활비(고정·특별·🤝대신결제·💰입금 제외)만. BALANCE = 이번 달 예산에서 깎인 남은 돈.
+   · 생활비만: 생활비(고정·특별·🤝대신결제 제외)와 🥕 환급·어머님/성준 정산 차감 입금만. BALANCE = 예산에서 깎인 남은 돈(환급 반영).
    · 전체: 입금·고정·특별·대신결제까지 전부. BALANCE = 입금 − 지출 누적(순액).
    · 누가/결제수단 필터를 걸면 BALANCE 자리에 그 목록의 누계(SUM)를 보여 준다.
    · 줄을 누르면 통장 상세 시트가 열려 수정·정산·삭제할 수 있다. */
@@ -4561,7 +4608,8 @@ function bankMemoOf(e){
 function bankRows(ym){
   var list = monthExpenses(ym).filter(function(e){
     if(!e || e.deleted) return false;
-    if(bankMode === "living" && !isLivingExp(e)) return false;
+    /* v70: 생활비만 보기에는 환급·정산 차감 입금도 같이 보여야 남은 생활비가 앱과 맞는다 */
+    if(bankMode === "living" && !isLivingExp(e) && !isOffsetIncome(e)) return false;
     if(bankWho !== "all" && spenderOf(e) !== bankWho) return false;
     if(bankPay !== "all" && bankPayGroup(e) !== bankPay) return false;
     return true;
@@ -4629,7 +4677,8 @@ function renderBank(){
   $("#bankNext").disabled = viewYM >= maxViewYM();
   $("#pbStampAmt").textContent = fmt(outSum);
   var stampBits = ["총 지출 " + outCnt + "건"];
-  if(inSum > 0) stampBits.push("입금 +" + fmt(inSum));
+  if(inSum > 0) stampBits.push((bankMode === "living" ? "🥕 환급 +" : "입금 +") + fmt(inSum));
+  if(bankMode === "living" && inSum > 0) stampBits.push("차감 후 " + fmt(Math.max(0, outSum - inSum)));
   $("#pbStampSub").textContent = stampBits.join(" · ");
 
   var lab, note;
@@ -4638,7 +4687,8 @@ function renderBank(){
     note = (bankWho === "all" ? "누가 전체" : bankLabelOf(BANK_WHO, bankWho)) + " · " + bankLabelOf(BANK_PAY, bankPay) + " " + rows.length + "건";
   }else if(bankMode === "living"){
     lab = "남은 생활비";
-    note = "예산 " + fmt(getMonthBudget(viewYM)) + "원" + (hasMonthBudget(viewYM) ? " · 이 달만" : "");
+    note = "예산 " + fmt(getMonthBudget(viewYM)) + "원" + (hasMonthBudget(viewYM) ? " · 이 달만" : "") +
+      (inSum > 0 ? " · 🥕 환급 -" + fmt(inSum) + "원 반영" : "");
   }else{
     lab = "순액 (입금−지출)";
     note = "입금 " + fmt(inSum) + " · 지출 " + fmt(outSum);
@@ -4650,7 +4700,7 @@ function renderBank(){
   $("#pbBalLab").textContent = lab;
   $("#pbBalNote").textContent = note;
   $("#pbBalHead").textContent = filtered ? "SUM" : "BALANCE";
-  $("#pbAmtHead").textContent = bankMode === "living" ? "OUT" : "OUT/IN";
+  $("#pbAmtHead").textContent = (bankMode === "living" && inSum <= 0) ? "OUT" : "OUT/IN";
   bankChips();
   var hint = $("#bankHint");
   if(hint) hint.innerHTML = rows.length
@@ -4879,6 +4929,7 @@ function renderCalendar(){
   var avg = elapsed ? Math.round(t.sum / elapsed) : 0;
   $("#calSummary").innerHTML =
     '<div class="csrow"><span>하루 평균</span><b class="num">' + fmt(avg) + '원</b></div>' +
+    (t.offsetSum > 0 ? '<div class="csrow"><span>🥕 환급·정산 차감</span><b class="num" style="color:var(--brand-ink)">-' + fmt(t.offsetSum) + '원 <em style="font-style:normal;font-size:10.5px;font-weight:700;color:var(--ink3)">(차감 전 ' + fmt(t.rawSum) + '원)</em></b></div>' : '') +
     (t.specialSum > 0 ? '<div class="csrow"><span>✨ 특별지출</span><b class="num">' + fmt(t.specialSum) + '원</b></div>' : '') +
     (t.fixedSum > 0 ? '<div class="csrow"><span>🔁 고정지출</span><b class="num">' + fmt(t.fixedSum) + '원</b></div>' : '') +
     (t.proxySum > 0 ? '<div class="csrow"><span>🤝 대신결제</span><b class="num">' + fmt(t.proxySum) + '원' +
@@ -6927,7 +6978,7 @@ window.SM = {
 window.SMNotify = null;
 })();
 </script>
-<script src="sync.js?v=61"></script>
+<script src="sync.js?v=62"></script>
 <script>
 /* 🖼 스티커 사진 슬롯 — 폰에서 고른 사진을 줄여서 이 폰(localStorage)에 저장한다.
    부부 공유(sync.js)를 쓰고 있으면 같은 사진을 방(rooms/<방>/photos)에도 올려서
