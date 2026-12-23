@@ -1423,6 +1423,8 @@ textarea,input,select{font-family:"Gowun Dodum",sans-serif}
    ③ 상품권·포인트 지갑 ④ CSV ⑤ 카드 한도·실적 한 줄 바
    ========================================================= */
 .top-r{display:flex;align-items:center;gap:6px;flex:none}
+.top .brand .pslot{width:56px;height:56px;border-radius:15px;font-size:24px}
+.top .brand .pslot .pse{font-size:24px}
 .csvBtn{height:31px;padding:0 10px;border-radius:999px;border:2px solid var(--cocoa);
   background:var(--card);box-shadow:0 2px 0 var(--cocoa);color:var(--cocoa);
   font-family:"Jua",sans-serif;font-size:11px;white-space:nowrap;display:inline-flex;align-items:center;gap:3px}
@@ -4519,7 +4521,7 @@ function openExpenseEdit(id){
   if(income) renderIncomeChips();
   var gross = (e.gross && e.gross >= e.amount) ? e.gross : (e.amount + (e.pts || 0));
   setAmount(gross);
-  setPts(income ? 0 : (e.pts || 0));
+  setPts(income ? 0 : Math.max(0, (e.pts || 0) - (e.voucherUse || 0)));
   curVoucherId = (!income && e.voucherId && voucherById(e.voucherId)) ? e.voucherId : "";
   curVoucherUse = curVoucherId ? (e.voucherUse || 0) : 0;
   renderVoucherChips();
