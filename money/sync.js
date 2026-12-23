@@ -434,11 +434,12 @@ function flush(){
   pushList("fixed", st.fixed, "fixed");
   if(!skipCardsMeta) pushList("card", st.methods, "cards");
 
-  var m = { budget: st.budget, goal: (st.dining && st.dining.goal) || 8 };
+  var mb = normMonthBudgets(st.monthBudgets);
+  var m = { budget: st.budget, goal: (st.dining && st.dining.goal) || 8, monthBudgets: mb };
   var mstr = JSON.stringify(m);
   if(!skipCardsMeta && S.pushed.meta !== mstr){
     var u2 = stamp(S.ts.meta);
-    upd["meta"] = { budget:m.budget, goal:m.goal, u:u2 };
+    upd["meta"] = { budget:m.budget, goal:m.goal, monthBudgets:mb, u:u2 };
     S.pushed.meta = mstr;
     S.ts.meta = u2;
     touched.meta = true;
@@ -530,6 +531,20 @@ function applyList(kind, val){
   saveStore();
 }
 
+/* 달별 예산 { "2026-12": 2000000 } — meta 하나로 같이 동기화한다 */
+function normMonthBudgets(mb){
+  var out = {};
+  if(mb && typeof mb === "object" && !Array.isArray(mb)){
+    Object.keys(mb).forEach(function(k){
+      var v = mb[k];
+      if(/^\d{4}-\d{2}$/.test(k) && typeof v === "number" && v > 0 && v <= 100000000) out[k] = Math.round(v);
+    });
+  }
+  return out;
+}
+function metaSig(budget, goal, mb){
+  return JSON.stringify({ budget: budget, goal: goal, monthBudgets: normMonthBudgets(mb) });
+}
 function applyMeta(v){
   if(!v || typeof v !== "object") return;
   var cu = Number(v.u) || 0;
@@ -540,13 +555,19 @@ function applyMeta(v){
     if(!st.dining || typeof st.dining !== "object") st.dining = { goal:8, days:[], notes:{} };
     st.dining.goal = Math.min(31, Math.round(v.goal));
   }
+  /* 달별 예산: 서버 meta에 있으면 그대로 반영. 없는 구버전 meta면 이 폰 값을 유지하고 flush가 다시 올리게 둔다 */
+  var hasMB = !!(v.monthBudgets && typeof v.monthBudgets === "object" && !Array.isArray(v.monthBudgets));
+  var remoteMB = normMonthBudgets(v.monthBudgets);
+  if(hasMB) st.monthBudgets = remoteMB;
+  var goalNow = (st.dining && st.dining.goal) || 8;
   S.ts.meta = cu;
-  S.pushed.meta = JSON.stringify({ budget: st.budget, goal: (st.dining && st.dining.goal) || 8 });
+  S.pushed.meta = metaSig(st.budget, goalNow, hasMB ? remoteMB : {});
   applying = true;
   try{ window.SM.save(); }catch(e){}
   applying = false;
   window.SM.render();
   saveStore();
+  if(!hasMB && Object.keys(normMonthBudgets(st.monthBudgets)).length) flush();   /* 이 폰의 달별 예산을 서버로 올린다 */
 }
 
 /* ================= 사진 공유 (rooms/<방>/photos) =================
