@@ -1586,6 +1586,32 @@ textarea,input,select{font-family:"Gowun Dodum",sans-serif}
 .vlight img{max-width:100%;max-height:100%;object-fit:contain;border-radius:12px;background:#fff}
 .vlight .vl-close{position:absolute;top:calc(10px + env(safe-area-inset-top));right:12px;width:40px;height:40px;border-radius:999px;border:2px solid #FFF6F8;background:rgba(61,44,41,.6);color:#FFF6F8;font-size:16px;line-height:1}
 .vlight .vl-cap{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:#FFF6F8;font-family:"Jua",sans-serif;font-size:12px;opacity:.92;pointer-events:none}
+
+/* =========================================================
+   🍽️💊 2026-12-23 v71 — 큰 외식(3만 원↑) 카운터 · 예산 2트랙 특별지출 힌트
+   ========================================================= */
+.bigdine{display:flex;align-items:center;gap:6px;width:100%;margin-top:9px;padding:8px 12px;
+  border-radius:999px;border:2px solid var(--cocoa);background:var(--card);box-shadow:0 2px 0 var(--cocoa);
+  font-family:"Jua",sans-serif;font-size:11.5px;color:var(--cocoa);text-align:left;
+  white-space:nowrap;overflow:hidden;line-height:1.2}
+.bigdine[hidden]{display:none!important}
+.bigdine:active{transform:scale(.985)}
+.bigdine.ok{background:#E6F8EF}
+.bigdine.warn{background:#FFE9EE}
+.bigdine .bd-t{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.bigdine .bd-t b{font-weight:400;font-size:12.5px}
+.bigdine.ok .bd-t b{color:#1F6B52}
+.bigdine.warn .bd-t b{color:#8E2748}
+.bigdine .bd-n{flex:none;display:inline-flex;align-items:center;justify-content:center;height:19px;padding:0 7px;
+  border-radius:8px;border:1.5px solid var(--cocoa);font-family:"Jua",sans-serif;font-size:10.5px;letter-spacing:-.02em}
+.bigdine.ok .bd-n{background:#CBEEDF;color:#1F6B52}
+.bigdine.warn .bd-n{background:#FFC2D2;color:#8E2748}
+.bigdine .bd-amt{margin-left:auto;flex:none;font-family:"Gowun Dodum",sans-serif;font-size:10.5px;font-weight:700;color:var(--ink2)}
+.bigdine .go{flex:none;font-size:13px;color:var(--ink3);line-height:1}
+.spHint{margin:6px 2px 0;padding:6px 9px;border-radius:10px;border:1.5px dashed #E7B7C8;background:#FFF3F8;
+  font-size:10.5px;font-weight:700;color:#9C4F6B;line-height:1.45}
+.spHint[hidden]{display:none!important}
+.spHint.on{border-style:solid;background:#EFE7FB;border-color:#CDB8EE;color:#6D4A9E}
 </style>
 </head>
 <body>
@@ -1642,6 +1668,8 @@ textarea,input,select{font-family:"Gowun Dodum",sans-serif}
       </details>
       <div class="kkomi"><span class="kk">🐾</span><span id="kkomiLine">오늘도 알뜰살뜰하게!</span></div>
     </div>
+
+    <button class="bigdine ok" id="bigDineBar" type="button" hidden aria-label="3만 원 이상 큰 외식 내역 보기"></button>
 
     <div id="limitWarn"></div>
     <div id="ddStrip"></div>
@@ -1995,6 +2023,7 @@ textarea,input,select{font-family:"Gowun Dodum",sans-serif}
       <button class="dinToggle prT" id="prToggle" type="button" aria-pressed="false">🤝 대신결제 (지출외)</button>
       <button class="dinToggle nbT" id="nbToggle" type="button" aria-pressed="false">🍕 N빵</button>
     </div>
+    <div class="spHint" id="spHint" hidden>예산 밖 의료·여행비는 특별지출로 빼면 생활비가 정확해져요 🐾</div>
     <div class="whoRow" id="whoRow" hidden>
       <span class="whoLab">누가 썼어?</span>
       <button class="whoChip" type="button" data-who="me">👩 센니</button>
@@ -2909,6 +2938,7 @@ function renderHome(){
   renderHeroMore(t);
   renderDonut(t);
   renderTopCat(t);
+  renderBigDine(t);
   renderTrend();
   renderFlow(t);
   renderHomeCal();
@@ -4179,6 +4209,48 @@ function renderTopCat(t){
   });
 }
 
+/* ================= 🍽️ 큰 외식(3만 원↑) 카운터 (v71) =================
+   해당 달 생활비 중 외식/배달(cat === "food")이면서 결제 금액이 3만 원 이상인 건만 센다.
+   (특별지출·고정지출·대신결제·입금은 생활비가 아니라서 빠진다 — 카테고리 TOP과 같은 기준)
+   목표 4회 이하면 민트(안심), 넘으면 핑크(주의) 톤. 누르면 내역 탭의 외식/배달 필터로 이동. */
+var BIG_DINE_MIN = 30000;
+var BIG_DINE_GOAL = 4;
+function bigDineInfo(t){
+  var items = ((t && t.living) || []).filter(function(e){
+    return e && e.cat === "food" && e.amount >= BIG_DINE_MIN;
+  });
+  var sum = items.reduce(function(s, e){ return s + e.amount; }, 0);
+  return { list:items, count:items.length, sum:sum, min:BIG_DINE_MIN, goal:BIG_DINE_GOAL };
+}
+function renderBigDine(t){
+  var el = $("#bigDineBar");
+  if(!el) return;
+  var info = bigDineInfo(t);
+  var over = info.count > info.goal;
+  el.hidden = false;
+  el.className = "bigdine " + (over ? "warn" : "ok");
+  el.innerHTML =
+    '<span class="bd-t">🍽️ 3만 원↑ 큰 외식 <b class="num">' + info.count + '</b> / ' + info.goal + '회</span>' +
+    '<span class="bd-n">' + (over ? "⚠️ 초과" : "🐾 안심") + '</span>' +
+    '<span class="bd-amt num">' + fmt(info.sum) + '원</span>' +
+    '<span class="go">›</span>';
+  el.title = "외식/배달 중 " + fmt(BIG_DINE_MIN) + "원 이상 결제 기준 · 누르면 외식/배달 내역이 열려요";
+  el.setAttribute("aria-label", "3만 원 이상 큰 외식 " + info.count + "건 / 목표 " + info.goal + "회 · " + fmt(info.sum) + "원 · 외식/배달 내역 보기");
+}
+$("#bigDineBar").addEventListener("click", function(){
+  listCat = "food";
+  listType = "living";
+  listPending = false;
+  listDay = null;
+  listTag = null;
+  listQuery = "";
+  $("#listSearch").value = "";
+  $("#listSearchClear").hidden = true;
+  document.querySelectorAll("#typeChips .fchip").forEach(function(x){ x.classList.toggle("on", x.dataset.t === "living"); });
+  renderFullList();
+  showTab("list");
+});
+
 /* ================= 🧾 오늘 & 최근 지출 ================= */
 function flowRowHTML(e){
   var kind = expKindOf(e);
@@ -5201,6 +5273,7 @@ $("#catGrid").addEventListener("click", function(ev){
   save();
   document.querySelectorAll("#catGrid .cat").forEach(function(x){ x.classList.toggle("on", x === b); });
   if(b.dataset.cat === "food") setDiningFlag(true);
+  updateSpHint();
   blurAmount();
 });
 $("#payRow").addEventListener("click", function(ev){
@@ -5226,6 +5299,7 @@ function setAmount(n){
   syncSaveState();
   syncPtsLive();
   syncNbNote();
+  updateSpHint();
   if(curVoucherId) syncVoucherUI();
 }
 
@@ -5578,6 +5652,7 @@ function setInputMode(mode){
   }else{
     renderTagPick();
   }
+  updateSpHint();
   renderWhoChips();
   syncVoucherUI();
 }
@@ -5715,6 +5790,7 @@ function renderQuick(){
   el.innerHTML = state.quick.map(function(q, i){
     return '<button class="qchip' + (quickSel === q.id ? " on" : "") + '" type="button" data-q="' + i + '">' + esc(q.label) + '</button>';
   }).join("") + '<button class="qchip add" type="button" id="qAdd">＋ 지금 조합</button>';
+  updateSpHint();
   var add = $("#qAdd");
   if(add) add.addEventListener("click", addQuickFromForm);
 }
@@ -5724,6 +5800,7 @@ function applyQuick(q){
   save();
   renderChips();
   setDiningFlag(state.lastCat === "food");
+  updateSpHint();
   var m = $("#memoInput");
   if(m && q.memo) m.value = q.memo.slice(0, 60);
   quickSel = q.id;
@@ -6597,8 +6674,21 @@ function setSpecialFlag(on){
   specialFlag = !!on;
   var b = $("#spToggle");
   if(b) b.classList.toggle("on", specialFlag);
+  updateSpHint();
 }
 $("#spToggle").addEventListener("click", function(){ setSpecialFlag(!specialFlag); });
+
+/* 💊 v71 예산 2트랙 안내 — 병원/약국(health)이거나 결제 금액이 10만 원 이상이면
+   ✨ 특별지출 토글 아래에 분리 힌트를 자연스럽게 보여 준다. (토글 동작 자체는 그대로) */
+var SPECIAL_HINT_MIN = 100000;
+function updateSpHint(){
+  var el = $("#spHint");
+  if(!el) return;
+  var show = inputMode === "expense" && (state.lastCat === "health" || curAmount >= SPECIAL_HINT_MIN);
+  el.hidden = !show;
+  el.classList.toggle("on", specialFlag);
+  if(show) el.textContent = "예산 밖 의료·여행비는 특별지출로 빼면 생활비가 정확해져요 🐾";
+}
 
 function diningNoteFor(date){
   var n = (state.dining.notes || {})[date];
@@ -6978,7 +7068,7 @@ window.SM = {
 window.SMNotify = null;
 })();
 </script>
-<script src="sync.js?v=62"></script>
+<script src="sync.js?v=63"></script>
 <script>
 /* 🖼 스티커 사진 슬롯 — 폰에서 고른 사진을 줄여서 이 폰(localStorage)에 저장한다.
    부부 공유(sync.js)를 쓰고 있으면 같은 사진을 방(rooms/<방>/photos)에도 올려서
