@@ -1143,6 +1143,20 @@ input,select,textarea{font-family:"Gowun Dodum",sans-serif}
         <label>장소</label>
         <input type="text" id="k-place" placeholder="예: 울산 태화강 남구 둔치">
       </div>
+      <div class="two">
+        <div class="field">
+          <label>신청번호</label>
+          <input type="text" id="k-regno" placeholder="예: J2E8L3">
+        </div>
+        <div class="field">
+          <label>참가비</label>
+          <input type="text" id="k-fee" placeholder="예: 30,000원">
+        </div>
+      </div>
+      <div class="field">
+        <label>상태</label>
+        <input type="text" id="k-status" placeholder="예: 입금대기 / 신청완료">
+      </div>
       <div class="field">
         <label>메모</label>
         <textarea id="k-memo" rows="2" placeholder="집결 시각, 접수 일정, 준비물 등"></textarea>
@@ -1394,7 +1408,8 @@ const SEED = {
   bleedingMemo: '',
   races: [
     { id:'race-20261205', date:'2026-12-05', name:'2026 울산 어울런', dist:'10km', place:'울산 태화강 남구 둔치', memo:'08:00 집결 · 09:30 출발 · 신분증/텀블러 지참' },
-    { id:'race-20270327', date:'2027-03-27', name:'제24회 태화강 국제마라톤대회', dist:'하프 21.0975km', place:'울산 태화강국가정원 야외공연장', memo:'08:30 하프 출발 · 2027.01.01 접수 시작' }
+    { id:'race-20270327', date:'2027-03-27', name:'제24회 태화강 국제마라톤대회', dist:'하프 21.0975km', place:'울산 태화강국가정원 야외공연장', memo:'08:30 하프 출발 · 2027.01.01 접수 시작' },
+    { id:'race-20270411', date:'2027-04-11', name:'2027 울산 고래마라톤', dist:'10km', place:'울산 태화강 둔치(태화교 밑)', regNo:'J2E8L3', fee:'30,000원', status:'입금대기 / 신청완료', memo:'티셔츠 105(LL) · 농협 민세연94' }
   ],
   companions: [],
   places: [],
@@ -1510,6 +1525,10 @@ const SEED_ONCE_RUN = { id:'run-20261205', date:'2026-12-05', km:10, duration:45
    (id가 run-20261205가 아니어도 날짜가 2026-12-05이고 신발이 sh-daily면 대상 · 사용자가 다른 신발로 골라둔 경우는 건드리지 않는다)
    · 키를 _shoe2 로 올렸다: id만 보던 첫 정정(v1)을 이미 한 번 지나간 폰에서도 날짜 기준 정정이 한 번은 돌게 하려고 */
 const SEED_SHOE_KEY = 'senniFit.seed20261205_shoe2';
+/* 2027-04-11 2027 울산 고래마라톤 10km — 신청서 제출 완료(신청번호 J2E8L3 · 입금 대기)를 예정 대회에 한 번은 넣어 준다
+   (한 번 넣은 뒤에는 사용자가 고치거나 지워도 다시 넣지 않는다) */
+const SEED_RACE_KEY = 'senniFit.seed20270411';
+const SEED_RACE_0411 = { id:'race-20270411', date:'2027-04-11', name:'2027 울산 고래마라톤', dist:'10km', place:'울산 태화강 둔치(태화교 밑)', regNo:'J2E8L3', fee:'30,000원', status:'입금대기 / 신청완료', memo:'티셔츠 105(LL) · 농협 민세연94' };
 function load(){
   try{
     const raw = localStorage.getItem(KEY);
@@ -1535,6 +1554,20 @@ function load(){
       try{
         if(r) localStorage.setItem(KEY, JSON.stringify(st));
         localStorage.setItem(SEED_SHOE_KEY, '1');
+      }catch(e){}
+    }
+    let raceDone = false;
+    try{ raceDone = localStorage.getItem(SEED_RACE_KEY) === '1'; }catch(e){}
+    if(!raceDone){
+      let raceMerged = false;
+      st.races = Array.isArray(st.races) ? st.races : [];
+      if(!st.races.some(x => x && (x.id === SEED_RACE_0411.id || (x.date === SEED_RACE_0411.date && x.name === SEED_RACE_0411.name)))){
+        st.races.push(structuredClone(SEED_RACE_0411));
+        raceMerged = true;
+      }
+      try{
+        if(raceMerged) localStorage.setItem(KEY, JSON.stringify(st));
+        localStorage.setItem(SEED_RACE_KEY, '1');
       }catch(e){}
     }
     return st;
@@ -2176,6 +2209,7 @@ function homeFitHTML(){
         ? '<div class="dday">' + fmtDday(d) + '<small>' + esc(nr.dist || '') + '</small></div>' +
           '<div class="race">' + fmtYMDw(nr.date) + '</div>' +
           (nr.place ? '<div class="meta">📍 ' + esc(nr.place) + '</div>' : '') +
+          (nr.status ? '<div class="meta">📌 ' + esc(nr.status) + (nr.fee ? ' · 참가비 ' + esc(nr.fee) : '') + (nr.regNo ? ' · 신청번호 ' + esc(nr.regNo) : '') + '</div>' : '') +
           (nr.memo ? '<div class="r-memo">' + esc(nr.memo) + '</div>' : '')
         : '<div class="race" style="margin-top:4px">예정된 대회가 없어요</div>' +
           '<div class="meta">대회를 등록하면 여기에 D-day가 떠요</div>' +
@@ -2298,6 +2332,13 @@ function monthMileageHTML(){
 }
 
 /* ---------- run: races ---------- */
+function raceExtraHTML(r){
+  const extra = [];
+  if(r.regNo) extra.push('🎫 신청번호 ' + esc(r.regNo));
+  if(r.fee) extra.push('💰 참가비 ' + esc(r.fee));
+  if(r.status) extra.push('📌 ' + esc(r.status));
+  return extra.length ? '<div class="race-meta">' + extra.map(x => '<span>' + x + '</span>').join('') + '</div>' : '';
+}
 function raceCardHTML(r, isNext){
   const d = raceDays(r);
   const past = d < 0;
@@ -2312,6 +2353,7 @@ function raceCardHTML(r, isNext){
     '</div>' +
     '<div class="race-meta"><span>📅 ' + fmtYMDw(r.date) + '</span>' + (r.dist ? '<span>🏃 ' + esc(r.dist) + '</span>' : '') + '</div>' +
     (r.place ? '<div class="race-meta"><span>📍 ' + esc(r.place) + '</span></div>' : '') +
+    raceExtraHTML(r) +
     (r.memo ? '<div class="race-memo">' + esc(r.memo) + '</div>' : '') +
   '</div>';
 }
@@ -3687,6 +3729,9 @@ function openRace(id){
   $('#k-date').value = r ? (r.date || '') : '';
   $('#k-dist').value = r ? (r.dist || '') : '';
   $('#k-place').value = r ? (r.place || '') : '';
+  $('#k-regno').value = r ? (r.regNo || '') : '';
+  $('#k-fee').value = r ? (r.fee || '') : '';
+  $('#k-status').value = r ? (r.status || '') : '';
   $('#k-memo').value = r ? (r.memo || '') : '';
   syncRaceDistChips();
   $('#race-del').style.display = r ? 'inline-block' : 'none';
@@ -3702,6 +3747,9 @@ function saveRace(){
     name, date,
     dist: $('#k-dist').value.trim(),
     place: $('#k-place').value.trim(),
+    regNo: $('#k-regno').value.trim(),
+    fee: $('#k-fee').value.trim(),
+    status: $('#k-status').value.trim(),
     memo: $('#k-memo').value.trim()
   };
   state.races = state.races || [];
