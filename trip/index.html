@@ -838,6 +838,101 @@ input,select,textarea{font-family:"Gowun Dodum",sans-serif}
 .snav-in{display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}
 .snav-in::-webkit-scrollbar{display:none}
 .snav-a{flex:0 0 auto;padding:0 11px}
+
+/* ── ✈️ 12-25 여행수첩 v29 — DAY 테마 칩 · 당일 동선 지도 · 이동 구간 카드 · ▶ 경로 따라가기 ── */
+.dthemes{display:flex;gap:0;overflow-x:auto;margin:12px -16px 0;padding:2px 8px 0;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.dthemes::-webkit-scrollbar{display:none}
+.dth{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:1px;
+  min-width:78px;padding:7px 12px 8px;border:0;border-bottom:3.5px solid transparent;border-radius:12px 12px 0 0;
+  background:transparent;color:var(--sub);text-align:center}
+.dth:active{background:var(--accent-soft)}
+.dth .e{font-size:27px;line-height:1.05;filter:saturate(1.08)}
+.dth .n{font-family:"Jua",sans-serif;font-size:12px;color:var(--ink);letter-spacing:-.01em;line-height:1.25}
+.dth .th{font-family:"Jua",sans-serif;font-size:12.5px;color:var(--ink);letter-spacing:-.02em;line-height:1.25;white-space:nowrap}
+.dth .dt{font-family:"JetBrains Mono",monospace;font-size:9.5px;font-weight:600;color:var(--faint);letter-spacing:-.02em}
+.dth.all{margin-left:4px;border-left:1px dashed var(--line2);border-radius:0 12px 0 0}
+.dth.all .e{font-size:23px}
+.dth[aria-current="true"]{border-bottom-color:var(--cocoa)}
+.dth[aria-current="true"] .e{transform:scale(1.1)}
+.dth[aria-current="true"] .th{color:var(--accent)}
+
+.droute{margin-top:0}
+.lmap.daymap{height:232px;margin-top:10px}
+.followrow{display:flex;align-items:center;gap:9px;margin-top:10px}
+.fbtn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:5px;height:42px;padding:0 15px 0 12px;
+  border-radius:999px;border:2px solid var(--cocoa);background:linear-gradient(180deg,#EA6E8B,#C2506F);color:#FFFDF9;
+  font-family:"Jua",sans-serif;font-size:13px;letter-spacing:-.01em;white-space:nowrap;box-shadow:0 3px 0 var(--cocoa);
+  transition:transform .08s ease}
+.fbtn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--cocoa)}
+.fbtn .fi{font-size:11px;line-height:1;display:inline-block;width:12px;text-align:center}
+.fbtn.on{background:linear-gradient(180deg,#FFF0F4,#FCE3EC);color:var(--cocoa)}
+.fstat{flex:1;min-width:0;line-height:1.3}
+.fstat b{display:block;font-family:"Jua",sans-serif;font-weight:400;font-size:11.8px;color:var(--ink);letter-spacing:-.02em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fstat span{display:block;font-size:10px;font-weight:700;color:var(--sub);letter-spacing:-.02em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.rcard{padding:12px 12px 10px}
+.rhead{display:flex;align-items:baseline;gap:6px;padding:0 2px 8px;border-bottom:1px dashed var(--line2)}
+.rhead b{font-family:"Jua",sans-serif;font-weight:400;font-size:13.5px;letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
+.rhead span{margin-left:auto;font-size:9.5px;font-weight:700;color:var(--faint);letter-spacing:-.02em;white-space:nowrap}
+.rstops{padding-top:9px}
+.rstop{display:flex;align-items:flex-start;gap:10px;padding:1px 2px;border-radius:10px}
+.rstop:active{background:var(--accent-soft)}
+.rnum{flex:0 0 26px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;position:relative;z-index:1;
+  color:#FFFDF9;font-family:"Jua",sans-serif;font-size:13px;line-height:1;border:2px solid #FFFDF9;
+  box-shadow:0 0 0 1.5px rgba(61,44,41,.28),0 2px 4px rgba(61,44,41,.18);transition:transform .15s ease}
+.rstop.on .rnum{box-shadow:0 0 0 2px var(--cocoa),0 3px 6px rgba(61,44,41,.25);transform:scale(1.06)}
+.rmain{flex:1;min-width:0;padding-top:1px}
+.rtop{display:flex;align-items:baseline;gap:6px}
+.rtop b{font-family:"Jua",sans-serif;font-weight:400;font-size:13.5px;letter-spacing:-.02em;color:var(--ink);
+  line-height:1.35;word-break:keep-all}
+.rtop .rt{flex:0 0 auto;font-family:"Jua",sans-serif;font-size:11px;color:var(--accent);letter-spacing:-.01em}
+.rnote{margin-top:1px;font-size:10.6px;font-weight:600;color:var(--sub);letter-spacing:-.02em;line-height:1.45;
+  word-break:keep-all}
+.rlegrow{display:flex;gap:10px;padding:3px 0 6px}
+.rrail{flex:0 0 26px;position:relative}
+.rrail:before{content:"";position:absolute;left:12px;top:-6px;bottom:-6px;border-left:2px dotted var(--line2)}
+.rleg{flex:1;min-width:0;display:flex;align-items:center;gap:8px;min-height:46px;padding:6px 7px 6px 10px;
+  border-radius:14px;background:#FFF8FA;border:1.5px solid var(--line);transition:background .15s,border-color .15s}
+.rlegrow.on .rleg{background:var(--accent-soft);border-color:var(--accent)}
+.rlemo{flex:0 0 auto;font-size:18px;line-height:1}
+.rltxt{flex:1;min-width:0;line-height:1.3}
+.rltxt b{display:block;font-family:"Jua",sans-serif;font-weight:400;font-size:12px;color:var(--ink);letter-spacing:-.02em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rltxt span{display:block;font-size:10.2px;font-weight:700;color:var(--sub);letter-spacing:-.02em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rdir{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:1px;height:32px;padding:0 8px 0 12px;
+  border-radius:999px;border:1.5px solid var(--cocoa);background:linear-gradient(180deg,#EA6E8B,#C2506F);color:#FFFDF9;
+  font-family:"Jua",sans-serif;font-size:11.5px;letter-spacing:-.01em;text-decoration:none;
+  box-shadow:0 2px 0 var(--cocoa);white-space:nowrap}
+.rdir:active{transform:translateY(1px);box-shadow:0 1px 0 var(--cocoa)}
+.rdir svg{width:11px;height:11px;color:#FFFDF9}
+.rdir.no{background:var(--bg);color:var(--faint);border:1.5px dashed var(--line2);box-shadow:none;font-size:10px;
+  padding:0 9px;font-family:"Gowun Dodum",sans-serif;font-weight:700}
+.dfilter .dflab{font-family:"Jua",sans-serif;font-size:12px;color:var(--ink2);letter-spacing:-.01em;white-space:nowrap}
+/* 당일 동선 지도 핀 · 따라가는 이동 아이콘 */
+.dpinwrap{background:none!important;border:0!important}
+.dpin{position:relative;width:28px;height:28px}
+.dpin i{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;
+  border:2.5px solid #FFFDF9;box-shadow:0 0 0 1.5px rgba(61,44,41,.35),0 2px 6px rgba(61,44,41,.3);
+  color:#FFFDF9;font-family:"Jua",sans-serif;font-style:normal;font-size:12.5px;line-height:1;letter-spacing:-.02em;
+  transition:transform .15s ease}
+.dpin.on i{transform:scale(1.22);border-color:var(--cocoa);box-shadow:0 0 0 3px rgba(255,253,249,.95),0 4px 10px rgba(61,44,41,.4)}
+.dpin b{display:none;position:absolute;left:50%;top:31px;transform:translateX(-50%);white-space:nowrap;
+  font-family:"Jua",sans-serif;font-weight:400;font-size:9.5px;color:#3D2C29;background:rgba(255,253,249,.96);
+  padding:1px 6px;border-radius:999px;letter-spacing:-.02em;border:1px solid var(--line2);
+  box-shadow:0 1px 3px rgba(61,44,41,.18);pointer-events:none}
+.dpin.on b{display:block}
+.dfollowwrap{background:none!important;border:0!important}
+.dfollow{position:relative;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+  background:#FFFDF9;border:2.5px solid var(--cocoa);box-shadow:0 3px 8px rgba(61,44,41,.35);font-size:17px;line-height:1;
+  animation:dfpulse 1.5s ease-out infinite}
+@keyframes dfpulse{0%{box-shadow:0 0 0 0 rgba(194,80,111,.5),0 3px 8px rgba(61,44,41,.35)}70%{box-shadow:0 0 0 10px rgba(194,80,111,0),0 3px 8px rgba(61,44,41,.35)}100%{box-shadow:0 0 0 0 rgba(194,80,111,0),0 3px 8px rgba(61,44,41,.35)}}
+@media(max-width:384px){
+  .rltxt span{font-size:9.8px}
+  .rdir{padding:0 7px 0 10px;font-size:11px}
+}
 </style>
 </head>
 <body>
@@ -972,6 +1067,71 @@ var JEJU_NOTES=[
    body:"성인 편도 8,800원 · 2인 왕복 35,200원 · 약 1시간 5분\n가는 날(1/31) 태화로터리 10:00 출발 → 11:05 김해공항 도착 · 12:30 7C505\n오는 날(2/2) 국내선 1층 4번 출구 밖 키오스크 발권 → 4번 승차장 21:30 (놓치면 22:00 · 막차 22:30)"},
   {title:"해비치 무료 공항 셔틀",sub:"전날 064-780-8100 예약 필수 · 1번 게이트 밖 B구역",phone:"064-780-8100",
    body:"공항 → 호텔 12:00 / 14:00 · 호텔 → 공항 10:00 / 11:30\n1/31은 13:30 도착 후 14:00편 (1번 게이트 밖 대형버스 주차장 B구역)\n2/2은 11:30편 타고 13:00 제주공항 도착"}
+];
+
+/* ---- 12-25 DAY별 동선(정류장 + 이동 구간) — 상단 DAY 칩 · 당일 지도 · ▶ 경로 따라가기용 ----
+   좌표는 Google Maps 지오코딩(2026-12-25 조회), 소요시간·거리는 Google 길찾기(같은 날 조회) 기준.
+   legs[i] = stops[i] → stops[i+1] 이동 구간. 길찾기 버튼은 이 좌표로 카카오맵 from→to 길찾기를 연다. */
+var JEJU_DAY_ROUTES=[
+  {emoji:"✈️",theme:"출발",stops:[
+    {name:"우정동 자택",t:"10:00",kind:"start",ll:[35.5614,129.3106],note:"아반떼 두고 태화로터리 10:00 리무진"},
+    {name:"김해공항",t:"11:05",kind:"air",ll:[35.17287,128.94718],note:"국내선 청사 · 12:30 7C505 수속"},
+    {name:"제주공항",t:"13:30",kind:"air",ll:[33.50708,126.49343],note:"1번 게이트 밖 B구역 · 14:00 해비치 셔틀"},
+    {name:"해비치 호텔",t:"15:00",kind:"stay",ll:[33.32313,126.84473],note:"체크인 15:00 · 온수풀·바99 라이브"}
+  ],legs:[
+    {mode:"bus",label:"김해공항 리무진",info:"약 1시간 5분 · 69km",sub:"2인 17,600원"},
+    {mode:"plane",label:"7C505 제주항공",info:"12:30 → 13:30 · 1시간",sub:"예약 GGZ86A"},
+    {mode:"bus",label:"해비치 무료 셔틀 14:00",info:"약 1시간 10분 · 46km",sub:"무료 · 전날 예약"}
+  ]},
+  {emoji:"🏖️",theme:"호캉스",stops:[
+    {name:"해비치 호텔",t:"07:30",kind:"stay",ll:[33.32313,126.84473],note:"07:30 표선해변 러닝 · 09:00 마고 베이커리"},
+    {name:"표선해수욕장",t:"07:40",kind:"see",ll:[33.32728,126.83766],note:"올레 4코스 해안 러닝 5~10km · 무료"},
+    {name:"마고 베이커리",t:"09:00",kind:"food",ll:[33.32313,126.84473],note:"해비치 1층 · 소금빵·아몬드 크로와상"},
+    {name:"성산일출봉",t:"11:00",kind:"see",ll:[33.45889,126.94082],note:"입장 5,000원 · 첫째 월 휴무"},
+    {name:"해비치 호텔 · 사우나",t:"15:00",kind:"stay",ll:[33.32313,126.84473],note:"천연 암반수 사우나 · 투숙객 15,000원"},
+    {name:"탐라간장게장",t:"18:30",kind:"food",ll:[33.32526,126.84378],note:"표선 저녁 · 2인 35,000원 (또는 해녀의집)"}
+  ],legs:[
+    {mode:"walk",label:"도보",info:"약 20분 · 1.3km",sub:"표선해변까지"},
+    {mode:"walk",label:"도보",info:"약 20분 · 1.3km",sub:"마고 베이커리로"},
+    {mode:"bus",label:"급행 101번",info:"약 34분 · 20km",sub:"1인 2,000원"},
+    {mode:"bus",label:"급행 101번",info:"약 34분 · 20km",sub:"1인 2,000원"},
+    {mode:"walk",label:"도보",info:"약 7분 · 400m",sub:"해비치 앞"}
+  ]},
+  {emoji:"✈️",theme:"귀가",stops:[
+    {name:"해비치 호텔",t:"11:30",kind:"stay",ll:[33.32313,126.84473],note:"조식·마지막 온수풀 · 11:30 셔틀 출발"},
+    {name:"제주공항",t:"13:00",kind:"air",ll:[33.50708,126.49343],note:"짐캐리 보관 (1층 5번 게이트 안쪽)"},
+    {name:"동문재래시장",t:"13:30",kind:"see",ll:[33.51221,126.52820],note:"제주시내 반나절 · 용두암·동문시장 코스 A"},
+    {name:"제주공항",t:"18:40",kind:"air",ll:[33.50708,126.49343],note:"짐 찾고 3층 출발장 · 20:10 KE1558"},
+    {name:"김해공항",t:"21:10",kind:"air",ll:[35.17287,128.94718],note:"4번 승차장 · 21:30 리무진 (막차 22:30)"},
+    {name:"우정동 자택",t:"22:35",kind:"end",ll:[35.5614,129.3106],note:"🏁 여행 끝!"}
+  ],legs:[
+    {mode:"bus",label:"해비치 무료 셔틀 11:30",info:"약 1시간 30분 · 45km",sub:"무료 · 13:00 제주공항"},
+    {mode:"taxi",label:"택시",info:"약 13분 · 4km",sub:"6,000~8,000원"},
+    {mode:"taxi",label:"택시",info:"약 13분 · 4km",sub:"공항으로"},
+    {mode:"plane",label:"KE1558 대한항공",info:"20:10 → 21:10 · 1시간",sub:"좌석 34A·34B"},
+    {mode:"bus",label:"울산행 리무진 21:30",info:"약 1시간 5분 · 66km",sub:"2인 17,600원"}
+  ]}
+];
+/* 밀양 — 12/20 실제 다녀온 8행 코스 그대로 (우정동 15:40 → 23:10 귀가) */
+var MIRYANG_DAY_ROUTES=[
+  {emoji:"🌾",theme:"반값여행",stops:[
+    {name:"우정동 자택",t:"15:40",kind:"start",ll:[35.5614,129.3106],note:"아반떼 CN7 출발"},
+    {name:"트윈터널",t:"16:45",kind:"see",ll:[35.40832,128.80362],note:"인증샷 1호 · 비플페이 18,000원"},
+    {name:"어셈블커피로스터즈",t:"17:40",kind:"food",ll:[35.38488,128.82412],note:"커피·원두 · 비플페이 51,000원"},
+    {name:"선샤인밀양테마파크 파머스마켓",t:"18:50",kind:"see",ll:[35.50051,128.83336],note:"인증샷 2호 · 단장면 관광단지로 78"},
+    {name:"밀양축산농협 종합유통센터",t:"19:00",kind:"shop",ll:[35.50038,128.83318],note:"파머스마켓 1층 · 한우 282,600원"},
+    {name:"한우전문점 미촌",t:"19:15",kind:"food",ll:[35.50048,128.83335],note:"파머스마켓 2층 · 한우 구이 21,000원"},
+    {name:"씨유(CU) 밀양표충로점",t:"20:40",kind:"shop",ll:[35.51289,128.85785],note:"간식·편의점 27,400원"},
+    {name:"우정동 자택",t:"23:10",kind:"end",ll:[35.5614,129.3106],note:"🏁 40만 원 완주 · 귀가"}
+  ],legs:[
+    {mode:"car",label:"자차 (아반떼 CN7)",info:"약 1시간 5분 · 80km",sub:"기름값 별도"},
+    {mode:"car",label:"자차",info:"약 10분 · 5.5km",sub:""},
+    {mode:"car",label:"자차",info:"약 25분 · 24km",sub:""},
+    {mode:"walk",label:"도보 1분",info:"같은 건물 1층",sub:"",nodir:true},
+    {mode:"walk",label:"도보 1분",info:"같은 건물 2층",sub:"",nodir:true},
+    {mode:"car",label:"자차",info:"약 6분 · 3km",sub:""},
+    {mode:"car",label:"자차",info:"약 1시간 · 60km",sub:"기름값 별도"}
+  ]}
 ];
 
 /* ================= seed ================= */
@@ -1122,6 +1282,12 @@ var SEED=[{
     {"k":"hotel","title":"📞 밀양시 관광진흥과","note":"반값여행 문의 · 평일 10:00~16:00 (점심 12:00~13:00)","more":"","phone":"055-359-5785"}
   ]
 }];
+
+/* 12-25 v29: 기본 시드에도 DAY별 동선을 붙인다 (기존 목록은 그대로) */
+SEED.forEach(function(t){
+  if(t.meta.id==="jeju"){ t.meta.dayRoutes=JEJU_DAY_ROUTES; t.meta.rv=1; }
+  if(t.meta.id==="miryang"){ t.meta.dayRoutes=MIRYANG_DAY_ROUTES; t.meta.rv=1; }
+});
 
 /* ---- 밀양 v1 -> v2(무박 당일치기) 마이그레이션 ---- */
 var LEGACY_MIRYANG={
@@ -1374,6 +1540,18 @@ function upgradeJejuPyoseon(){
   m.frev=3;
   setMeta(m);
 }
+/* ---- 2026-12-25 DAY별 동선(dayRoutes) — 이미 받아둔 폰에도 반영. 일정·지출·일기·체크는 건드리지 않는다 ---- */
+function upgradeRoutes(m){
+  if(!m||!m.id) return;
+  if(Number(m.rv)>=1&&Array.isArray(m.dayRoutes)&&m.dayRoutes.length) return;
+  var dr=null;
+  if(m.id==="jeju") dr=JEJU_DAY_ROUTES;
+  else if(m.id==="miryang") dr=MIRYANG_DAY_ROUTES;
+  if(!dr) return;
+  try{ m.dayRoutes=JSON.parse(JSON.stringify(dr)); }catch(e){ m.dayRoutes=dr.slice(); }
+  m.rv=1;
+  setMeta(m);
+}
 function migrateMemos(id){
   var v=lsGet("memo_"+id);
   if(v&&String(v).trim()&&String(v).charAt(0)!=="["){
@@ -1573,11 +1751,14 @@ function postRender(){
     var act=bar.querySelector('[aria-current="true"]');
     if(act&&act.offsetLeft) bar.scrollLeft=act.offsetLeft-(bar.clientWidth-act.offsetWidth)/2;
   }
+  var mm=currentMeta();
   if(state.view==="map"){
-    var mm=currentMeta();
+    resetDayFollow();
     if(mm&&document.getElementById("tripMap")) mountMap(mm);
-  }else if(GEO.on||GEO.watch!=null){
-    stopGeo(true);                      /* 다른 탭으로 가면 실시간 위치는 잠시 꺼 둔다 (배터리) */
+  }else{
+    if(GEO.on||GEO.watch!=null) stopGeo(true);   /* 다른 탭으로 가면 실시간 위치는 잠시 꺼 둔다 (배터리) */
+    if(state.view==="plan"&&mm&&document.getElementById("dayMap")) mountDayMap(mm);
+    else resetDayFollow();
   }
   try{ if(window.TRIPSyncPaint) window.TRIPSyncPaint(); }catch(e){}
 }
@@ -1732,7 +1913,7 @@ function memoBtn(kind,o){
 
 /* ================= plan ================= */
 function viewPlan(m){
-  return infoBar(m)+alertBar(m)+dayBar(m)+timeline(m);
+  return infoBar(m)+alertBar(m)+dayBar(m)+dayRouteBlock(m)+dfilterBar(m)+timeline(m);
 }
 function infoBar(m){
   var fl=(m.flights||[]), ns=(m.notes||[]);
@@ -1763,23 +1944,51 @@ function alertBar(m){
     }).join("")+
   '</div>';
 }
-function dayBar(m){
-  var days=dayList(m);
-  var h='<div class="dbar">';
-  days.forEach(function(d){
-    h+='<button class="dchip" data-act="day" data-day="'+d.i+'"'+(String(state.day)===String(d.i)?' aria-current="true"':'')+'>'+
-      'Day '+(d.i+1)+' <em>'+fmtShort(d.iso)+'</em></button>';
+/* 12-25 v29 상단 DAY 테마 칩 — 이모지 · DAY n · 테마 이름 · 날짜. 누르면 그날 지도·동선이 바로 붙는다 */
+function defaultDayTheme(i,n){
+  if(n>1&&i===0) return "출발";
+  if(n>1&&i===n-1) return "귀가";
+  return "여행";
+}
+function defaultDayEmoji(m,i,n){
+  if(n===1) return (m&&m.emoji)||"🧳";
+  if(i===0) return "🚗";
+  if(i===n-1) return "🏁";
+  return "🏖️";
+}
+function dayRouteMeta(m){
+  var days=dayList(m), arr=(m&&m.dayRoutes)||[];
+  return days.map(function(d){
+    var r=arr[d.i]||{};
+    return {i:d.i,date:fmtShort(d.iso),dow:DOW.charAt(d.date.getDay()),
+      emoji:r.emoji||defaultDayEmoji(m,d.i,days.length),
+      theme:r.theme||defaultDayTheme(d.i,days.length)};
   });
-  h+='<button class="dchip" data-act="day" data-day="all"'+(state.day==="all"?' aria-current="true"':'')+'>전체</button>';
-  h+='</div>';
+}
+function dayBar(m){
+  var ds=dayRouteMeta(m);
+  var h='<div class="dthemes" id="planDayBar" role="tablist" aria-label="날짜별 동선">';
+  ds.forEach(function(d){
+    var on=String(state.day)===String(d.i);
+    h+='<button class="dth" role="tab" aria-selected="'+(on?'true':'false')+'" data-act="day" data-day="'+d.i+'"'+(on?' aria-current="true"':'')+'>'+
+      '<span class="e">'+esc(d.emoji)+'</span>'+
+      '<span class="n">DAY '+(d.i+1)+'</span>'+
+      '<span class="th">'+esc(d.theme)+'</span>'+
+      '<span class="dt">'+esc(d.date)+' ('+esc(d.dow)+')</span>'+
+    '</button>';
+  });
+  h+='<button class="dth all" role="tab" aria-selected="'+(state.day==="all"?'true':'false')+'" data-act="day" data-day="all"'+(state.day==="all"?' aria-current="true"':'')+'>'+
+    '<span class="e">🗂️</span><span class="n">전체</span><span class="th">모든 날</span><span class="dt">'+ds.length+'일</span></button>';
+  return h+'</div>';
+}
+function dfilterBar(m){
   var items=all("sch",m.id);
   var scope=state.day==="all"?items:items.filter(function(x){return String(x.d)===String(state.day)});
   var doneN=scope.filter(function(x){return x.done}).length;
-  h+='<div class="dfilter"><div class="seg">'+
+  return '<div class="dfilter"><span class="dflab">✅ 일정 목록</span><div class="seg">'+
     '<button data-act="df" data-f="all"'+(state.df==="all"?' aria-current="true"':'')+'>전체 '+scope.length+'</button>'+
     '<button data-act="df" data-f="done"'+(state.df==="done"?' aria-current="true"':'')+'>완료 '+doneN+'</button>'+
   '</div>'+(state.df==="done"&&doneN?'<button class="linkbtn" data-act="clear-done">완료 해제</button>':'')+'</div>';
-  return h;
 }
 function timeline(m){
   var days=dayList(m), items=all("sch",m.id);
@@ -1794,7 +2003,7 @@ function timeline(m){
     if(!list.length) return;
     any=true;
     h+='<section class="card tlcard">';
-    if(state.day==="all") h+='<div class="dayrow"><b>Day '+(d.i+1)+'</b><span>'+fmtShort(d.iso)+' ('+DOW.charAt(d.date.getDay())+')</span></div>';
+    h+='<div class="dayrow"><b>Day '+(d.i+1)+'</b><span>'+fmtShort(d.iso)+' ('+DOW.charAt(d.date.getDay())+')</span></div>';
     list.forEach(function(it,n){h+=tlRow(it,n+1)});
     h+='</section>';
   });
@@ -1815,6 +2024,332 @@ function tlRow(it,n){
     '</div>'+
     '<div class="tcost">'+esc(it.cost||"")+'</div>'+
   '</div>';
+}
+
+/* ================= ✈️ DAY별 동선 — 당일 지도 · 이동 구간 카드 · ▶ 경로 따라가기 =================
+   12-25 v29 — trip_meta_<id>.dayRoutes(정류장 + legs)가 있으면 그 순서·좌표로 그리고,
+   없으면(새 여행) 동선 탭 장소(tripStops)에서 그날 동선을 자동으로 만든다. */
+var ROUTE_KIND={
+  start:["출발","#3D2C29"], air:["공항","#5B6CC9"], stay:["숙소","#C2506F"],
+  food:["맛집","#E85D3F"], see:["놀거리","#4E8C6B"], shop:["쇼핑","#6A5AC4"], end:["도착","#3D2C29"]
+};
+var LEG_EMOJI={car:"🚗",taxi:"🚕",bus:"🚌",plane:"✈️",walk:"🚶"};
+function haversineKm(a,b){
+  if(!a||!b) return 0;
+  var R=6371, dLat=(b[0]-a[0])*Math.PI/180, dLng=(b[1]-a[1])*Math.PI/180;
+  var la1=a[0]*Math.PI/180, la2=b[0]*Math.PI/180;
+  var x=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(la1)*Math.cos(la2)*Math.sin(dLng/2)*Math.sin(dLng/2);
+  return 2*R*Math.asin(Math.min(1,Math.sqrt(x)));
+}
+function deriveRoute(m,day){
+  var kindMap={stay:"stay",food:"food",see:"see",shop:"shop",tip:"see"};
+  var list=[];
+  try{ list=tripStops(m).filter(function(s){return s.day===day&&s.ll}); }catch(e){ list=[]; }
+  if(list.length<2) return null;
+  var stops=list.map(function(s){
+    var mv=moveOf(s.p||{});
+    return {name:String(s.name),t:(s.sch&&s.sch.t)||"",kind:kindMap[s.kind]||"see",ll:s.ll,
+      note:String((s.p&&(s.p.note||s.p.move))||"").split("\n")[0],_mv:mv};
+  });
+  var legs=[];
+  for(var i=0;i<stops.length-1;i++){
+    var mv=stops[i]._mv||"", mode=/도보/.test(mv)?"walk":(/택시/.test(mv)?"taxi":(/번/.test(mv)?"bus":"car"));
+    var a=stops[i], b=stops[i+1], mins=minOfTime(b.t)-minOfTime(a.t);
+    var km=Math.round(haversineKm(a.ll,b.ll)*1.3*10)/10;
+    legs.push({mode:mode,label:mv||"이동",info:(mins>0?"약 "+mins+"분":"")+(km?" · "+km+"km":""),sub:""});
+  }
+  stops.forEach(function(s){ delete s._mv; });
+  return {emoji:"🧭",theme:"동선",stops:stops,legs:legs,_auto:true};
+}
+function routeOfDay(m,day){
+  var arr=(m&&m.dayRoutes)||[];
+  var r=arr[day];
+  if(r&&r.stops&&r.stops.length>=2) return r;
+  try{ return deriveRoute(m,day); }catch(e){ return null; }
+}
+/* 같은 좌표·가깝거나 겹치는 핀(같은 건물·해비치 3번 등)은 핀 그림만 살짝 둘러 퍼뜨린다
+   (현재 줌의 픽셀 거리 기준 — 어느 줌에서나 보이게). 경로선·따라가기·길찾기 좌표는 원래 값 그대로. */
+function dayPinOffsets(pts){
+  var n=pts.length, offs=pts.map(function(){ return [0,0]; });
+  if(!DM.map) return offs;
+  var px=pts.map(function(ll){ if(!ll) return null; try{ return DM.map.latLngToContainerPoint(ll); }catch(e){ return null; } });
+  var used=pts.map(function(){ return false; });
+  for(var i=0;i<n;i++){
+    if(used[i]||!px[i]) continue;
+    var grp=[i]; used[i]=true;
+    for(var j=i+1;j<n;j++){
+      if(used[j]||!px[j]) continue;
+      if(px[i].distanceTo(px[j])<24){ used[j]=true; grp.push(j); }
+    }
+    if(grp.length<2) continue;
+    var cx=0, cy=0;
+    grp.forEach(function(k){ cx+=px[k].x; cy+=px[k].y; });
+    cx/=grp.length; cy/=grp.length;
+    var R=grp.length===2?18:(grp.length===3?21:(grp.length===4?24:26));
+    grp.forEach(function(k,q){
+      var ang=-Math.PI/2+q*2*Math.PI/grp.length;   /* 무리 핀은 둘레에 고르게 배치 */
+      var tx=cx+Math.cos(ang)*R, ty=cy+Math.sin(ang)*R;
+      offs[k]=[Math.round(tx-px[k].x), Math.round(ty-px[k].y)];
+    });
+  }
+  return offs;
+}
+function kakaoDirUrl(a,b,leg){
+  var mm=String((leg&&leg.mode)||"car");
+  var by=mm==="walk"?"walk":(mm==="bus"?"traffic":"car");
+  function pt(s){ return encodeURIComponent(String(s.name||""))+","+s.ll[0]+","+s.ll[1]; }
+  return "https://map.kakao.com/link/by/"+by+"/"+pt(a)+"/"+pt(b);
+}
+function googleDirUrl(a,b,leg){
+  var tm=String((leg&&leg.mode))==="walk"?"walking":"driving";
+  return "https://www.google.com/maps/dir/?api=1&origin="+a.ll[0]+","+a.ll[1]+"&destination="+b.ll[0]+","+b.ll[1]+"&travelmode="+tm;
+}
+function routeStopHTML(s,i){
+  var kk=ROUTE_KIND[s.kind]||ROUTE_KIND.see;
+  return '<div class="rstop" data-act="rstop" data-i="'+i+'" role="button" tabindex="0">'+
+    '<span class="rnum" style="background:'+kk[1]+'">'+(i+1)+'</span>'+
+    '<div class="rmain"><div class="rtop"><b>'+esc(s.name)+'</b>'+(s.t?'<span class="rt">'+esc(s.t)+'</span>':'')+'</div>'+
+    (s.note?'<div class="rnote">'+esc(s.note)+'</div>':'')+'</div></div>';
+}
+function routeLegHTML(a,b,leg,i){
+  var em=LEG_EMOJI[leg.mode]||"🚗";
+  var info=[leg.info,leg.sub].filter(Boolean).join(" · ");
+  var dir=leg.nodir?'<span class="rdir no">같은 건물</span>':
+    '<a class="rdir" href="'+esc(kakaoDirUrl(a,b,leg))+'" target="_blank" rel="noopener" aria-label="'+esc(a.name+" → "+b.name+" 길찾기")+'">길찾기 '+ICO.rchev+'</a>';
+  return '<div class="rlegrow" data-leg="'+i+'"><span class="rrail"></span>'+
+    '<div class="rleg"><span class="rlemo">'+em+'</span>'+
+    '<div class="rltxt"><b>'+esc(leg.label||"이동")+'</b>'+(info?'<span>'+esc(info)+'</span>':'')+'</div>'+dir+'</div></div>';
+}
+function dayRouteBlock(m){
+  if(state.day==="all") return "";
+  var day=Number(state.day);
+  var route=routeOfDay(m,day);
+  if(!route||!route.stops||route.stops.length<2) return "";
+  var dms=dayRouteMeta(m), dm=dms.filter(function(x){return x.i===day})[0]||{emoji:"🧭",theme:"동선"};
+  var h='<div class="droute" id="droute">';
+  h+='<div class="lmap daymap loading" id="dayMap" aria-label="Day '+(day+1)+' 동선 지도"></div>';
+  h+='<div class="followrow">'+
+    '<button type="button" class="fbtn" id="followBtn" data-act="follow"><span class="fi">▶</span><span class="ft">경로 따라가기</span></button>'+
+    '<div class="fstat" id="followStat"><b>오늘 코스 '+route.stops.length+'곳</b><span>▶ 누르면 1→'+route.stops.length+' 순서로 이동해</span></div>'+
+  '</div>';
+  h+='<section class="card rcard">'+
+    '<div class="rhead"><b>'+esc(dm.emoji)+' DAY '+(day+1)+' · '+esc(dm.theme)+' 동선</b><span>'+route.stops.length+'곳 · 길찾기 원탭</span></div>'+
+    '<div class="rstops">';
+  route.stops.forEach(function(s,i){
+    h+=routeStopHTML(s,i);
+    var leg=(route.legs||[])[i];
+    if(leg&&i<route.stops.length-1) h+=routeLegHTML(route.stops[i],route.stops[i+1],leg,i);
+  });
+  h+='</div></section></div>';
+  return h;
+}
+
+/* ── 당일 동선 Leaflet 지도 + ▶ 경로 따라가기 애니메이션 ── */
+var DM={m:null,day:null,route:null,lls:[],offs:[],map:null,pinLayer:null,followLayer:null,moving:null,
+  playing:false,paused:false,done:false,active:-1,seg:0,u:0,lastTs:null,raf:null};
+function resetDayFollow(){
+  if(DM.raf){ try{ cancelAnimationFrame(DM.raf); }catch(e){} DM.raf=null; }
+  DM.playing=false; DM.paused=false; DM.done=false; DM.moving=null;
+}
+function legDur(leg){
+  var m=(leg&&leg.mode)||"car";
+  if(m==="walk") return 1500;
+  if(m==="plane") return 3000;
+  return 2400;
+}
+function followIcon(mode){
+  var em=LEG_EMOJI[mode]||"🚗";
+  return L.divIcon({className:"dfollowwrap",html:'<div class="dfollow"><span>'+em+'</span></div>',iconSize:[34,34],iconAnchor:[17,17]});
+}
+function dpinHTML(s,i,on){
+  var kk=ROUTE_KIND[s.kind]||ROUTE_KIND.see;
+  return '<div class="dpin'+(on?' on':'')+'"><i style="background:'+kk[1]+'">'+(i+1)+'</i>'+(on?'<b>'+esc(shortStopName(s.name,10))+'</b>':'')+'</div>';
+}
+function fitDayMap(animate){
+  if(!DM.map) return;
+  var pts=DM.lls.filter(Boolean);
+  if(!pts.length) return;
+  try{
+    if(pts.length===1) DM.map.setView(pts[0],14,{animate:!!animate});
+    else DM.map.fitBounds(L.latLngBounds(pts),{padding:[38,38],maxZoom:13,animate:!!animate});
+  }catch(e){}
+}
+function drawDayPins(){
+  if(!DM.map||!DM.pinLayer||!DM.route) return;
+  DM.pinLayer.clearLayers();
+  DM.offs=dayPinOffsets(DM.lls);
+  var pts=DM.lls.filter(Boolean);
+  if(pts.length>1){
+    L.polyline(pts,{color:"#F6C6D2",opacity:.85,weight:8,lineCap:"round",lineJoin:"round"}).addTo(DM.pinLayer);
+    L.polyline(pts,{color:"#C2506F",opacity:.95,weight:2.4,dashArray:"1 7",lineCap:"round"}).addTo(DM.pinLayer);
+  }
+  DM.route.stops.forEach(function(s,i){
+    var ll=DM.lls[i]; if(!ll) return;
+    var on=(i===DM.active), off=DM.offs[i]||[0,0];
+    var mk=L.marker(ll,{icon:L.divIcon({className:"dpinwrap",html:dpinHTML(s,i,on),iconSize:[28,28],iconAnchor:[14+off[0],14+off[1]]}),
+      zIndexOffset:on?500:0,title:(i+1)+". "+s.name});
+    mk.on("click",function(){ routeStopFocus(i,true); });
+    mk.addTo(DM.pinLayer);
+  });
+}
+function buildDayMap(box){
+  if(DM.map){ try{ DM.map.remove(); }catch(e){} DM.map=null; }
+  box.innerHTML="";
+  var map=L.map(box,{zoomControl:false,scrollWheelZoom:false,attributionControl:true});
+  try{ map.attributionControl.setPrefix(false); }catch(e){}
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{
+    maxZoom:19,detectRetina:false,
+    attribution:'&copy; OpenStreetMap'
+  }).addTo(map);
+  DM.map=map;
+  DM.pinLayer=L.layerGroup().addTo(map);
+  DM.followLayer=L.layerGroup().addTo(map);
+  fitDayMap(false);
+  drawDayPins();
+  map.on("zoomend",function(){ if(DM.map===map) drawDayPins(); });
+}
+function markDayMapFail(){
+  var box=document.getElementById("dayMap"); if(!box) return;
+  box.classList.remove("loading");
+  box.innerHTML='<div class="maperr">지도를 못 불러왔어<br>인터넷이 연결되면 다시 열어줘<br>아래 동선 카드·길찾기는 그대로 쓸 수 있어</div>';
+}
+function mountDayMap(m){
+  var box=document.getElementById("dayMap"); if(!box) return;
+  var day=Number(state.day);
+  var route=routeOfDay(m,day);
+  resetDayFollow();
+  DM.m=m; DM.day=day; DM.route=route; DM.active=-1; DM.seg=0; DM.u=0;
+  if(!route||!route.stops||route.stops.length<2){ markDayMapFail(); return; }
+  DM.lls=route.stops.map(function(s){ return s.ll?[Number(s.ll[0]),Number(s.ll[1])]:null; });
+  DM.offs=DM.lls.map(function(){ return [0,0]; });
+  ensureLeaflet(function(ok){
+    if(!ok){ markDayMapFail(); return; }
+    if(DM.m!==m||DM.route!==route) return;
+    var b=document.getElementById("dayMap"); if(!b) return;
+    b.classList.remove("loading");
+    try{ buildDayMap(b); }
+    catch(e){ b.innerHTML='<div class="maperr">지도를 그리지 못했어<br>인터넷이 연결되면 다시 열어줘</div>'; return; }
+  });
+}
+function markLeg(i){
+  var els=document.querySelectorAll(".rstops .rlegrow");
+  for(var k=0;k<els.length;k++) els[k].classList.toggle("on",Number(els[k].getAttribute("data-leg"))===i);
+}
+function markStop(i){
+  var els=document.querySelectorAll(".rstops .rstop");
+  for(var k=0;k<els.length;k++) els[k].classList.toggle("on",Number(els[k].getAttribute("data-i"))===i);
+}
+function legMoveText(leg){
+  var lb=String((leg&&leg.label)||"");
+  if(!leg||leg.mode==="walk"||/^도보/.test(lb)) return "걸어서 이동 중";
+  return (lb||"이동")+" 타고 이동 중";
+}
+function followStatLeg(){
+  var el=document.getElementById("followStat"); if(!el||!DM.route) return;
+  var leg=(DM.route.legs||[])[DM.seg]||{mode:"car",label:"이동",info:""};
+  var dst=DM.route.stops[DM.seg+1];
+  el.innerHTML='<b>'+LEG_EMOJI[leg.mode||"car"]+' '+esc(legMoveText(leg))+'</b><span>→ '+esc(dst?dst.name:"")+(leg.info?' · '+esc(leg.info):'')+'</span>';
+}
+function followIdleStat(i){
+  var el=document.getElementById("followStat"); if(!el||!DM.route) return;
+  if(i!=null&&DM.route.stops[i]){
+    var s=DM.route.stops[i];
+    el.innerHTML='<b>📍 '+esc(s.name)+'</b><span>'+(s.t?esc(s.t)+(s.note?' · '+esc(s.note):''):esc(s.note||"")+'</span>');
+    return;
+  }
+  var n=DM.route.stops.length;
+  el.innerHTML='<b>오늘 코스 '+n+'곳</b><span>▶ 누르면 1→'+n+' 순서로 이동해</span>';
+}
+function followBtnPaint(){
+  var b=document.getElementById("followBtn"); if(!b) return;
+  var ic=b.querySelector(".fi"), tx=b.querySelector(".ft");
+  if(!ic||!tx) return;
+  var cls="";
+  if(DM.playing&&!DM.paused){ ic.textContent="⏸"; tx.textContent="멈추기"; cls="on"; }
+  else if(DM.paused){ ic.textContent="▶"; tx.textContent="계속 따라가기"; cls="on"; }
+  else if(DM.done){ ic.textContent="▶"; tx.textContent="다시 따라가기"; cls=""; }
+  else { ic.textContent="▶"; tx.textContent="경로 따라가기"; cls=""; }
+  b.classList.toggle("on",!!cls);
+}
+function routeStopFocus(i,pan){
+  if(!DM.route||!DM.route.stops[i]) return;
+  DM.active=i;
+  if(DM.map) drawDayPins();
+  markStop(i);
+  if(pan&&DM.map&&DM.lls[i]){
+    try{ DM.map.panTo(DM.lls[i],{animate:true,duration:.4}); }catch(e){}
+  }
+  if(!DM.playing) followIdleStat(i);
+}
+function followToggle(){
+  if(!DM.route||!DM.route.stops||DM.route.stops.length<2) return;
+  if(!DM.map){ toast("지도 불러오는 중이야… 잠시만 기다려줘"); return; }
+  if(DM.playing&&!DM.paused){
+    DM.paused=true;
+    if(DM.raf){ try{ cancelAnimationFrame(DM.raf); }catch(e){} DM.raf=null; }
+    followBtnPaint();
+    var el=document.getElementById("followStat");
+    if(el) el.innerHTML='<b>⏸ 일시멈춤</b><span>계속하려면 ▶ 계속 따라가기를 눌러줘</span>';
+    return;
+  }
+  if(DM.paused){
+    DM.paused=false; DM.lastTs=null;
+    followBtnPaint(); followStatLeg();
+    DM.raf=requestAnimationFrame(followTick);
+    return;
+  }
+  followStart();
+}
+function followStart(){
+  if(!DM.route||!DM.map) return;
+  var R=DM.route, n=R.stops.length;
+  DM.done=false; DM.playing=true; DM.paused=false; DM.seg=0; DM.u=0; DM.lastTs=null; DM.active=0;
+  var leg0=(R.legs||[])[0]||{mode:"car"};
+  if(!DM.moving){
+    DM.moving=L.marker(DM.lls[0],{icon:followIcon(leg0.mode),interactive:false,keyboard:false,zIndexOffset:900}).addTo(DM.followLayer);
+  }else{
+    DM.moving.setLatLng(DM.lls[0]);
+    DM.moving.setIcon(followIcon(leg0.mode));
+  }
+  drawDayPins(); markStop(0); markLeg(0); followBtnPaint(); followStatLeg();
+  try{ fitDayMap(true); }catch(e){}
+  if(DM.raf){ try{ cancelAnimationFrame(DM.raf); }catch(e){} }
+  DM.raf=requestAnimationFrame(followTick);
+}
+function finishFollow(){
+  DM.playing=false; DM.paused=false; DM.done=true;
+  if(DM.raf){ try{ cancelAnimationFrame(DM.raf); }catch(e){} DM.raf=null; }
+  var R=DM.route, n=R.stops.length;
+  DM.active=n-1;
+  if(DM.moving&&DM.lls[n-1]) DM.moving.setLatLng(DM.lls[n-1]);
+  if(DM.map) drawDayPins();
+  markStop(n-1); markLeg(-1); followBtnPaint();
+  var el=document.getElementById("followStat");
+  if(el) el.innerHTML='<b>🏁 도착! '+esc(R.stops[n-1].name)+'</b><span>오늘 코스 완주 · 다시 보려면 ▶</span>';
+  toast("🏁 오늘 코스 완주!");
+}
+function followTick(ts){
+  if(!DM.playing||DM.paused||!DM.route||!DM.map) return;
+  var R=DM.route, legs=R.legs||[], n=R.stops.length;
+  if(DM.seg>=n-1){ finishFollow(); return; }
+  var leg=legs[DM.seg]||{mode:"car"};
+  if(DM.lastTs==null) DM.lastTs=ts;
+  var dt=Math.min(120,ts-(DM.lastTs||ts)); DM.lastTs=ts;
+  DM.u=Math.min(1,(DM.u||0)+dt/legDur(leg));
+  var a=DM.lls[DM.seg], b=DM.lls[DM.seg+1];
+  if(a&&b&&DM.moving) DM.moving.setLatLng([a[0]+(b[0]-a[0])*DM.u, a[1]+(b[1]-a[1])*DM.u]);
+  if(DM.u>=1){
+    var arrived=DM.seg+1;
+    DM.active=arrived;
+    if(DM.map) drawDayPins();
+    markStop(arrived);
+    DM.seg=arrived; DM.u=0; DM.lastTs=null;
+    if(DM.seg>=n-1){ finishFollow(); return; }
+    var nxt=legs[DM.seg]||{mode:"car"};
+    if(DM.moving) DM.moving.setIcon(followIcon(nxt.mode));
+    markLeg(DM.seg); followStatLeg();
+  }
+  DM.raf=requestAnimationFrame(followTick);
 }
 
 /* ================= budget ================= */
@@ -3091,6 +3626,10 @@ app.addEventListener("click",function(e){
     go(t.getAttribute("data-view"));
   }else if(a==="stop"){
     pickStop(t.getAttribute("data-stop"));
+  }else if(a==="follow"){
+    followToggle();
+  }else if(a==="rstop"){
+    routeStopFocus(Number(t.getAttribute("data-i")),true);
   }else if(a==="mapday"){
     var dv=t.getAttribute("data-d");
     setMapDay(dv==="all"||dv==="cand"?dv:Number(dv));
@@ -3209,7 +3748,10 @@ window.addEventListener("scroll",function(){
 /* ================= 바깥(sync.js)에서 쓰는 문 ================= */
 window.TRIPAPP={
   render:function(){render()},
-  ensureMigrated:function(){ try{ upgradeMiryang(); }catch(e){} },
+  ensureMigrated:function(){
+    try{ upgradeMiryang(); }catch(e){}
+    try{ getTripIds().forEach(function(id){ upgradeRoutes(getMeta(id)); }); }catch(e){}
+  },
   toast:toast,
   sheet:openSheet,
   sheetClose:closeSheet,
@@ -3244,6 +3786,7 @@ function boot(){
   state.trips.forEach(function(id){
     var m=getMeta(id);
     upgradeTrip(m);
+    upgradeRoutes(getMeta(id));
     migrateMemos(id);
   });
   var cur=lsGet("trip_current");
