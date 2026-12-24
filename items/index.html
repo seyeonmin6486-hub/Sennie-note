@@ -220,6 +220,38 @@ a{text-decoration:none}
 .dsum-sub{margin-top:4px;font-size:10.5px;font-weight:700;color:#8A5A56;letter-spacing:-.02em;line-height:1.5}
 .dsum .btn{margin-top:9px;min-height:42px;background:#FFD3D5;font-size:12.5px}
 .dsum .btn:active{transform:translateY(2px);box-shadow:none}
+/* 위시템 탭 요약 바 — 다이소 요약과 같은 뼈대, 핑크 테마 */
+.dsum.wsum{background:#FFF3F7}
+.wsum .dsum-ico{background:var(--candy)}
+.wsum .dsum-txt .t{color:#A14261}
+.wsum .dsum-txt .m b{color:#B3362A}
+.wsum .dsum-sub{color:#8A6A74}
+.wsum .btn{background:#FFE1EB}
+
+/* 보기 전환 (카드 / 3열 그리드) */
+.viewtog{display:inline-flex;align-items:center;gap:2px;padding:2px;border-radius:999px;background:#FBE6EE;border:1.5px solid var(--line2)}
+.viewtog button{height:23px;padding:0 9px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:-.03em;color:var(--sub);white-space:nowrap;line-height:1}
+.viewtog button.on{background:var(--card);color:var(--cocoa);border:1.5px solid var(--cocoa);box-shadow:0 1px 0 rgba(61,44,41,.5)}
+
+/* 3열 사진 그리드 — 인스타 피드 스타일 정사각 타일 */
+.plist.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
+.gcell{
+  position:relative;display:block;width:100%;aspect-ratio:1/1;padding:0;overflow:hidden;
+  border-radius:14px;border:2px solid var(--cocoa);box-shadow:0 2px 0 var(--cocoa);
+  background:#F4EAE6;text-align:left;
+}
+.gcell:active{transform:scale(.985)}
+.gcell>img{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;display:block}
+.gcell .gph{position:absolute;inset:0;z-index:0;display:grid;place-items:center;font-size:32px;background:var(--catc,#FFE2D6)}
+.gcell .gingrad{position:absolute;inset:0;z-index:1;background:linear-gradient(transparent 35%,rgba(0,0,0,.78));pointer-events:none}
+.gcell .gtx{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;flex-direction:column;gap:2px;padding:7px 8px 8px}
+.gcell .gname{
+  font-family:"Jua",sans-serif;font-weight:400;font-size:11.5px;line-height:1.22;letter-spacing:-.03em;color:#fff;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  word-break:keep-all;overflow-wrap:anywhere;text-shadow:0 1px 2px rgba(0,0,0,.55);
+}
+.gcell .gsub{font-size:9.5px;font-weight:800;letter-spacing:-.02em;color:rgba(255,255,255,.84);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 2px rgba(0,0,0,.55)}
 .empty{
   margin:16px 0 0;padding:22px 16px;text-align:center;border-radius:var(--r);
   border:2px dashed var(--line2);background:rgba(255,253,249,.7);color:var(--sub);font-size:12px;line-height:1.7
@@ -460,13 +492,18 @@ a{text-decoration:none}
     <div class="chiprow" id="statChips" role="tablist" aria-label="상태"></div>
     <div class="chiprow" id="catChips" role="tablist" aria-label="카테고리" style="margin-top:5px"></div>
     <div class="chiprow" id="ownChips" role="tablist" aria-label="누구 물건" style="margin-top:5px"></div>
+    <div class="chiprow" id="priceChips" role="tablist" aria-label="가격대" style="margin-top:5px"></div>
   </section>
 
-  <div id="daisoBar" hidden></div>
+  <div id="sumBar" hidden></div>
 
   <div class="listhead">
     <span><span id="listTitle">위시템 목록</span> <b id="listCount">0</b></span>
     <span class="sp"></span>
+    <div class="viewtog" id="viewTog" role="group" aria-label="보기 방식">
+      <button type="button" data-view="card" class="on" aria-pressed="true">카드</button>
+      <button type="button" data-view="grid" aria-pressed="false">3열 그리드</button>
+    </div>
     <span class="selwrap">
       <select class="qsel" id="sortSel" aria-label="정렬">
         <option value="new">최신순</option>
@@ -526,8 +563,26 @@ var STATMAP={}; STATS.forEach(function(s){ STATMAP[s.k]=s; });
 var PFX="item_";
 var SEEDFLAG="items_seeded";
 
+/* 가격대 필터 — 구간이 겹치지 않게 나눠 5만 초과는 10만↑ 칸에 모은다 */
+var PBANDS=[
+  {k:"p1",  n:"~1만"},
+  {k:"p3",  n:"~3만"},
+  {k:"p5",  n:"~5만"},
+  {k:"p10", n:"10만↑"}
+];
+function inPriceBand(p,k){
+  if(!k||k==="all") return true;
+  var v=num(p.price);
+  if(v<=0) return false;
+  if(k==="p1")  return v<=10000;
+  if(k==="p3")  return v>10000 && v<=30000;
+  if(k==="p5")  return v>30000 && v<=50000;
+  if(k==="p10") return v>50000;
+  return true;
+}
+
 var st={
-  mode:"all", stat:"all", cat:"all", own:"all", sort:"new",
+  mode:"all", stat:"all", cat:"all", own:"all", price:"all", view:"card", sort:"new",
   sel:null, sheet:"", draft:null, ready:false
 };
 
@@ -806,6 +861,7 @@ function filtered(){
     if(st.stat!=="all" && p.status!==st.stat) return false;
     if(st.cat!=="all" && p.cat!==st.cat) return false;
     if(st.own!=="all" && p.owner!==st.own) return false;
+    if(!inPriceBand(p,st.price)) return false;
     return true;
   }));
 }
@@ -881,6 +937,25 @@ function cardHTML(p){
   '</article>';
 }
 
+/* ================= 3열 그리드 타일 ================= */
+function gcellHTML(p){
+  var c=catOf(p.cat), ph=photoOf(p), si=shipInfo(p), isD=isDaisoItem(p);
+  var priceTxt;
+  if(p.status!=="bought" && num(p.price)<=0) priceTxt="가격 미확인";
+  else priceTxt=won(p.status==="bought"?num(p.price):(si.add>0?si.total:num(p.price)));
+  var tail=isD?"다이소":c.n;
+  if(p.status==="bought") tail="샀음";
+  else if(p.status==="pass") tail="패스";
+  return '<button type="button" class="gcell" data-id="'+esc(p.id)+'" aria-label="'+esc(p.name)+' 자세히 보기">'+
+    (ph
+      ? '<img src="'+esc(ph)+'" alt="" loading="lazy" decoding="async">'
+      : '<span class="gph" style="--catc:'+c.chip+'" aria-hidden="true">'+c.e+'</span>')+
+    '<span class="gingrad" aria-hidden="true"></span>'+
+    '<span class="gtx"><span class="gname">'+esc(p.name)+'</span>'+
+      '<span class="gsub">'+esc(priceTxt+" · "+tail)+'</span></span>'+
+  '</button>';
+}
+
 /* ================= 렌더 ================= */
 function renderChips(all){
   var dList=all.filter(isDaisoItem);
@@ -915,6 +990,14 @@ function renderChips(all){
     oh+='<button class="chip'+(st.own===o.k?" on":"")+'" type="button" data-own="'+o.k+'">'+o.e+" "+o.n+' <b>'+n+'</b></button>';
   });
   oc.innerHTML=oh;
+
+  var pc=$("#priceChips");
+  var ph='<button class="chip'+(st.price==="all"?" on":"")+'" type="button" data-price="all">전체 가격대 <b>'+scope.length+'</b></button>';
+  PBANDS.forEach(function(b){
+    var n=scope.filter(function(p){ return inPriceBand(p,b.k); }).length;
+    ph+='<button class="chip'+(st.price===b.k?" on":"")+'" type="button" data-price="'+b.k+'">'+esc(b.n)+' <b>'+n+'</b></button>';
+  });
+  pc.innerHTML=ph;
 }
 function paintCounts(all){
   var scope=tabItems(all);
@@ -924,57 +1007,101 @@ function paintCounts(all){
   var sub=$("#subline");
   if(sub) sub.innerHTML=(st.mode==="daiso"?"다이소 · ":"")+"찜 <b>"+w+"</b> · 샀음 <b>"+b+"</b> · 패스 <b>"+x+"</b>";
 }
-function paintDaisoBar(all){
-  var bar=$("#daisoBar");
+/* ═══ 상단 요약 바 — 위시템 탭·다이소 탭 같은 뼈대로 통일 ═══ */
+function paintSummaryBar(all){
+  var bar=$("#sumBar");
   if(!bar) return;
-  if(st.mode!=="daiso"){ bar.hidden=true; bar.innerHTML=""; return; }
   bar.hidden=false;
-  var ds=all.filter(isDaisoItem);
-  var wish=ds.filter(function(p){ return p.status==="wish"; });
-  var bought=ds.filter(function(p){ return p.status==="bought"; });
+  if(st.mode==="daiso"){
+    var ds=all.filter(isDaisoItem);
+    var dwish=ds.filter(function(p){ return p.status==="wish"; });
+    var dbought=ds.filter(function(p){ return p.status==="bought"; });
+    var dtotal=0, dunknown=0;
+    dwish.forEach(function(p){ var v=num(p.price); if(v>0) dtotal+=v; else dunknown++; });
+    var dmsg, dsub="";
+    if(!ds.length){
+      dmsg='아직 다이소 템이 없어';
+      dsub='매장 갈 때 까먹지 않게 아래 버튼으로 바로 담아둬!';
+    }else if(!dwish.length){
+      if(dbought.length){
+        var dbt=0; dbought.forEach(function(p){ dbt+=num(p.price); });
+        dmsg='다이소 살 것 다 샀어 🎉';
+        dsub='샀음 '+dbought.length+'개'+(dbt>0?' · '+won(dbt):'');
+      }else{
+        dmsg='지금은 살 다이소 템이 없어';
+        dsub='다음에 살 게 생기면 바로 담아둬!';
+      }
+    }else{
+      dmsg='남은 살 것 <b>'+dwish.length+'</b>개 · 예상 <b>'+won(dtotal)+'</b>';
+      dsub='바구니에 담으면 카드의 ✅ 샀음만 눌러줘'+(dunknown>0?' · 가격 미확인 '+dunknown+'개는 합계에서 뺐어':'');
+    }
+    bar.innerHTML=
+      '<div class="dsum">'+
+        '<div class="dsum-top">'+
+          '<div class="dsum-ico" aria-hidden="true">🔴</div>'+
+          '<div class="dsum-txt">'+
+            '<div class="t">다이소 가서 살 것 · 매장 체크리스트</div>'+
+            '<div class="m">'+dmsg+'</div>'+
+            (dsub?'<div class="dsum-sub">'+esc(dsub)+'</div>':'')+
+          '</div>'+
+        '</div>'+
+        '<button class="btn" type="button" data-act="daisoadd">＋ 다이소 템 바로 추가</button>'+
+      '</div>';
+    return;
+  }
+
+  var ws=all.filter(function(p){ return !isDaisoItem(p); });
+  var wish=ws.filter(function(p){ return p.status==="wish"; });
+  var bought=ws.filter(function(p){ return p.status==="bought"; });
   var total=0, unknown=0;
-  wish.forEach(function(p){ var v=num(p.price); if(v>0) total+=v; else unknown++; });
+  wish.forEach(function(p){ if(num(p.price)>0) total+=shipInfo(p).total; else unknown++; });
   var msg, sub="";
-  if(!ds.length){
-    msg='아직 다이소 템이 없어';
-    sub='매장 갈 때 까먹지 않게 아래 버튼으로 바로 담아둬!';
+  if(!ws.length){
+    msg='아직 위시템이 없어';
+    sub='아래 ＋ 위시템 추가로 하나 담아둬!';
   }else if(!wish.length){
     if(bought.length){
       var bt=0; bought.forEach(function(p){ bt+=num(p.price); });
-      msg='다이소 살 것 다 샀어 🎉';
+      msg='남은 위시템은 없어 🎉';
       sub='샀음 '+bought.length+'개'+(bt>0?' · '+won(bt):'');
     }else{
-      msg='지금은 살 다이소 템이 없어';
+      msg='지금은 남은 위시템이 없어';
       sub='다음에 살 게 생기면 바로 담아둬!';
     }
   }else{
-    msg='남은 살 것 <b>'+wish.length+'</b>개 · 예상 <b>'+won(total)+'</b>';
-    sub='바구니에 담으면 카드의 ✅ 샀음만 눌러줘'+(unknown>0?' · 가격 미확인 '+unknown+'개는 합계에서 뺐어':'');
+    msg='남은 위시 <b>'+wish.length+'</b>개 · 예상 <b>'+won(total)+'</b>';
+    sub='찜함 기준 · 배송비 포함'+(unknown>0?' · 가격 미확인 '+unknown+'개 제외':'');
   }
   bar.innerHTML=
-    '<div class="dsum">'+
+    '<div class="dsum wsum">'+
       '<div class="dsum-top">'+
-        '<div class="dsum-ico" aria-hidden="true">🔴</div>'+
+        '<div class="dsum-ico" aria-hidden="true">🛍️</div>'+
         '<div class="dsum-txt">'+
-          '<div class="t">다이소 가서 살 것 · 매장 체크리스트</div>'+
+          '<div class="t">남은 위시 합계 · 살까 말까 고민 중</div>'+
           '<div class="m">'+msg+'</div>'+
           (sub?'<div class="dsum-sub">'+esc(sub)+'</div>':'')+
         '</div>'+
       '</div>'+
-      '<button class="btn" type="button" data-act="daisoadd">＋ 다이소 템 바로 추가</button>'+
+      '<button class="btn" type="button" data-act="wishadd">＋ 위시템 추가</button>'+
     '</div>';
 }
 function render(){
   var all=eachItem();
   paintCounts(all);
   renderChips(all);
-  paintDaisoBar(all);
+  paintSummaryBar(all);
   var list=filtered();
   var lt=$("#listTitle"); if(lt) lt.textContent=st.mode==="daiso"?"다이소 목록":"위시템 목록";
   var lc=$("#listCount"); if(lc) lc.textContent=list.length;
   var fab=$("#fabAdd"); if(fab) fab.textContent=st.mode==="daiso"?"＋ 다이소 템 추가":"＋ 상품 추가";
+  var vt=$("#viewTog");
+  if(vt) Array.prototype.forEach.call(vt.querySelectorAll("[data-view]"),function(b){
+    var on=b.getAttribute("data-view")===st.view;
+    b.classList.toggle("on",on); b.setAttribute("aria-pressed",on?"true":"false");
+  });
   var el=$("#list");
   if(!list.length){
+    el.className="plist";
     var scopeAll=tabItems(all);
     var otherAll=tabItems(all, st.mode==="daiso"?"all":"daiso");
     var emptyHTML;
@@ -986,7 +1113,11 @@ function render(){
       emptyHTML='<div class="empty"><b>여기엔 아직 비었어 🛍️</b>필터를 풀거나 ＋ 상품 추가로 하나 담아볼까?</div>';
     }
     el.innerHTML=emptyHTML;
+  }else if(st.view==="grid"){
+    el.className="plist grid";
+    el.innerHTML=list.map(gcellHTML).join("");
   }else{
+    el.className="plist";
     el.innerHTML=list.map(cardHTML).join("");
   }
   if(st.sheet==="detail"&&st.sel){ var p=getItem(st.sel); if(p) drawDetail(p); }
@@ -1344,6 +1475,7 @@ document.addEventListener("click",function(e){
     var a=actEl.getAttribute("data-act");
     if(a==="close"){ closeSheet(); return; }
     if(a==="daisoadd"){ openAddDaiso(); return; }
+    if(a==="wishadd"){ openAdd(); return; }
     if(a==="copycode"){
       var cp=getItem(actEl.getAttribute("data-id"));
       var cc=codeOf(cp);
@@ -1403,12 +1535,18 @@ document.addEventListener("click",function(e){
   }
   var md=t.closest?t.closest("[data-mode]"):null;
   if(md){ st.mode=md.getAttribute("data-mode"); render(); return; }
+  var vw=t.closest?t.closest("[data-view]"):null;
+  if(vw){ st.view=vw.getAttribute("data-view"); render(); return; }
   var sc=t.closest?t.closest("[data-stat]"):null;
   if(sc){ st.stat=sc.getAttribute("data-stat"); render(); return; }
   var cg=t.closest?t.closest("[data-cat]") : null;
   if(cg){ st.cat=cg.getAttribute("data-cat"); render(); return; }
   var og=t.closest?t.closest("[data-own]") : null;
   if(og){ st.own=og.getAttribute("data-own"); render(); return; }
+  var pr=t.closest?t.closest("[data-price]"):null;
+  if(pr){ st.price=pr.getAttribute("data-price"); render(); return; }
+  var cell=t.closest?t.closest(".gcell[data-id]"):null;
+  if(cell){ openDetail(cell.getAttribute("data-id")); return; }
   var card=t.closest?t.closest(".pcard[data-id]"):null;
   if(card&&!t.closest(".abtn")&&!t.closest(".seg3")&&!t.closest(".dcard-acts")){ openDetail(card.getAttribute("data-id")); return; }
 });
