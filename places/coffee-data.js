@@ -2579,7 +2579,8 @@ window.COFFEE_SEEDS=[
   "kind": "coffee",
   "done": false,
   "star": false,
-  "fav": false
+  "fav": false,
+  "photo": ""
  },
  {
   "id": "c-lisart",
@@ -2620,7 +2621,8 @@ window.COFFEE_SEEDS=[
   "kind": "coffee",
   "done": false,
   "star": false,
-  "fav": false
+  "fav": false,
+  "photo": ""
  },
  {
   "id": "c-coffeemeup",
@@ -2662,7 +2664,8 @@ window.COFFEE_SEEDS=[
   "kind": "coffee",
   "done": false,
   "star": false,
-  "fav": false
+  "fav": false,
+  "photo": ""
  },
  {
   "id": "c-conflictstore",
@@ -2705,7 +2708,8 @@ window.COFFEE_SEEDS=[
   "kind": "coffee",
   "done": false,
   "star": false,
-  "fav": false
+  "fav": false,
+  "photo": ""
  },
  {
   "id": "c-gml-dosan",
@@ -2746,7 +2750,8 @@ window.COFFEE_SEEDS=[
   "kind": "coffee",
   "done": false,
   "star": false,
-  "fav": false
+  "fav": false,
+  "photo": ""
  },
  {
   "id": "c-ilhosanghoe",
@@ -2789,7 +2794,8 @@ window.COFFEE_SEEDS=[
   "kind": "coffee",
   "done": false,
   "star": false,
-  "fav": false
+  "fav": false,
+  "photo": ""
  },
  {
   "id": "c-urbanmill",
@@ -2831,7 +2837,8 @@ window.COFFEE_SEEDS=[
   "kind": "coffee",
   "done": false,
   "star": false,
-  "fav": false
+  "fav": false,
+  "photo": ""
  },
  {
   "id": "c-seoulcoffee",
@@ -2875,7 +2882,8 @@ window.COFFEE_SEEDS=[
   "kind": "coffee",
   "done": false,
   "star": false,
-  "fav": false
+  "fav": false,
+  "photo": ""
  },
  {
   "id": "c-hwamong",
@@ -2917,7 +2925,8 @@ window.COFFEE_SEEDS=[
   "kind": "coffee",
   "done": false,
   "star": false,
-  "fav": false
+  "fav": false,
+  "photo": ""
  },
  {
   "id": "c-ilsecondoc",
@@ -2958,7 +2967,8 @@ window.COFFEE_SEEDS=[
   "kind": "coffee",
   "done": false,
   "star": false,
-  "fav": false
+  "fav": false,
+  "photo": ""
  },
  {
   "id": "c-perpetual",
@@ -2998,7 +3008,8 @@ window.COFFEE_SEEDS=[
   "kind": "coffee",
   "done": false,
   "star": false,
-  "fav": false
+  "fav": false,
+  "photo": ""
  },
  {
   "id": "c-alexander",
@@ -3041,7 +3052,8 @@ window.COFFEE_SEEDS=[
   "kind": "coffee",
   "done": false,
   "star": false,
-  "fav": false
+  "fav": false,
+  "photo": ""
  },
  {
   "id": "c-ayacoffee",
@@ -3083,7 +3095,8 @@ window.COFFEE_SEEDS=[
   "kind": "coffee",
   "done": false,
   "star": false,
-  "fav": false
+  "fav": false,
+  "photo": ""
  },
  {
   "id": "c-quench",
@@ -3123,7 +3136,8 @@ window.COFFEE_SEEDS=[
   "kind": "coffee",
   "done": false,
   "star": false,
-  "fav": false
+  "fav": false,
+  "photo": ""
  }
 ];
 window.COFFEE_AREAS=["서울·수도권", "부산·울산", "대구·경북", "강원", "충청", "전라", "제주"];

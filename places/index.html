@@ -676,7 +676,7 @@ body[data-mode="coffee"] #catChips{display:none}
 <input type="file" id="photoInput" accept="image/*" hidden>
 <div class="toast" id="toast" hidden></div>
 
-<script src="coffee-data.js?v=3"></script>
+<script src="coffee-data.js?v=4"></script>
 <script src="sync.js?v=5"></script>
 <script>
 (function(){
@@ -1509,7 +1509,9 @@ var SEED_PHOTO={
   "p-kumho-hwasun":"img/p-kumho-hwasun.jpg",
   "p-nowon-jump":"img/p-nowon-jump.jpg"
 };
-function seedPhoto(id){ if(SEED_PHOTO[id]) return SEED_PHOTO[id]; if(id&&id.indexOf("c-")===0) return "img/coffee-"+id.slice(2)+".jpg"; return ""; }
+/* 사진 파일이 없는 신규 스페셜티 14곳 (2026-12-25 추가) — 깨진 이미지 대신 이모지 박스로 */
+var COFFEE_NOPHOTO={"c-unpage":1,"c-lisart":1,"c-coffeemeup":1,"c-conflictstore":1,"c-gml-dosan":1,"c-ilhosanghoe":1,"c-urbanmill":1,"c-seoulcoffee":1,"c-hwamong":1,"c-ilsecondoc":1,"c-perpetual":1,"c-alexander":1,"c-ayacoffee":1,"c-quench":1};
+function seedPhoto(id){ if(SEED_PHOTO[id]) return SEED_PHOTO[id]; if(id&&id.indexOf("c-")===0 && !COFFEE_NOPHOTO[id]) return "img/coffee-"+id.slice(2)+".jpg"; return ""; }
 function photoOf(p){
   if(!p) return "";
   if(p.noPhoto) return "";                       /* 센니 님이 🗑️로 뻔 곳은 다시 안 살아난다 */
@@ -1539,7 +1541,7 @@ function seedCoffeeIfNeeded(force){
       if(have[s.id]) return;              /* 이미 있으면 손대지 않음 (사용자 기록 보존) */
       if(LS.getItem(PFX+s.id)) return;    /* 로컬에 흔적이 있으면 덮어쓰지 않음 */
       var p=JSON.parse(JSON.stringify(s));
-      p.photo="img/coffee-"+s.id.slice(2)+".jpg";
+      p.photo=(s.photo==="" ? "" : "img/coffee-"+s.id.slice(2)+".jpg");
       p.seed=1;
       p.u=now-i;
       if(typeof savePlace==="function") savePlace(p);
