@@ -1697,8 +1697,10 @@ function renderChips(all){
     ch+='<button class="chip shopchip'+(st.shopOnly?" on":"")+'" type="button" data-shoponly="1" aria-pressed="'+(st.shopOnly?"true":"false")+'">📦 원두 주문 <b>'+sn+'</b></button>';
   }
   var fn=all.filter(function(p){ return inMode(p)&&p.fav; }).length;
-  ch+='<button class="chip favchip'+(st.favOnly?" on":"")+'" type="button" data-favonly="1" aria-pressed="'+(st.favOnly?"true":"false")+'">⭐ 즐겨찾기만 <b>'+fn+'</b></button>';
-  cc.innerHTML=ch;
+  var favChip='<button class="chip favchip'+(st.favOnly?" on":"")+'" type="button" data-favonly="1" aria-pressed="'+(st.favOnly?"true":"false")+'">⭐ 즐겨찾기만 <b>'+fn+'</b></button>';
+  if(m!=="wish") ch+=favChip;
+  /* 위시 모드는 필터를 딱 2줄(지역 + 큰 분류)만 — ⭐ 즐겨찾기만 칩은 분류 줄 끝에 붙인다 */
+  cc.hidden=(m==="wish"); cc.innerHTML=(m==="wish"?"":ch);
   if(m==="wish"){
     ct.hidden=false;
     var h2='<button class="chip cat'+(st.cat==="all"?" on":"")+'" type="button" data-cat="all">전체</button>';
@@ -1706,7 +1708,7 @@ function renderChips(all){
       var n=pool.filter(function(p){ return catOf(p.cat).k===c.k; }).length;
       h2+='<button class="chip cat'+(st.cat===c.k?" on":"")+'" type="button" data-cat="'+c.k+'" style="--catc:'+c.chip+'">'+c.e+" "+c.n+' <b>'+n+'</b></button>';
     });
-    ct.innerHTML=h2;
+    ct.innerHTML=h2+favChip;
   }else if(m==="both"){
     ct.hidden=false;
     var h3='<button class="chip cat'+(st.cat==="all"?" on":"")+'" type="button" data-cat="all">전체</button>';
