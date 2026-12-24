@@ -487,52 +487,52 @@ function removeOp(op){
 
 function flushOutbox(){
   if(flushing) return flushing;
+  if(!outbox.length){ renderSync(); return Promise.resolve(); }   /* 빈 큐로 들어오면 async 본문이 동기로 끝나 버려서 flushing 이 굳는 것을 막는다 */
   var hadPending = outbox.length > 0;
-  flushing = (async function(){
-    try{
-      while(outbox.length){
-        var op = outbox[0];
-        try{
-          if(op.op === 'tags'){
-            await putJSON('tags', { v:1, list: tags });
-            removeOp(op);
-          } else if(op.op === 'del'){
-            try{ await delJSON('list/' + op.id); }catch(e){}
-            try{ await delJSON('img/' + op.id); }catch(e){}
-            try{ await delJSON('thumb/' + op.id); }catch(e){}
-            removeOp(op);
+  var run = (async function(){
+    while(outbox.length){
+      var op = outbox[0];
+      try{
+        if(op.op === 'tags'){
+          await putJSON('tags', { v:1, list: tags });
+          removeOp(op);
+        } else if(op.op === 'del'){
+          try{ await delJSON('list/' + op.id); }catch(e){}
+          try{ await delJSON('img/' + op.id); }catch(e){}
+          try{ await delJSON('thumb/' + op.id); }catch(e){}
+          removeOp(op);
+        } else {
+          var it = itemById(op.id);
+          if(!it){ removeOp(op); continue; }
+          var snap = sigOf(it);
+          if(op.op === 'add'){
+            var rec = files.get(it.id) || await idbGet('files', it.id);
+            if(!rec || !rec.img){ removeOp(op); continue; }
+            await putJSON('img/' + it.id, rec.img);
+            if(rec.thumb) await putJSON('thumb/' + it.id, rec.thumb);
+            await putJSON('list/' + it.id, cleanItem(it));
           } else {
-            var it = itemById(op.id);
-            if(!it){ removeOp(op); continue; }
-            var snap = sigOf(it);
-            if(op.op === 'add'){
-              var rec = files.get(it.id) || await idbGet('files', it.id);
-              if(!rec || !rec.img){ removeOp(op); continue; }
-              await putJSON('img/' + it.id, rec.img);
-              if(rec.thumb) await putJSON('thumb/' + it.id, rec.thumb);
-              await putJSON('list/' + it.id, cleanItem(it));
-            } else {
-              await putJSON('list/' + it.id, cleanItem(it));
-            }
-            removeOp(op);
-            var cur = itemById(it.id);
-            if(cur && sigOf(cur) !== snap && !outbox.some(function(o){ return o.id === it.id; })){
-              outbox.push({ op:'edit', id:it.id, t:Date.now() });
-              await saveOutbox();
-            }
+            await putJSON('list/' + it.id, cleanItem(it));
           }
-          setStatus('online');
-        }catch(err){
-          setStatus('offline');
-          break;
+          removeOp(op);
+          var cur = itemById(it.id);
+          if(cur && sigOf(cur) !== snap && !outbox.some(function(o){ return o.id === it.id; })){
+            outbox.push({ op:'edit', id:it.id, t:Date.now() });
+            await saveOutbox();
+          }
         }
+        setStatus('online');
+      }catch(err){
+        setStatus('offline');
+        break;
       }
-    } finally {
-      flushing = null;
-      renderSync();
-      if(hadPending) renderGrid();
     }
   })();
+  flushing = run.finally(function(){
+    flushing = null;
+    renderSync();
+    if(hadPending) renderGrid();
+  });
   renderSync();
   return flushing;
 }
@@ -1248,7 +1248,6 @@ async function removeTag(t){
   renderGrid();
   if(viewingId){ var v = itemById(viewingId); if(v) updateViewer(v); }
   openTagSheet();
-  flushOutbox();
 }
 
 /* ═════════════════════ 닉네임 · 초대 · 확인 ═════════════════════ */
@@ -1460,7 +1459,7 @@ async function boot(){
   setInterval(function(){ if(!document.hidden) doPull(); }, POLL_MS);
 }
 
-window.__memes = { pull: doPull, state: function(){ return { items: items.length, tags: tags, outbox: outbox, status: status, nick: nick, nickSet: nickSet, cols: cols }; } };
+window.__memes = { pull: doPull, state: function(){ return { items: items.length, tags: tags, outbox: outbox, status: status, nick: nick, nickSet: nickSet, cols: cols, busy: !!flushing }; } };
 boot();
 })();
 </script>
