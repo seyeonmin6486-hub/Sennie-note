@@ -341,6 +341,13 @@ body[data-mode="coffee"] #catChips{display:none}
 .pc-chip.season.s-autumn{background:#FFF0D8;border-color:#F0D0A2;color:#86500F}
 .pc-chip.season.s-winter{background:#E9F2FF;border-color:#C2D7F4;color:#215085}
 .pc-chip.season.always{background:#F7F1EE;border-color:#E4D6CE;color:#6C5852}
+/* ── #태그 뱃지 (카드·상세 공용) ── */
+.pc-tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+.pc-tag{
+  display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:999px;
+  background:#FFF3F7;border:1px solid #F3DCE5;font-size:9.5px;font-weight:800;color:var(--accent);
+  letter-spacing:-.02em;white-space:nowrap
+}
 .pc-acts{display:flex;gap:5px;margin-top:9px}
 .abtn{
   flex:1;display:inline-flex;align-items:center;justify-content:center;gap:4px;height:33px;
@@ -600,7 +607,7 @@ body[data-mode="coffee"] #catChips{display:none}
         <button type="button" data-done="yes">✅ 가봤음</button>
         <button type="button" data-done="life" id="lifeSeg" hidden>⭐ 인생커피</button>
       </div>
-      <div class="searchbox"><span>🔍</span><input id="q" type="search" placeholder="가게·메모 검색" autocomplete="off"></div>
+      <div class="searchbox"><span>🔍</span><input id="q" type="search" placeholder="가게·메모·#태그 검색" autocomplete="off"></div>
     </div>
   </section>
 
@@ -646,7 +653,10 @@ var CATS=[
   {k:"etc",    n:"기타",       e:"✨", c:"#A9D9F2", chip:"#E4F2FB", ink:"#255A76"}
 ];
 var CATMAP={}; CATS.forEach(function(c){ CATMAP[c.k]=c; });
-var REGIONS=["서울","울산","부산","경기","제주","강원","경북","경남","기타"];
+var REGIONS=["서울","경기","강원","경북","경남","울산","부산","제주","기타","해외"];
+var REGION_LABEL={"해외":"🌏 해외"};
+function regionLabel(r){ return REGION_LABEL[r]||r; }
+function tagLabel(t){ t=String(t==null?"":t).trim(); if(!t) return ""; return "#"+t.replace(/^#+/,""); }
 
 /* ☕ 스페셜티 카페 모드 — 데이터는 coffee-data.js */
 var COFFEE_SEEDS=window.COFFEE_SEEDS||[];
@@ -1120,7 +1130,38 @@ var SEED24={
   tags:["경주보문","온천","풀앤스파","노천스파","리조트"],
   done:false
 };
-var SEEDS=[SEED,SEED2,SEED3,SEED4,SEED5,SEED6,SEED7,SEED8,SEED9,SEED10,SEED11,SEED12,SEED13,SEED14,SEED15,SEED16,SEED17,SEED18,SEED19,SEED20,SEED21,SEED22,SEED23,SEED24];
+/* 25호 시드 — 트리폰즈 (경남 양산시 하북면 충렬로 1346 / 삼감리 14 · 통도사IC 인근 · 카카오맵 2009642465 / 35.45338958662531, 129.0750311786172) */
+var SEED25={
+  id:"p-tree-ponds", photo:"img/p-tree-ponds.jpg",
+  name:"트리폰즈",
+  region:"경남", cat:"cafe",
+  addr:"경남 양산시 하북면 충렬로 1346 (하북면 삼감리 14 · 통도사IC 인근)",
+  lat:35.45338958662531, lng:129.0750311786172,
+  hours:"매일 10:20~22:00 (라스트오더 21:20)",
+  park:"대형 전용 주차장 무료 완비",
+  memo:"통도사IC 인근 · 겨울이면 인공 눈 내리는 크리스마스 트리 정원으로 유명한 대형 베이커리 카페 (2026.12 기준)",
+  tips:"• 이용 방법: 별도 예약 없이 방문 · 매일 10:20~22:00(라스트오더 21:20) · 문의 0507-1329-9825\n• 울산 우정동에서 자차 약 44분(36.3km) · 통도사IC 인근 대형 전용 주차장 무료\n• 인공 눈(스노우 타임): 평일 13:00·15:00·19:00 / 주말·공휴일 17:00 추가 (회당 약 10~15분 랜덤 진행) → 시간대에 맞춰 정원에 미리 나가 있기\n• 해 질 무렵(17시 전후)에 가야 트리 조명이 켜지고 눈 내리는 야경이 제일 예쁨\n• 주차장 쪽 트리 정원 외에 건물 뒤편 호수·분수 정원이 훨씬 넓고 예쁨 · 2층 통창 소파석이 명당",
+  cons:"• 주말·크리스마스 등 성수기 오후엔 손님이 몰려 자리 대기가 심함\n• 겨울 야외 정원은 바람이 차서 사진만 빠르게 찍고 실내 이용 추천\n• 트리 앞 통나무 소품은 고정이 안 돼 있어 앉을 때 흔들림 주의",
+  route:"• 🛕 차 10분: 통도사 — 트리 정원 구경과 묶어 드라이브 코스로 다녀오기 좋음",
+  tags:["#트리","#눈이벤트","#정원뷰"],
+  done:false
+};
+/* 26호 시드 — 하얏트 리젠시 KL 미드타운 (말레이시아 쿠알라룸푸르 Dutamas · 구글맵 cid 7573003482996694350 / 3.1812764, 101.6684478) */
+var SEED26={
+  id:"p-hyatt-kl-midtown", photo:"img/p-hyatt-kl-midtown.jpg",
+  name:"하얏트 리젠시 KL 미드타운",
+  region:"해외", cat:"stay",
+  addr:"7, Jalan Dutamas 2, Dutamas, 50480 Kuala Lumpur, Malaysia",
+  lat:3.1812764, lng:101.6684478,
+  fee:"1박 약 15~22만 원대 (기본 객실 42㎡~ · 시즌·객실별 상이)\n아고다·트립닷컴·하얏트 공홈 예약 · 2025년 8월 오픈 5성급 신상 호텔",
+  memo:"2025년 8월 오픈한 5성급 신상 호텔 · 건축가 쿠마 켄고 디자인 로비·객실 (2026.12 기준)",
+  tips:"• 예약 방법: 아고다·트립닷컴·하얏트 공홈 예약 · 2027년 4월 쿠알라룸푸르 여행 후보\n• 건축가 쿠마 켄고 디자인 로비·객실 컨디션 최상, TOTO 비데·라바짜 캡슐커피 완비\n• 5층·31층 수영장 2곳 및 사우나·스팀룸 무료, Midtown Brasserie 조식 뷔페 평가 최상\n• 일주일 여행 시 초반/후반 2~3박 호캉스용으로 묵고 나머지는 KLCC·부킷빈탕 시내 호텔과 섞으면 가성비·동선 최고",
+  cons:"• KLCC·부킷빈탕 시내 중심가까지 도보 불가, 그랩(Grab)으로 10~15분(정체 시 25분) 이동 필수\n• 주변 개발/공사 구간이 있어 호텔 밖 도보 산책 인프라는 부족함",
+  route:"• 🏙️ 그랩 10~15분: KLCC·페트로나스 트윈타워\n• 🛒 인근: 이온(AEON) 마트",
+  tags:["#호캉스","#신상","#수영장"],
+  done:false
+};
+var SEEDS=[SEED,SEED2,SEED3,SEED4,SEED5,SEED6,SEED7,SEED8,SEED9,SEED10,SEED11,SEED12,SEED13,SEED14,SEED15,SEED16,SEED17,SEED18,SEED19,SEED20,SEED21,SEED22,SEED23,SEED24,SEED25,SEED26];
 
 /* ================= 📸 장소 사진 =================
    시드 사진은 센니 님이 보내준 캡처에서 장소 사진 영역만 잘라 900px·JPEG로 줄여 둔 파일.
@@ -1143,7 +1184,9 @@ var SEED_PHOTO={
   "p-busan-3006":"assets/busan-3006.jpg",
   "p-nokcheon-hotel":"img/p-nokcheon-hotel.jpg",
   "p-starbucks-namsan":"img/p-starbucks-namsan.jpg",
-  "p-sonocam-gyeongju":"img/p-sonocam-gyeongju.jpg"
+  "p-sonocam-gyeongju":"img/p-sonocam-gyeongju.jpg",
+  "p-tree-ponds":"img/p-tree-ponds.jpg",
+  "p-hyatt-kl-midtown":"img/p-hyatt-kl-midtown.jpg"
 };
 function seedPhoto(id){ if(SEED_PHOTO[id]) return SEED_PHOTO[id]; if(id&&id.indexOf("c-")===0) return "img/coffee-"+id.slice(2)+".jpg"; return ""; }
 function photoOf(p){
@@ -1279,7 +1322,9 @@ var SEASON_META={
   "p-busan-3006":{months:[1,2,3,4,5,6,7,8,9,10,11,12], note:"🌉 사계절 바다다리 버스뷰", flat:35},
   "p-nokcheon-hotel":{months:[12,1,2], note:"♨️ 겨울 65℃ 자연 온천수 가족탕", star:{winter:82}},
   "p-starbucks-namsan":{months:[1,2,3,4,5,6,7,8,9,10,11,12], note:"☕ 사계절 남산타워 뷰 한옥 스페셜 스토어", flat:38},
-  "p-sonocam-gyeongju":{months:[12,1,2], note:"♨️ 겨울 설경 야외 노천스파", star:{winter:88}}
+  "p-sonocam-gyeongju":{months:[12,1,2], note:"♨️ 겨울 설경 야외 노천스파", star:{winter:88}},
+  "p-tree-ponds":{months:[12,1,2], note:"🎄 겨울 인공 눈 내리는 트리 정원", star:{winter:92}},
+  "p-hyatt-kl-midtown":{months:[1,2,3,4,5,6,7,8,9,10,11,12], note:"🏨 사계절 호캉스 · 2027년 4월 KL 여행 후보", flat:50}
 };
 function curMonth(){ return new Date().getMonth()+1; }
 function seasonOfMonth(m){
@@ -1337,8 +1382,9 @@ function filtered(){
     if(st.done==="yes" && !p.done) return false;
     if(st.done==="life" && !p.star) return false;
     if(q){
-      var hay=[p.name,p.addr,p.city,p.area,p.memo,p.tips,p.cons,p.hours,p.closed,p.park,p.fee,p.beans,p.cred,(p.badges||[]).join(" "),p.route,(p.tags||[]).join(" "),catName(p.cat)].join(" ").toLowerCase();
-      if(hay.indexOf(q)<0) return false;
+      var qq=q.replace(/#/g," ").replace(/\s+/g," ").trim();
+      var hay=[p.name,p.addr,p.city,p.area,p.memo,p.tips,p.cons,p.hours,p.closed,p.park,p.fee,p.beans,p.cred,(p.badges||[]).join(" "),p.route,(p.tags||[]).map(tagLabel).join(" "),catName(p.cat)].join(" ").toLowerCase();
+      if(qq && hay.indexOf(qq)<0) return false;
     }
     return true;
   });
@@ -1488,10 +1534,15 @@ function viewKorea(){
 }
 function viewPins(){
   if(!map) return;
-  var pts=[];
+  var pts=[], allPts=[];
   filtered().forEach(function(p){
-    if(typeof p.lat==="number"&&typeof p.lng==="number") pts.push([p.lat,p.lng]);
+    if(typeof p.lat!=="number"||typeof p.lng!=="number"||!isFinite(p.lat)||!isFinite(p.lng)) return;
+    allPts.push([p.lat,p.lng]);
+    /* 전국(전체) 뷰의 fitBounds는 국내 위주로 — 해외 핀까지 넣으면 한반도 뷰가 깨진다 */
+    if(st.region==="전체" && p.region==="해외") return;
+    pts.push([p.lat,p.lng]);
   });
+  if(!pts.length) pts=allPts;
   if(!pts.length){ viewKorea(); return; }
   try{ map.fitBounds(window.L.latLngBounds(pts),{padding:[34,34],maxZoom:14,animate:false}); }catch(e){}
 }
@@ -1608,7 +1659,7 @@ function renderChips(all){
     REGIONS.forEach(function(r){
       var n=pool.filter(function(p){ return p.region===r; }).length;
       if(!n && st.region!==r) return;
-      html+='<button class="chip'+(st.region===r?" on":"")+'" type="button" data-region="'+esc(r)+'">'+esc(r)+' <b>'+n+'</b></button>';
+      html+='<button class="chip'+(st.region===r?" on":"")+'" type="button" data-region="'+esc(r)+'">'+esc(regionLabel(r))+' <b>'+n+'</b></button>';
     });
   }else{
     html+='<button class="chip'+(st.area==="전체"?" on":"")+'" type="button" data-area="전체">전체 <b>'+pool.length+'</b></button>';
@@ -1714,8 +1765,9 @@ function cardHTML(p){
     if(p.hours) meta+='<span class="pc-chip">🕒 '+esc(p.hours)+'</span>';
     if(p.park) meta+='<span class="pc-chip warn">🅿️ '+esc(p.park)+'</span>';
   }
-  (p.tags||[]).slice(0,coffee?2:3).forEach(function(t){
-    if(t) meta+='<span class="pc-chip">#'+esc(t)+'</span>';
+  var tagsHtml="";
+  (p.tags||[]).filter(Boolean).slice(0,3).forEach(function(t){
+    tagsHtml+='<span class="pc-tag">'+esc(tagLabel(t))+'</span>';
   });
   var kUrl=mapLink("kakao",p), nUrl=mapLink("naver",p);
   var ph=photoOf(p);
@@ -1741,7 +1793,7 @@ function cardHTML(p){
       '<div class="pc-emo" style="--catc:'+(coffee?'#F6E7D6':c.chip)+'">'+(coffee?'☕':c.e)+'</div>'+
       '<div class="pc-main">'+
         '<h3>'+esc(p.name)+(p.done?'<span class="dn">✅ 다녀옴</span>':'')+(coffee&&p.star?'<span class="dn" style="color:#8A6A00;background:#FFF3B0;border-color:#E9D277">⭐ 인생커피</span>':'')+'</h3>'+
-        '<p class="pc-sub">'+esc(coffee?(p.area||"—")+" · "+(p.city||p.addr||""):((p.region||"—")+" · "+c.e+" "+c.n+(p.addr?' · '+esc(p.addr):'')))+'</p>'+
+        '<p class="pc-sub">'+esc(coffee?(p.area||"—")+" · "+(p.city||p.addr||""):(regionLabel(p.region||"—")+" · "+c.e+" "+c.n+(p.addr?' · '+esc(p.addr):'')))+'</p>'+   
       '</div>'+
       '<div class="pc-right">'+
         (ph?'<img class="pc-thumb" src="'+esc(ph)+'" alt="'+esc(p.name)+' 사진" loading="lazy" decoding="async">':'')+
@@ -1754,6 +1806,7 @@ function cardHTML(p){
     feeHtml+
     (mem?'<p class="pc-memo">'+esc(mem)+'</p>':'')+
     (meta?'<div class="pc-meta">'+meta+'</div>':'')+
+    (tagsHtml?'<div class="pc-tags">'+tagsHtml+'</div>':'')+
     acts+
     shopHtml+
   '</article>';
@@ -1874,7 +1927,7 @@ function drawDetail(p){
   if(p.beans) rows+='<div class="drow"><span class="k">대표 원두</span><span class="v">'+esc(p.beans)+'</span></div>';
   if(d!=null) rows+='<div class="drow"><span class="k">내 위치</span><span class="v"><b>📍 '+fmtDist(d)+'</b> 직선거리</span></div>';
   if(typeof p.lat==="number") rows+='<div class="drow"><span class="k">좌표</span><span class="v">'+Number(p.lat).toFixed(5)+", "+Number(p.lng).toFixed(5)+'</span></div>';
-  var tags=(p.tags||[]).filter(Boolean).map(function(t){ return '<span class="pc-chip">#'+esc(t)+'</span>'; }).join("");
+  var tags=(p.tags||[]).filter(Boolean).map(function(t){ return '<span class="pc-tag">'+esc(tagLabel(t))+'</span>'; }).join("");
   var sm=seasonMeta(p.id);
   var seasonHtml=sm
     ? '<div class="dseason '+seasonClass(p.id)+'"><b>🗓️ 최적 추천 시기</b> '+esc(sm.note)+(isSeasonBestNow(p.id)?' <em>지금 이 달 딱 좋아</em>':'')+'</div>'
@@ -1886,7 +1939,7 @@ function drawDetail(p){
   var ph=photoOf(p);
   var subline=coffee
     ? esc((p.area||"—")+(p.city?" · "+p.city:""))+(p.done?' · <b style="color:#4E8C6B">✅ 가봤음</b>':'')+(p.star?' · <b style="color:#8A6A00">⭐ 인생커피</b>':'')+(p.fav?' · <b style="color:#8A6A00">⭐ 즐겨찾기</b>':'')
-    : esc(p.region||"—")+' · '+c.e+" "+c.n+(p.done?' · <b style="color:#4E8C6B">✅ 다녀옴</b>':'')+(p.fav?' · <b style="color:#8A6A00">⭐ 즐겨찾기</b>':'');
+    : esc(regionLabel(p.region||"—"))+' · '+c.e+" "+c.n+(p.done?' · <b style="color:#4E8C6B">✅ 다녀옴</b>':'')+(p.fav?' · <b style="color:#8A6A00">⭐ 즐겨찾기</b>':'');
   s.innerHTML=
     '<div class="sheet-head"><h2>'+(coffee?'☕ 카페 자세히':'장소 자세히')+'</h2><button class="x" type="button" data-act="close" aria-label="닫기">✕</button></div>'+
     '<div class="dtop">'+
@@ -1943,7 +1996,7 @@ function drawForm(d){
   var s=$("#sheet");
   var has=typeof d.lat==="number"&&typeof d.lng==="number";
   var regionOpts=REGIONS.map(function(r){
-    return '<option value="'+esc(r)+'"'+(d.region===r?" selected":"")+'>'+esc(r)+'</option>';
+    return '<option value="'+esc(r)+'"'+(d.region===r?" selected":"")+'>'+esc(regionLabel(r))+'</option>';
   }).join("");
   var dcat=catOf(d.cat).k;
   var catBtns=CATS.map(function(c){
@@ -2260,7 +2313,7 @@ function syncModeUI(){
     b.classList.toggle("on",b.getAttribute("data-mode")===m);
   });
   var life=$("#lifeSeg"); if(life) life.hidden=(m!=="coffee");
-  var q=$("#q"); if(q) q.placeholder = m==="coffee"?"카페·지역·원두·시그니처 메뉴 검색":"가게·메모 검색";
+  var q=$("#q"); if(q) q.placeholder = m==="coffee"?"카페·지역·원두·시그니처 메뉴 검색":"가게·메모·#태그 검색";
   var fab=$("#fabAdd"); if(fab) fab.textContent = m==="coffee"?"＋ 카페 추가":"＋ 장소 추가";
   Array.prototype.forEach.call(document.querySelectorAll("#statSeg button"),function(b){
     b.setAttribute("aria-current",b.getAttribute("data-done")===st.done?"true":"false");
