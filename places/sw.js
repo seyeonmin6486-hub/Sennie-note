@@ -1,10 +1,10 @@
 /* 센니&쿵야 위시맵 service worker */
-const CACHE = 'senni-places-v26';
+const CACHE = 'senni-places-v27';
 const ASSETS = [
   './',
   './index.html',
-  './sync.js?v=4',
-  './coffee-data.js?v=2',
+  './sync.js?v=5',
+  './coffee-data.js?v=3',
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png',
@@ -16,6 +16,14 @@ const ASSETS = [
   './img/p-sonocam-gyeongju.jpg',
   './img/p-tree-ponds.jpg',
   './img/p-hyatt-kl-midtown.jpg',
+  './img/p-siloam-sauna.jpg',
+  './img/p-cafedeparis-ulsan.jpg',
+  './img/p-cafe-kyungja.jpg',
+  './img/p-gajoen-kanade.jpg',
+  './img/p-osung-jewelry.jpg',
+  './img/p-vodastay-songjeong.jpg',
+  './img/p-kumho-hwasun.jpg',
+  './img/p-nowon-jump.jpg',
   './assets/ag-coffee.jpg',
   './assets/busan-3006.jpg',
   './img/coffee-coffeelibre.jpg',

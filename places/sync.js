@@ -86,10 +86,10 @@ function sha256hex(str){
 function ek(k){
   return String(k).replace(/[~.#$\[\]\/%]/g, function(c){ return "~"+("0"+c.charCodeAt(0).toString(16)).slice(-2); });
 }
-/* 이 앱이 공유하는 열쇠 = 장소 한 건(wish_p_…)과 시드 표시(wish_seeded) */
+/* 이 앱이 공유하는 열쇠 = 장소 한 건(wish_p_…), 시드 표시(wish_seeded), 방문 기록(visit_<장소id>) */
 function isSyncKey(k){
   if(typeof k!=="string") return false;
-  return k==="wish_seeded" || k.indexOf("wish_p_")===0;
+  return k==="wish_seeded" || k.indexOf("wish_p_")===0 || k.indexOf("visit_")===0;
 }
 function allKeys(){
   var out=[];
