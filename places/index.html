@@ -123,6 +123,10 @@ body[data-mode="coffee"] #catChips{display:none}
 .chip.shopchip.on{background:#EFE7FF;border-color:#6B55A3;color:#3E2C6E;box-shadow:0 2px 0 #6B55A3}
 .chip.zonechip.on{background:#DDF3E4;border-color:#2F6B45;color:#1F4D31;box-shadow:0 2px 0 #2F6B45}
 .chip.flagchip.on{background:var(--candy);border-color:var(--cocoa);color:var(--cocoa);box-shadow:0 2px 0 var(--cocoa)}
+.chip.xmaschip{background:#FFF4F1;border-color:#E9A6A0;color:#9B2C2C}
+.chip.xmaschip.on{background:#FFE1E1;border-color:#B93A3A;color:#8E2222;box-shadow:0 2px 0 #B93A3A}
+.chip.xmaschip.on b{color:#8E2222}
+.pc-tag[data-tag]{cursor:pointer}
 .pin.fav{box-shadow:0 0 0 3px #FFE57A,0 3px 0 rgba(61,44,41,.55)}
 .pin .pfav{position:absolute;left:-4px;top:-5px;z-index:4;width:16px;height:16px;border-radius:50%;background:#FFE57A;border:1.5px solid var(--cocoa);font-style:normal;font-size:9px;line-height:13px;text-align:center}
 .pin .plife{position:absolute;right:-4px;bottom:-2px;z-index:4;width:16px;height:16px;border-radius:50%;background:#3D2C29;color:#FFE57A;border:1.5px solid #FFFDF9;font-style:normal;font-size:9px;line-height:13px;text-align:center}
@@ -706,6 +710,11 @@ var REGIONS=["서울","경기","강원","경북","경남","울산","부산","제
 var REGION_LABEL={"해외":"🌏 해외"};
 function regionLabel(r){ return REGION_LABEL[r]||r; }
 function tagLabel(t){ t=String(t==null?"":t).trim(); if(!t) return ""; return "#"+t.replace(/^#+/,""); }
+function tagText(t){ return String(t==null?"":t).trim().replace(/^#+/,""); }
+function hasTag(p,t){ var w=tagText(t).toLowerCase(); if(!w) return false; return (p&&p.tags||[]).some(function(x){ return tagText(x).toLowerCase()===w; }); }
+function tagQueryOn(t){ var q=String((st&&st.q)||"").trim().replace(/^#+/,"").toLowerCase(); var w=tagText(t).toLowerCase(); return !!w && q===w; }
+function setSearchQ(v){ st.q=String(v||""); var q=$("#q"); if(q) q.value=st.q; render(); }
+function toggleTagFilter(t){ var w=tagText(t); if(!w) return; if(tagQueryOn(w)){ setSearchQ(""); toast("🔍 #"+w+" 필터 풀었어"); } else { setSearchQ("#"+w); toast("🔍 #"+w+"만 모아봤어"); } }
 
 /* ☕ 스페셜티 카페 모드 — 데이터는 coffee-data.js */
 var COFFEE_SEEDS=window.COFFEE_SEEDS||[];
@@ -875,7 +884,7 @@ var SEED3={
   tips:"• 주차: 돈 아끼려면 외곽 1~3 무료+셔틀(구역 번호 사진 찍기!), 편하게 대려면 정문+카카오T 사전등록(12,000원, 현장보다 3천원 쌈)\n• 겨울 대기 팁: T익스프레스는 '모니모RUSH'로 이름 바뀜. 오후 3~4시(학생 귀가)·해 진 뒤(19시 전후)가 가장 한산\n• 사파리월드는 대기에 비해 탑승 30분이라 겨울 가성비 최고! (어트랙션 줄 설 때가 제일 추우니 장갑·핫팩·보조배터리 챙기기)\n• 출발 전 에버랜드 앱에서 당일 실시간 운휴 꼭 체크!",
   cons:"• 12월 동계 운휴·점검 많음: 썬더폴스·범퍼카(~12/31)·플레이야드·하늘정원길 운휴 중(아마존은 12/21부터 운휴, 당일 기온따라 추가 점검 잦음)\n• 코스터(비룡·모니모RUSH 등)는 2분 타는데 줄 20~30분 서야 해서 체감 추위 심함\n• 서커스 유료 앞좌석(3만원)은 가성비 비추 후기 많음(무료 추첨으로 충분)\n• 오후 2시 이후엔 스마트줄서기 끝나 대부분 현장 줄서기",
   route:"• 🚗 정문 ↔ 외곽 1·2·3주차장 무료 셔틀: 5~10분 간격, 폐장 약 1시간 후까지 운행(공식엔 '수시' 표기·역 셔틀은 종료 +1시간 명시라 야간 퍼레이드 보고 나와도 탑승 가능! 단, 세운 구역 번호 사진 찍기)\n• 🌙 퍼레이드 끝나고 한꺼번에 나올 땐 정문보다 외곽 주차장이 덜 막힘\n• 🍔 야간 퍼레이드/불꽃 보고 저녁은 정문 푸드코트나 용인·판교 이동 추천",
-  tags:["놀거리","겨울나들이","카카오T주차"],
+  tags:["크리스마스","놀거리","겨울나들이","카카오T주차"],
   done:false
 };
 /* 4호 시드 — 포타라카 낙산비치웰니스 (OpenStreetMap 낙산비치호텔 좌표 확인: 38.12348, 128.63077 · 2026-07 리뉴얼) */
@@ -955,7 +964,7 @@ var SEED8={
   tips:"• 2층 중앙 계단석은 노키즈존 · 양 사이드 안쪽 창가/바테이블은 기둥 안 가리고 바다멍하기 좋음\n• 북향 통창이라 낮에도 눈부심 없이 오션뷰 감상 + 겨울 눈 내리는 연출 & 대형 트리 포토존\n• 원두 선택 가능 (고소한 포세이돈 / 산미 아프로디테 / 디카페인 +1,000원) · 브런치는 전복리조또(24,500원) 평 좋음",
   cons:"• 가격대 높음: 아메리카노 6,500원·라떼 7,500원·케이크 1만원대라 빵 몇 개 고르면 순식간에 5~6만원 (테이크아웃 비추)\n• 주말엔 1~2층 자리 쟁탈전 + 중앙 계단석은 기둥이 시야 살짝 가림\n• 엘리베이터·문 여닫을 때 무거운 트레이 들기 불편하다는 후기",
   route:"• 📚 차 5분: 정자해변 서재의윤슬 · 정자항 바닷가 드라이브 코스 묶기\n• 🌊 바로 앞: 판지 해변 산책",
-  tags:["울산북구","오션뷰","대형카페","겨울눈카페","브런치"],
+  tags:["크리스마스","울산북구","오션뷰","대형카페","겨울눈카페","브런치"],
   done:false
 };
 /* 9호 시드 — 양산 숲애서 (카카오·구글 플레이스 좌표 일치: 35.41705, 129.20626 · 탑골길 종점, OSM 탑골길 노드 35.41759·129.20618에서 약 45m) */
@@ -1238,7 +1247,7 @@ var SEED25={
   tips:"• 이용 방법: 별도 예약 없이 방문 · 매일 10:20~22:00(라스트오더 21:20) · 문의 0507-1329-9825\n• 울산 우정동에서 자차 약 44분(36.3km) · 통도사IC 인근 대형 전용 주차장 무료\n• 인공 눈(스노우 타임): 평일 13:00·15:00·19:00 / 주말·공휴일 17:00 추가 (회당 약 10~15분 랜덤 진행) → 시간대에 맞춰 정원에 미리 나가 있기\n• 해 질 무렵(17시 전후)에 가야 트리 조명이 켜지고 눈 내리는 야경이 제일 예쁨\n• 주차장 쪽 트리 정원 외에 건물 뒤편 호수·분수 정원이 훨씬 넓고 예쁨 · 2층 통창 소파석이 명당",
   cons:"• 주말·크리스마스 등 성수기 오후엔 손님이 몰려 자리 대기가 심함\n• 겨울 야외 정원은 바람이 차서 사진만 빠르게 찍고 실내 이용 추천\n• 트리 앞 통나무 소품은 고정이 안 돼 있어 앉을 때 흔들림 주의",
   route:"• 🛕 차 10분: 통도사 — 트리 정원 구경과 묶어 드라이브 코스로 다녀오기 좋음",
-  tags:["#트리","#눈이벤트","#정원뷰"],
+  tags:["#크리스마스","#트리","#눈이벤트","#정원뷰"],
   done:false
 };
 /* 26호 시드 — 하얏트 리젠시 KL 미드타운 (말레이시아 쿠알라룸푸르 Dutamas · 구글맵 cid 7573003482996694350 / 3.1812764, 101.6684478) */
@@ -1489,8 +1498,24 @@ var SEED42={
   tags:["사우나","찜질방","파주운정","24시"],
   done:false
 };
+/* 43호 시드 — 벨베꼼메 (대구 달성군 다사읍 세천북로 66 · 35.8782344, 128.4751082 · 대구는 경북 탭/대구·경북 묶음) */
+var SEED43={
+  id:"p-velbekomme", photo:"img/p-velbekomme.jpg",
+  name:"벨베꼼메",
+  region:"경북", cat:"cafe",
+  addr:"대구 달성군 다사읍 세천북로 66",
+  lat:35.8782344, lng:128.4751082,
+  hours:"매일 10:00~22:00 (LO 21:30 · 연중무휴)",
+  fee:"아메리카노 5,500원 · 라떼 6,200원 · 뱅쇼 8,500원 · 에그인헬 14,800원",
+  park:"전용 주차장 무료 (점심·주말 피크 만차 주의)",
+  memo:"크리스마스 시즌 열기구 산타·대형 트리·빵 트리로 유명한 대구 다사 대형 베이커리 카페 (우정동 자차 약 94분)",
+  tips:"• 이용: 예약 없이 방문 가능 (먼저 자리 잡고 주문 권장) · 문의 053-581-1620\n• 원두 3종(고소한 초콜레이드 / 산미 노르딕 / 디카페인 +500원) 선택 가능, 브런치(에그인헬 등)·베이커리 다양\n• 케어키즈존(유아의자 있음 · 반려동물 동반 불가)",
+  cons:"• 주말·연말 피크(12~16시) 주차장 만차 및 음료 대기 길고 내부가 시끌벅적한 편",
+  tags:["크리스마스","베이커리카페","대구다사","대형카페"],
+  done:false
+};
 
-var SEEDS=[SEED,SEED2,SEED3,SEED4,SEED5,SEED6,SEED7,SEED8,SEED9,SEED10,SEED11,SEED12,SEED13,SEED14,SEED15,SEED16,SEED17,SEED18,SEED19,SEED20,SEED21,SEED22,SEED23,SEED24,SEED25,SEED26,SEED27,SEED28,SEED29,SEED30,SEED31,SEED32,SEED33,SEED34,SEED35,SEED36,SEED37,SEED38,SEED39,SEED40,SEED41,SEED42];
+var SEEDS=[SEED,SEED2,SEED3,SEED4,SEED5,SEED6,SEED7,SEED8,SEED9,SEED10,SEED11,SEED12,SEED13,SEED14,SEED15,SEED16,SEED17,SEED18,SEED19,SEED20,SEED21,SEED22,SEED23,SEED24,SEED25,SEED26,SEED27,SEED28,SEED29,SEED30,SEED31,SEED32,SEED33,SEED34,SEED35,SEED36,SEED37,SEED38,SEED39,SEED40,SEED41,SEED42,SEED43];
 
 /* ================= 📸 장소 사진 =================
    시드 사진은 센니 님이 보내준 캡처에서 장소 사진 영역만 잘라 900px·JPEG로 줄여 둔 파일.
@@ -1524,7 +1549,8 @@ var SEED_PHOTO={
   "p-vodastay-songjeong":"img/p-vodastay-songjeong.jpg",
   "p-kumho-hwasun":"img/p-kumho-hwasun.jpg",
   "p-nowon-jump":"img/p-nowon-jump.jpg",
-  "p-unjeong-spa":"img/p-unjeong-spa.jpg"
+  "p-unjeong-spa":"img/p-unjeong-spa.jpg",
+  "p-velbekomme":"img/p-velbekomme.jpg"
 };
 /* 사진 파일이 없는 신규 스페셜티 14곳 (2026-12-25 추가) — 깨진 이미지 대신 이모지 박스로 */
 var COFFEE_NOPHOTO={"c-unpage":1,"c-lisart":1,"c-coffeemeup":1,"c-conflictstore":1,"c-gml-dosan":1,"c-ilhosanghoe":1,"c-urbanmill":1,"c-seoulcoffee":1,"c-hwamong":1,"c-ilsecondoc":1,"c-perpetual":1,"c-alexander":1,"c-ayacoffee":1,"c-quench":1};
@@ -1664,6 +1690,7 @@ var SEASON_META={
   "p-starbucks-namsan":{months:[1,2,3,4,5,6,7,8,9,10,11,12], note:"☕ 사계절 남산타워 뷰 한옥 스페셜 스토어", flat:38},
   "p-sonocam-gyeongju":{months:[12,1,2], note:"♨️ 겨울 설경 야외 노천스파", star:{winter:88}},
   "p-tree-ponds":{months:[12,1,2], note:"🎄 겨울 인공 눈 내리는 트리 정원", star:{winter:92}},
+  "p-velbekomme":{months:[11,12,1], note:"🎄 크리스마스 열기구 산타·대형 트리", star:{winter:98}},
   "p-hyatt-kl-midtown":{months:[1,2,3,4,5,6,7,8,9,10,11,12], note:"🏨 사계절 호캉스 · 2027년 4월 KL 여행 후보", flat:50}
 };
 function curMonth(){ return new Date().getMonth()+1; }
@@ -2048,6 +2075,8 @@ function renderChips(all){
   if(m==="wish"){
     ct.hidden=false;
     var h2='<button class="chip cat'+(st.cat==="all"?" on":"")+'" type="button" data-cat="all">전체</button>';
+    var xmasN=pool.filter(function(p){ return hasTag(p,"크리스마스"); }).length;
+    if(xmasN){ var xo=tagQueryOn("크리스마스"); h2+='<button class="chip xmaschip'+(xo?' on':'')+'" type="button" data-tagq="크리스마스" aria-pressed="'+(xo?'true':'false')+'">🎄 #크리스마스 <b>'+xmasN+'</b></button>'; }
     CATS.forEach(function(c){
       var n=pool.filter(function(p){ return catOf(p.cat).k===c.k; }).length;
       h2+='<button class="chip cat'+(st.cat===c.k?" on":"")+'" type="button" data-cat="'+c.k+'" style="--catc:'+c.chip+'">'+c.e+" "+c.n+' <b>'+n+'</b></button>';
@@ -2113,7 +2142,7 @@ function cardHTML(p){
   }
   var tagsHtml="";
   (p.tags||[]).filter(Boolean).slice(0,3).forEach(function(t){
-    tagsHtml+='<span class="pc-tag">'+esc(tagLabel(t))+'</span>';
+    tagsHtml+='<span class="pc-tag" data-tag="'+esc(tagText(t))+'" role="button" tabindex="0">'+esc(tagLabel(t))+'</span>';
   });
   var kUrl=mapLink("kakao",p), nUrl=mapLink("naver",p);
   var ph=photoOf(p);
@@ -2361,7 +2390,7 @@ function drawDetail(p){
   if(p.beans) rows+='<div class="drow"><span class="k">대표 원두</span><span class="v">'+esc(p.beans)+'</span></div>';
   if(d!=null) rows+='<div class="drow"><span class="k">내 위치</span><span class="v"><b>📍 '+fmtDist(d)+'</b> 직선거리</span></div>';
   if(typeof p.lat==="number") rows+='<div class="drow"><span class="k">좌표</span><span class="v">'+Number(p.lat).toFixed(5)+", "+Number(p.lng).toFixed(5)+'</span></div>';
-  var tags=(p.tags||[]).filter(Boolean).map(function(t){ return '<span class="pc-tag">'+esc(tagLabel(t))+'</span>'; }).join("");
+  var tags=(p.tags||[]).filter(Boolean).map(function(t){ return '<span class="pc-tag" data-tag="'+esc(tagText(t))+'" role="button" tabindex="0">'+esc(tagLabel(t))+'</span>'; }).join("");
   var sm=seasonMeta(p.id);
   var seasonHtml=sm
     ? '<div class="dseason '+seasonClass(p.id)+'"><b>🗓️ 최적 추천 시기</b> '+esc(sm.note)+(isSeasonBestNow(p.id)?' <em>지금 이 달 딱 좋아</em>':'')+'</div>'
@@ -2925,6 +2954,10 @@ document.addEventListener("click",function(e){
     viewPins();
     return;
   }
+  var tq=t.closest?t.closest("[data-tagq]"):null;
+  if(tq){ toggleTagFilter(tq.getAttribute("data-tagq")); return; }
+  var tg=t.closest?t.closest(".pc-tag[data-tag]"):null;
+  if(tg){ if(st.sheet==="detail") closeSheet(); toggleTagFilter(tg.getAttribute("data-tag")); return; }
   var card=t.closest?t.closest(".pcard[data-id], .crow[data-id]"):null;
   if(card&&!t.closest(".abtn")){ openDetail(card.getAttribute("data-id")); return; }
   if(t.closest&&t.closest(".mbtn")) return;
@@ -2956,6 +2989,13 @@ document.addEventListener("keydown",function(e){
     if($("#lightbox")&&!$("#lightbox").hidden){ closeLightbox(); return; }
     if(st.pick){ st.pick=false; $("#pickhint").hidden=true; $("#map").classList.remove("picking"); }
     else if(st.sheet) closeSheet();
+  }else if(e.key==="Enter"||e.key===" "){
+    var ae=document.activeElement;
+    if(ae&&ae.classList&&ae.classList.contains("pc-tag")&&ae.getAttribute("data-tag")){
+      e.preventDefault();
+      if(st.sheet==="detail") closeSheet();
+      toggleTagFilter(ae.getAttribute("data-tag"));
+    }
   }
 });
 
