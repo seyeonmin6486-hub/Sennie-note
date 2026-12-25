@@ -1789,6 +1789,42 @@ textarea,input,select{font-family:"Gowun Dodum",sans-serif}
 .goal-note{font-size:9.5px;font-weight:700;color:var(--ink3);margin-top:4px}
 .tabbar .tab{gap:5px;font-size:10px}
 .tabbar .tab svg{width:20px;height:20px}
+
+/* =========================================================
+   🆕 v73 — 💸 지출 · 입금 합계 · 🧮 합산 지출 (홈 카드 + 내역 요약바)
+   ========================================================= */
+.mflow{margin-top:10px;padding:15px 15px 13px}
+.mf-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mf-head b{font-size:12.5px;letter-spacing:-.02em}
+.mf-head span{font-size:9.5px;font-weight:800;color:var(--ink3);flex:none;text-align:right}
+.mf-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
+.mf-cell{border:1.5px solid var(--line2);background:var(--card2);border-radius:12px;padding:8px 6px 7px;min-width:0}
+.mf-cell span{display:block;font-size:9.5px;font-weight:800;color:var(--ink3);white-space:nowrap}
+.mf-cell b{display:block;font-size:12.5px;font-weight:800;letter-spacing:-.04em;margin-top:2px;white-space:nowrap}
+.mf-cell b small{font-size:9px;font-weight:700;margin-left:1px}
+.mf-cell em{display:block;font-style:normal;font-size:9px;font-weight:700;color:var(--ink3);margin-top:2px;line-height:1.35;word-break:keep-all}
+.mf-cell.out b{color:#A23A2C}
+.mf-cell.in b{color:#2E6B4F}
+.mf-cell.net{border:2px solid var(--cocoa);background:#FFF3F8}
+.mf-cell.net b{color:var(--cocoa)}
+.mf-src{margin-top:8px;font-size:9.5px;font-weight:700;color:var(--ink2);line-height:1.5}
+.mf-src div{display:flex;gap:4px;flex-wrap:wrap;word-break:keep-all}
+.mf-src b{font-family:"Jua",sans-serif;font-weight:400;font-size:10px;color:var(--ink)}
+.mf-foot{display:flex;align-items:baseline;justify-content:center;gap:5px;margin-top:9px;padding:8px 10px;
+  border:2px solid var(--cocoa);border-radius:13px;background:var(--candy);box-shadow:0 2px 0 var(--cocoa);
+  font-family:"Jua",sans-serif;font-size:11.5px;color:var(--cocoa);line-height:1.25;white-space:nowrap}
+.mf-foot b{font-size:17px;letter-spacing:-.035em}
+.mf-foot b small{font-size:11px;font-weight:700;margin-left:1px}
+.mf-note{font-size:9px;font-weight:700;color:var(--ink3);margin-top:6px;line-height:1.45}
+.lsum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0 10px}
+.ls-cell{border:2px solid var(--cocoa);border-radius:13px;background:var(--card);box-shadow:0 2px 0 var(--cocoa);padding:7px 6px 6px;min-width:0}
+.ls-cell span{display:block;font-size:9px;font-weight:800;color:var(--ink3);white-space:nowrap}
+.ls-cell b{display:block;font-size:11.5px;font-weight:800;letter-spacing:-.035em;margin-top:1px;white-space:nowrap}
+.ls-cell em{display:block;font-style:normal;font-size:8.5px;font-weight:700;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ls-cell.out b{color:#A23A2C}
+.ls-cell.in b{color:#2E6B4F}
+.ls-cell.net{background:#FFF3F8}
+.ls-cell.net b{color:var(--cocoa)}
 </style>
 </head>
 <body>
@@ -1845,6 +1881,9 @@ textarea,input,select{font-family:"Gowun Dodum",sans-serif}
       </details>
       <div class="kkomi"><span class="kk">🐾</span><span id="kkomiLine">오늘도 알뜰살뜰하게!</span></div>
     </div>
+
+    <!-- 💸 v73 지출 · 입금 합계: 총 지출 · 총 입금 · 합산 지출(총 지출 − 총 입금) -->
+    <div class="card mflow" id="monthFlow"></div>
 
     <!-- 💰 v72 월간 마감: 총 현금유출 · 순수 소비 · 저축·투자 · 저축률 + 누가 얼마 썼나 -->
     <div class="card mclose" id="monthClose"></div>
@@ -1973,6 +2012,8 @@ textarea,input,select{font-family:"Gowun Dodum",sans-serif}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg>
       </button>
     </div>
+    <!-- 🧮 v73 이 달 합계: 총 지출 · 총 입금 · 합산 지출 -->
+    <div class="lsum" id="listSummary" aria-label="이 달 지출·입금 합계"></div>
     <div class="searchRow">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
       <input id="listSearch" type="search" placeholder="메모·카테고리·결제수단 검색" autocomplete="off" enterkeyhint="search">
@@ -3156,6 +3197,7 @@ function renderHome(){
   renderHeroDelta(t, isThisMonth);
   renderHeroPill(t, isThisMonth);
   renderHeroMore(t);
+  renderMonthFlow(t);
   renderMonthClose(t);
   renderDonut(t);
   renderTopCat(t);
@@ -4467,6 +4509,52 @@ function openGoalSheet(){
   });
 }
 
+/* ── 💸 v73 지출 · 입금 합계 — 총 지출 / 총 입금 / 합산 지출(총 지출 − 총 입금) ──
+   · 총 지출 = 이 달의 모든 지출 기록(생활비 실지출 + 고정 + 특별 + 저축·투자 + 대신결제)
+   · 총 입금 = 이 달의 모든 입금 기록(환급·정산 + 월급·기타)
+   · 합산 지출 = 총 지출 − 총 입금 (통장 탭 ‘전체’의 순액과 같은 숫자) */
+function flowSummary(t){
+  var out = (t.rawSum || 0) + (t.fixedSum || 0) + (t.specialSum || 0) + (t.saveSum || 0) + (t.proxySum || 0);
+  var inc = t.incomeSum || 0;
+  var outCnt = 0, incCnt = 0;
+  t.list.forEach(function(e){ if(isIncome(e)) incCnt++; else outCnt++; });
+  return {out:out, inc:inc, net:out - inc, outCnt:outCnt, incCnt:incCnt,
+          living:t.rawSum || 0, fixed:t.fixedSum || 0, special:t.specialSum || 0,
+          save:t.saveSum || 0, proxy:t.proxySum || 0,
+          refund:t.offsetSum || 0, other:Math.max(0, inc - (t.offsetSum || 0))};
+}
+function flowNetText(n){ return (n < 0 ? "−" : "") + fmt(Math.abs(n)); }
+function renderMonthFlow(t){
+  var el = $("#monthFlow");
+  if(!el) return;
+  var f = flowSummary(t);
+  var netTxt = flowNetText(f.net);
+  var outBits = ["생활비 " + fmt(f.living)];
+  if(f.fixed > 0) outBits.push("고정 " + fmt(f.fixed));
+  if(f.special > 0) outBits.push("특별 " + fmt(f.special));
+  if(f.save > 0) outBits.push("저축 " + fmt(f.save));
+  if(f.proxy > 0) outBits.push("대신 " + fmt(f.proxy));
+  var inBits = [];
+  if(f.refund > 0) inBits.push("환급·정산 " + fmt(f.refund));
+  if(f.other > 0) inBits.push("월급·기타 " + fmt(f.other));
+  var pure = t.sum + t.fixedSum;
+  el.innerHTML =
+    '<div class="mf-head"><b>💸 ' + monthLabel(viewYM) + ' 지출 · 입금 합계</b><span>총 지출 − 총 입금 = 합산 지출</span></div>' +
+    '<div class="mf-grid">' +
+      '<div class="mf-cell out"><span>💸 총 지출</span><b class="num">' + fmt(f.out) + '<small>원</small></b><em>' + f.outCnt + '건</em></div>' +
+      '<div class="mf-cell in"><span>💰 총 입금</span><b class="num">' + fmt(f.inc) + '<small>원</small></b><em>' + f.incCnt + '건</em></div>' +
+      '<div class="mf-cell net"><span>🧮 합산 지출</span><b class="num">' + netTxt + '<small>원</small></b><em>' + (f.net < 0 ? "입금이 더 많아 +흑자" : "총 지출 − 총 입금") + '</em></div>' +
+    '</div>' +
+    '<div class="mf-src">' +
+      '<div>💸 총 지출 = ' + outBits.join(" + ") + '</div>' +
+      '<div>💰 총 입금 = ' + (inBits.length ? inBits.join(" + ") : "0원") + '</div>' +
+    '</div>' +
+    '<div class="mf-foot"><span>그래서 합산 지출 총</span><b class="num">' + netTxt + '<small>원</small></b></div>' +
+    '<div class="mf-note">' + (f.special > 0 ? "✨ 특별지출 " + fmt(f.special) + "원(국민연금 추납·축의금 등)까지 넣은 총 지출이야 · " : "") +
+      '특별지출 빼고 생활비만 보면' + (f.refund > 0 ? " (환급 " + fmt(f.refund) + " 차감 후)" : "") + ' 순수 소비 ' + fmt(pure) + '원' +
+      (f.save > 0 ? " + 저축·투자 " + fmt(f.save) + "원" : "") + '</div>';
+}
+
 /* ── 💰 월간 마감 계산 ── */
 function monthCloseCalc(ym){
   var t = totalsFor(ym);
@@ -5415,9 +5503,17 @@ function renderFullList(){
   var incSum = list.reduce(function(s,e){ return s + (isIncome(e) ? e.amount : 0); }, 0);
   var filtered = !!(listQuery.trim() || listDay || listType !== "all" || listPending);
   $("#listMonth").textContent = ymLabelFull(viewYM);
+  var lsEl = $("#listSummary");
+  if(lsEl){
+    var f = flowSummary(t);
+    lsEl.innerHTML =
+      '<div class="ls-cell out"><span>💸 총 지출</span><b class="num">' + fmt(f.out) + '원</b><em>' + f.outCnt + '건</em></div>' +
+      '<div class="ls-cell in"><span>💰 총 입금</span><b class="num">' + fmt(f.inc) + '원</b><em>' + f.incCnt + '건</em></div>' +
+      '<div class="ls-cell net"><span>🧮 합산 지출</span><b class="num">' + flowNetText(f.net) + '원</b><em>총 지출 − 총 입금</em></div>';
+  }
   $("#listSum").textContent = (listType === "income")
     ? ("+" + fmt(incSum) + "원 · " + list.length + "건")
-    : (fmt(sum) + "원 · " + list.length + "건" + (incSum ? " · 입금 +" + fmt(incSum) : ""));
+    : (fmt(sum) + "원 · " + list.length + "건" + (filtered && incSum ? " · 입금 +" + fmt(incSum) : ""));
   var extraEl = $("#listExtra");
   if(extraEl){
     var bits = ["생활비 " + fmt(t.sum) + "원" + (t.offsetSum > 0 ? " (환급 -" + fmt(t.offsetSum) + " 차감)" : "")];
@@ -5425,7 +5521,6 @@ function renderFullList(){
     if(t.specialSum > 0) bits.push("특별 " + fmt(t.specialSum) + "원");
     if(t.saveSum > 0) bits.push("🏦 저축 " + fmt(t.saveSum) + "원");
     if(t.proxySum > 0) bits.push("🤝 대신 " + fmt(t.proxySum) + "원");
-    if(t.incomeSum > 0) bits.push("💰 입금 " + fmt(t.incomeSum) + "원");
     extraEl.textContent = bits.join(" · ");
   }
   renderDayFilter(sum, list.length, incSum);
@@ -5545,6 +5640,7 @@ function renderBank(){
   var stampBits = ["총 지출 " + outCnt + "건"];
   if(inSum > 0) stampBits.push((bankMode === "living" ? "🥕 환급 +" : "입금 +") + fmt(inSum));
   if(bankMode === "living" && inSum > 0) stampBits.push("차감 후 " + fmt(Math.max(0, outSum - inSum)));
+  if(bankMode === "all" && inSum > 0) stampBits.push("합산 " + fmt(Math.max(0, outSum - inSum)));
   $("#pbStampSub").textContent = stampBits.join(" · ");
 
   var lab, note;
@@ -5557,7 +5653,7 @@ function renderBank(){
       (inSum > 0 ? " · 🥕 환급 -" + fmt(inSum) + "원 반영" : "");
   }else{
     lab = "순액 (입금−지출)";
-    note = "입금 " + fmt(inSum) + " · 지출 " + fmt(outSum);
+    note = "입금 " + fmt(inSum) + " · 지출 " + fmt(outSum) + " · 합산 지출 " + fmt(Math.max(0, outSum - inSum)) + "원";
   }
   var lastBal = rows.length ? run : startBal;
   var balEl = $("#pbBal");
