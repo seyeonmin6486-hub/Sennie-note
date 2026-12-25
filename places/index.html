@@ -2075,13 +2075,15 @@ function renderChips(all){
   if(m==="wish"){
     ct.hidden=false;
     var h2='<button class="chip cat'+(st.cat==="all"?" on":"")+'" type="button" data-cat="all">전체</button>';
-    var xmasN=pool.filter(function(p){ return hasTag(p,"크리스마스"); }).length;
-    if(xmasN){ var xo=tagQueryOn("크리스마스"); h2+='<button class="chip xmaschip'+(xo?' on':'')+'" type="button" data-tagq="크리스마스" aria-pressed="'+(xo?'true':'false')+'">🎄 #크리스마스 <b>'+xmasN+'</b></button>'; }
     CATS.forEach(function(c){
       var n=pool.filter(function(p){ return catOf(p.cat).k===c.k; }).length;
       h2+='<button class="chip cat'+(st.cat===c.k?" on":"")+'" type="button" data-cat="'+c.k+'" style="--catc:'+c.chip+'">'+c.e+" "+c.n+' <b>'+n+'</b></button>';
     });
-    ct.innerHTML=h2+favChip+visitChip;
+    /* 🎄 #크리스마스 퀵필터는 분류 줄 맨 끝에 붙인다 */
+    var xmasN=pool.filter(function(p){ return hasTag(p,"크리스마스"); }).length;
+    var xmasChip="";
+    if(xmasN){ var xo=tagQueryOn("크리스마스"); xmasChip='<button class="chip xmaschip'+(xo?' on':'')+'" type="button" data-tagq="크리스마스" aria-pressed="'+(xo?'true':'false')+'">🎄 #크리스마스 <b>'+xmasN+'</b></button>'; }
+    ct.innerHTML=h2+favChip+visitChip+xmasChip;
   }else if(m==="both"){
     ct.hidden=false;
     var h3='<button class="chip cat'+(st.cat==="all"?" on":"")+'" type="button" data-cat="all">전체</button>';
