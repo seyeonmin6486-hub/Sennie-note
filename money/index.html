@@ -2364,13 +2364,14 @@ var HUSBAND_CARDS = [
    · 공식 조건: 전월 이용금액 30만 원 이상 · 모니모페이 간편결제 15%(매일출석)/10% 할인(30만 구간 월 10,000원) ·
      디지털콘텐츠/멤버십 50% 할인(30만 구간 월 5,000원) · 온라인 5만 원↑ 2~3개월 무이자 · 결제일 13일.
    · 목표 실적 30만 원은 12~1월 발급 캐시백 이벤트와 기본 전월실적 기준을 같이 본 값.
+   · 첫 달(발급월+1개월 = 2027.1까지)은 무실적·무출석도 15%(월1만)+구독 50%(월5천) 할인 적용.
    · 새 폰은 defaultMethods()가 이 배열로 카드를 만들고,
    · 이미 쓰던 폰(부부 공유 폰 포함)은 addMyCards()가 한 번만 넣는다. 넣은 흔적을 seededIds에 남기므로
      센니 님이 나중에 지운 카드는 다시 되살아나지 않는다. */
 var MY_CARDS = [
   {id:"samsung_monimo", name:"삼성 모니모페이카드", short:"모니모페이", color:"#0EA5E9", kind:"card", owner:"me",
    target:300000, limit:0, payDay:13, type:"rate", rate:15, rateLabel:"할인", fixedAmount:0, cap:10000, termsV:0,
-   badge:"모니모페이 15%(매일출석)/10% 할인(월 1~3만) · 구독/멤버십(쿠팡와우·네페·유튜브·넷플 등) 50% 할인(월 5천~1만) · 온라인 5만↑ 2~3개월 무이자 (할인받은 건은 다음달 실적 제외)"}
+   badge:"✨첫 달(27.1까지) 무실적·무출석도 모니모페이 15%(월1만)+구독 50%(월5천) 적용! 이후 모니모페이 15%(매일출석)/10%(월1~3만) · 구독/멤버십(쿠팡와우·네페·유튜브·넷플 등) 50%(월5천~1만) · 온라인 5만↑ 2~3개월 무이자 (할인건은 다음달 실적 제외)"}
 ];
 function defaultMethods(){
   var list = [
@@ -7589,7 +7590,7 @@ function openCardSheet(m){
     '</div></div>' +
     '<div id="cExtra">' + extraHTML() + '</div>' +
     '<label class="field"><span>월 최대 혜택 한도 (0이면 없음)</span><span class="wonwrap"><input id="cCap" type="text" inputmode="numeric" value="' + (d.cap ? fmt(d.cap) : "") + '" placeholder="0"><em>원</em></span></label>' +
-    '<label class="field"><span>상태 메모 (선택)</span><input id="cBadge" type="text" maxlength="140" placeholder="예: 11월 말 만료" value="' + (isEdit ? esc(m.badge || "") : "") + '"></label>' +
+    '<label class="field"><span>상태 메모 (선택)</span><input id="cBadge" type="text" maxlength="200" placeholder="예: 11월 말 만료" value="' + (isEdit ? esc(m.badge || "") : "") + '"></label>' +
     '<div class="swatches" id="cColors">' + CARD_COLORS.map(function(c){
       return '<button type="button" data-c="' + c + '" style="background:' + c + '"' + (c === color ? ' class="on"' : '') + ' aria-label="색상"></button>';
     }).join("") + '</div>' +
