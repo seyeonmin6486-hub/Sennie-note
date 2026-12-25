@@ -1792,6 +1792,7 @@ textarea,input,select{font-family:"Gowun Dodum",sans-serif}
 
 /* =========================================================
    🆕 v73 — 💸 지출 · 입금 합계 · 🧮 합산 지출 (홈 카드 + 내역 요약바)
+   🆕 v74 — 💳 삼성 모니모페이카드 추가 (센니 내 카드 · 목표 실적 30만 · 결제일 13일 · 혜택 요약)
    ========================================================= */
 .mflow{margin-top:10px;padding:15px 15px 13px}
 .mf-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -2358,6 +2359,19 @@ var HUSBAND_CARDS = [
    target:0, limit:0, payDay:0, type:"rate", rate:3.5, rateLabel:"쿠팡캐시", fixedAmount:0, cap:75000, termsV:2,
    badge:"KB국민 쿠팡 와우 카드 · 2026.11.1~2027.4.30 쿠팡·쿠팡이츠·쿠팡플레이 3.5% 쿠팡캐시 · 쿠팡 월 35,000원 / 기타 포함 통합 75,000원"}
 ];
+/* ================= 센니(나) 카드 추가분 =================
+   2026-12-25 삼성카드 다이렉트 모니모페이카드(VISA) 발급 신청 → 가계부 반영.
+   · 공식 조건: 전월 이용금액 30만 원 이상 · 모니모페이 간편결제 15%(매일출석)/10% 할인(30만 구간 월 10,000원) ·
+     디지털콘텐츠/멤버십 50% 할인(30만 구간 월 5,000원) · 온라인 5만 원↑ 2~3개월 무이자 · 결제일 13일.
+   · 목표 실적 30만 원은 12~1월 발급 캐시백 이벤트와 기본 전월실적 기준을 같이 본 값.
+   · 새 폰은 defaultMethods()가 이 배열로 카드를 만들고,
+   · 이미 쓰던 폰(부부 공유 폰 포함)은 addMyCards()가 한 번만 넣는다. 넣은 흔적을 seededIds에 남기므로
+     센니 님이 나중에 지운 카드는 다시 되살아나지 않는다. */
+var MY_CARDS = [
+  {id:"samsung_monimo", name:"삼성 모니모페이카드", short:"모니모페이", color:"#0EA5E9", kind:"card", owner:"me",
+   target:300000, limit:0, payDay:13, type:"rate", rate:15, rateLabel:"할인", fixedAmount:0, cap:10000, termsV:0,
+   badge:"모니모페이 15%(매일출석)/10% 할인(월 1~3만) · 구독/멤버십(쿠팡와우·네페·유튜브·넷플 등) 50% 할인(월 5천~1만) · 온라인 5만↑ 2~3개월 무이자 (할인받은 건은 다음달 실적 제외)"}
+];
 function defaultMethods(){
   var list = [
     {id:"hyundai", name:"현대카드 ZERO Ed3", short:"현대 ZERO", color:"#5B5BD6", kind:"card", owner:"me",
@@ -2365,6 +2379,7 @@ function defaultMethods(){
      badge:"네이버페이 21만 원 이벤트 충족 완료 ✅ (2027.01 중순 지급 대기 · 올리브영팩 2027.02.17 해지 체크)"}
   ];
   HUSBAND_CARDS.forEach(function(c){ list.push(normMethod(c)); });
+  MY_CARDS.forEach(function(c){ list.push(normMethod(c)); });
   list.push(
     {id:"ulsanpay", name:"지역화폐", short:"지역화폐", color:"#F59E0B", kind:"account", owner:"me"},
     {id:"check", name:"체크·계좌", short:"체크·계좌", color:"#0EA5E9", kind:"account", owner:"me"},
@@ -2591,10 +2606,28 @@ function addHusbandCards(){
   });
   return changed;
 }
+/* 센니 카드 추가분(MY_CARDS)도 남편 카드와 같은 방식으로 한 번만 넣는다. */
+function addMyCards(){
+  if(!Array.isArray(state.seededIds)) state.seededIds = [];
+  var seeded = state.seededIds, changed = false;
+  MY_CARDS.forEach(function(c){
+    var key = "method:" + c.id;
+    if(seeded.indexOf(key) >= 0) return;   // 한 번 넣었으면 지워도 다시 넣지 않는다
+    seeded.push(key);
+    changed = true;
+    var exists = state.methods.some(function(m){ return m.id === c.id; });
+    if(exists) return;                      // 이미 있으면 중복 추가하지 않는다
+    state.methods.splice(husbandCardSlot(), 0, normMethod(c));
+  });
+  return changed;
+}
 /* 카드만은 부부 공유로 쓰는 폰에서도 한 번 확인한다.
    (그 폰은 applySeed를 건너뛰므로, 새 카드가 이 경로로 들어온다. 지운 카드는 seededIds 때문에 안 돌아온다.) */
 function applyCardSeed(){
-  if(addHusbandCards()) save();
+  var changed = false;
+  if(addHusbandCards()) changed = true;
+  if(addMyCards()) changed = true;
+  if(changed) save();
 }
 /* ================= 남편 카드 조건 1회 채우기 =================
    이미 남편 카드 4종이 들어 있던 폰(부부 공유 폰 포함)에 공식 실적·혜택 조건을 채운다.
@@ -2802,6 +2835,7 @@ function dropExpiredThemore(){
 function applySeed(){
   var changed = false;
   if(addHusbandCards()) changed = true;
+  if(addMyCards()) changed = true;
   if(addFixedSeed()) changed = true;
   var version = typeof state.seedVersion === "number" ? state.seedVersion : 0;
   if(!Array.isArray(state.seededIds)) state.seededIds = [];
@@ -6954,7 +6988,7 @@ $("#inBackdrop").addEventListener("click", closeInputSheet);
    카드사·페이 결제 알림 문구를 한 줄씩 읽어 금액·날짜·사용처·카드·카테고리를 채운다.
    · 저장은 하지 않는다 — 1건이면 입력 칸에 채우고, 여러 건이면 고른 것만 한 번에 기록한다.
    · 카드사 이름이 여러 개 걸리면 위 목록(PAY_ALIAS)에서 더 구체적인 이름이 이긴다. */
-var CARD_WORDS = ["쿠팡와우","와우카드","카드의정석","구독애","더나은","새마을","현대카드",
+var CARD_WORDS = ["쿠팡와우","와우카드","카드의정석","구독애","더나은","새마을","현대카드","모니모페이","모니모",
   "경기지역화폐","지역화폐","의정부사랑카드","울산페이","네이버페이","KB국민","국민카드","신한카드","삼성카드","롯데카드","하나카드",
   "BC카드","비씨카드","체크카드","토스","카카오페이","카카오뱅크","삼성페이","애플페이"];
 var PAY_ALIAS = [
@@ -6962,6 +6996,7 @@ var PAY_ALIAS = [
   ["카드의정석","woori_super"], ["수퍼","woori_super"], ["우리카드","woori_super"],
   ["더나은","mg_deonaeun"], ["새마을","mg_deonaeun"], ["MG새마을","mg_deonaeun"],
   ["구독애","gudokae"], ["신한카드","gudokae"],
+  ["모니모페이","samsung_monimo"], ["모니모","samsung_monimo"], ["삼성카드","samsung_monimo"],
   ["현대카드","hyundai"], ["제로","hyundai"], ["ZERO","hyundai"],
   ["경기지역화폐","ulsanpay"], ["경기도지역화폐","ulsanpay"], ["의정부사랑카드","ulsanpay"],
   ["지역화폐","ulsanpay"], ["울산페이","ulsanpay"],
@@ -7554,7 +7589,7 @@ function openCardSheet(m){
     '</div></div>' +
     '<div id="cExtra">' + extraHTML() + '</div>' +
     '<label class="field"><span>월 최대 혜택 한도 (0이면 없음)</span><span class="wonwrap"><input id="cCap" type="text" inputmode="numeric" value="' + (d.cap ? fmt(d.cap) : "") + '" placeholder="0"><em>원</em></span></label>' +
-    '<label class="field"><span>상태 메모 (선택)</span><input id="cBadge" type="text" maxlength="90" placeholder="예: 11월 말 만료" value="' + (isEdit ? esc(m.badge || "") : "") + '"></label>' +
+    '<label class="field"><span>상태 메모 (선택)</span><input id="cBadge" type="text" maxlength="140" placeholder="예: 11월 말 만료" value="' + (isEdit ? esc(m.badge || "") : "") + '"></label>' +
     '<div class="swatches" id="cColors">' + CARD_COLORS.map(function(c){
       return '<button type="button" data-c="' + c + '" style="background:' + c + '"' + (c === color ? ' class="on"' : '') + ' aria-label="색상"></button>';
     }).join("") + '</div>' +
