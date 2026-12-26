@@ -939,6 +939,130 @@ input,select,textarea{font-family:"Gowun Dodum",sans-serif}
 .dc-btn.meal.dinner.on .tk{color:#4B3F79}
 .dc-badge{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:10px;padding-top:8px;border-top:1px dashed #EAD7C2;font-family:"Jua",sans-serif;font-size:11.5px;color:#8A5A2A;line-height:1.3}
 .dc-badge span{display:inline-flex;align-items:center;gap:3px}
+
+/* =========================================================
+   📅 2026-12-27 핏&케어 v32
+   · 접을 수 있는 월별 운동 달력 (.mc) + 월별 요약(일수·횟수·종목·러닝 거리/시간)
+   · 컨디션·출혈 1탭 태그 (🟢 양호 / 🟡 소량 출혈 / 🔴 휴식) + 🩸 생리 토글 (연핑크 배경)
+   · 공통 접기/펼치기 섹션 바 (.sec-bar · [data-sec-card].closed)
+   ========================================================= */
+/* ── 주간 바: 생리 연핑크 배경 · 컨디션 점 ── */
+.dc-day.period{background:#FFE8EE}
+.dc-day.sel.period{background:#FFDFE9}
+.dc-day .dc-cdot{position:absolute;top:3px;right:4px;width:5.5px;height:5.5px;border-radius:99px;box-shadow:0 0 0 1.1px #fff}
+.dc-cdot.good{background:#3F9B5A}
+.dc-cdot.spot{background:#E0A81C}
+.dc-cdot.rest{background:#D9534F}
+.dc-legend{flex-wrap:wrap;row-gap:3px}
+.dc-legend i.lg-period{background:#FFE8EE;border:1px solid #F3B6C9}
+.dc-legend .lg-conds{letter-spacing:0}
+/* ── 오늘 입력 카드: 컨디션·생리 1탭 칩 ── */
+.dc-conds{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.dc-cond{display:flex;align-items:center;justify-content:center;gap:4px;min-width:0;border:1.8px solid var(--line2);background:#FFFDF8;border-radius:13px;padding:9px 4px;font-family:"Jua",sans-serif;font-size:12px;color:#9B8574;line-height:1.2;white-space:nowrap;transition:transform .1s ease}
+.dc-cond:active{transform:scale(.96)}
+.dc-cond .e{font-size:13px;line-height:1}
+.dc-cond.good.on{background:#EAF7E7;border-color:#3F9B5A;color:#2E6E43;box-shadow:0 2.5px 0 #3F9B5A}
+.dc-cond.spot.on{background:#FFF4CC;border-color:#D9A21B;color:#7E5B08;box-shadow:0 2.5px 0 #D9A21B}
+.dc-cond.rest.on{background:#FFE8E6;border-color:#D9534F;color:#8C2E2B;box-shadow:0 2.5px 0 #D9534F}
+.dc-cond.period.on{background:#FFE8EE;border-color:#E07BA2;color:#A63A62;box-shadow:0 2.5px 0 #E07BA2}
+.dc-condchip{font-family:"Gowun Dodum",sans-serif;font-size:9.5px;font-weight:700;border-radius:999px;padding:1.5px 7px;line-height:1.4;white-space:nowrap}
+.dc-condchip.good{background:#EAF7E7;color:#2E6E43}
+.dc-condchip.spot{background:#FFF4CC;color:#7E5B08}
+.dc-condchip.rest{background:#FFE8E6;color:#8C2E2B}
+.dc-condchip.period{background:#FFE8EE;color:#A63A62}
+/* ── 접을 수 있는 월별 운동 달력 ── */
+.mc{background:var(--card);border:2px solid var(--cocoa);border-radius:20px;box-shadow:0 3px 0 var(--cocoa);padding:10px 9px 10px}
+.sec-bar.mc-head{display:flex;align-items:flex-start;gap:6px;width:100%;padding:1px 2px 0;text-align:left}
+.mc-head-l{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.mc-head-top{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.mc-ttl{font-family:"Jua",sans-serif;font-size:14px;color:var(--cocoa);line-height:1.2;white-space:nowrap}
+.mc-total{font-family:"Jua",sans-serif;font-size:11.5px;color:#8A5A2A;background:#FFF0D8;border:1.5px solid #F3D6AC;border-radius:999px;padding:1px 8px;line-height:1.4;white-space:nowrap}
+.mc-total b{color:#B0631A}
+.mc-types{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.mc-type{display:inline-flex;align-items:center;gap:2px;font-family:"Gowun Dodum",sans-serif;font-size:10px;font-weight:700;color:#B7A392;background:#FBF5EE;border:1.3px solid #EFE1D4;border-radius:999px;padding:1px 6px 1px 4px;line-height:1.4;white-space:nowrap}
+.mc-type i{font-style:normal;font-size:11px;line-height:1;filter:grayscale(.6);opacity:.7}
+.mc-type.has i{filter:none;opacity:1}
+.mc-type.has.run{color:#356B3D;background:#EAF7E7;border-color:#6BB07C}
+.mc-type.has.gym{color:#8A3F14;background:#FFE9DE;border-color:#E2703C}
+.mc-type.has.pilates{color:#8B3B5C;background:#FDEBF2;border-color:#E07BA2}
+.mc-type.has.bath{color:#2F766B;background:#E5F5F2;border-color:#4FA79A}
+.mc-run{display:inline-flex;align-items:center;gap:4px;font-family:"Gowun Dodum",sans-serif;font-size:10px;font-weight:700;color:#7A5A44;line-height:1.35}
+.mc-run b{color:#B0631A;font-weight:700}
+.mc-run i{font-style:normal}
+.mc-head .sec-bar-ar{margin-top:1px}
+.mc-nav{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 2px 8px;padding-top:8px;border-top:1px dashed #EAD7C2}
+.mc-nav-t{display:flex;align-items:center;gap:6px}
+.mc-nav-t b{font-family:"Jua",sans-serif;font-size:14.5px;color:var(--cocoa);line-height:1.2}
+.mc-now{font-family:"Gowun Dodum",sans-serif;font-size:9.5px;font-weight:700;color:#B0631A;background:#FFF0D8;border-radius:999px;padding:1.5px 7px;line-height:1.4}
+.mc-todaybtn{font-family:"Jua",sans-serif;font-size:10.5px;color:#A9762F;background:#FFF0D8;border:1.5px solid #F3D6AC;border-radius:999px;padding:2px 8px;line-height:1.35}
+.mc-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.mc-wd{text-align:center;font-size:10px;font-weight:800;color:var(--ink3);padding:2px 0 5px;line-height:1.2}
+.mc-wd.sun{color:#E2703C}
+.mc-day{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:1px;min-height:52px;padding:5px 1px 4px;border:1.5px solid transparent;border-radius:12px;background:#FFFBF6;min-width:0;overflow:hidden;transition:transform .1s ease;line-height:1.1}
+.mc-day:active{transform:scale(.95)}
+.mc-day.mc-blank{background:transparent;pointer-events:none}
+.mc-day .mc-dn{font-family:"Jua",sans-serif;font-size:13px;color:var(--cocoa);line-height:1.15}
+.mc-day.today .mc-dn{color:var(--pink-d)}
+.mc-day.today .mc-dn::after{content:"";display:block;width:4px;height:4px;margin:-1px auto 0;border-radius:99px;background:var(--pink-d)}
+.mc-day.future{opacity:.5}
+.mc-day.period{background:#FFE8EE}
+.mc-day .mc-ems{display:flex;align-items:center;justify-content:center;gap:0;height:12px;font-size:10px;line-height:1;letter-spacing:-.06em;white-space:nowrap}
+.mc-day .mc-ems i{display:inline-block;font-style:normal;line-height:1}
+.mc-day .mc-ems:empty{height:0}
+.mc-day .mc-ems.e3{font-size:8px;letter-spacing:-.1em}
+.mc-day .mc-ems.e4{font-size:7.5px;letter-spacing:-.14em}
+.mc-day .mc-cnt{font-family:"Gowun Dodum",sans-serif;font-size:8px;font-weight:700;color:#8A7566;line-height:1.15;white-space:nowrap}
+.mc-day .mc-cdot{position:absolute;top:4px;right:4px;width:6px;height:6px;border-radius:99px;box-shadow:0 0 0 1.2px #fff}
+.mc-cdot.good,.lg-cond.good{background:#3F9B5A}
+.mc-cdot.spot,.lg-cond.spot{background:#E0A81C}
+.mc-cdot.rest,.lg-cond.rest{background:#D9534F}
+.mc-day.cond-good{border-color:#9AD3A8}
+.mc-day.cond-spot{border-color:#EBC66A}
+.mc-day.cond-rest{border-color:#EBA09D}
+.mc-day.sel{background:#FFF0DC;border-color:var(--cocoa);box-shadow:0 2px 0 var(--cocoa)}
+.mc-day.sel.period{background:#FFDFE9}
+.mc-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:3px 9px;margin-top:8px;padding-top:7px;border-top:1px dashed #EAD7C2;font-family:"Gowun Dodum",sans-serif;font-size:9px;font-weight:700;color:#8A7566;line-height:1.3}
+.mc-legend span{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+.mc-legend i{display:inline-block;width:8px;height:8px;border-radius:3px;flex:none}
+.mc-legend i.lg-period{background:#FFE8EE;border:1px solid #F3B6C9}
+.mc-legend i.lg-cond{border-radius:99px;width:6px;height:6px}
+.mc-empty{font-family:"Gowun Dodum",sans-serif;font-size:10.5px;color:var(--ink2);text-align:center;padding:10px 0 4px;line-height:1.5}
+/* ── 공통 접기/펼치기 섹션 ── */
+.sec-bar{display:flex;align-items:center;gap:6px;width:100%;border:0;background:none;padding:0 0 8px;font-family:"Jua",sans-serif;font-size:13.5px;color:var(--cocoa);line-height:1.25;text-align:left}
+.sec-bar:active{opacity:.72}
+.sec-bar-t{flex:1;min-width:0;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.sec-bar-t small{font-family:"Gowun Dodum",sans-serif;font-size:10px;font-weight:700;color:var(--ink2);letter-spacing:-.02em}
+.sec-bar-r{display:inline-flex;align-items:center;gap:5px;flex:none}
+.sec-bar-ar{flex:none;width:24px;height:24px;border-radius:9px;background:#FFF0DC;border:1.5px solid #EFD3AC;display:inline-flex;align-items:center;justify-content:center;font-size:11px;color:#A9762F;line-height:1}
+[data-sec-card].closed > .sec-bar{padding-bottom:0}
+[data-sec-card]:not(.closed) > .sec-bar{padding-bottom:8px}
+.sec-wrap{display:grid;grid-template-rows:1fr;transition:grid-template-rows .26s ease,opacity .2s ease;opacity:1}
+[data-sec-card].closed > .sec-wrap{grid-template-rows:0fr;opacity:0}
+.sec-in{min-height:0;overflow:hidden}
+.sec-in.pad{padding-top:8px}
+/* 독립 섹션 블록(막대가 스티커 바) */
+.sec-block > .sec-bar, .sec-block > .sec-hrow > .sec-bar{background:#FFFAF2;border:2px solid var(--cocoa);border-radius:16px;box-shadow:0 3px 0 var(--cocoa);padding:9px 11px 9px 12px}
+.sec-block > .sec-bar:active, .sec-block > .sec-hrow > .sec-bar:active{transform:scale(.99);opacity:1}
+.sec-block.closed > .sec-bar, .sec-block.closed > .sec-hrow > .sec-bar{padding-bottom:9px}
+.sec-block .sec-bar-t{font-size:13.5px}
+.sec-hrow{display:flex;align-items:center;gap:6px}
+.sec-hrow > .sec-bar{flex:1;min-width:0}
+.sec-hrow .sec-hlink{flex:none;border:1.5px solid #EFD3AC;background:#FFF0DC;border-radius:12px;padding:8px 10px;font-family:"Jua",sans-serif;font-size:11.5px;color:#A9762F;line-height:1.2;white-space:nowrap}
+.sec-hrow .sec-hlink:active{transform:scale(.96)}
+.sec-in.pad > :first-child{margin-top:0 !important}
+.hsum > .sec-bar{padding-top:6px}
+.card > .sec-hrow > .sec-bar, .card > .sec-hrow{padding-top:0}
+.dc-week-head .sec-bar{flex:1;min-width:0}
+.dc-week[data-sec-card] > .dc-week-head .sec-bar{padding-bottom:0}
+.dc-week-head .sec-bar-t{font-size:14px;flex-wrap:nowrap;overflow:hidden}
+.dc-week-head .sec-bar-t small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dc-card > .sec-bar-t{font-size:14px}
+.rc-goal{font-size:10px;color:#A9805A;font-weight:700;line-height:1.4;margin-bottom:2px}
+.rc-goal b{color:#B0631A}
+.rquote > .sec-bar{padding-bottom:6px}
+.rquote .sec-bar-t{font-size:13px;color:#8A5A26}
+.rquote.closed > .sec-bar{padding-bottom:0}
+.preg-sec-bar{font-size:13.5px}
 </style>
 </head>
 <body>
@@ -1502,7 +1626,7 @@ const SEED = {
   routine: { items: [], edit: {}, done: {}, memo: {}, hidden: [] },
   meals: {},
   dailyCheck: {},
-  ui: { installHidden:false, monthRange:'6', homeMode:'fit' }
+  ui: { installHidden:false, monthRange:'6', homeMode:'fit', secClosed:{} }
 };
 
 /* 🍽️ 밥상 탭 — 끼니 4칸 · 빠른 칩 · 음식 이름 → 이모지 매칭 */
@@ -1537,6 +1661,14 @@ const WORKOUT_SLOTS = [
   { k:'dinner',  e:'🌙', l:'저녁', c:'#5A8FC7' }
 ];
 const WORKOUT_SLOT_KEYS = WORKOUT_SLOTS.map(s => s.k);
+/* 12-27 컨디션·출혈 1탭 태그 — state.dailyCheck[ds].cond = 'good' | 'spot' | 'rest' (하나만 · 다시 누르면 해제)
+   생리는 따로 state.dailyCheck[ds].period = true 토글 (컨디션과 함께 켤 수 있다 · 달력에 연핑크 배경) */
+const COND_TAGS = [
+  { k:'good', e:'🟢', l:'양호',      c:'#3F9B5A' },
+  { k:'spot', e:'🟡', l:'소량 출혈', c:'#D9A21B' },
+  { k:'rest', e:'🔴', l:'휴식',      c:'#D9534F' }
+];
+const COND_KEYS = COND_TAGS.map(c => c.k);
 const FOOD_EMOJI = [
   [/그릭요거트|요거트|요구르트|요거/, '🥣'],
   [/바나나/, '🍌'],
@@ -1632,6 +1764,8 @@ function normalize(p){
           if(v === 'eat' || v === true) o[m.k] = 'eat';      // 예전 true 체크도 '먹음'으로
           else if(v === 'skip') o[m.k] = 'skip';
         });
+        if(COND_KEYS.includes(s.cond)) o.cond = s.cond;   // 12-27 컨디션·출혈 태그
+        if(s.period === true) o.period = true;            // 12-27 🩸 생리 토글
         if(Array.isArray(s.workouts)){
           const w = [...new Set(s.workouts.filter(k => WORKOUT_KEYS.includes(k)))];
           o.workouts = WORKOUT_KEYS.filter(k => w.includes(k));
@@ -1646,7 +1780,13 @@ function normalize(p){
       });
       return out;
     })(),
-    ui: { ...SEED.ui, ...(p.ui || {}) }
+    ui: (() => {
+      const u = (p.ui && typeof p.ui === 'object' && !Array.isArray(p.ui)) ? p.ui : {};
+      const sc = (u.secClosed && typeof u.secClosed === 'object' && !Array.isArray(u.secClosed)) ? u.secClosed : {};
+      const scOut = {};
+      Object.keys(sc).forEach(k => { if(sc[k] === true || sc[k] === false) scOut[k] = sc[k]; });   // 접기 상태(섹션 id별)
+      return { ...SEED.ui, ...u, secClosed: scOut };
+    })()
   };
 }
 /* 2026-12-05 어울런 10K — 이미 이 폰에 기록이 쌓여 있어도 오늘 기록이 한 번은 보이게 1회 병합
@@ -2275,13 +2415,17 @@ function bleedBadge(b){
   if(b === 'light') return '<span class="bleed-badge bleed-light">🩸 부정출혈 경미</span>';
   return '<span class="bleed-badge bleed-unknown">출혈 미확인</span>';
 }
-function warnHTML(compact){
-  return '<div class="warn">' +
-    '<div class="ic">⚠️</div>' +
+function warnHTML(compact, secId){
+  const inner = '<div class="ic">⚠️</div>' +
     '<div><b>12월 자궁 폴립 시술 전까지</b>' +
     '<p>오메가3 · 유비퀴놀 복용을 잠시 멈춰 주세요.</p>' +
     (compact ? '' : '<span class="src">11-30부터 중단 · 재개 여부는 시술 후 진료 때 확인</span>') +
-    '</div></div>';
+    '</div>';
+  if(!secId) return '<div class="warn">' + inner + '</div>';
+  return '<div class="warn' + (secIsClosed(secId) ? ' closed' : '') + '" data-sec-card="' + secId + '" style="display:block">' +
+    secBarBtn(secId, '⚠️ 시술 전 복용 주의') +
+    secWrapOpen(secId, '<div style="display:flex;gap:10px;align-items:flex-start">' + inner + '</div>') +
+  '</div>';
 }
 function coachHTML(){
   const m = coachMsg();
@@ -2315,6 +2459,157 @@ function footHTML(){
 const PURE_WORKOUT_KEYS = ['run','gym','pilates'];   // 반신욕(bath)은 케어 — "이번 주 운동 N일"엔 안 센다
 let selectedCheckDate = todayStr();
 let checkWeekStart = mondayOf(selectedCheckDate);
+let calMonthYM = selectedCheckDate.slice(0, 7);   // 월별 달력에서 보고 있는 달 (YYYY-MM)
+
+/* ---------- 🗂 공통 접기/펼치기 섹션 (state.ui.secClosed — localStorage senniFit.v1에 저장) ----------
+   · 기본은 펼침, 일부러 접어 둔 섹션만 state.ui.secClosed[id] = true
+   · 월별 운동 달력(fit-month)만 기본 접힘 */
+const SEC_DEFAULT_CLOSED = ['fit-month'];
+function secIsClosed(id){
+  const sc = state.ui && state.ui.secClosed;
+  if(sc && typeof sc === 'object' && Object.prototype.hasOwnProperty.call(sc, id)) return sc[id] === true;
+  return SEC_DEFAULT_CLOSED.includes(id);
+}
+function secBarBtn(id, titleHTML, rightHTML){
+  const closed = secIsClosed(id);
+  return '<button type="button" class="sec-bar" data-act="sec-toggle" data-sec="' + id + '" aria-expanded="' + (closed ? 'false' : 'true') + '" aria-controls="sec-body-' + id + '">' +
+    '<span class="sec-bar-t">' + titleHTML + '</span>' +
+    (rightHTML ? '<span class="sec-bar-r">' + rightHTML + '</span>' : '') +
+    '<span class="sec-bar-ar" aria-hidden="true">' + (closed ? '▸' : '▾') + '</span>' +
+  '</button>';
+}
+function secWrapOpen(id, inner, pad){
+  const closed = secIsClosed(id);
+  return '<div class="sec-wrap" id="sec-body-' + id + '"' + (closed ? ' inert' : '') + '><div class="sec-in' + (pad ? ' pad' : '') + '">' + inner + '</div></div>';
+}
+function secCls(id, base){ return ((base || '') + (secIsClosed(id) ? ' closed' : '')).trim(); }
+function secCard(id){ return ' data-sec-card="' + id + '"'; }
+function toggleSec(id){
+  if(!id) return;
+  if(!state.ui.secClosed || typeof state.ui.secClosed !== 'object' || Array.isArray(state.ui.secClosed)) state.ui.secClosed = {};
+  const closed = !secIsClosed(id);
+  state.ui.secClosed[id] = closed;
+  save();
+  const card = document.querySelector('[data-sec-card="' + id + '"]');
+  if(card){
+    card.classList.toggle('closed', closed);
+    const bar = card.querySelector('.sec-bar[data-sec="' + id + '"]');
+    if(bar){
+      bar.setAttribute('aria-expanded', closed ? 'false' : 'true');
+      const ar = bar.querySelector('.sec-bar-ar');
+      if(ar) ar.textContent = closed ? '▸' : '▾';
+    }
+  }
+  const wrap = document.getElementById('sec-body-' + id);
+  if(wrap){ if(closed) wrap.setAttribute('inert', ''); else wrap.removeAttribute('inert'); }
+}
+
+/* ---------- 컨디션·출혈 태그 · 🩸 생리 · 월별 운동 달력 ---------- */
+function condOf(ds){ const dc = dailyAll()[ds]; return (dc && COND_KEYS.includes(dc.cond)) ? dc.cond : ''; }
+function condTagOf(k){ return COND_TAGS.find(x => x.k === k) || null; }
+function isPeriodDay(ds){ const dc = dailyAll()[ds]; return !!(dc && dc.period === true); }
+function toggleDailyCond(ds, k){
+  if(!COND_KEYS.includes(k)) return;
+  const all = dailyAll();
+  const dc = all[ds] || (all[ds] = {});
+  if(dc.cond === k) delete dc.cond; else dc.cond = k;
+  pruneDaily(ds);
+  save(); paintDaily();
+}
+function toggleDailyPeriod(ds){
+  const all = dailyAll();
+  const dc = all[ds] || (all[ds] = {});
+  if(dc.period === true) delete dc.period; else dc.period = true;
+  pruneDaily(ds);
+  save(); paintDaily();
+}
+function shiftYM(ym, n){
+  const y = Number(ym.slice(0,4)), m = Number(ym.slice(5,7));
+  const d = new Date(y, m - 1 + n, 1);
+  return d.getFullYear() + '-' + pad2(d.getMonth() + 1);
+}
+function shiftMonthCal(n){ n = Number(n) || 0; if(!n) return; calMonthYM = shiftYM(calMonthYM, n); paintDaily(); }
+function goMonthNow(){ calMonthYM = todayStr().slice(0,7); paintDaily(); }
+function monthStatsOf(ym){
+  const y = Number(ym.slice(0,4)), m = Number(ym.slice(5,7));
+  const daysIn = new Date(y, m, 0).getDate();
+  const byType = {}; WORKOUT_KEYS.forEach(k => { byType[k] = 0; });
+  let workDays = 0, workN = 0;
+  for(let d = 1; d <= daysIn; d++){
+    const sl = workoutSlotsOf(ym + '-' + pad2(d));
+    let cnt = 0;
+    WORKOUT_SLOT_KEYS.forEach(s => { sl[s].forEach(k => { cnt++; if(byType[k] !== undefined) byType[k]++; }); });
+    if(cnt > 0) workDays++;
+    workN += cnt;
+  }
+  const runs = (state.runs || []).filter(r => String(r.date || '').slice(0,7) === ym);
+  return {
+    ym, y, m, daysIn, workDays, workN, byType,
+    runN: runs.length,
+    runKm: runs.reduce((a,r) => a + (Number(r.km) || 0), 0),
+    runSec: runs.reduce((a,r) => a + (Number(r.duration) || 0), 0)
+  };
+}
+function fmtDurKo(sec){
+  sec = Math.round(Number(sec) || 0);
+  if(sec <= 0) return '0분';
+  const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+  if(h) return h + '시간' + (m ? ' ' + m + '분' : '');
+  if(m) return m + '분' + (s ? ' ' + s + '초' : '');
+  return s + '초';
+}
+const MC_WD = ['월','화','수','목','금','토','일'];   // .dc-week(월요일 시작)와 같은 요일 순서
+function monthCalHTML(){
+  const t = todayStr();
+  const sel = selectedCheckDate;
+  const ym = calMonthYM;
+  const st = monthStatsOf(ym);
+  const closed = secIsClosed('fit-month');
+  const isNow = ym === t.slice(0,7);
+  const ttl = (ym.slice(0,4) === t.slice(0,4)) ? (st.m + '월') : (st.y + '년 ' + st.m + '월');
+  const firstDow = (new Date(st.y, st.m - 1, 1).getDay() + 6) % 7;   // 월=0 … 일=6
+  const cellsN = Math.ceil((firstDow + st.daysIn) / 7) * 7;
+  let cells = '';
+  for(let i = 0; i < cellsN; i++){
+    const dn = i - firstDow + 1;
+    if(dn < 1 || dn > st.daysIn){ cells += '<span class="mc-day mc-blank" aria-hidden="true"></span>'; continue; }
+    const ds = ym + '-' + pad2(dn);
+    const uniq = workoutsOf(ds);
+    const cnt = workoutsCountOf(ds);
+    const cond = condOf(ds);
+    const per = isPeriodDay(ds);
+    const cls = ['mc-day', ds === t ? 'today' : '', ds === sel ? 'sel' : '', ds > t ? 'future' : '', cond ? 'cond-' + cond : '', per ? 'period' : ''].filter(Boolean).join(' ');
+    const aria = st.m + '월 ' + dn + '일 ' + wdOf(ds) + '요일' + (per ? ' · 생리' : '') + (cond ? ' · ' + condTagOf(cond).l : '') + (cnt ? ' · 운동 ' + cnt + '회(' + uniq.map(workoutLabel).join(', ') + ')' : '') + ' 선택';
+    cells += '<button type="button" class="' + cls + '" data-act="mc-pick" data-day="' + ds + '" aria-pressed="' + (ds === sel) + '" aria-label="' + esc(aria) + '">' +
+      (cond ? '<span class="mc-cdot ' + cond + '" aria-hidden="true"></span>' : '') +
+      '<span class="mc-dn">' + dn + '</span>' +
+      '<span class="mc-ems' + (uniq.length >= 4 ? ' e4' : (uniq.length === 3 ? ' e3' : '')) + '" aria-hidden="true">' + (uniq.length ? uniq.map(k => '<i>' + workoutEmoji(k) + '</i>').join('') : '') + '</span>' +
+      (cnt ? '<span class="mc-cnt" aria-hidden="true">' + cnt + '회</span>' : '') +
+    '</button>';
+  }
+  const types = WORKOUTS.map(w => '<span class="mc-type ' + w.k + (st.byType[w.k] ? ' has' : '') + '"><i>' + w.e + '</i>' + st.byType[w.k] + '</span>').join('');
+  const runLine = st.runN ? '<span class="mc-run"><i>🏃‍♀️</i>러닝 <b>' + fmtKm(st.runKm) + 'km</b> · ' + fmtDurKo(st.runSec) + ' · ' + st.runN + '회</span>' : '';
+  const wdRow = MC_WD.map((w, i) => '<span class="mc-wd' + (i === 6 ? ' sun' : '') + '">' + w + '</span>').join('');
+  return '<div class="mc' + (closed ? ' closed' : '') + '" data-sec-card="fit-month">' +
+    '<button type="button" class="mc-head sec-bar" data-act="sec-toggle" data-sec="fit-month" aria-expanded="' + (closed ? 'false' : 'true') + '" aria-controls="sec-body-fit-month">' +
+      '<span class="mc-head-l">' +
+        '<span class="mc-head-top"><span class="mc-ttl">📅 ' + ttl + ' 운동</span><span class="mc-total">총 <b>' + st.workDays + '</b>일 <b>' + st.workN + '</b>회</span></span>' +
+        '<span class="mc-types">' + types + '</span>' +
+        runLine +
+      '</span>' +
+      '<span class="sec-bar-ar" aria-hidden="true">' + (closed ? '▸' : '▾') + '</span>' +
+    '</button>' +
+    '<div class="sec-wrap" id="sec-body-fit-month"' + (closed ? ' inert' : '') + '><div class="sec-in">' +
+      '<div class="mc-nav">' +
+        '<button type="button" class="dc-wb" data-act="mc-month" data-n="-1" aria-label="이전 달">‹</button>' +
+        '<div class="mc-nav-t"><b>' + st.y + '년 ' + st.m + '월</b>' + (isNow ? '<span class="mc-now">이번 달</span>' : '<button type="button" class="mc-todaybtn" data-act="mc-month-now">이번 달</button>') + '</div>' +
+        '<button type="button" class="dc-wb" data-act="mc-month" data-n="1" aria-label="다음 달">›</button>' +
+      '</div>' +
+      '<div class="mc-grid">' + wdRow + cells + '</div>' +
+      '<div class="mc-legend"><span><i class="lg-period"></i>연핑크 = 생리</span><span><i class="lg-cond good"></i>양호</span><span><i class="lg-cond spot"></i>소량 출혈</span><span><i class="lg-cond rest"></i>휴식</span><span>칸 숫자 = 그날 운동 횟수</span></div>' +
+    '</div></div>' +
+  '</div>';
+}
 
 function mondayOf(ds){
   const d = parseYMD(ds);
@@ -2386,7 +2681,8 @@ function pruneDaily(ds){
   } else if(Array.isArray(dc.workouts) && dc.workouts.join(',') === autoWorkoutKeys(ds).join(',')){
     delete dc.workouts;
   }
-  if(!hasMeal && !dc.workoutSlots && !Array.isArray(dc.workouts)) delete all[ds];
+  const hasCond = COND_KEYS.includes(dc.cond) || dc.period === true;
+  if(!hasMeal && !hasCond && !dc.workoutSlots && !Array.isArray(dc.workouts)) delete all[ds];
 }
 function toggleDailyMeal(ds, slot){
   if(!DAILY_MEALS.some(m => m.k === slot)) return;
@@ -2441,6 +2737,7 @@ function pickCheckDate(ds){
   if(!/^\d{4}-\d{2}-\d{2}$/.test(String(ds || ''))) return;
   selectedCheckDate = ds;
   checkWeekStart = mondayOf(ds);
+  calMonthYM = ds.slice(0, 7);
   paintDaily();
 }
 function shiftCheckWeek(n){
@@ -2449,11 +2746,13 @@ function shiftCheckWeek(n){
   const offset = diffDays(mondayOf(selectedCheckDate), selectedCheckDate);
   checkWeekStart = addDays(checkWeekStart, 7 * n);
   selectedCheckDate = addDays(checkWeekStart, offset);
+  calMonthYM = selectedCheckDate.slice(0, 7);
   paintDaily();
 }
 function goCheckToday(){
   selectedCheckDate = todayStr();
   checkWeekStart = mondayOf(selectedCheckDate);
+  calMonthYM = selectedCheckDate.slice(0, 7);
   paintDaily();
 }
 function paintDaily(){
@@ -2513,8 +2812,10 @@ function dailyTopHTML(){
       return '<span class="dc-wcell ' + sl.k + (keys.length ? ' has' : '') + '">' + inner + '</span>';
     }).join('');
     const wdesc = WORKOUT_SLOTS.filter(sl => wsl[sl.k].length).map(sl => sl.l + ' ' + wsl[sl.k].map(workoutLabel).join('·')).join(', ');
-    const cls = ['dc-day', i === 5 ? 'sat' : '', i === 6 ? 'sun' : '', ds === t ? 'today' : '', ds === sel ? 'sel' : '', ds > t ? 'future' : ''].filter(Boolean).join(' ');
-    return '<button type="button" class="' + cls + '" data-act="dc-pick" data-day="' + ds + '" aria-pressed="' + (ds === sel) + '" aria-label="' + fmtMD(ds) + ' ' + wdOf(ds) + '요일' + (wdesc ? ' · 운동 ' + wdesc : '') + ' 선택">' +
+    const dCond = condOf(ds), dPer = isPeriodDay(ds);
+    const cls = ['dc-day', i === 5 ? 'sat' : '', i === 6 ? 'sun' : '', ds === t ? 'today' : '', ds === sel ? 'sel' : '', ds > t ? 'future' : '', dPer ? 'period' : '', dCond ? 'cond-' + dCond : ''].filter(Boolean).join(' ');
+    return '<button type="button" class="' + cls + '" data-act="dc-pick" data-day="' + ds + '" aria-pressed="' + (ds === sel) + '" aria-label="' + fmtMD(ds) + ' ' + wdOf(ds) + '요일' + (dPer ? ' · 생리' : '') + (dCond ? ' · ' + condTagOf(dCond).l : '') + (wdesc ? ' · 운동 ' + wdesc : '') + ' 선택">' +
+      (dCond ? '<span class="dc-cdot ' + dCond + '" aria-hidden="true"></span>' : '') +
       '<span class="wd">' + wdOf(ds) + '</span>' +
       '<span class="dn">' + parseYMD(ds).getDate() + '</span>' +
       '<span class="dc-dots" aria-hidden="true">' + dots + '</span>' +
@@ -2542,34 +2843,49 @@ function dailyTopHTML(){
   const wsum = (weekWorkDays ? '운동 ' + weekWorkDays + '일' + (weekWorkN ? ' · ' + weekWorkN + '개' : '') : (weekWorkN ? weekWorkN + '개' : '운동 0일')) + (weekBath ? ' · 🛁 ' + weekBath + '회' : '');
   const y = parseYMD(sel);
   const dayLabel = (y.getMonth() + 1) + '.' + pad2(y.getDate());
-  return '<div class="dc-week" role="group" aria-label="주간 달력">' +
+  const selCond = condOf(sel), selPer = isPeriodDay(sel), selCondT = condTagOf(selCond);
+  const condBtns = COND_TAGS.map(c => {
+    const on = selCond === c.k;
+    return '<button type="button" class="dc-cond ' + c.k + (on ? ' on' : '') + '" data-act="dc-cond" data-k="' + c.k + '" aria-pressed="' + on + '" aria-label="컨디션 ' + c.l + (on ? ' 선택됨 · 다시 누르면 해제' : ' 선택') + '"><span class="e">' + c.e + '</span>' + c.l + '</button>';
+  }).join('');
+  const perBtn = '<button type="button" class="dc-cond period' + (selPer ? ' on' : '') + '" data-act="dc-period" aria-pressed="' + selPer + '" aria-label="생리 ' + (selPer ? '해제' : '표시') + '"><span class="e">🩸</span>생리</button>';
+  const todayTitle = '🍚 오늘 체크 <small>' + dayLabel + ' (' + wdName + ')</small>' + (isToday ? ' <span class="dc-chip">오늘</span>' : '') +
+    (selCondT ? ' <span class="dc-condchip ' + selCond + '">' + selCondT.e + ' ' + selCondT.l + '</span>' : '') +
+    (selPer ? ' <span class="dc-condchip period">🩸 생리</span>' : '');
+  const todayBody =
+    '<div class="dc-lab"><b>🍚 식사</b><span>탭할 때마다 먹음 → 굶음 → 미기록</span></div>' +
+    '<div class="dc-meals">' + mealBtns + '</div>' +
+    '<div class="dc-lab"><b>💪 운동 · 케어' + (selWorkN ? ' <em class="dc-wcnt">' + (isToday ? '오늘' : '이 날') + ' ' + selWorkN + '개</em>' : '') + '</b><span>시간대마다 여러 개 체크 OK</span></div>' +
+    workRows +
+    '<div class="dc-lab"><b>🩺 컨디션 · 생리</b><span>1탭 선택 · 다시 누르면 해제</span></div>' +
+    '<div class="dc-conds">' + condBtns + perBtn + '</div>' +
+    '<div class="dc-badge">' +
+      '<span>💪 ' + weekWord + ' ' + wsum + '</span>' +
+      '<span>✅ ' + weekWord + ' 식사 ' + weekEat + '/' + (days.length * 3) + '</span>' +
+    '</div>';
+  return '<div class="dc-week' + (secIsClosed('fit-week') ? ' closed' : '') + '" data-sec-card="fit-week" role="group" aria-label="주간 달력">' +
     '<div class="dc-week-head">' +
-      '<div class="dc-week-title">📅 ' + (curWeek ? '이번 주' : fmtDot(days[0]) + '~' + fmtDot(days[6])) + ' <small>' + fmtDot(days[0]) + ' ~ ' + fmtDot(days[6]) + '</small></div>' +
+      secBarBtn('fit-week', '📅 ' + (curWeek ? '이번 주' : fmtDot(days[0]) + '~' + fmtDot(days[6])) + ' <small>' + fmtDot(days[0]) + ' ~ ' + fmtDot(days[6]) + '</small>') +
       '<div class="dc-week-nav">' +
         '<button type="button" class="dc-wb" data-act="dc-week" data-n="-1" aria-label="이전 주">‹</button>' +
         '<button type="button" class="dc-wb' + (curWeek ? ' on' : '') + '" data-act="dc-today">이번 주</button>' +
         '<button type="button" class="dc-wb" data-act="dc-week" data-n="1" aria-label="다음 주">›</button>' +
       '</div>' +
     '</div>' +
-    '<div class="dc-strip">' + strip + '</div>' +
-    '<div class="dc-legend" aria-hidden="true">' +
-      '<span><b>🍚 위 식사</b><i style="background:#E9B035"></i>아침<i style="background:#E2703C"></i>점심<i style="background:#8B80C8"></i>저녁</span>' +
-      '<span><b>💪 아래 운동</b>아침·점심·저녁 아이콘</span>' +
-    '</div>' +
+    secWrapOpen('fit-week',
+      '<div class="dc-strip">' + strip + '</div>' +
+      '<div class="dc-legend" aria-hidden="true">' +
+        '<span><b>🍚 위 식사</b><i style="background:#E9B035"></i>아침<i style="background:#E2703C"></i>점심<i style="background:#8B80C8"></i>저녁</span>' +
+        '<span><b>💪 아래 운동</b>아침·점심·저녁 아이콘</span>' +
+        '<span><b>생리</b><i class="lg-period"></i>연핑크</span>' +
+        '<span class="lg-conds"><b>컨디션</b> 🟢🟡🔴</span>' +
+      '</div>'
+    ) +
   '</div>' +
-  '<div class="dc-card">' +
-    '<div class="dc-head">' +
-      '<div class="dc-date">' + dayLabel + ' <small>(' + wdName + ')</small>' + (isToday ? ' <span class="dc-chip">오늘</span>' : '') + '</div>' +
-      '<div class="dc-sum">' + (eatN || skipN ? '✅ ' + eatN + (skipN ? ' · ❌ ' + skipN : '') : '🍚 아직') + '</div>' +
-    '</div>' +
-    '<div class="dc-lab"><b>🍚 식사</b><span>탭할 때마다 먹음 → 굶음 → 미기록</span></div>' +
-    '<div class="dc-meals">' + mealBtns + '</div>' +
-    '<div class="dc-lab"><b>💪 운동 · 케어' + (selWorkN ? ' <em class="dc-wcnt">' + (isToday ? '오늘' : '이 날') + ' ' + selWorkN + '개</em>' : '') + '</b><span>시간대마다 여러 개 체크 OK</span></div>' +
-    workRows +
-    '<div class="dc-badge">' +
-      '<span>💪 ' + weekWord + ' ' + wsum + '</span>' +
-      '<span>✅ ' + weekWord + ' 식사 ' + weekEat + '/' + (days.length * 3) + '</span>' +
-    '</div>' +
+  monthCalHTML() +
+  '<div class="dc-card' + (secIsClosed('fit-today') ? ' closed' : '') + '" data-sec-card="fit-today">' +
+    secBarBtn('fit-today', todayTitle, '<span class="dc-sum">' + (eatN || skipN ? '✅ ' + eatN + (skipN ? ' · ❌ ' + skipN : '') : '🍚 아직') + '</span>') +
+    secWrapOpen('fit-today', todayBody) +
   '</div>';
 }
 
@@ -2596,18 +2912,22 @@ function homePregCard(){
   const folic = folicOf(t);
   const sc = suppCount(t);
   const pct = rm.total ? Math.round(rm.done / rm.total * 100) : 0;
-  return '<div class="card hsum preg" data-act="tab" data-to="preg">' +
-    '<button class="pslot banner" type="button" data-photo="banner_preg" aria-label="요약 카드 배너 사진 넣기"><img class="psi" alt="" hidden><span class="pse"><i>🍼</i>여기를 눌러 짤 넣기</span></button>' +
-    '<div class="hsum-top"><div class="hsum-cell">' +
-      '<div class="hsum-lab">' + (cs ? cs.icon : '🌸') + ' 생리 · 배란</div>' +
-      '<div class="hsum-big sm">' + (cs ? esc(cs.title) : '주기 미등록') + '</div>' +
-      '<div class="hsum-sub">' + (cs ? esc(cs.sub) : '생리 시작일을 등록해 주세요') + '</div>' +
-    '</div></div>' +
-    '<div class="hsum-bars">' +
-      '<div class="hsum-bar"><div class="hsum-bar-top"><span>로드맵</span><b>' + rm.done + '/' + rm.total + '</b></div><div class="gauge"><i style="width:' + pct + '%"></i></div></div>' +
-      '<div class="hsum-bar"><div class="hsum-bar-top"><span>엽산</span><b>' + folic + '/800mcg</b></div><div class="gauge"><i style="width:' + Math.min(100, Math.round(folic / 800 * 100)) + '%"></i></div></div>' +
-    '</div>' +
-    '<div class="hsum-sub" style="margin-top:7px">오늘 영양제 ' + sc + '/' + SUPPS.length + ' 체크 · 병원 기록 ' + state.visits.length + '건</div>' +
+  const hid = 'preg-home-sum';
+  return '<div class="card hsum preg' + (secIsClosed(hid) ? ' closed' : '') + '" data-sec-card="' + hid + '" data-act="tab" data-to="preg">' +
+    secBarBtn(hid, '🍼 오늘의 임신준비 <small>' + (cs ? esc(cs.title) : '주기 미등록') + '</small>', '<span class="chip">로드맵 ' + rm.done + '/' + rm.total + '</span>') +
+    secWrapOpen(hid,
+      '<button class="pslot banner" type="button" data-photo="banner_preg" aria-label="요약 카드 배너 사진 넣기"><img class="psi" alt="" hidden><span class="pse"><i>🍼</i>여기를 눌러 짤 넣기</span></button>' +
+      '<div class="hsum-top"><div class="hsum-cell">' +
+        '<div class="hsum-lab">' + (cs ? cs.icon : '🌸') + ' 생리 · 배란</div>' +
+        '<div class="hsum-big sm">' + (cs ? esc(cs.title) : '주기 미등록') + '</div>' +
+        '<div class="hsum-sub">' + (cs ? esc(cs.sub) : '생리 시작일을 등록해 주세요') + '</div>' +
+      '</div></div>' +
+      '<div class="hsum-bars">' +
+        '<div class="hsum-bar"><div class="hsum-bar-top"><span>로드맵</span><b>' + rm.done + '/' + rm.total + '</b></div><div class="gauge"><i style="width:' + pct + '%"></i></div></div>' +
+        '<div class="hsum-bar"><div class="hsum-bar-top"><span>엽산</span><b>' + folic + '/800mcg</b></div><div class="gauge"><i style="width:' + Math.min(100, Math.round(folic / 800 * 100)) + '%"></i></div></div>' +
+      '</div>' +
+      '<div class="hsum-sub" style="margin-top:7px">오늘 영양제 ' + sc + '/' + SUPPS.length + ' 체크 · 병원 기록 ' + state.visits.length + '건</div>'
+    ) +
   '</div>';
 }
 function homeModeHTML(mode){
@@ -2622,9 +2942,17 @@ function homeModeHTML(mode){
 function homeFitHTML(){
   const nr = nextRace();
   const d = nr ? raceDays(nr) : null;
-  return '<div id="home-daily">' + dailyTopHTML() + '</div>' +
-    '<div class="sec" style="margin-top:16px"><h2>🏃‍♀️ 운동 · 다이어트</h2><button class="link" data-act="tab" data-to="run">러닝 ›</button></div>' +
-    homeExerciseCard() +
+  const hid = 'fit-summary';
+  return quoteHTML() +
+    coachBriefHTML() +
+    '<div id="home-daily">' + dailyTopHTML() + '</div>' +
+    '<div class="sec-block' + (secIsClosed(hid) ? ' closed' : '') + '" data-sec-card="' + hid + '" style="margin-top:12px">' +
+      '<div class="sec-hrow">' +
+        secBarBtn(hid, '🏃‍♀️ 운동 · 다이어트') +
+        '<button type="button" class="sec-hlink" data-act="tab" data-to="run">러닝 ›</button>' +
+      '</div>' +
+      secWrapOpen(hid,
+        homeExerciseCard() +
     '<div class="hero' + (nr ? '' : ' hero-empty') + '" style="margin-top:12px"' + (nr ? ' data-act="tab" data-to="run"' : '') + '>' +
       '<div class="kicker">🏁 ' + (nr ? '다음 대회 · ' + esc(nr.name) : '다음 대회') + '</div>' +
       (nr
@@ -2646,23 +2974,27 @@ function homeFitHTML(){
     '<div style="display:flex;gap:8px;margin-top:10px">' +
       '<button class="btn ghost" style="flex:1" data-act="add-run">👟 러닝 기록</button>' +
       '<button class="btn ghost" style="flex:1" data-act="add-weight">⚖️ 체중 기록</button>' +
+    '</div>', true) +
     '</div>';
 }
 /* 홈 · 임신준비 모드 */
 function homePregHTML(){
   const t = todayStr();
   const nv = nextVisit();
+  const nid = 'preg-home-next';
+  const dd = nv ? diffDays(t, nv.date) : 0;
   return '<div class="sec" style="margin-top:12px"><h2>🍼 임신준비</h2><button class="link" data-act="tab" data-to="preg">임신준비 ›</button></div>' +
     homePregCard() +
-    (nv ? '<div class="card" style="margin-top:10px;padding:13px 14px" data-act="tab" data-to="preg">' +
-      '<div style="display:flex;align-items:center;gap:10px">' +
-        '<div style="width:38px;height:38px;border-radius:12px;background:#F3F8F0;display:flex;align-items:center;justify-content:center;font-size:18px">🏥</div>' +
-        '<div style="flex:1"><div style="font-size:10.5px;font-weight:800;color:#8A7566">다음 병원 일정</div>' +
-        '<b style="font-size:13px;letter-spacing:-.02em">' + esc(nv.content) + '</b>' +
-        '<div class="tiny">' + fmtMDD(nv.date) + ' (' + wdOf(nv.date) + ') · ' + esc(nv.hospital) + '</div></div>' +
-        '<span class="chip">' + (diffDays(t, nv.date) === 0 ? '오늘' : 'D-' + diffDays(t, nv.date)) + '</span>' +
-      '</div></div>' : '') +
-    warnHTML(true);
+    (nv ? '<div class="card' + (secIsClosed(nid) ? ' closed' : '') + '" style="margin-top:10px;padding:13px 14px" data-sec-card="' + nid + '">' +
+      secBarBtn(nid, '🏥 다음 병원 일정 <small>' + fmtMDD(nv.date) + ' (' + wdOf(nv.date) + ')</small>', '<span class="chip">' + (dd === 0 ? '오늘' : 'D-' + dd) + '</span>') +
+      secWrapOpen(nid,
+        '<div style="display:flex;align-items:center;gap:10px" data-act="tab" data-to="preg">' +
+          '<div style="width:38px;height:38px;border-radius:12px;background:#F3F8F0;display:flex;align-items:center;justify-content:center;font-size:18px">🏥</div>' +
+          '<div style="flex:1"><b style="font-size:13px;letter-spacing:-.02em">' + esc(nv.content) + '</b>' +
+          '<div class="tiny">' + fmtMDD(nv.date) + ' (' + wdOf(nv.date) + ') · ' + esc(nv.hospital) + '</div></div>' +
+        '</div>') +
+      '</div>' : '') +
+    warnHTML(true, 'preg-home-warn');
 }
 function renderHome(){
   const mode = state.ui.homeMode === 'preg' ? 'preg' : 'fit';
@@ -2948,12 +3280,11 @@ function coachBriefHTML(){
   const b = runCoachBrief();
   const tr = coachTargetRace();
   const d = tr ? raceDays(tr) : null;
-  return '<div class="rcoach">' +
-    '<div class="rc-head">' +
-      '<div class="rc-medal">🏅</div>' +
-      '<div class="rc-ht"><b>오늘의 코치 브리핑</b><span>' + coachGoalLine() + '</span></div>' +
-      '<span class="rc-dday">' + (d === null ? '—' : fmtDday(d)) + '</span>' +
-    '</div>' +
+  const id = 'fit-coach';
+  return '<div class="rcoach' + (secIsClosed(id) ? ' closed' : '') + '" data-sec-card="' + id + '">' +
+    secBarBtn(id, '🏅 오늘의 코치 브리핑', '<span class="rc-dday">' + (d === null ? '—' : fmtDday(d)) + '</span>') +
+    secWrapOpen(id,
+    '<div class="rc-goal">' + coachGoalLine() + '</div>' +
     '<div class="rc-chips">' + b.chips.map(c => '<span class="rc-chip' + (c.warn ? ' warn' : '') + '">' + c.t + '</span>').join('') + '</div>' +
     '<div class="rc-brief">' + b.summary + '</div>' +
     (b.base ? '<div class="rc-brief" style="margin-top:4px;font-size:10px;color:#A9805A">최근 평균 ' + fmtPace(b.base) + '/km · 하프 제한 8\'30"/km보다 ' + (b.margin >= 0 ? fmtPace(b.margin) + ' 여유' : fmtPace(-b.margin) + ' 느림') + '</div>' : '') +
@@ -2963,7 +3294,8 @@ function coachBriefHTML(){
       '<div class="rc-rx-why">' + b.rx.why + '</div>' +
       '<div class="rc-rx-tip">💡 ' + b.rx.tip + '</div>' +
     '</div>' +
-    (b.notes.length ? '<ul class="rc-notes">' + b.notes.map(n => '<li><span class="ic">' + n.ic + '</span><span>' + n.text + '</span></li>').join('') + '</ul>' : '') +
+    (b.notes.length ? '<ul class="rc-notes">' + b.notes.map(n => '<li><span class="ic">' + n.ic + '</span><span>' + n.text + '</span></li>').join('') + '</ul>' : '')
+    ) +
   '</div>';
 }
 
@@ -3009,11 +3341,14 @@ function quoteOfDay(){
 }
 function quoteHTML(){
   const q = quoteOfDay();
-  return '<div class="rquote">' +
-    '<div class="rq-lab">💬 오늘의 러닝 명언</div>' +
-    '<div class="rq-text">“' + esc(q.kr) + '”</div>' +
-    '<div class="rq-by">— ' + esc(q.by) + '</div>' +
-    '<div class="rq-en">' + esc(q.en) + '</div>' +
+  const id = 'fit-quote';
+  return '<div class="rquote' + (secIsClosed(id) ? ' closed' : '') + '" data-sec-card="' + id + '">' +
+    secBarBtn(id, '💬 오늘의 러닝 명언') +
+    secWrapOpen(id,
+      '<div class="rq-text">“' + esc(q.kr) + '”</div>' +
+      '<div class="rq-by">— ' + esc(q.by) + '</div>' +
+      '<div class="rq-en">' + esc(q.en) + '</div>'
+    ) +
   '</div>';
 }
 function trainCoachMsg(){
@@ -3106,8 +3441,6 @@ function renderRun(){
     monthMileageHTML() +
     '<div class="sec"><h2>🏁 예정된 대회</h2><button class="link" data-act="add-race">＋ 대회 추가</button></div>' +
     racesHTML() +
-    coachBriefHTML() +
-    quoteHTML() +
     '<div class="sec"><h2>👟 러닝화별 마일리지</h2><button class="link" data-act="add-shoe">＋ 추가</button></div>' +
     (shoes.length ? shoes.map(shoeCardHTML).join('') : '<div class="empty"><span class="em">👟</span><b>등록된 러닝화가 없어요</b>러닝화를 추가해 마일리지를 관리해 보세요</div>') +
     '<div class="sec"><h2>📝 러닝 일지</h2><span class="hint">' + runs.length + '건' + (filter === 'all' ? '' : ' · ' + ENV_DEF[filter].label + '만') + '</span></div>' +
@@ -3199,17 +3532,23 @@ function renderDiet(){
 /* ---------- pregnancy ---------- */
 function cycleCardHTML(){
   const ci = cycleInfo();
+  const id = 'preg-cycle';
+  const cls = secIsClosed(id) ? ' closed' : '';
   if(!ci){
-    return '<div class="card" style="padding:16px">' +
-      '<div style="display:flex;align-items:center;gap:10px">' +
-        '<div style="width:42px;height:42px;border-radius:14px;background:#FFF0F4;display:flex;align-items:center;justify-content:center;font-size:20px">🌸</div>' +
-        '<div style="flex:1"><b style="font-size:13.5px">생리 주기를 등록해 주세요</b><div class="tiny">마지막 생리 시작일만 넣으면 배란일·가임기를 계산해요</div></div>' +
-      '</div>' +
-      '<button class="btn primary wide" style="margin-top:12px" data-act="cycle-open">시작일 입력하기</button>' +
+    return '<div class="card' + cls + '" style="padding:16px" data-sec-card="' + id + '">' +
+      secBarBtn(id, '🌸 생리 주기 · 오늘 컨디션') +
+      secWrapOpen(id,
+        '<div style="display:flex;align-items:center;gap:10px">' +
+          '<div style="width:42px;height:42px;border-radius:14px;background:#FFF0F4;display:flex;align-items:center;justify-content:center;font-size:20px">🌸</div>' +
+          '<div style="flex:1"><b style="font-size:13.5px">생리 주기를 등록해 주세요</b><div class="tiny">마지막 생리 시작일만 넣으면 배란일·가임기를 계산해요</div></div>' +
+        '</div>' +
+        '<button class="btn primary wide" style="margin-top:12px" data-act="cycle-open">시작일 입력하기</button>') +
     '</div>';
   }
   const st = cycleStatus();
-  return '<div class="cycle-card">' +
+  return '<div class="cycle-card' + cls + '" data-sec-card="' + id + '">' +
+    secBarBtn(id, '🌸 생리 주기 · 오늘 컨디션', '<span class="chip pink">' + ci.len + '일 주기</span>') +
+    secWrapOpen(id,
     '<div class="cycle-top">' +
       '<div><div class="tiny" style="font-weight:800;color:#C77E96">' + st.icon + ' 오늘의 컨디션</div>' +
         '<div class="big">' + esc(st.title) + '</div><div class="sub">' + esc(st.sub) + '</div></div>' +
@@ -3220,7 +3559,7 @@ function cycleCardHTML(){
       '<div><b>' + fmtMD(ci.ovu) + '</b><span>배란일</span></div>' +
       '<div><b>' + fmtMD(ci.fs) + '~' + fmtMD(ci.fe) + '</b><span>가임기</span></div>' +
     '</div>' +
-    '<div class="tiny" style="margin-top:9px">주기 ' + ci.len + '일 · 생리 ' + ci.plen + '일 기준 · 마지막 시작 ' + fmtMDD(ci.anchor) + '</div>' +
+    '<div class="tiny" style="margin-top:9px">주기 ' + ci.len + '일 · 생리 ' + ci.plen + '일 기준 · 마지막 시작 ' + fmtMDD(ci.anchor) + '</div>') +
   '</div>';
 }
 function calendarHTML(){
@@ -3253,7 +3592,10 @@ function calendarHTML(){
     const star = sets.ovu.has(ds) ? '<span class="star">★</span>' : (sets.fert.has(ds) ? '<span class="star" style="color:#7CBF8E">♥</span>' : '');
     cells += '<button class="' + cls + '" data-act="day" data-day="' + ds + '">' + d + star + (marks ? '<span class="marks">' + marks + '</span>' : '') + '</button>';
   }
-  return '<div class="card" style="padding:14px 13px">' +
+  const calId = 'preg-cal';
+  return '<div class="card' + (secIsClosed(calId) ? ' closed' : '') + '" style="padding:14px 13px" data-sec-card="' + calId + '">' +
+    secBarBtn(calId, '📅 생리 · 배란 캘린더 <small>날짜를 눌러 기록</small>') +
+    secWrapOpen(calId,
     '<div class="cal-head">' +
       '<b>' + y + '년 ' + (m+1) + '월</b>' +
       '<div class="navbtns"><button data-act="cal-prev" aria-label="이전 달">‹</button>' +
@@ -3267,17 +3609,16 @@ function calendarHTML(){
       '<span><i style="background:#E8F6E4"></i>가임기</span>' +
       '<span><i style="background:#FFF1B3"></i>배란일</span>' +
       '<span>🩸 출혈</span><span>🏥 병원</span><span>🧪 배테기 양성</span><span>🍼 임테기</span><span>❤️ 관계일</span>' +
-    '</div>' +
+    '</div>') +
   '</div>';
 }
 function corrHTML(){
   const st = bleedingStats();
   const showUnknown = state.runs.length - st.known;
-  return '<div class="card" style="padding:15px">' +
-    '<div style="display:flex;align-items:center;justify-content:space-between">' +
-      '<div><b style="font-size:13.5px;letter-spacing:-.02em">🩸 러닝 &amp; 출혈 상관관계</b>' +
-      '<div class="tiny" style="margin-top:2px">긴 거리에서 출혈이 생기는 패턴을 기록해요</div></div>' +
-    '</div>' +
+  const corrId = 'preg-corr';
+  return '<div class="card' + (secIsClosed(corrId) ? ' closed' : '') + '" style="padding:15px" data-sec-card="' + corrId + '">' +
+    secBarBtn(corrId, '🩸 러닝 &amp; 출혈 상관관계 <small>긴 거리에서 출혈이 생기는 패턴</small>') +
+    secWrapOpen(corrId,
     '<div class="corr-top">' +
       '<div class="box"><b>' + st.bleed + '회</b><span>출혈 기록</span></div>' +
       '<div class="box"><b>' + st.known + '회</b><span>출혈 확인 러닝</span></div>' +
@@ -3295,7 +3636,7 @@ function corrHTML(){
       '<button class="btn ghost small" style="flex:1" data-act="tab" data-to="run">러닝 일지로</button>' +
     '</div>' +
     '<div style="font-size:11px;font-weight:800;color:#8A7566;margin:13px 0 6px">📝 출혈 메모 (진료 때 함께 말할 것)</div>' +
-    '<textarea class="memo" id="bleed-memo" rows="3" placeholder="예: 10km 넘으면 다음 날까지 라이너에 묻음. 15km 뛴 날은 선홍빛이었음.">' + esc(state.bleedingMemo || '') + '</textarea>' +
+    '<textarea class="memo" id="bleed-memo" rows="3" placeholder="예: 10km 넘으면 다음 날까지 라이너에 묻음. 15km 뛴 날은 선홍빛이었음.">' + esc(state.bleedingMemo || '') + '</textarea>') +
   '</div>';
 }
 /* ---------- pregnancy: checklist & day log ---------- */
@@ -3335,21 +3676,21 @@ function checkItemHTML(it){
 function roadmapHTML(){
   const rm = roadmapStats();
   const pct = Math.round(rm.done / rm.total * 100);
-  return '<div class="card" style="padding:15px">' +
-    '<div class="rm-head"><div><b style="font-size:13.5px;letter-spacing:-.02em">📋 폴립 시술 → 배란유도제 로드맵</b>' +
-    '<div class="tiny" style="margin-top:2px">하나씩 체크하면 진행률이 쌓여요</div></div>' +
-    '<span class="rm-pct">' + rm.done + '/' + rm.total + '</span></div>' +
-    '<div class="gauge"><i style="width:' + pct + '%"></i></div>' +
-    '<div class="rm-list">' + ROADMAP_STEPS.map(checkItemHTML).join('') + '</div>' +
+  const id = 'preg-roadmap';
+  return '<div class="card' + (secIsClosed(id) ? ' closed' : '') + '" style="padding:15px" data-sec-card="' + id + '">' +
+    secBarBtn(id, '📋 폴립 시술 → 배란유도제 로드맵 <small>하나씩 체크하면 진행률이 쌓여요</small>', '<span class="rm-pct">' + rm.done + '/' + rm.total + '</span>') +
+    secWrapOpen(id,
+      '<div class="gauge"><i style="width:' + pct + '%"></i></div>' +
+      '<div class="rm-list">' + ROADMAP_STEPS.map(checkItemHTML).join('') + '</div>') +
   '</div>';
 }
 function prepHTML(){
   const done = PREP_STEPS.filter(x => state.checks[x.id]).length;
-  return '<div class="card" style="padding:15px">' +
-    '<div class="rm-head"><div><b style="font-size:13.5px;letter-spacing:-.02em">🏥 산전검사 · 국민행복카드 · 출산보험</b>' +
-    '<div class="tiny" style="margin-top:2px">준비 현황을 체크해 두세요</div></div>' +
-    '<span class="rm-pct">' + done + '/' + PREP_STEPS.length + '</span></div>' +
-    '<div class="rm-list">' + PREP_STEPS.map(checkItemHTML).join('') + '</div>' +
+  const id = 'preg-prep';
+  return '<div class="card' + (secIsClosed(id) ? ' closed' : '') + '" style="padding:15px" data-sec-card="' + id + '">' +
+    secBarBtn(id, '🏥 산전검사 · 국민행복카드 · 출산보험 <small>준비 현황 체크</small>', '<span class="rm-pct">' + done + '/' + PREP_STEPS.length + '</span>') +
+    secWrapOpen(id,
+      '<div class="rm-list">' + PREP_STEPS.map(checkItemHTML).join('') + '</div>') +
   '</div>';
 }
 function dayLogHTML(ds){
@@ -3397,29 +3738,30 @@ function suppHTML(){
   const t = todayStr();
   const l = suppOf(t);
   const folic = folicOf(t);
-  return '<div class="card" style="padding:15px">' +
-    '<div style="display:flex;align-items:center;justify-content:space-between">' +
-      '<div><b style="font-size:13.5px;letter-spacing:-.02em">💊 오늘의 영양제</b><div class="tiny">' + fmtMDD(t) + ' (' + wdOf(t) + ')</div></div>' +
-      '<span class="chip">' + suppCount(t) + '/' + SUPPS.length + '</span>' +
-    '</div>' +
-    '<div style="display:flex;align-items:baseline;gap:5px;margin-top:10px"><b style="font-size:22px;letter-spacing:-.03em;color:#C26A10">' + folic + '</b><span style="font-size:11px;font-weight:700;color:#8A7566">/ 800 mcg 엽산</span></div>' +
+  const id = 'preg-supp';
+  return '<div class="card' + (secIsClosed(id) ? ' closed' : '') + '" style="padding:15px" data-sec-card="' + id + '">' +
+    secBarBtn(id, '💊 오늘의 영양제 <small>' + fmtMDD(t) + ' (' + wdOf(t) + ')</small>', '<span class="chip">' + suppCount(t) + '/' + SUPPS.length + '</span>') +
+    secWrapOpen(id,
+    '<div style="display:flex;align-items:baseline;gap:5px"><b style="font-size:22px;letter-spacing:-.03em;color:#C26A10">' + folic + '</b><span style="font-size:11px;font-weight:700;color:#8A7566">/ 800 mcg 엽산</span></div>' +
     '<div class="gauge"><i style="width:' + Math.round(folic/800*100) + '%"></i></div>' +
     SUPPS.map(s => '<div class="supp-row">' +
       '<button class="check' + (l[s.k] ? ' on' : '') + '" data-act="supp" data-k="' + s.k + '" aria-label="' + esc(s.name) + ' 체크">' + (l[s.k] ? '✓' : '') + '</button>' +
       '<div class="nm"><b>' + esc(s.name) + '</b><span>' + esc(s.dose) + '</span></div>' +
     '</div>').join('') +
     '<div class="tiny" style="margin-top:8px">엽산 800mcg = 비맥스 메타비 1정 + 산타몬플러스액 1병</div>' +
-    husbandHTML() +
+    husbandHTML()) +
   '</div>';
 }
 function visitsHTML(){
   const list = sortedVisits();
   const t = todayStr();
-  return '<div class="card" style="padding:15px">' +
-    '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:2px">' +
-      '<div><b style="font-size:13.5px;letter-spacing:-.02em">🏥 병원 방문 · 시술 일지</b><div class="tiny">' + list.length + '건</div></div>' +
-      '<button class="btn primary small" data-act="add-visit">＋ 기록</button>' +
+  const id = 'preg-visits';
+  return '<div class="card' + (secIsClosed(id) ? ' closed' : '') + '" style="padding:15px" data-sec-card="' + id + '">' +
+    '<div class="sec-hrow">' +
+      secBarBtn(id, '🏥 병원 방문 · 시술 일지 <small>' + list.length + '건</small>') +
+      '<button type="button" class="sec-hlink" data-act="add-visit">＋ 기록</button>' +
     '</div>' +
+    secWrapOpen(id,
     (list.length ? list.map(v => {
       const future = diffDays(t, v.date) >= 0;
       const dd = diffDays(t, v.date);
@@ -3432,24 +3774,19 @@ function visitsHTML(){
         '</div>' +
         '<button class="iconbtn" data-act="edit-visit" data-id="' + esc(v.id) + '">✎</button>' +
       '</div>';
-    }).join('') : '<div class="empty" style="margin-top:10px"><span class="em">🏥</span><b>병원 기록이 없어요</b>진료·초음파·시술 내용을 남겨 보세요</div>') +
+    }).join('') : '<div class="empty" style="margin-top:2px"><span class="em">🏥</span><b>병원 기록이 없어요</b>진료·초음파·시술 내용을 남겨 보세요</div>')) +
   '</div>';
 }
 function renderPreg(){
   $('#page-preg').innerHTML =
     cycleCardHTML() +
-    '<div class="sec"><h2>📅 생리 · 배란 캘린더</h2><span class="hint">날짜를 눌러 기록</span></div>' +
-    calendarHTML() +
-    '<div class="sec"><h2>🏥 병원 진료 기록</h2><span class="hint">캘린더에서도 추가</span></div>' +
-    visitsHTML() +
-    '<div class="sec"><h2>📋 임신 준비 로드맵</h2><span class="hint">체크리스트</span></div>' +
-    roadmapHTML() +
+    '<div style="margin-top:10px">' + calendarHTML() + '</div>' +
+    '<div style="margin-top:10px">' + visitsHTML() + '</div>' +
+    '<div style="margin-top:10px">' + roadmapHTML() + '</div>' +
     '<div style="margin-top:10px">' + prepHTML() + '</div>' +
-    '<div class="sec"><h2>💊 부부 영양제 &amp; 건강</h2><span class="hint">800mcg</span></div>' +
-    suppHTML() +
-    warnHTML(false) +
-    '<div class="sec"><h2>🩸 진료 참고</h2><span class="hint">러닝 &amp; 출혈</span></div>' +
-    corrHTML() +
+    '<div style="margin-top:10px">' + suppHTML() + '</div>' +
+    warnHTML(false, 'preg-warn') +
+    '<div style="margin-top:10px">' + corrHTML() + '</div>' +
     footHTML();
 }
 
@@ -4373,10 +4710,16 @@ document.addEventListener('click', e => {
     case 'month-range': state.ui.monthRange = el.dataset.range === 'all' ? 'all' : '6'; save(); renderRun(); break;
     case 'home-mode': setHomeMode(el.dataset.mode); break;
     case 'dc-pick': pickCheckDate(day); break;
+    case 'mc-pick': pickCheckDate(day); break;
+    case 'mc-month': shiftMonthCal(el.dataset.n); break;
+    case 'mc-month-now': goMonthNow(); break;
     case 'dc-week': shiftCheckWeek(el.dataset.n); break;
     case 'dc-today': goCheckToday(); break;
     case 'dc-meal': toggleDailyMeal(selectedCheckDate, el.dataset.slot); break;
     case 'dc-work': toggleDailyWorkout(selectedCheckDate, el.dataset.slot, el.dataset.k); break;
+    case 'dc-cond': toggleDailyCond(selectedCheckDate, el.dataset.k); break;
+    case 'dc-period': toggleDailyPeriod(selectedCheckDate); break;
+    case 'sec-toggle': toggleSec(el.dataset.sec); break;
     case 'check': {
       const k = el.dataset.k;
       if(state.checks[k]) delete state.checks[k]; else state.checks[k] = true;
