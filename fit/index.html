@@ -881,15 +881,26 @@ input,select,textarea{font-family:"Gowun Dodum",sans-serif}
 .dc-day.future{opacity:.5}
 .dc-day.sel{background:#FFF0DC;border-color:var(--cocoa);box-shadow:0 2px 0 var(--cocoa)}
 .dc-day.sel.today{background:#FFEBD6}
-.dc-dots{display:flex;gap:2px;margin:2px 0 1px;height:6px}
-.dc-dots i{display:block;width:6px;height:6px;border-radius:99px;background:#EFE1D4}
+.dc-dots{display:flex;align-items:center;justify-content:center;gap:5px;margin:2px 0 0;height:6px}
+.dc-dots i{display:block;width:6px;height:6px;border-radius:99px;background:#EFE1D4;flex:none}
 .dc-dots i.breakfast.on{background:#E9B035}
 .dc-dots i.lunch.on{background:#E2703C}
 .dc-dots i.dinner.on{background:#8B80C8}
 .dc-dots i.skip{background:transparent;border:1.5px solid #C9B8A8;box-sizing:border-box}
-.dc-wi{display:flex;align-items:center;justify-content:center;gap:0;height:13px;font-size:9.5px;line-height:1;letter-spacing:-.06em;white-space:nowrap}
-.dc-wi.many{font-size:7.5px;letter-spacing:-.1em}
-.dc-wi em{font-style:normal;font-size:9px;color:#E4D5C6;line-height:1}
+/* 12-26 운동 점 — 아침·점심·저녁 3점(식사 점과 위아래 같은 위치) · 시간대 색 · 2개 이상 겹치면 바깥 링 */
+.dc-wdots{display:flex;align-items:center;justify-content:center;gap:5px;margin:4px 0 1px;height:9px}
+.dc-wdots i{display:block;width:6px;height:6px;border-radius:99px;background:#EFE1D4;flex:none}
+.dc-wdots i.morning.on{background:#6BB07C}
+.dc-wdots i.lunch.on{background:#E2703C}
+.dc-wdots i.dinner.on{background:#5A8FC7}
+.dc-wdots i.multi.morning{outline:1.1px solid #6BB07C;outline-offset:1.1px}
+.dc-wdots i.multi.lunch{outline:1.1px solid #E2703C;outline-offset:1.1px}
+.dc-wdots i.multi.dinner{outline:1.1px solid #5A8FC7;outline-offset:1.1px}
+.dc-legend{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:8px;padding-top:7px;border-top:1px dashed #EAD7C2;font-family:"Gowun Dodum",sans-serif;font-size:9px;font-weight:700;color:#8A7566;line-height:1.25;letter-spacing:-.03em;white-space:nowrap}
+.dc-legend span{display:inline-flex;align-items:center;white-space:nowrap}
+.dc-legend b{font-weight:700;color:#6B5244;margin-right:2px}
+.dc-legend i{display:inline-block;width:5.5px;height:5.5px;border-radius:99px;margin:0 2px 0 4px;flex:none}
+.dc-legend .lg-ring{display:inline-block;width:5.5px;height:5.5px;border-radius:99px;margin:0 3px 0 5px;flex:none;background:#B9A28F;outline:1px solid #B9A28F;outline-offset:1px}
 .dc-card{background:linear-gradient(168deg,#FFFDF9 0%,#FFF5E8 100%);border:2px solid var(--cocoa);border-radius:20px;box-shadow:0 3px 0 var(--cocoa);padding:11px 12px 12px}
 .dc-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:2px}
 .dc-date{font-family:"Jua",sans-serif;font-size:16px;color:var(--cocoa);display:flex;align-items:center;gap:5px;line-height:1.25}
@@ -900,7 +911,23 @@ input,select,textarea{font-family:"Gowun Dodum",sans-serif}
 .dc-lab b{font-family:"Jua",sans-serif;font-weight:400;font-size:12.5px;color:var(--cocoa);letter-spacing:-.01em}
 .dc-lab span{font-family:"Gowun Dodum",sans-serif;font-size:10px;color:var(--ink2)}
 .dc-meals{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.dc-works{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.dc-wcnt{font-style:normal;font-family:"Gowun Dodum",sans-serif;font-size:9.5px;font-weight:700;color:#2F766B;background:#E5F5F2;border-radius:999px;padding:1.5px 7px;line-height:1.3;margin-left:2px;vertical-align:middle}
+.dc-wrow{display:grid;grid-template-columns:44px 1fr;gap:5px;align-items:stretch}
+.dc-wrow + .dc-wrow{margin-top:5px}
+.dc-wslot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:1.5px solid #EFE1D4;border-radius:11px;background:#FBF5EE;font-family:"Jua",sans-serif;font-size:10.5px;color:#9B8574;line-height:1.1;white-space:nowrap}
+.dc-wslot .e{font-size:12.5px;line-height:1.05}
+.dc-wslot.morning.on{background:#EAF7E7;border-color:#6BB07C;color:#356B3D}
+.dc-wslot.lunch.on{background:#FFE9DE;border-color:#E2703C;color:#8A3F14}
+.dc-wslot.dinner.on{background:#E8F2FB;border-color:#5A8FC7;color:#2F5F8F}
+.dc-wchips{display:grid;grid-template-columns:repeat(5,1fr);gap:3px}
+.dc-wchip{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:0;padding:7px 1px 6px;border:1.6px solid var(--line2);background:#FFFDF8;border-radius:11px;font-family:"Jua",sans-serif;font-size:10.5px;color:#9B8574;line-height:1.1;white-space:nowrap;transition:transform .1s ease}
+.dc-wchip:active{transform:scale(.94)}
+.dc-wchip .e{font-size:14px;line-height:1.05}
+.dc-wchip.run.on{background:#EAF7E7;border-color:#6BB07C;color:#356B3D;box-shadow:0 2px 0 #6BB07C}
+.dc-wchip.gym.on{background:#FFE9DE;border-color:#E2703C;color:#8A3F14;box-shadow:0 2px 0 #E2703C}
+.dc-wchip.pilates.on{background:#FDEBF2;border-color:#E07BA2;color:#8B3B5C;box-shadow:0 2px 0 #E07BA2}
+.dc-wchip.walk.on{background:#E8F2FB;border-color:#5A8FC7;color:#2F5F8F;box-shadow:0 2px 0 #5A8FC7}
+.dc-wchip.bath.on{background:#E5F5F2;border-color:#4FA79A;color:#2F766B;box-shadow:0 2px 0 #4FA79A}
 .dc-btn{display:flex;align-items:center;justify-content:center;gap:4px;min-width:0;border:1.8px solid var(--line2);background:#FFFDF8;border-radius:13px;padding:10px 4px;font-family:"Jua",sans-serif;font-size:12.5px;color:#9B8574;line-height:1.2;white-space:nowrap;transition:transform .1s ease}
 .dc-btn:active{transform:scale(.96)}
 .dc-btn .e{font-size:14px;line-height:1}
@@ -912,20 +939,9 @@ input,select,textarea{font-family:"Gowun Dodum",sans-serif}
 .dc-btn.meal.dinner.on{background:#EDE8FB;border-color:#7F72BE;color:#4B3F79;box-shadow:0 2.5px 0 #7F72BE}
 .dc-btn.meal.skip{background:#F7F2EC;border-color:#B7A392;border-style:dashed;color:#8A7566;box-shadow:0 2.5px 0 #CBBBAE}
 .dc-btn.meal.skip .tk{color:#8A7566}
-.dc-btn.work.run.on{background:#EAF7E7;border-color:#6BB07C;color:#356B3D;box-shadow:0 2.5px 0 #6BB07C}
-.dc-btn.work.gym.on{background:#FFE9DE;border-color:#E2703C;color:#8A3F14;box-shadow:0 2.5px 0 #E2703C}
-.dc-btn.work.pilates.on{background:#FDEBF2;border-color:#E07BA2;color:#8B3B5C;box-shadow:0 2.5px 0 #E07BA2}
-.dc-btn.work.walk.on{background:#E8F2FB;border-color:#5A8FC7;color:#2F5F8F;box-shadow:0 2.5px 0 #5A8FC7}
-.dc-btn.work.bath{grid-column:1/-1;padding:9px 4px}
-.dc-btn.work.bath.on{background:#E5F5F2;border-color:#4FA79A;color:#2F766B;box-shadow:0 2.5px 0 #4FA79A}
 .dc-btn.meal.breakfast.on .tk{color:#7B5211}
 .dc-btn.meal.lunch.on .tk{color:#8A3F14}
 .dc-btn.meal.dinner.on .tk{color:#4B3F79}
-.dc-btn.work.run.on .tk{color:#356B3D}
-.dc-btn.work.gym.on .tk{color:#8A3F14}
-.dc-btn.work.pilates.on .tk{color:#8B3B5C}
-.dc-btn.work.walk.on .tk{color:#2F5F8F}
-.dc-btn.work.bath.on .tk{color:#2F766B}
 .dc-badge{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:10px;padding-top:8px;border-top:1px dashed #EAD7C2;font-family:"Jua",sans-serif;font-size:11.5px;color:#8A5A2A;line-height:1.3}
 .dc-badge span{display:inline-flex;align-items:center;gap:3px}
 </style>
@@ -1512,13 +1528,21 @@ const DAILY_MEALS = [
   { k:'dinner',    e:'🌙', l:'저녁' }
 ];
 const WORKOUTS = [
-  { k:'run',     e:'🏃‍♀️', l:'러닝' },
-  { k:'gym',     e:'🏋️‍♀️', l:'헬스' },
-  { k:'pilates', e:'🧘‍♀️', l:'필테' },
-  { k:'walk',    e:'🚶‍♀️', l:'걷기·계단' },
-  { k:'bath',    e:'🛁',    l:'반신욕', care:true }
+  { k:'run',     e:'🏃‍♀️', l:'러닝',     s:'러닝' },
+  { k:'gym',     e:'🏋️‍♀️', l:'헬스',     s:'헬스' },
+  { k:'pilates', e:'🧘‍♀️', l:'필테',     s:'필테' },
+  { k:'walk',    e:'🚶‍♀️', l:'걷기·계단', s:'걷기' },
+  { k:'bath',    e:'🛁',    l:'반신욕',   s:'반신욕', care:true }
 ];
 const WORKOUT_KEYS = WORKOUTS.map(w => w.k);
+/* 12-26 아침·점심·저녁 시간대별 중복 운동 체크 — state.dailyCheck[ds].workoutSlots = { morning:[...], lunch:[...], dinner:[...] }
+   점 색은 시간대(아침 초록 · 점심 주황 · 저녁 파랑) — 주간 바 아래 점과 같은 색 */
+const WORKOUT_SLOTS = [
+  { k:'morning', e:'🌅', l:'아침', c:'#6BB07C' },
+  { k:'lunch',   e:'☀️', l:'점심', c:'#E2703C' },
+  { k:'dinner',  e:'🌙', l:'저녁', c:'#5A8FC7' }
+];
+const WORKOUT_SLOT_KEYS = WORKOUT_SLOTS.map(s => s.k);
 const FOOD_EMOJI = [
   [/그릭요거트|요거트|요구르트|요거/, '🥣'],
   [/바나나/, '🍌'],
@@ -1617,6 +1641,12 @@ function normalize(p){
         if(Array.isArray(s.workouts)){
           const w = [...new Set(s.workouts.filter(k => WORKOUT_KEYS.includes(k)))];
           o.workouts = WORKOUT_KEYS.filter(k => w.includes(k));
+        }
+        if(s.workoutSlots && typeof s.workoutSlots === 'object' && !Array.isArray(s.workoutSlots)){
+          // 12-26 시간대별(아침·점심·저녁) 중복 운동 — 빈 목록도 그대로 둔다(러닝 자동 반영을 꺼 둔 상태일 수 있어서)
+          const ws = {};
+          WORKOUT_SLOT_KEYS.forEach(k => { ws[k] = normWorkoutKeys(s.workoutSlots[k]); });
+          o.workoutSlots = ws;
         }
         if(Object.keys(o).length) out[ds] = o;
       });
@@ -2279,10 +2309,13 @@ function footHTML(){
 
 /* =========================================================
    📅 2026-12-25 홈 상단 주간 달력 · 데일리 식사/운동 체크
-   state.dailyCheck[YYYY-MM-DD] = { breakfast, lunch, dinner: ''|'eat'|'skip', workouts: ['run'|'gym'|'pilates'|'walk'|'bath'] }
+   state.dailyCheck[YYYY-MM-DD] = { breakfast, lunch, dinner: ''|'eat'|'skip',
+     workouts: ['run'|'gym'|'pilates'|'walk'|'bath']      ← 예전: 하루 한 묶음 (아침으로 읽는다)
+     workoutSlots: { morning:[...], lunch:[...], dinner:[...] } }  ← 12-26: 아침·점심·저녁 시간대별 중복 체크
    · 끼니 : 미기록 → 'eat'(먹음) → 'skip'(굶음) → 미기록 3상태 순환
    · 밥상 탭(state.meals)에 그 끼니 기록이 있으면 자동 'eat' (직접 'skip' 누른 날은 그게 우선)
-   · 러닝 기록(state.runs)이 있는 날은 🏃‍♀️ 자동 반영 (직접 끄면 그 날은 직접값 우선)
+   · 러닝 기록(state.runs)이 있는 날은 아침 러닝으로 자동 반영 (직접 끄면 그 날은 직접값 우선)
+   · 주간 바 점: 위 3점 = 식사(아침·점심·저녁) / 아래 3점 = 운동(아침 초록·점심 주황·저녁 파랑, 2개↑는 바깥 링)
    ========================================================= */
 const PURE_WORKOUT_KEYS = ['run','gym','pilates','walk'];   // 반신욕(bath)은 케어 — "이번 주 운동 N일"엔 안 센다
 let selectedCheckDate = todayStr();
@@ -2311,18 +2344,53 @@ function mealStateOf(ds, slot){
   return mealSlotHasFood(ds, slot) ? 'eat' : '';
 }
 function autoWorkoutKeys(ds){ return hasRunOn(ds) ? ['run'] : []; }
-function workoutsOf(ds){
+function workoutLabel(k){ const w = WORKOUTS.find(x => x.k === k); return w ? w.l : k; }
+function normWorkoutKeys(arr){
+  const v = Array.isArray(arr) ? arr : [];
+  return WORKOUT_KEYS.filter(k => v.includes(k));
+}
+function emptyWorkoutSlots(){ return { morning:[], lunch:[], dinner:[] }; }
+function autoWorkoutSlots(ds){ return { morning: autoWorkoutKeys(ds), lunch: [], dinner: [] }; }
+function sameWorkoutSlots(a, b){
+  return WORKOUT_SLOT_KEYS.every(k => ((a && a[k]) || []).join(',') === ((b && b[k]) || []).join(','));
+}
+/* 시간대별 운동(아침·점심·저녁) — 예전 workouts 배열은 아침으로, 러닝 기록만 있던 날은 아침 러닝으로 읽는다 */
+function workoutSlotsOf(ds){
+  const out = emptyWorkoutSlots();
   const dc = dailyAll()[ds];
-  if(dc && Array.isArray(dc.workouts)) return dc.workouts.filter(k => WORKOUT_KEYS.includes(k));
-  return autoWorkoutKeys(ds);
+  if(dc && dc.workoutSlots && typeof dc.workoutSlots === 'object' && !Array.isArray(dc.workoutSlots)){
+    WORKOUT_SLOT_KEYS.forEach(k => { out[k] = normWorkoutKeys(dc.workoutSlots[k]); });
+    return out;
+  }
+  if(dc && Array.isArray(dc.workouts)){ out.morning = normWorkoutKeys(dc.workouts); return out; }
+  out.morning = autoWorkoutKeys(ds);
+  return out;
+}
+/* 그 날 체크된 운동 종류(중복 제거) — 주간 '운동 N일' 계산용 */
+function workoutsOf(ds){
+  const sl = workoutSlotsOf(ds);
+  return WORKOUT_KEYS.filter(k => WORKOUT_SLOT_KEYS.some(s => sl[s].includes(k)));
+}
+/* 그 날 체크된 운동 건수 — 같은 운동을 아침·저녁에 또 체크해도 각각 센다 */
+function workoutsCountOf(ds){
+  const sl = workoutSlotsOf(ds);
+  return WORKOUT_SLOT_KEYS.reduce((a, k) => a + sl[k].length, 0);
 }
 function pruneDaily(ds){
   const all = dailyAll();
   const dc = all[ds];
   if(!dc) return;
   const hasMeal = DAILY_MEALS.some(m => dc[m.k] === 'eat' || dc[m.k] === 'skip');
-  const wDirty = Array.isArray(dc.workouts) && dc.workouts.join(',') !== autoWorkoutKeys(ds).join(',');
-  if(!hasMeal && !wDirty) delete all[ds];
+  if(dc.workoutSlots && typeof dc.workoutSlots === 'object' && !Array.isArray(dc.workoutSlots)){
+    const cur = emptyWorkoutSlots();
+    WORKOUT_SLOT_KEYS.forEach(k => { cur[k] = normWorkoutKeys(dc.workoutSlots[k]); });
+    if(sameWorkoutSlots(cur, autoWorkoutSlots(ds))) delete dc.workoutSlots;   // 러닝 자동 반영과 똑같아지면 따로 담지 않는다
+    else dc.workoutSlots = cur;                                             // 빈 시간대만 남은 상태(러닝 자동 반영 꺼 둠)는 그대로 둔다
+    delete dc.workouts;                                                    // 예전 한 묶음 배열은 시간대 기록으로 옮겼다
+  } else if(Array.isArray(dc.workouts) && dc.workouts.join(',') === autoWorkoutKeys(ds).join(',')){
+    delete dc.workouts;
+  }
+  if(!hasMeal && !dc.workoutSlots && !Array.isArray(dc.workouts)) delete all[ds];
 }
 function toggleDailyMeal(ds, slot){
   if(!DAILY_MEALS.some(m => m.k === slot)) return;
@@ -2336,14 +2404,17 @@ function toggleDailyMeal(ds, slot){
   save();
   paintDaily();
 }
-function toggleDailyWorkout(ds, k){
-  if(!WORKOUT_KEYS.includes(k)) return;
+function toggleDailyWorkout(ds, slot, k){
+  if(!WORKOUT_SLOT_KEYS.includes(slot) || !WORKOUT_KEYS.includes(k)) return;
   const all = dailyAll();
   const dc = all[ds] || (all[ds] = {});
-  const cur = workoutsOf(ds);
-  dc.workouts = cur.includes(k)
-    ? cur.filter(x => x !== k)
-    : WORKOUT_KEYS.filter(x => cur.includes(x) || x === k);
+  const cur = workoutSlotsOf(ds);
+  const list = cur[slot];
+  cur[slot] = list.includes(k)
+    ? list.filter(x => x !== k)
+    : WORKOUT_KEYS.filter(x => list.includes(x) || x === k);
+  dc.workoutSlots = cur;
+  delete dc.workouts;
   pruneDaily(ds);
   save();
   paintDaily();
@@ -2355,11 +2426,17 @@ function syncDailyMeals(ds){
   DAILY_MEALS.forEach(m => { if(dc[m.k] === 'skip' && mealSlotHasFood(ds, m.k)) dc[m.k] = 'eat'; });
   pruneDaily(ds);
 }
-/* 러닝 기록을 저장한 날의 직접 체크 목록에 'run'을 더해 준다 */
+/* 러닝 기록을 저장한 날의 직접 체크 목록에 'run'을 더해 준다 (시간대 기록이 있으면 아침에) */
 function syncDailyRun(ds){
   const dc = dailyAll()[ds];
   if(!dc) return;
-  if(Array.isArray(dc.workouts) && !dc.workouts.includes('run')){
+  if(dc.workoutSlots && typeof dc.workoutSlots === 'object' && !Array.isArray(dc.workoutSlots)){
+    const cur = workoutSlotsOf(ds);
+    if(!WORKOUT_SLOT_KEYS.some(s => cur[s].includes('run'))){
+      cur.morning = WORKOUT_KEYS.filter(k => cur.morning.includes(k) || k === 'run');
+      dc.workoutSlots = cur;
+    }
+  } else if(Array.isArray(dc.workouts) && !dc.workouts.includes('run')){
     dc.workouts = WORKOUT_KEYS.filter(k => dc.workouts.includes(k) || k === 'run');
   }
   pruneDaily(ds);
@@ -2394,27 +2471,33 @@ function dailyTopHTML(){
   const curWeek = checkWeekStart === mondayOf(t);
   const sel = selectedCheckDate;
   const wdName = wdOf(sel);
-  const selWks = workoutsOf(sel);
+  const selSlots = workoutSlotsOf(sel);
   const isToday = sel === t;
   const eatN = DAILY_MEALS.filter(m => mealStateOf(sel, m.k) === 'eat').length;
   const skipN = DAILY_MEALS.filter(m => mealStateOf(sel, m.k) === 'skip').length;
+  const selWorkN = WORKOUT_SLOT_KEYS.reduce((a, k) => a + selSlots[k].length, 0);
   const weekWord = curWeek ? '이번 주' : '이 주';
   const weekWorkDays = days.filter(ds => workoutsOf(ds).some(k => PURE_WORKOUT_KEYS.includes(k))).length;
   const weekBath = days.filter(ds => workoutsOf(ds).includes('bath')).length;
+  const weekWorkN = days.reduce((a, ds) => a + workoutsCountOf(ds), 0);
   const weekEat = days.reduce((a, ds) => a + DAILY_MEALS.filter(m => mealStateOf(ds, m.k) === 'eat').length, 0);
   const strip = days.map((ds, i) => {
-    const w = workoutsOf(ds);
+    const wsl = workoutSlotsOf(ds);
     const dots = DAILY_MEALS.map(m => {
       const st = mealStateOf(ds, m.k);
       return '<i class="' + m.k + (st === 'eat' ? ' on' : '') + (st === 'skip' ? ' skip' : '') + '"></i>';
     }).join('');
-    const wicons = WORKOUTS.filter(x => w.includes(x.k)).map(x => '<span>' + x.e + '</span>').join('');
+    const wdots = WORKOUT_SLOTS.map(sl => {
+      const n = wsl[sl.k].length;
+      return '<i class="' + sl.k + (n ? ' on' : '') + (n >= 2 ? ' multi' : '') + '"></i>';
+    }).join('');
+    const wdesc = WORKOUT_SLOTS.filter(sl => wsl[sl.k].length).map(sl => sl.l + ' ' + wsl[sl.k].map(workoutLabel).join('·')).join(', ');
     const cls = ['dc-day', i === 5 ? 'sat' : '', i === 6 ? 'sun' : '', ds === t ? 'today' : '', ds === sel ? 'sel' : '', ds > t ? 'future' : ''].filter(Boolean).join(' ');
-    return '<button type="button" class="' + cls + '" data-act="dc-pick" data-day="' + ds + '" aria-pressed="' + (ds === sel) + '" aria-label="' + fmtMD(ds) + ' ' + wdOf(ds) + '요일 선택">' +
+    return '<button type="button" class="' + cls + '" data-act="dc-pick" data-day="' + ds + '" aria-pressed="' + (ds === sel) + '" aria-label="' + fmtMD(ds) + ' ' + wdOf(ds) + '요일' + (wdesc ? ' · 운동 ' + wdesc : '') + ' 선택">' +
       '<span class="wd">' + wdOf(ds) + '</span>' +
       '<span class="dn">' + parseYMD(ds).getDate() + '</span>' +
-      '<span class="dc-dots">' + dots + '</span>' +
-      '<span class="dc-wi' + (w.length >= 3 ? ' many' : '') + '">' + (wicons || '<em>·</em>') + '</span>' +
+      '<span class="dc-dots" aria-hidden="true">' + dots + '</span>' +
+      '<span class="dc-wdots" aria-hidden="true">' + wdots + '</span>' +
     '</button>';
   }).join('');
   const mealBtns = DAILY_MEALS.map(m => {
@@ -2423,11 +2506,19 @@ function dailyTopHTML(){
     return '<button type="button" class="dc-btn meal ' + m.k + (st === 'eat' ? ' on' : '') + (st === 'skip' ? ' skip' : '') + '" data-act="dc-meal" data-slot="' + m.k + '" aria-pressed="' + (st ? 'true' : 'false') + '" aria-label="' + m.l + ' ' + label + '">' +
       '<span class="e">' + m.e + '</span>' + m.l + (st === 'skip' ? '<i class="tk">✕</i>' : '<i class="tk">✓</i>') + '</button>';
   }).join('');
-  const workBtns = WORKOUTS.map(w => {
-    const on = selWks.includes(w.k);
-    return '<button type="button" class="dc-btn work ' + w.k + (on ? ' on' : '') + (w.k === 'bath' ? ' care' : '') + '" data-act="dc-work" data-k="' + w.k + '" aria-pressed="' + on + '">' +
-      '<span class="e">' + w.e + '</span>' + w.l + '<i class="tk">✓</i></button>';
+  const workRows = WORKOUT_SLOTS.map(sl => {
+    const list = selSlots[sl.k];
+    const chips = WORKOUTS.map(w => {
+      const on = list.includes(w.k);
+      return '<button type="button" class="dc-wchip ' + w.k + (on ? ' on' : '') + '" data-act="dc-work" data-slot="' + sl.k + '" data-k="' + w.k + '" aria-pressed="' + on + '" aria-label="' + sl.l + ' ' + w.l + (on ? ' 체크됨' : ' 체크') + '">' +
+        '<span class="e">' + w.e + '</span><span class="l">' + (w.s || w.l) + '</span></button>';
+    }).join('');
+    return '<div class="dc-wrow ' + sl.k + (list.length ? ' has' : '') + '">' +
+      '<span class="dc-wslot ' + sl.k + (list.length ? ' on' : '') + '" aria-hidden="true"><span class="e">' + sl.e + '</span>' + sl.l + '</span>' +
+      '<div class="dc-wchips">' + chips + '</div>' +
+    '</div>';
   }).join('');
+  const wsum = (weekWorkDays ? '운동 ' + weekWorkDays + '일' + (weekWorkN ? ' · ' + weekWorkN + '개' : '') : (weekWorkN ? weekWorkN + '개' : '운동 0일')) + (weekBath ? ' · 🛁 ' + weekBath + '회' : '');
   const y = parseYMD(sel);
   const dayLabel = (y.getMonth() + 1) + '.' + pad2(y.getDate());
   return '<div class="dc-week" role="group" aria-label="주간 달력">' +
@@ -2440,6 +2531,10 @@ function dailyTopHTML(){
       '</div>' +
     '</div>' +
     '<div class="dc-strip">' + strip + '</div>' +
+    '<div class="dc-legend" aria-hidden="true">' +
+      '<span><b>🍚 위 식사</b><i style="background:#E9B035"></i>아침<i style="background:#E2703C"></i>점심<i style="background:#8B80C8"></i>저녁</span>' +
+      '<span><b>💪 아래 운동</b><i style="background:#6BB07C"></i>아침<i style="background:#E2703C"></i>점심<i style="background:#5A8FC7"></i>저녁<span class="lg-ring"></span>2개↑</span>' +
+    '</div>' +
   '</div>' +
   '<div class="dc-card">' +
     '<div class="dc-head">' +
@@ -2448,10 +2543,10 @@ function dailyTopHTML(){
     '</div>' +
     '<div class="dc-lab"><b>🍚 식사</b><span>탭할 때마다 먹음 → 굶음 → 미기록</span></div>' +
     '<div class="dc-meals">' + mealBtns + '</div>' +
-    '<div class="dc-lab"><b>💪 운동 · 케어</b><span>한 날 여러 개 켤 수 있어요</span></div>' +
-    '<div class="dc-works">' + workBtns + '</div>' +
+    '<div class="dc-lab"><b>💪 운동 · 케어' + (selWorkN ? ' <em class="dc-wcnt">' + (isToday ? '오늘' : '이 날') + ' ' + selWorkN + '개</em>' : '') + '</b><span>시간대마다 여러 개 체크 OK</span></div>' +
+    workRows +
     '<div class="dc-badge">' +
-      '<span>💪 ' + weekWord + ' 운동 ' + weekWorkDays + '일' + (weekBath ? ' · 🛁 ' + weekBath + '회' : '') + '</span>' +
+      '<span>💪 ' + weekWord + ' ' + wsum + '</span>' +
       '<span>✅ ' + weekWord + ' 식사 ' + weekEat + '/' + (days.length * 3) + '</span>' +
     '</div>' +
   '</div>';
@@ -4260,7 +4355,7 @@ document.addEventListener('click', e => {
     case 'dc-week': shiftCheckWeek(el.dataset.n); break;
     case 'dc-today': goCheckToday(); break;
     case 'dc-meal': toggleDailyMeal(selectedCheckDate, el.dataset.slot); break;
-    case 'dc-work': toggleDailyWorkout(selectedCheckDate, el.dataset.k); break;
+    case 'dc-work': toggleDailyWorkout(selectedCheckDate, el.dataset.slot, el.dataset.k); break;
     case 'check': {
       const k = el.dataset.k;
       if(state.checks[k]) delete state.checks[k]; else state.checks[k] = true;
