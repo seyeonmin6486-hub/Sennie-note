@@ -1063,6 +1063,23 @@ input,select,textarea{font-family:"Gowun Dodum",sans-serif}
 .rquote .sec-bar-t{font-size:13px;color:#8A5A26}
 .rquote.closed > .sec-bar{padding-bottom:0}
 .preg-sec-bar{font-size:13.5px}
+
+/* =========================================================
+   💬 2026-12-27 핏&케어 v33
+   · 러닝 명언 좌우 넘기기(‹ ›) — 파스텔 스티커 버튼
+   · 명언(fit-quote)·코치 브리핑(fit-coach)은 🏃 러닝 탭 맨 위(명언 → 코치)로
+   ========================================================= */
+.rq-body{display:flex;align-items:center;gap:8px}
+.rq-main{flex:1;min-width:0}
+.rq-main > .rq-text:first-child{margin-top:0}
+.rq-arrow{flex:none;width:31px;height:31px;padding:0 0 2px;border-radius:12px;border:1.8px solid var(--cocoa);background:var(--card);color:var(--cocoa);font-family:"Jua",sans-serif;font-size:17px;line-height:1;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 2px 0 var(--cocoa);transition:transform .1s ease,background .14s ease,box-shadow .1s ease}
+.rq-arrow:hover{background:#FFF0DC}
+.rq-arrow:active{transform:translateY(2px);box-shadow:0 0 0 var(--cocoa);background:var(--candy)}
+.rq-arrow:focus-visible{outline:2px solid var(--orange-d);outline-offset:2px}
+.rq-count{margin-top:6px;text-align:center;font-family:"Gowun Dodum",sans-serif;font-size:9.5px;font-weight:700;letter-spacing:.04em;color:#B08A5E;line-height:1.3}
+@keyframes rqPop{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+.rq-pop{animation:rqPop .2s ease}
+#page-run > .rquote:first-child{margin-top:2px}
 </style>
 </head>
 <body>
@@ -1626,7 +1643,7 @@ const SEED = {
   routine: { items: [], edit: {}, done: {}, memo: {}, hidden: [] },
   meals: {},
   dailyCheck: {},
-  ui: { installHidden:false, monthRange:'6', homeMode:'fit', secClosed:{} }
+  ui: { installHidden:false, monthRange:'6', homeMode:'fit', secClosed:{}, quote:null }
 };
 
 /* 🍽️ 밥상 탭 — 끼니 4칸 · 빠른 칩 · 음식 이름 → 이모지 매칭 */
@@ -2943,9 +2960,7 @@ function homeFitHTML(){
   const nr = nextRace();
   const d = nr ? raceDays(nr) : null;
   const hid = 'fit-summary';
-  return quoteHTML() +
-    coachBriefHTML() +
-    '<div id="home-daily">' + dailyTopHTML() + '</div>' +
+  return '<div id="home-daily">' + dailyTopHTML() + '</div>' +
     '<div class="sec-block' + (secIsClosed(hid) ? ' closed' : '') + '" data-sec-card="' + hid + '" style="margin-top:12px">' +
       '<div class="sec-hrow">' +
         secBarBtn(hid, '🏃‍♀️ 운동 · 다이어트') +
@@ -3334,22 +3349,55 @@ const RUN_QUOTES = [
   { kr:'다리보다 먼저 포기하는 건 머리다. 계속 가라.', en:'Your legs are not giving out. Your head is giving up. Keep going.', by:'러닝 격언' },
   { kr:'가장 어려운 한 걸음은 문을 나서는 첫 걸음이다.', en:'The hardest step for a runner is the first one out the door.', by:'러닝 격언' }
 ];
-function quoteOfDay(){
+function quoteOfDayIdx(){
   const d = parseYMD(todayStr());
   const doy = Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 86400000);
-  return RUN_QUOTES[doy % RUN_QUOTES.length];
+  return doy % RUN_QUOTES.length;
+}
+/* ‹ › 로 넘긴 번호는 state.ui.quote = { date, i } 로 하루 동안 유지 — 날이 바뀌면 오늘의 명언으로 돌아간다 */
+function quoteIdxNow(){
+  const n = RUN_QUOTES.length;
+  const q = state.ui && state.ui.quote;
+  if(q && q.date === todayStr() && Number.isInteger(q.i)) return ((q.i % n) + n) % n;
+  return quoteOfDayIdx();
+}
+function quoteOfDay(){ return RUN_QUOTES[quoteIdxNow()]; }
+function quoteInnerHTML(q){
+  return '<div class="rq-text">“' + esc(q.kr) + '”</div>' +
+    '<div class="rq-by">— ' + esc(q.by) + '</div>' +
+    '<div class="rq-en">' + esc(q.en) + '</div>';
 }
 function quoteHTML(){
-  const q = quoteOfDay();
+  const n = RUN_QUOTES.length;
+  const i = quoteIdxNow();
   const id = 'fit-quote';
   return '<div class="rquote' + (secIsClosed(id) ? ' closed' : '') + '" data-sec-card="' + id + '">' +
     secBarBtn(id, '💬 오늘의 러닝 명언') +
     secWrapOpen(id,
-      '<div class="rq-text">“' + esc(q.kr) + '”</div>' +
-      '<div class="rq-by">— ' + esc(q.by) + '</div>' +
-      '<div class="rq-en">' + esc(q.en) + '</div>'
+      '<div class="rq-body">' +
+        '<button type="button" class="rq-arrow" data-act="quote-step" data-dir="-1" aria-label="이전 러닝 명언" aria-controls="rq-main">‹</button>' +
+        '<div class="rq-main" id="rq-main" aria-live="polite">' + quoteInnerHTML(RUN_QUOTES[i]) + '</div>' +
+        '<button type="button" class="rq-arrow" data-act="quote-step" data-dir="1" aria-label="다음 러닝 명언" aria-controls="rq-main">›</button>' +
+      '</div>' +
+      '<div class="rq-count" id="rq-count">' + (i + 1) + ' / ' + n + '</div>'
     ) +
   '</div>';
+}
+/* ‹ › 클릭 — 접기/펼치기 바(.sec-bar)와 겹치지 않게 stopPropagation 후 제자리에서 내용만 바꾼다 */
+function stepQuote(dir){
+  const n = RUN_QUOTES.length;
+  const i = ((quoteIdxNow() + (dir < 0 ? -1 : 1)) % n + n) % n;
+  state.ui.quote = { date: todayStr(), i: i };
+  save();
+  const main = document.getElementById('rq-main');
+  if(main){
+    main.innerHTML = quoteInnerHTML(RUN_QUOTES[i]);
+    main.classList.remove('rq-pop');
+    void main.offsetWidth;
+    main.classList.add('rq-pop');
+  }
+  const cnt = document.getElementById('rq-count');
+  if(cnt) cnt.textContent = (i + 1) + ' / ' + n;
 }
 function trainCoachMsg(){
   const t = todayStr();
@@ -3421,6 +3469,8 @@ function renderRun(){
     ? '<div class="empty"><span class="em">🏃‍♀️</span><b>실내(트레드밀) 기록이 아직 없어요</b>러닝 환경을 ‘실내’로 골라 기록해 보세요</div>'
     : '<div class="empty"><span class="em">🏃‍♀️</span><b>아직 러닝 기록이 없어요</b>오늘 달린 거리를 남겨 보세요</div>';
   $('#page-run').innerHTML =
+    quoteHTML() +
+    coachBriefHTML() +
     '<div class="card" style="padding:15px">' +
       '<div style="display:flex;align-items:center;justify-content:space-between">' +
         '<div><div class="lab" style="font-size:10.5px;font-weight:800;color:#B7A392">이번 달 마일리지</div>' +
@@ -4708,6 +4758,11 @@ document.addEventListener('click', e => {
     case 'day': openDay(day); break;
     case 'run-filter': state.ui.runFilter = el.dataset.fenv; save(); renderRun(); break;
     case 'month-range': state.ui.monthRange = el.dataset.range === 'all' ? 'all' : '6'; save(); renderRun(); break;
+    case 'quote-step': {
+      e.stopPropagation();   // 접기/펼치기 바(.sec-bar) 클릭과 섞이지 않게
+      stepQuote(Number(el.dataset.dir));
+      break;
+    }
     case 'home-mode': setHomeMode(el.dataset.mode); break;
     case 'dc-pick': pickCheckDate(day); break;
     case 'mc-pick': pickCheckDate(day); break;
