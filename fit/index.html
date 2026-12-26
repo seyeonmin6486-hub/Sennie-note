@@ -1481,7 +1481,7 @@ const SEED = {
   races: [
     { id:'race-20261205', date:'2026-12-05', name:'2026 울산 어울런', dist:'10km', place:'울산 태화강 남구 둔치', memo:'08:00 집결 · 09:30 출발 · 신분증/텀블러 지참' },
     { id:'race-20270327', date:'2027-03-27', name:'제24회 태화강 국제마라톤대회', dist:'하프 21.0975km', place:'울산 태화강국가정원 야외공연장', memo:'08:30 하프 출발 · 2027.01.01 접수 시작' },
-    { id:'race-20270411', date:'2027-04-11', name:'2027 울산 고래마라톤', dist:'10km', place:'울산 태화강 둔치(태화교 밑)', regNo:'J2E8L3', fee:'30,000원', status:'입금대기 / 신청완료', memo:'티셔츠 105(LL) · 농협 민세연94' }
+    { id:'race-20270411', date:'2027-04-11', name:'2027 울산 고래마라톤', dist:'10km', place:'울산 태화강 둔치(태화교 밑)', regNo:'J2E8L3', fee:'30,000원', status:'최종 접수 완료', memo:'티셔츠 105(LL) · 농협 민세연94' }
   ],
   companions: [],
   places: [],
@@ -1636,7 +1636,10 @@ const SEED_SHOE_KEY = 'senniFit.seed20261205_shoe2';
 /* 2027-04-11 2027 울산 고래마라톤 10km — 신청서 제출 완료(신청번호 J2E8L3 · 입금 대기)를 예정 대회에 한 번은 넣어 준다
    (한 번 넣은 뒤에는 사용자가 고치거나 지워도 다시 넣지 않는다) */
 const SEED_RACE_KEY = 'senniFit.seed20270411';
-const SEED_RACE_0411 = { id:'race-20270411', date:'2027-04-11', name:'2027 울산 고래마라톤', dist:'10km', place:'울산 태화강 둔치(태화교 밑)', regNo:'J2E8L3', fee:'30,000원', status:'입금대기 / 신청완료', memo:'티셔츠 105(LL) · 농협 민세연94' };
+const SEED_RACE_0411 = { id:'race-20270411', date:'2027-04-11', name:'2027 울산 고래마라톤', dist:'10km', place:'울산 태화강 둔치(태화교 밑)', regNo:'J2E8L3', fee:'30,000원', status:'최종 접수 완료', memo:'티셔츠 105(LL) · 농협 민세연94' };
+/* 2026-12-26 입금 확인 완료 — 이미 위 대회가 들어가 있는 폰에서도 상태만 한 번 '입금대기 / 신청완료' → '최종 접수 완료'로 올린다
+   (대회를 지웠으면 그대로 두고, 상태가 아직 입금대기일 때만 바꾼다) */
+const SEED_RACE_PAID_KEY = 'senniFit.seed20270411_paid';
 function load(){
   try{
     const raw = localStorage.getItem(KEY);
@@ -1676,6 +1679,20 @@ function load(){
       try{
         if(raceMerged) localStorage.setItem(KEY, JSON.stringify(st));
         localStorage.setItem(SEED_RACE_KEY, '1');
+      }catch(e){}
+    }
+    let paidDone = false;
+    try{ paidDone = localStorage.getItem(SEED_RACE_PAID_KEY) === '1'; }catch(e){}
+    if(!paidDone){
+      let paidFixed = false;
+      const pr = (st.races || []).find(x => x && (x.id === SEED_RACE_0411.id || (x.date === SEED_RACE_0411.date && x.name === SEED_RACE_0411.name)));
+      if(pr && pr.status === '입금대기 / 신청완료'){
+        pr.status = '최종 접수 완료';
+        paidFixed = true;
+      }
+      try{
+        if(paidFixed) localStorage.setItem(KEY, JSON.stringify(st));
+        localStorage.setItem(SEED_RACE_PAID_KEY, '1');
       }catch(e){}
     }
     return st;
