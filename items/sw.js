@@ -1,5 +1,5 @@
 /* 센니&쿵야 위시템 service worker */
-const CACHE = 'senni-items-v8';
+const CACHE = 'senni-items-v9';
 const ASSETS = [
   './',
   './index.html',
@@ -14,6 +14,7 @@ const ASSETS = [
   './img/i-daiso-drawer.jpg',
   './img/i-daiso-9cut-frame.jpg',
   './img/i-daiso-nail-pusher.jpg',
+  './img/i-daiso-stamp-punch.jpg',
   './img/i-s2pong-topper.jpg',
   './assets/kolon-antarctica.jpg',
   './assets/bath-mesh-shelf.jpg',
