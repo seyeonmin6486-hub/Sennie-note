@@ -887,20 +887,16 @@ input,select,textarea{font-family:"Gowun Dodum",sans-serif}
 .dc-dots i.lunch.on{background:#E2703C}
 .dc-dots i.dinner.on{background:#8B80C8}
 .dc-dots i.skip{background:transparent;border:1.5px solid #C9B8A8;box-sizing:border-box}
-/* 12-26 운동 점 — 아침·점심·저녁 3점(식사 점과 위아래 같은 위치) · 시간대 색 · 2개 이상 겹치면 바깥 링 */
-.dc-wdots{display:flex;align-items:center;justify-content:center;gap:5px;margin:4px 0 1px;height:9px}
-.dc-wdots i{display:block;width:6px;height:6px;border-radius:99px;background:#EFE1D4;flex:none}
-.dc-wdots i.morning.on{background:#6BB07C}
-.dc-wdots i.lunch.on{background:#E2703C}
-.dc-wdots i.dinner.on{background:#5A8FC7}
-.dc-wdots i.multi.morning{outline:1.1px solid #6BB07C;outline-offset:1.1px}
-.dc-wdots i.multi.lunch{outline:1.1px solid #E2703C;outline-offset:1.1px}
-.dc-wdots i.multi.dinner{outline:1.1px solid #5A8FC7;outline-offset:1.1px}
+/* 12-26 운동 아이콘 — 아침·점심·저녁 3칸(식사 3점과 위아래 같은 3열)에 그 시간대에 체크한 운동 이모지를 보여 준다 (없으면 옅은 점) */
+.dc-wslots{display:flex;align-items:center;justify-content:center;margin:2px 0 0;height:12px;line-height:1;font-size:10px;letter-spacing:-.08em;white-space:nowrap}
+.dc-wcell{flex:0 0 auto;min-width:11px;display:inline-flex;align-items:center;justify-content:center;height:12px;line-height:1}
+.dc-wslots.tight .dc-wcell{min-width:4px}
+.dc-wcell .em{display:inline-block;font-style:normal;font-size:1em;line-height:1}
+.dc-wcell .ph{display:block;width:4px;height:4px;border-radius:99px;background:#EFE1D4;flex:none}
 .dc-legend{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:8px;padding-top:7px;border-top:1px dashed #EAD7C2;font-family:"Gowun Dodum",sans-serif;font-size:9px;font-weight:700;color:#8A7566;line-height:1.25;letter-spacing:-.03em;white-space:nowrap}
 .dc-legend span{display:inline-flex;align-items:center;white-space:nowrap}
 .dc-legend b{font-weight:700;color:#6B5244;margin-right:2px}
 .dc-legend i{display:inline-block;width:5.5px;height:5.5px;border-radius:99px;margin:0 2px 0 4px;flex:none}
-.dc-legend .lg-ring{display:inline-block;width:5.5px;height:5.5px;border-radius:99px;margin:0 3px 0 5px;flex:none;background:#B9A28F;outline:1px solid #B9A28F;outline-offset:1px}
 .dc-card{background:linear-gradient(168deg,#FFFDF9 0%,#FFF5E8 100%);border:2px solid var(--cocoa);border-radius:20px;box-shadow:0 3px 0 var(--cocoa);padding:11px 12px 12px}
 .dc-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:2px}
 .dc-date{font-family:"Jua",sans-serif;font-size:16px;color:var(--cocoa);display:flex;align-items:center;gap:5px;line-height:1.25}
@@ -919,14 +915,13 @@ input,select,textarea{font-family:"Gowun Dodum",sans-serif}
 .dc-wslot.morning.on{background:#EAF7E7;border-color:#6BB07C;color:#356B3D}
 .dc-wslot.lunch.on{background:#FFE9DE;border-color:#E2703C;color:#8A3F14}
 .dc-wslot.dinner.on{background:#E8F2FB;border-color:#5A8FC7;color:#2F5F8F}
-.dc-wchips{display:grid;grid-template-columns:repeat(5,1fr);gap:3px}
+.dc-wchips{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
 .dc-wchip{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:0;padding:7px 1px 6px;border:1.6px solid var(--line2);background:#FFFDF8;border-radius:11px;font-family:"Jua",sans-serif;font-size:10.5px;color:#9B8574;line-height:1.1;white-space:nowrap;transition:transform .1s ease}
 .dc-wchip:active{transform:scale(.94)}
 .dc-wchip .e{font-size:14px;line-height:1.05}
 .dc-wchip.run.on{background:#EAF7E7;border-color:#6BB07C;color:#356B3D;box-shadow:0 2px 0 #6BB07C}
 .dc-wchip.gym.on{background:#FFE9DE;border-color:#E2703C;color:#8A3F14;box-shadow:0 2px 0 #E2703C}
 .dc-wchip.pilates.on{background:#FDEBF2;border-color:#E07BA2;color:#8B3B5C;box-shadow:0 2px 0 #E07BA2}
-.dc-wchip.walk.on{background:#E8F2FB;border-color:#5A8FC7;color:#2F5F8F;box-shadow:0 2px 0 #5A8FC7}
 .dc-wchip.bath.on{background:#E5F5F2;border-color:#4FA79A;color:#2F766B;box-shadow:0 2px 0 #4FA79A}
 .dc-btn{display:flex;align-items:center;justify-content:center;gap:4px;min-width:0;border:1.8px solid var(--line2);background:#FFFDF8;border-radius:13px;padding:10px 4px;font-family:"Jua",sans-serif;font-size:12.5px;color:#9B8574;line-height:1.2;white-space:nowrap;transition:transform .1s ease}
 .dc-btn:active{transform:scale(.96)}
@@ -1531,12 +1526,11 @@ const WORKOUTS = [
   { k:'run',     e:'🏃‍♀️', l:'러닝',     s:'러닝' },
   { k:'gym',     e:'🏋️‍♀️', l:'헬스',     s:'헬스' },
   { k:'pilates', e:'🧘‍♀️', l:'필테',     s:'필테' },
-  { k:'walk',    e:'🚶‍♀️', l:'걷기·계단', s:'걷기' },
   { k:'bath',    e:'🛁',    l:'반신욕',   s:'반신욕', care:true }
 ];
 const WORKOUT_KEYS = WORKOUTS.map(w => w.k);
 /* 12-26 아침·점심·저녁 시간대별 중복 운동 체크 — state.dailyCheck[ds].workoutSlots = { morning:[...], lunch:[...], dinner:[...] }
-   점 색은 시간대(아침 초록 · 점심 주황 · 저녁 파랑) — 주간 바 아래 점과 같은 색 */
+   각 운동 이모지(러닝·헬스·필테·반신욕 4종) — 주간 바 아래 시간대 칸에 체크한 운동 이모지를 그대로 보여 준다 */
 const WORKOUT_SLOTS = [
   { k:'morning', e:'🌅', l:'아침', c:'#6BB07C' },
   { k:'lunch',   e:'☀️', l:'점심', c:'#E2703C' },
@@ -2310,14 +2304,15 @@ function footHTML(){
 /* =========================================================
    📅 2026-12-25 홈 상단 주간 달력 · 데일리 식사/운동 체크
    state.dailyCheck[YYYY-MM-DD] = { breakfast, lunch, dinner: ''|'eat'|'skip',
-     workouts: ['run'|'gym'|'pilates'|'walk'|'bath']      ← 예전: 하루 한 묶음 (아침으로 읽는다)
+     workouts: ['run'|'gym'|'pilates'|'bath']              ← 예전: 하루 한 묶음 (아침으로 읽는다)
      workoutSlots: { morning:[...], lunch:[...], dinner:[...] } }  ← 12-26: 아침·점심·저녁 시간대별 중복 체크
    · 끼니 : 미기록 → 'eat'(먹음) → 'skip'(굶음) → 미기록 3상태 순환
    · 밥상 탭(state.meals)에 그 끼니 기록이 있으면 자동 'eat' (직접 'skip' 누른 날은 그게 우선)
    · 러닝 기록(state.runs)이 있는 날은 아침 러닝으로 자동 반영 (직접 끄면 그 날은 직접값 우선)
-   · 주간 바 점: 위 3점 = 식사(아침·점심·저녁) / 아래 3점 = 운동(아침 초록·점심 주황·저녁 파랑, 2개↑는 바깥 링)
+   · 주간 바: 위 3점 = 식사(아침·점심·저녁) / 아래 3칸 = 시간대별 운동 이모지(없으면 옅은 점, 2개↑는 나란히 작게)
+   · 12-26 걷기·계단(walk)은 목록에서 뺐다 — 옛 데이터에 남은 walk 키는 normWorkoutKeys가 조용히 걸러 낸다(에러 없음)
    ========================================================= */
-const PURE_WORKOUT_KEYS = ['run','gym','pilates','walk'];   // 반신욕(bath)은 케어 — "이번 주 운동 N일"엔 안 센다
+const PURE_WORKOUT_KEYS = ['run','gym','pilates'];   // 반신욕(bath)은 케어 — "이번 주 운동 N일"엔 안 센다
 let selectedCheckDate = todayStr();
 let checkWeekStart = mondayOf(selectedCheckDate);
 
@@ -2345,6 +2340,7 @@ function mealStateOf(ds, slot){
 }
 function autoWorkoutKeys(ds){ return hasRunOn(ds) ? ['run'] : []; }
 function workoutLabel(k){ const w = WORKOUTS.find(x => x.k === k); return w ? w.l : k; }
+function workoutEmoji(k){ const w = WORKOUTS.find(x => x.k === k); return w ? w.e : ''; }
 function normWorkoutKeys(arr){
   const v = Array.isArray(arr) ? arr : [];
   return WORKOUT_KEYS.filter(k => v.includes(k));
@@ -2465,6 +2461,13 @@ function paintDaily(){
   if(box){ box.innerHTML = dailyTopHTML(); return; }
   if(state.ui.homeMode !== 'preg') renderHome();
 }
+/* 창 너비가 바뀌면(가로 회전·창 조절) 주간 바 운동 이모지 크기를 그 폭에 맞게 다시 맞춘다 */
+let fitDailyW = window.innerWidth;
+window.addEventListener('resize', () => {
+  if(window.innerWidth === fitDailyW) return;
+  fitDailyW = window.innerWidth;
+  if(document.getElementById('home-daily')) paintDaily();
+});
 function dailyTopHTML(){
   const t = todayStr();
   const days = weekDays(checkWeekStart);
@@ -2487,9 +2490,27 @@ function dailyTopHTML(){
       const st = mealStateOf(ds, m.k);
       return '<i class="' + m.k + (st === 'eat' ? ' on' : '') + (st === 'skip' ? ' skip' : '') + '"></i>';
     }).join('');
-    const wdots = WORKOUT_SLOTS.map(sl => {
-      const n = wsl[sl.k].length;
-      return '<i class="' + sl.k + (n ? ' on' : '') + (n >= 2 ? ' multi' : '') + '"></i>';
+    /* 주간 바 아래 운동 — 시간대 3칸(아침·점심·저녁)에 체크한 운동 이모지를 나란히.
+       없으면 옅은 점(4px), 1개 10px · 2개↑ 8.5px에서 시작해 그 날 칸 안쪽 폭을 넘지 않게 0.5px씩 줄인다.
+       이모지가 많아 자리가 모자라면 빈 칸 점 자리도 11px → 4px로 좁힌다(tight) */
+    const wcnts = WORKOUT_SLOTS.map(sl => wsl[sl.k].length);
+    const wmax = Math.max(0, ...wcnts);
+    const wday = document.querySelector('.dc-day');
+    const wlim = (wday ? wday.clientWidth : Math.round((Math.min(window.innerWidth, 480) - 92) / 7)) - 2;   // 그 날 칸 안쪽 폭(첫 렌더는 화면 폭으로 어림)
+    const wrowW = (f, ph) => wcnts.reduce((a, n) => a + (n ? Math.max(ph, n * f * 1.18) : ph), 0);   // 이모지 실폭 ≈ 1.18em
+    const wfs0 = wmax >= 2 ? 8.5 : 10;
+    let wfs = wfs0, wtight = false;
+    while(wfs > 7 && wrowW(wfs, 11) > wlim) wfs -= 0.5;
+    if(wrowW(wfs, 11) > wlim){
+      wtight = true; wfs = wfs0;
+      while(wfs > 3.5 && wrowW(wfs, 4) > wlim) wfs -= 0.5;
+    }
+    const wicons = WORKOUT_SLOTS.map(sl => {
+      const keys = wsl[sl.k];
+      const inner = keys.length
+        ? keys.map(k => '<span class="em">' + workoutEmoji(k) + '</span>').join('')
+        : '<span class="ph"></span>';
+      return '<span class="dc-wcell ' + sl.k + (keys.length ? ' has' : '') + '">' + inner + '</span>';
     }).join('');
     const wdesc = WORKOUT_SLOTS.filter(sl => wsl[sl.k].length).map(sl => sl.l + ' ' + wsl[sl.k].map(workoutLabel).join('·')).join(', ');
     const cls = ['dc-day', i === 5 ? 'sat' : '', i === 6 ? 'sun' : '', ds === t ? 'today' : '', ds === sel ? 'sel' : '', ds > t ? 'future' : ''].filter(Boolean).join(' ');
@@ -2497,7 +2518,7 @@ function dailyTopHTML(){
       '<span class="wd">' + wdOf(ds) + '</span>' +
       '<span class="dn">' + parseYMD(ds).getDate() + '</span>' +
       '<span class="dc-dots" aria-hidden="true">' + dots + '</span>' +
-      '<span class="dc-wdots" aria-hidden="true">' + wdots + '</span>' +
+      '<span class="dc-wslots' + (wtight ? ' tight' : '') + '" style="font-size:' + wfs + 'px" aria-hidden="true">' + wicons + '</span>' +
     '</button>';
   }).join('');
   const mealBtns = DAILY_MEALS.map(m => {
@@ -2533,7 +2554,7 @@ function dailyTopHTML(){
     '<div class="dc-strip">' + strip + '</div>' +
     '<div class="dc-legend" aria-hidden="true">' +
       '<span><b>🍚 위 식사</b><i style="background:#E9B035"></i>아침<i style="background:#E2703C"></i>점심<i style="background:#8B80C8"></i>저녁</span>' +
-      '<span><b>💪 아래 운동</b><i style="background:#6BB07C"></i>아침<i style="background:#E2703C"></i>점심<i style="background:#5A8FC7"></i>저녁<span class="lg-ring"></span>2개↑</span>' +
+      '<span><b>💪 아래 운동</b>아침·점심·저녁 아이콘</span>' +
     '</div>' +
   '</div>' +
   '<div class="dc-card">' +
