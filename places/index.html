@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>센니&amp;쿵야 위시맵 · 스페셜티·웰니스</title>
-<meta name="description" content="센니&쿵야 위시맵 — 가고 싶은 맛집·카페·쇼핑·놀거리·숙소·온천·마사지·의료·명소를 지도에 꽂아두고, 전국 스페셜티 커피맵과 웰니스 숙박 카탈로그까지 함께 보는 위시 리스트">
+<meta name="description" content="센니&쿵야 위시맵 — 가고 싶은 맛집·카페·쇼핑·놀거리·숙소·온천·마사지·의료·명소를 지도에 꽂아두고, 전국 스페셜티 커피맵·웰니스 숙박 카탈로그·울산 AI 픽까지 함께 보는 위시 리스트">
 <meta name="theme-color" content="#FFF6F8">
 <meta name="color-scheme" content="light">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -80,8 +80,8 @@ a{text-decoration:none}
 .snav-a:active{transform:translateY(1px);box-shadow:0 1px 0 var(--cocoa)}
 
 /* ── 모드 전환 (위시 / 스페셜티 / 웰니스 / 같이 보기) ── */
-.modeseg{display:flex;gap:4px;margin:10px 0 10px;padding:3px;border-radius:16px;border:2px solid var(--cocoa);background:#FFEFF5;box-shadow:var(--shadow)}
-.modeseg button{flex:1;min-width:0;height:36px;padding:0 2px;border-radius:12px;border:1.5px solid transparent;background:transparent;color:var(--sub);font-family:"Jua",sans-serif;font-size:11.5px;letter-spacing:-.03em;white-space:nowrap}
+.modeseg{display:flex;gap:2px;margin:10px 0 10px;padding:3px;border-radius:16px;border:2px solid var(--cocoa);background:#FFEFF5;box-shadow:var(--shadow)}
+.modeseg button{flex:1;min-width:0;height:36px;padding:0 1px;border-radius:12px;border:1.5px solid transparent;background:transparent;color:var(--sub);font-family:"Jua",sans-serif;font-size:10.5px;letter-spacing:-.03em;white-space:nowrap}
 .modeseg button.on{background:var(--card);border-color:var(--cocoa);color:var(--cocoa);box-shadow:0 2px 0 var(--cocoa)}
 .modeseg button:active{transform:translateY(1px)}
 body[data-mode="coffee"] .modeseg{background:#FFF3DC}
@@ -90,9 +90,13 @@ body[data-mode="coffee"] #catChips{display:none}
 /* ── 🧘 웰니스 숙박 카탈로그 전용 ── */
 body[data-mode="wellness"] .modeseg{background:#E6F6EF}
 body[data-mode="wellness"] #seasonBox{display:none}
-body[data-mode="wellness"] #catChips{display:none}
 body[data-mode="wellness"] #statSeg{display:none}
 body[data-mode="wellness"] #lifeSeg{display:none}
+body[data-mode="ai"] .modeseg{background:#FFF3CC}
+body[data-mode="ai"] #seasonBox{display:none}
+body[data-mode="ai"] #catChips{display:none}
+body[data-mode="ai"] #statSeg{display:none}
+body[data-mode="ai"] #lifeSeg{display:none}
 .pin.well{background:#CDEFE0}
 .pcard.well .pc-meta{margin-top:7px}
 .pcard.well .pc-memo{-webkit-line-clamp:2}
@@ -104,6 +108,36 @@ body[data-mode="wellness"] #lifeSeg{display:none}
 .dbox.book{background:#F3EEFF;border-color:#3D2C29;color:#3B2E5E}
 .dbox.book>b{background:#DED3FF;color:#453176}
 .wellnote{margin:10px 2px 0;font-size:9.5px;color:var(--faint);line-height:1.6;letter-spacing:-.02em}
+/* ── 🧘 웰니스 · 🤖 AI 픽 대표사진·뱃지·상세 (v47) ── */
+.pin.ai{background:#FFE08A}
+.pcard.well,.pcard.ai{padding:0;overflow:hidden}
+.wphoto{position:relative;width:100%;aspect-ratio:16/9;background:#F1E7E1;border-bottom:2px solid var(--cocoa);overflow:hidden}
+.wphoto img{width:100%;height:100%;object-fit:cover;display:block}
+.wphoto .wfall{display:none;width:100%;height:100%;align-items:center;justify-content:center;font-size:34px;background:linear-gradient(135deg,#DFF5EC,#B8E6D2)}
+.wphoto.broken img{display:none}
+.wphoto.broken .wfall{display:flex}
+.wphoto .wov{position:absolute;left:7px;top:7px;right:7px;display:flex;gap:4px;flex-wrap:wrap;align-items:flex-start}
+.wphoto .wemo{position:absolute;right:8px;bottom:8px;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:18px;border:1.5px solid var(--cocoa);background:var(--catc,#DFF5EC);box-shadow:0 2px 0 rgba(61,44,41,.45)}
+.wbody{padding:10px 12px 10px}
+.bdg.ai{background:linear-gradient(150deg,#FFE98A,#FFC94D);border:1.5px solid var(--cocoa);color:#5C4603;box-shadow:0 2px 0 rgba(61,44,41,.55)}
+.bdg.dbl{background:#E7F0FF;border:1.5px solid #4A6FB5;color:#23407A;box-shadow:0 2px 0 rgba(61,44,41,.4)}
+.bdg.restrict{background:#FFE4E1;border:1.5px solid #C86A62;color:#8A2E26}
+.bdg.care{background:#EAF7F1;border:1.5px solid #3D8B68;color:#1B5E50}
+.bdg.comp{background:#FFF3D9;border:1.5px solid #C99A3F;color:#6B4A00}
+.pc-chip.budget{background:#EAF7F1;border-color:#B7DEC4;color:#1B5E50;font-weight:800}
+.pcard.well .pc-acts .abtn.addw,.pcard.ai .pc-acts .abtn.addw{background:#FFF3B0;border:1.5px solid var(--cocoa);color:#6B4A00}
+.pcard.ai .pc-acts .abtn{padding:0 4px;font-size:10px;gap:2px}
+.pc-comprow{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+.dnotice{margin-top:9px;padding:9px 11px;border-radius:12px;background:#FFF4D6;border:2px solid #E0A93B;color:#6B4300;font-size:11.5px;font-weight:800;line-height:1.55;letter-spacing:-.02em}
+.dnotice.alert{background:#FFE5E0;border-color:#D06B5E;color:#7A2A20}
+.dnotice b{font-family:"Jua",sans-serif;font-weight:400;margin-right:3px}
+.dbox.time{background:#FFF4D6;border-color:#3D2C29;color:#5C4300}
+.dbox.time>b{background:#FFE08A;color:#6B4A00}
+.dbox.prep{background:#E8F4FF;border-color:#3D2C29;color:#1E4460}
+.dbox.prep>b{background:#C9E4FB;color:#1E4E6B}
+.dbox.periods{background:#FFF0D6;border-color:#3D2C29;color:#6B4300}
+.dbox.periods>b{background:#FFD88A;color:#6B4300}
+.dphoto .phfall{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;color:var(--sub);background:#FBF3F6;text-align:center;line-height:1.6}
 /* ── 스페셜티 커피 전용 ── */
 .pc-badges{display:flex;gap:4px;flex-wrap:wrap;margin-top:7px}
 .bdg{display:inline-flex;align-items:center;gap:3px;padding:3px 7px 4px;border-radius:9px;font-family:"Jua",sans-serif;font-size:10px;line-height:1.25;letter-spacing:-.02em;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
@@ -649,6 +683,7 @@ body[data-mode="wellness"] #lifeSeg{display:none}
     <button type="button" data-mode="wish" role="tab" aria-current="true">🗺️ 위시</button>
     <button type="button" data-mode="coffee" role="tab">☕ 스페셜티</button>
     <button type="button" data-mode="wellness" role="tab">🧘 웰니스</button>
+    <button type="button" data-mode="ai" role="tab">🤖 AI 픽</button>
     <button type="button" data-mode="both" role="tab">✨ 같이 보기</button>
   </div>
 
@@ -699,7 +734,8 @@ body[data-mode="wellness"] #lifeSeg{display:none}
 <div class="toast" id="toast" hidden></div>
 
 <script src="coffee-data.js?v=4"></script>
-<script src="wellness-data.js?v=1"></script>
+<script src="wellness-data.js?v=2"></script>
+<script src="aipick-data.js?v=1"></script>
 <script src="sync.js?v=5"></script>
 <script>
 (function(){
@@ -753,6 +789,45 @@ var WTMAP={}; WELL_TYPES.forEach(function(t){ WTMAP[t.k]=t; });
 function isW(p){ return !!(p&&p.kind==="wellness"); }
 function wtypeOf(k){ return WTMAP[k]||WTMAP.med||{k:"med",n:"웰니스",e:"🧘",c:"#B8E6D2",chip:"#DFF5EC",ink:"#1B5E50"}; }
 function wtypeName(k){ return wtypeOf(k).n; }
+/* 🤖 AI 픽 — 울산 찐 스팟 카탈로그 (2026-12-28) */
+var AI_PICK=window.AI_PICK_PLACES||[];
+AI_PICK.forEach(function(a){ a.kind="aipick"; });
+function isA(p){ return !!(p&&p.kind==="aipick"); }
+var AIP_MAP={}; AI_PICK.forEach(function(a){ AIP_MAP[a.id]=a; });
+var A_SEASONS=[
+  {k:"all",    n:"🥃 사계절", bg:"#F7F1EE", ink:"#6C5852"},
+  {k:"spring", n:"🌸 봄",     bg:"#FDEFF5", ink:"#8A3358"},
+  {k:"summer", n:"🌿 여름",   bg:"#E7F5FF", ink:"#1E587E"},
+  {k:"autumn", n:"🌾 가을",   bg:"#FFF0D8", ink:"#86500F"},
+  {k:"winter", n:"❄️ 겨울",   bg:"#E9F2FF", ink:"#215085"}
+];
+var ASMAP={}; A_SEASONS.forEach(function(x){ ASMAP[x.k]=x; });
+var A_AREAS=["중구","남구","동구","북구","울주군"];
+var W_BUDGETS=[
+  {k:"low",  n:"10만대 이하", e:"💸"},
+  {k:"mid",  n:"20~30만",     e:"💸💸"},
+  {k:"high", n:"40만+",       e:"💸💸💸"}
+];
+var W_BMAP={}; W_BUDGETS.forEach(function(b){ W_BMAP[b.k]=b; });
+var W_COMPS=[
+  {k:"couple", n:"부부·커플",    e:"💑"},
+  {k:"family", n:"모녀·효도",    e:"👩‍👧"},
+  {k:"solo",   n:"혼자 리트릿",  e:"🧘"},
+  {k:"dog",    n:"반려견 가능",  e:"🐶"},
+  {k:"nokids", n:"노키즈(16세+)", e:"🚫🧒"}
+];
+var W_CMAP={}; W_COMPS.forEach(function(c){ W_CMAP[c.k]=c; });
+function aiSeasonOf(a){ var ks=(a&&a.seasons)||[]; if(ks.indexOf("all")>=0) return ASMAP.all; return ASMAP[ks[0]]||ASMAP.all; }
+function aiSeasonCol(a){ var sc=aiSeasonOf(a); return [sc.bg,sc.ink]; }
+function aiCatEmoji(a){ var k=a&&a.cat; return k==="food"?"🍽️":k==="shop"?"🛍️":k==="play"?"🎨":k==="stay"?"🏨":k==="sauna"?"♨️":"🌿"; }
+function budgetOf(a){ return W_BMAP[a&&a.budget]||null; }
+function distM(a,b){
+  if(!a||!b||typeof a.lat!=="number"||typeof b.lat!=="number"||typeof a.lng!=="number"||typeof b.lng!=="number") return 9e9;
+  var R=6371000, p=Math.PI/180;
+  var dLa=(b.lat-a.lat)*p, dLo=(b.lng-a.lng)*p;
+  var x=Math.sin(dLa/2)*Math.sin(dLa/2)+Math.cos(a.lat*p)*Math.cos(b.lat*p)*Math.sin(dLo/2)*Math.sin(dLo/2);
+  return 2*R*Math.asin(Math.sqrt(x));
+}
 function areaOf(p){
   if(isC(p)) return p.area||"기타";
   var r=p&&p.region;
@@ -766,10 +841,11 @@ function areaOf(p){
 function modeOf(){ return st.mode||"wish"; }
 function inMode(p){
   var m=modeOf();
-  if(m==="wish") return !isC(p)&&!isW(p);
+  if(m==="wish") return !isC(p)&&!isW(p)&&!isA(p);
   if(m==="coffee") return isC(p);
   if(m==="wellness") return isW(p);
-  return !isC(p)&&!isW(p) || isC(p);
+  if(m==="ai") return isA(p);
+  return !isC(p)&&!isW(p)&&!isA(p) || isC(p);
 }
 
 var PFX="wish_p_";
@@ -777,7 +853,7 @@ var KOREA=[[33.05,125.45],[38.55,129.65]];
 
 var st={
   mode:"wish", region:"전체", area:"전체", zone:"", flags:[], shopOnly:false, favOnly:false, visitOnly:false,
-  wregion:"전체", wtype:"all",
+  wregion:"전체", wtype:"all", wbudget:"all", wcomp:"all", aseason:"any", aarea:"전체",
   view:"card",
   cat:"all", done:"all", q:"",
   sel:null, sheet:"", me:null, track:false, watchId:null,
@@ -812,19 +888,40 @@ function getPlace(id){
   var all=eachPlace();
   for(var i=0;i<all.length;i++) if(all[i].id===id) return all[i];
   for(var j=0;j<WELL.length;j++) if(WELL[j].id===id) return WELL[j];
+  for(var k=0;k<AI_PICK.length;k++) if(AI_PICK[k].id===id) return AI_PICK[k];
   return null;
 }
 function wishMatchFor(w){
   if(!w) return null;
-  if(w.linkedWishId){ var lp=getPlace(w.linkedWishId); if(lp&&!isC(lp)&&!isW(lp)) return lp; }
-  var nm=String(w.name||"").replace(/\s+/g,"");
+  if(w.linkedWishId){ var lp=getPlace(w.linkedWishId); if(lp&&!isC(lp)&&!isW(lp)&&!isA(lp)) return lp; }
+  var nm=String(w.name||"").replace(/\s+/g,"").toLowerCase();
   var all=eachPlace();
   for(var i=0;i<all.length;i++){
-    var p=all[i]; if(isC(p)||isW(p)) continue;
-    var pn=String(p.name||"").replace(/\s+/g,"");
-    if(pn===nm || (nm&&(pn.indexOf(nm)>=0||nm.indexOf(pn)>=0))) return p;
+    var p=all[i]; if(isC(p)||isW(p)||isA(p)) continue;
+    var pn=String(p.name||"").replace(/\s+/g,"").toLowerCase();
+    if((nm&&pn===nm) || (nm.length>=4&&pn&&(pn.indexOf(nm)>=0||nm.indexOf(pn)>=0))) return p;
+    if(typeof w.lat==="number"&&typeof p.lat==="number"&&distM(w,p)<=150) return p;
   }
   return null;
+}
+/* ✨ 내 위시 ↔ 🤖 AI 픽 / 🧘 웰니스 겹침 (이름·좌표 150m·명시적 id) */
+function aiForWish(p){
+  if(!p||isC(p)||isW(p)||isA(p)) return [];
+  var out=[], nm=String(p.name||"").replace(/\s+/g,"").toLowerCase();
+  AI_PICK.forEach(function(a){
+    var an=String(a.name||"").replace(/\s+/g,"").toLowerCase();
+    if(a.wishId===p.id || (nm&&an===nm) || (nm.length>=4&&an.indexOf(nm)>=0) || (an.length>=4&&nm.indexOf(an)>=0) || distM(a,p)<=150) out.push(a);
+  });
+  return out;
+}
+function wellForWish(p){
+  if(!p||isC(p)||isW(p)||isA(p)) return [];
+  var out=[], nm=String(p.name||"").replace(/\s+/g,"").toLowerCase();
+  WELL.forEach(function(w){
+    var wn=String(w.name||"").replace(/\s+/g,"").toLowerCase();
+    if(w.wishId===p.id || (nm&&wn===nm) || (nm.length>=4&&wn.indexOf(nm)>=0) || (wn.length>=4&&nm.indexOf(wn)>=0) || distM(w,p)<=150) out.push(w);
+  });
+  return out;
 }
 function wellFeeFirst(w){
   return String((w&&(w.feeShort||w.fee))||"").split("\n")[0]||"";
@@ -2168,10 +2265,24 @@ function filtered(){
     return WELL.filter(function(w){
       if(st.wregion!=="전체" && w.region!==st.wregion) return false;
       if(st.wtype!=="all" && (w.types||[]).indexOf(st.wtype)<0) return false;
+      if(st.wbudget!=="all" && w.budget!==st.wbudget) return false;
+      if(st.wcomp!=="all" && (w.companions||[]).indexOf(st.wcomp)<0) return false;
       if(q){
         var qq=q.replace(/#/g," ").replace(/\s+/g," ").trim();
-        var hay=[w.name,w.region,w.city,w.addr,w.memo,w.program,w.fee,w.hours,w.booking,w.park,w.tips,w.cons,(w.tags||[]).join(" "),(w.types||[]).map(wtypeName).join(" ")].join(" ").toLowerCase();
+        var hay=[w.name,w.region,w.city,w.addr,w.memo,w.program,w.fee,w.hours,w.booking,w.park,w.tips,w.cons,w.bookingTiming,w.prep,w.periods,w.notice,(w.tags||[]).join(" "),(w.types||[]).map(wtypeName).join(" ")].join(" ").toLowerCase();
         if(qq && hay.indexOf(qq)<0) return false;
+      }
+      return true;
+    });
+  }
+  if(m==="ai"){
+    return AI_PICK.filter(function(a){
+      if(st.aseason!=="any" && (a.seasons||[]).indexOf(st.aseason)<0) return false;
+      if(st.aarea!=="전체" && a.area!==st.aarea) return false;
+      if(q){
+        var qq2=q.replace(/#/g," ").replace(/\s+/g," ").trim();
+        var hay2=[a.name,a.area,a.addr,a.memo,a.hours,a.closed,a.fee,a.park,a.tips,a.cons,a.seasonText,(a.tags||[]).join(" ")].join(" ").toLowerCase();
+        if(qq2 && hay2.indexOf(qq2)<0) return false;
       }
       return true;
     });
@@ -2270,10 +2381,11 @@ function pinHTML(p,sel){
   var c=catOf(p.cat);
   var coffee=isC(p);
   var well=isW(p);
+  var ai=isA(p);
   var wt=well?wtypeOf((p.types||[])[0]):null;
-  var bg=well?wt.c:(coffee?"#F6E7D6":c.c);
-  var em=well?wt.e:(coffee?"☕":c.e);
-  var cls="pin"+(p.done?" done":"")+(sel?" sel":"")+(p.fav?" fav":"")+(coffee?" coffee":"")+(coffee&&p.star?" life":"")+(well?" well":"");
+  var bg=well?wt.c:(ai?"#FFE08A":(coffee?"#F6E7D6":c.c));
+  var em=well?wt.e:(ai?"🤖":(coffee?"☕":c.e));
+  var cls="pin"+(p.done?" done":"")+(sel?" sel":"")+(p.fav?" fav":"")+(coffee?" coffee":"")+(coffee&&p.star?" life":"")+(well?" well":"")+(ai?" ai":"");
   return '<div class="'+cls+'" style="background:'+bg+'">'+
     '<span class="pe">'+em+'</span>'+(p.done?'<i class="pchk">✓</i>':'')+
     (p.fav?'<i class="pfav">⭐</i>':'')+(coffee&&p.star?'<i class="plife">★</i>':'')+'</div>';
@@ -2457,6 +2569,11 @@ function paintCounts(all){
     sub.innerHTML="전국 웰니스 숙박 <b>"+WELL.length+"</b>곳 · 🧘명상·요가 <b>"+(tc.med||0)+"</b> · ♨️스파·온천 <b>"+(tc.spa||0)+"</b> · 🌲숲치유 <b>"+(tc.forest||0)+"</b>";
     return;
   }
+  if(m==="ai"){
+    var sc={}; A_SEASONS.forEach(function(x){ if(x.k!=="all") sc[x.k]=AI_PICK.filter(function(a){ return (a.seasons||[]).indexOf(x.k)>=0; }).length; });
+    sub.innerHTML="🤖 AI 픽 울산 <b>"+AI_PICK.length+"</b>곳 · 🌸봄 <b>"+(sc.spring||0)+"</b> · 🌿여름 <b>"+(sc.summer||0)+"</b> · 🌾가을 <b>"+(sc.autumn||0)+"</b> · ❄️겨울 <b>"+(sc.winter||0)+"</b>";
+    return;
+  }
   if(m==="coffee"){
     var cc=all.filter(isC);
     var d=cc.filter(function(p){ return !!p.done; }).length;
@@ -2486,13 +2603,45 @@ function renderChips(all){
       wh+='<button class="chip'+(st.wregion===r?" on":"")+'" type="button" data-wregion="'+esc(r)+'">'+esc(r)+' <b>'+n+'</b></button>';
     });
     rc.innerHTML=wh;
-    zc.hidden=true; zc.innerHTML="";
+    /* 동행·제한 필터 (zoneChips 재사용) */
+    zc.hidden=false;
+    var zh2='<button class="chip'+(st.wcomp==="all"?" on":"")+'" type="button" data-wcomp="all">👥 동행 전체</button>';
+    W_COMPS.forEach(function(c){
+      var n=WELL.filter(function(w){ return (w.companions||[]).indexOf(c.k)>=0; }).length;
+      zh2+='<button class="chip'+(st.wcomp===c.k?" on":"")+'" type="button" data-wcomp="'+c.k+'">'+c.e+' '+c.n+' <b>'+n+'</b></button>';
+    });
+    zc.innerHTML=zh2;
+    /* 프로그램 필터 */
     var th='<button class="chip'+(st.wtype==="all"?" on":"")+'" type="button" data-wtype="all">프로그램 전체</button>';
     WELL_TYPES.forEach(function(t){
       var n=WELL.filter(function(w){ return (w.types||[]).indexOf(t.k)>=0; }).length;
       th+='<button class="chip cat'+(st.wtype===t.k?" on":"")+'" type="button" data-wtype="'+t.k+'" style="--catc:'+t.chip+'">'+t.e+' '+t.n+' <b>'+n+'</b></button>';
     });
     cc.hidden=false; cc.innerHTML=th;
+    /* 예산대 필터 */
+    var bh='<button class="chip'+(st.wbudget==="all"?" on":"")+'" type="button" data-wbudget="all">💸 예산 전체</button>';
+    W_BUDGETS.forEach(function(b){
+      var n=WELL.filter(function(w){ return w.budget===b.k; }).length;
+      bh+='<button class="chip'+(st.wbudget===b.k?" on":"")+'" type="button" data-wbudget="'+b.k+'">'+b.n+' <b>'+n+'</b></button>';
+    });
+    ct.hidden=false; ct.innerHTML=bh;
+    return;
+  }
+  if(m==="ai"){
+    var sh='<button class="chip'+(st.aseason==="any"?" on":"")+'" type="button" data-aseason="any">전체 <b>'+AI_PICK.length+'</b></button>';
+    A_SEASONS.forEach(function(x){
+      var n=AI_PICK.filter(function(a){ return (a.seasons||[]).indexOf(x.k)>=0; }).length;
+      if(!n && st.aseason!==x.k) return;
+      sh+='<button class="chip'+(st.aseason===x.k?" on":"")+'" type="button" data-aseason="'+x.k+'">'+x.n+' <b>'+n+'</b></button>';
+    });
+    rc.innerHTML=sh;
+    var ah='<button class="chip'+(st.aarea==="전체"?" on":"")+'" type="button" data-aarea="전체">📍 동네 전체</button>';
+    A_AREAS.forEach(function(ar){
+      var n=AI_PICK.filter(function(a){ return a.area===ar; }).length;
+      ah+='<button class="chip'+(st.aarea===ar?" on":"")+'" type="button" data-aarea="'+esc(ar)+'">'+esc(ar)+' <b>'+n+'</b></button>';
+    });
+    cc.hidden=false; cc.innerHTML=ah;
+    zc.hidden=true; zc.innerHTML="";
     ct.hidden=true; ct.innerHTML="";
     return;
   }
@@ -2584,6 +2733,16 @@ function renderLegend(){
     el.innerHTML=h;
     return;
   }
+  if(m==="ai"){
+    h+='<span class="lg"><i style="background:#FFE08A">🤖</i>AI 픽</span>';
+    A_SEASONS.forEach(function(x){
+      var sp=x.n.split(" ");
+      h+='<span class="lg"><i style="background:'+x.bg+'">'+(sp[0]||"")+'</i>'+esc(sp.slice(1).join(" ")||x.n)+'</span>';
+    });
+    h+='<span class="lg"><i style="background:#E7F0FF">✨</i>내 위시 겹침</span>';
+    el.innerHTML=h;
+    return;
+  }
   if(m==="wish"){
     CATS.forEach(function(c){
       h+='<span class="lg"><i style="background:'+c.c+'">'+c.e+'</i>'+c.n+'</span>';
@@ -2600,6 +2759,20 @@ function renderLegend(){
   h+='<span class="lg"><i style="background:#FFE57A">⭐</i>즐겨찾기</span>';
   el.innerHTML=h;
 }
+function wPhotoHTML(item, emoji, catc, overlay){
+  var ph=item.photo||"";
+  return '<div class="wphoto'+(ph?'':' broken')+'">'+
+    (ph?'<img src="'+esc(ph)+'" alt="'+esc(item.name)+' 사진" loading="lazy" decoding="async" onerror="this.parentNode.classList.add(\'broken\');this.remove();">':'')+
+    '<div class="wfall">'+emoji+'</div>'+
+    (overlay?'<div class="wov">'+overlay+'</div>':'')+
+    '<span class="wemo" style="--catc:'+catc+'">'+emoji+'</span>'+
+  '</div>';
+}
+function compBadges(list, max){
+  var out="";
+  (list||[]).slice(0, max||99).forEach(function(k){ var c=W_CMAP[k]; if(c) out+='<span class="bdg '+(k==="nokids"?"restrict":"comp")+'">'+c.e+' '+c.n+'</span>'; });
+  return out;
+}
 function wellCardHTML(w){
   var wt=wtypeOf((w.types||[])[0]);
   var wm=wishMatchFor(w);
@@ -2607,22 +2780,63 @@ function wellCardHTML(w){
   var tyHtml=(w.types||[]).map(function(k){ var t=wtypeOf(k); return '<span class="bdg ty" style="background:'+t.chip+';color:'+t.ink+'">'+t.e+' '+t.n+'</span>'; }).join("");
   var kUrl=mapLink("kakao",w), nUrl=mapLink("naver",w);
   var fee=wellFeeFirst(w);
+  var bd=budgetOf(w);
+  var ov='<span class="bdg ty" style="background:'+wt.chip+';color:'+wt.ink+'">'+wt.e+' '+wt.n+'</span>'+(wm?'<span class="bdg dbl">✨ 내 위시 × 웰니스</span>':'');
+  var compHtml=compBadges(w.companions, 4);
   return '<article class="pcard well" data-id="'+esc(w.id)+'">'+
+    wPhotoHTML(w, wt.e, wt.chip, ov)+
+    '<div class="wbody">'+
     '<div class="pc-top">'+
-      '<div class="pc-emo" style="--catc:'+wt.chip+'">'+wt.e+'</div>'+
       '<div class="pc-main">'+
-        '<h3>'+esc(w.name)+(wm?'<span class="dn" style="color:#7A5200;background:#FFF3B0;border-color:#E9D277">🗺️ 위시맵에 있음</span>':'')+'</h3>'+
+        '<h3>'+esc(w.name)+(wm?'<span class="dn" style="color:#23407A;background:#E7F0FF;border-color:#B7CFF2">✨ 내 위시에도 있음</span>':'')+'</h3>'+
         '<p class="pc-sub">'+esc(w.region)+' · '+esc(w.city)+(w.addr?' · '+esc(w.addr):'')+'</p>'+
       '</div>'+
       (d!=null?'<span class="pc-dist">📍 '+fmtDist(d)+'</span>':'')+
     '</div>'+
     '<p class="pc-memo">'+esc(w.memo||'')+'</p>'+
-    '<div class="pc-meta">'+tyHtml+(fee?'<span class="pc-chip warn">💰 '+esc(fee)+'</span>':'')+'</div>'+
+    '<div class="pc-meta">'+tyHtml+(fee?'<span class="pc-chip warn">💰 '+esc(fee)+'</span>':'')+(bd?'<span class="pc-chip budget">'+bd.e+' '+bd.n+'</span>':'')+'</div>'+
+    (compHtml?'<div class="pc-comprow">'+compHtml+'</div>':'')+
+    (w.notice?'<div class="dnotice'+(w.notice.indexOf("⚠")>=0?" alert":"")+'" style="margin-top:7px;font-size:10.5px;padding:6px 9px">⏰ '+esc(w.notice)+'</div>':'')+
     '<div class="pc-acts">'+
       '<a class="abtn k" href="'+esc(kUrl)+'" target="_blank" rel="noopener">🗺️ 카카오맵</a>'+
       '<a class="abtn n" href="'+esc(nUrl)+'" target="_blank" rel="noopener">🟢 네이버</a>'+
-      '<a class="abtn wbtn" href="'+esc(w.official||'#')+'" target="_blank" rel="noopener">🔗 공식</a>'+
+      '<a class="abtn wbtn" href="'+esc(w.official||"#")+'" target="_blank" rel="noopener">🔗 공식</a>'+
       '<button class="abtn d" type="button" data-act="wopen" data-id="'+esc(w.id)+'">📋 자세히</button>'+
+    '</div>'+
+    '<div class="pc-acts">'+
+      (wm?'<button class="abtn" type="button" data-act="openwish" data-id="'+esc(wm.id)+'">🗺️ 내 위시에서 보기</button>'
+         :'<button class="abtn addw" type="button" data-act="addwish" data-src="w" data-id="'+esc(w.id)+'">➕ 내 위시맵에 담기</button>')+
+    '</div>'+
+    '</div>'+
+  '</article>';
+}
+function aiCardHTML(a){
+  var sc=aiSeasonCol(a);
+  var wm=wishMatchFor(a);
+  var d=distTo(a);
+  var kUrl=mapLink("kakao",a), nUrl=mapLink("naver",a);
+  var ov='<span class="bdg ai">🤖 AI 픽</span><span class="bdg" style="background:'+sc[0]+';color:'+sc[1]+'">'+esc(a.seasonText)+'</span>'+(wm?'<span class="bdg dbl">✨ 내 위시 × AI 픽</span>':'');
+  return '<article class="pcard ai" data-id="'+esc(a.id)+'">'+
+    wPhotoHTML(a, aiCatEmoji(a), "#FFE9A8", ov)+
+    '<div class="wbody">'+
+    '<div class="pc-top">'+
+      '<div class="pc-main">'+
+        '<h3>'+esc(a.name)+(wm?'<span class="dn" style="color:#23407A;background:#E7F0FF;border-color:#B7CFF2">✨ 내 위시에도 있음</span>':'')+'</h3>'+
+        '<p class="pc-sub">울산 '+esc(a.area)+' · '+esc(a.addr||'')+'</p>'+
+      '</div>'+
+      (d!=null?'<span class="pc-dist">📍 '+fmtDist(d)+'</span>':'')+
+    '</div>'+
+    '<p class="pc-memo">'+esc(a.memo||'')+'</p>'+
+    '<div class="pc-meta"><span class="pc-chip">🕒 '+esc(a.hours||'')+'</span>'+(a.closed&&a.closed!=="없음"?'<span class="pc-chip warn">🚫 '+esc(a.closed)+'</span>':'')+'<span class="pc-chip budget">💰 '+esc(a.fee||'')+'</span></div>'+
+    '<div class="pc-acts">'+
+      '<a class="abtn k" href="'+esc(kUrl)+'" target="_blank" rel="noopener">🗺️ 카카오맵</a>'+
+      '<a class="abtn n" href="'+esc(nUrl)+'" target="_blank" rel="noopener">🟢 네이버</a>'+
+      '<button class="abtn d" type="button" data-act="wopen" data-id="'+esc(a.id)+'">📋 자세히</button>'+
+    '</div>'+
+    '<div class="pc-acts">'+
+      (wm?'<button class="abtn" type="button" data-act="openwish" data-id="'+esc(wm.id)+'">🗺️ 내 위시에서 보기</button>'
+         :'<button class="abtn addw" type="button" data-act="addwish" data-src="a" data-id="'+esc(a.id)+'">➕ 내 위시맵에 담기</button>')+
+    '</div>'+
     '</div>'+
   '</article>';
 }
@@ -2683,6 +2897,12 @@ function cardHTML(p){
       '<button class="abtn d'+(p.done?" on":"")+'" type="button" data-act="done" data-id="'+esc(p.id)+'">✅ '+(p.done?"다녀옴":"가봄")+'</button>'+
     '</div>';
   }
+  var recBadge="";
+  if(!coffee){
+    var oai=aiForWish(p), owell=wellForWish(p);
+    if(oai.length) recBadge+='<span class="bdg ai">🤖 AI도 추천!</span>';
+    if(owell.length) recBadge+='<span class="bdg care">🧘 웰니스도 추천!</span>';
+  }
   return '<article class="pcard'+(coffee?' coffee':'')+'" data-id="'+esc(p.id)+'">'+
     '<div class="pc-top">'+
       '<div class="pc-emo" style="--catc:'+(coffee?'#F6E7D6':c.chip)+'">'+(coffee?'☕':c.e)+'</div>'+
@@ -2698,6 +2918,7 @@ function cardHTML(p){
     '</div>'+
     visitHtml+
     (badgeHtml?'<div class="pc-badges">'+badgeHtml+'</div>':'')+
+    (recBadge?'<div class="pc-badges">'+recBadge+'</div>':'')+
     credHtml+
     feeHtml+
     (mem?'<p class="pc-memo">'+esc(mem)+'</p>':'')+
@@ -2748,6 +2969,14 @@ function renderList(list){
       return;
     }
     el.innerHTML=wstat+whead+list.map(wellCardHTML).join("");
+    return;
+  }
+  if(m==="ai"){
+    var wmC=AI_PICK.filter(function(a){ return !!wishMatchFor(a); }).length;
+    var astat='<div class="listtop"><span class="lstat">🤖 AI 픽 <b>'+list.length+'</b>곳</span><span class="lstat done">✨ 내 위시 겹침 <b>'+wmC+'</b>곳</span></div>';
+    var ahead='<div class="listhead">울산 AI 픽 <b>'+list.length+'</b>'+(list.length!==AI_PICK.length?' / 전체 '+AI_PICK.length:'')+'<span class="lh-tag">🌸 최적 적기 · 방문 전 확인</span></div>';
+    if(!list.length){ el.innerHTML=astat+ahead+'<div class="empty"><b>조건에 맞는 AI 픽 장소가 없어 🥲</b>계절·동네 필터를 풀어봐.</div>'; return; }
+    el.innerHTML=astat+ahead+list.map(aiCardHTML).join("");
     return;
   }
   var pool=eachPlace().filter(inMode);
@@ -2906,7 +3135,9 @@ function drawWellDetail(w){
   var s=$("#sheet");
   var d=distTo(w);
   var wm=wishMatchFor(w);
+  var bd=budgetOf(w);
   var tyHtml=(w.types||[]).map(function(k){ var t=wtypeOf(k); return '<span class="bdg ty" style="background:'+t.chip+';color:'+t.ink+'">'+t.e+' '+t.n+'</span>'; }).join("");
+  var compHtml=compBadges(w.companions, 9);
   var rows="";
   if(w.addr) rows+='<div class="drow"><span class="k">주소</span><span class="v">'+esc(w.addr)+'</span></div>';
   if(w.hours) rows+='<div class="drow"><span class="k">체크인·운영</span><span class="v">'+esc(w.hours).replace(/\n/g,'<br>')+'</span></div>';
@@ -2918,22 +3149,37 @@ function drawWellDetail(w){
   var tipText=String(w.tips==null?"":w.tips).trim();
   var conText=String(w.cons==null?"":w.cons).trim();
   var progText=String(w.program==null?"":w.program).trim();
+  var bookText=String(w.bookingTiming==null?"":w.bookingTiming).trim();
+  var prepText=String(w.prep==null?"":w.prep).trim();
+  var perText=String(w.periods==null?"":w.periods).trim();
+  var ph=w.photo||"";
   s.innerHTML=
     '<div class="sheet-head"><h2>🧘 웰니스 숙소 자세히</h2><button class="x" type="button" data-act="close" aria-label="닫기">✕</button></div>'+
     '<div class="dtop">'+
       '<div class="pc-emo" style="--catc:'+wt.chip+'">'+wt.e+'</div>'+
       '<div style="flex:1;min-width:0">'+
         '<h2>'+esc(w.name)+'</h2>'+
-        '<div class="dsub">'+esc(w.region)+' · '+esc(w.city)+(wm?' · <b style="color:#8A6A00">🗺️ 위시맵에 있음</b>':'')+'</div>'+
+        '<div class="dsub">'+esc(w.region)+' · '+esc(w.city)+(wm?' · <b style="color:#23407A">✨ 내 위시에도 있음</b>':'')+'</div>'+
       '</div>'+
     '</div>'+
-    '<div class="pc-badges">'+tyHtml+'</div>'+
+    '<div class="pc-badges">'+tyHtml+(bd?'<span class="pc-chip budget">'+bd.e+' '+bd.n+'</span>':'')+(wm?'<span class="bdg dbl">✨ 내 위시 × 웰니스</span>':'')+'</div>'+
+    (compHtml?'<div class="pc-comprow">'+compHtml+'</div>':'')+
+    (ph
+      ? '<div class="dphoto" data-act="zoom" data-id="'+esc(w.id)+'"><img src="'+esc(ph)+'" alt="'+esc(w.name)+' 사진" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'"><span class="phfall">사진을 불러오지 못했어요 🥲</span><span class="zoomhint">🔍 크게 보기</span></div>'
+      : '<div class="dphoto empty"><span>대표사진이 아직 없어요</span></div>')+
+    (w.notice?'<div class="dnotice'+(w.notice.indexOf("⚠")>=0?" alert":"")+'"><b>⏰ 꼭 확인!</b> '+esc(w.notice)+'</div>':'')+
+    (wm?'<div class="dnotice" style="background:#E7F0FF;border-color:#4A6FB5;color:#23407A"><b>✨ 내 위시에도 있어!</b> '+esc(wm.name)+' — 이미 내 위시에 담겨 있어</div>':'')+
     (w.memo?'<div class="dmemobox"><b>📝 한 줄 요약</b>'+esc(w.memo)+'</div>':'')+
     (progText?'<div class="dbox prog"><b><span class="e">🧘</span>대표 웰니스 프로그램</b><span class="tx">'+esc(progText)+'</span></div>':'')+
+    (bookText?'<div class="dbox book time"><b><span class="e">⏰</span>시간표·선착순 예약 타이밍</b><span class="tx">'+esc(bookText)+'</span></div>':'')+
+    (perText?'<div class="dbox periods"><b><span class="e">📅</span>특별 이용기간 · 휴무 · 휴장</b><span class="tx">'+esc(perText)+'</span></div>':'')+
+    (prepText?'<div class="dbox prep"><b><span class="e">🎒</span>필수 준비물 · 숨은 추가비</b><span class="tx">'+esc(prepText)+'</span></div>':'')+
     (rows?'<div class="drows">'+rows+'</div>':'')+
     (tipText?'<div class="dbox tips"><b><span class="e">💡</span>꿀팁 · 후기 포인트</b><span class="tx">'+esc(tipText)+'</span></div>':'')+
     (conText?'<div class="dbox cons"><b><span class="e">👎</span>솔직 주의 · 비추 포인트</b><span class="tx">'+esc(conText)+'</span></div>':'')+
     '<div class="dacts">'+
+      (wm?'<button class="btn ghost" type="button" data-act="openwish" data-id="'+esc(wm.id)+'">🗺️ 내 위시맵에서 이 장소 보기</button>'
+         :'<button class="btn" type="button" data-act="addwish" data-src="w" data-id="'+esc(w.id)+'">➕ 내 위시맵에 담기</button>')+
       '<div class="btnrow">'+
         '<a class="btn kbtn" href="'+esc(mapLink("kakao",w))+'" target="_blank" rel="noopener">🗺️ 카카오맵</a>'+
         '<a class="btn nbtn" href="'+esc(mapLink("naver",w))+'" target="_blank" rel="noopener">🟢 네이버지도</a>'+
@@ -2942,12 +3188,54 @@ function drawWellDetail(w){
         (w.official?'<a class="btn nbtn" href="'+esc(w.official)+'" target="_blank" rel="noopener">🔗 공식 홈페이지</a>':'')+
         (w.reserve?'<a class="btn" href="'+esc(w.reserve)+'" target="_blank" rel="noopener">🎫 예약 페이지</a>':'')+
       '</div>'+
-      (wm?'<button class="btn ghost" type="button" data-act="openwish" data-id="'+esc(wm.id)+'">🗺️ 내 위시맵에서 이 장소 보기</button>':'')+
     '</div>'+
-    '<p class="wellnote">2026-12-28 확인 기준 · 요금·일정은 시즌마다 바뀌니 예약 전 공식 홈페이지·전화로 다시 확인해줘.</p>';
+    '<p class="wellnote">2026-12-28 확인 기준 · 요금·일정·휴관은 시즌마다 바뀌니 예약 전 공식 홈페이지·전화로 다시 확인해줘.</p>';
+}
+function drawAiDetail(a){
+  var s=$("#sheet"), d=distTo(a), wm=wishMatchFor(a);
+  var sc=aiSeasonCol(a);
+  var rows="";
+  if(a.addr) rows+='<div class="drow"><span class="k">주소</span><span class="v">'+esc(a.addr)+'</span></div>';
+  rows+='<div class="drow"><span class="k">최적 적기</span><span class="v"><b>'+esc(a.seasonText)+'</b></span></div>';
+  if(a.hours) rows+='<div class="drow"><span class="k">영업·운영</span><span class="v">'+esc(a.hours).replace(/\n/g,'<br>')+'</span></div>';
+  if(a.closed) rows+='<div class="drow"><span class="k">휴무</span><span class="v">'+esc(a.closed)+'</span></div>';
+  if(a.fee) rows+='<div class="drow"><span class="k">요금</span><span class="v">'+esc(a.fee)+'</span></div>';
+  if(a.park) rows+='<div class="drow"><span class="k">주차</span><span class="v">'+esc(a.park)+'</span></div>';
+  if(d!=null) rows+='<div class="drow"><span class="k">내 위치</span><span class="v"><b>📍 '+fmtDist(d)+'</b> 직선거리</span></div>';
+  if(typeof a.lat==="number") rows+='<div class="drow"><span class="k">좌표</span><span class="v">'+Number(a.lat).toFixed(5)+", "+Number(a.lng).toFixed(5)+'</span></div>';
+  var tipText=String(a.tips==null?"":a.tips).trim(), conText=String(a.cons==null?"":a.cons).trim();
+  var ph=a.photo||"";
+  s.innerHTML=
+    '<div class="sheet-head"><h2>🤖 AI 픽 장소 자세히</h2><button class="x" type="button" data-act="close" aria-label="닫기">✕</button></div>'+
+    '<div class="dtop">'+
+      '<div class="pc-emo" style="--catc:#FFE9A8">'+aiCatEmoji(a)+'</div>'+
+      '<div style="flex:1;min-width:0">'+
+        '<h2>'+esc(a.name)+'</h2>'+
+        '<div class="dsub">울산 '+esc(a.area)+(wm?' · <b style="color:#23407A">✨ 내 위시에도 있음</b>':'')+'</div>'+
+      '</div>'+
+    '</div>'+
+    '<div class="pc-badges"><span class="bdg ai">🤖 AI 픽</span><span class="bdg" style="background:'+sc[0]+';color:'+sc[1]+'">'+esc(a.seasonText)+'</span>'+(wm?'<span class="bdg dbl">✨ 내 위시 × AI 픽</span>':'')+'</div>'+
+    (ph
+      ? '<div class="dphoto" data-act="zoom" data-id="'+esc(a.id)+'"><img src="'+esc(ph)+'" alt="'+esc(a.name)+' 사진" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'"><span class="phfall">사진을 불러오지 못했어요 🥲</span><span class="zoomhint">🔍 크게 보기</span></div>'
+      : '<div class="dphoto empty"><span>대표사진이 아직 없어요</span></div>')+
+    (wm?'<div class="dnotice" style="background:#E7F0FF;border-color:#4A6FB5;color:#23407A"><b>✨ 내 위시에도 있어!</b> '+esc(wm.name)+' — 이미 내 위시에 담겨 있어</div>':'')+
+    (a.memo?'<div class="dmemobox"><b>📝 한 줄 요약</b>'+esc(a.memo)+'</div>':'')+
+    (tipText?'<div class="dbox tips"><b><span class="e">💡</span>꿀팁 · 가는 법</b><span class="tx">'+esc(tipText)+'</span></div>':'')+
+    (conText?'<div class="dbox cons"><b><span class="e">👎</span>솔직 주의</b><span class="tx">'+esc(conText)+'</span></div>':'')+
+    (rows?'<div class="drows">'+rows+'</div>':'')+
+    '<div class="dacts">'+
+      (wm?'<button class="btn ghost" type="button" data-act="openwish" data-id="'+esc(wm.id)+'">🗺️ 내 위시맵에서 이 장소 보기</button>'
+         :'<button class="btn" type="button" data-act="addwish" data-src="a" data-id="'+esc(a.id)+'">➕ 내 위시맵에 담기</button>')+
+      '<div class="btnrow">'+
+        '<a class="btn kbtn" href="'+esc(mapLink("kakao",a))+'" target="_blank" rel="noopener">🗺️ 카카오맵</a>'+
+        '<a class="btn nbtn" href="'+esc(mapLink("naver",a))+'" target="_blank" rel="noopener">🟢 네이버지도</a>'+
+      '</div>'+
+    '</div>'+
+    '<p class="wellnote">🤖 AI 픽 · 2026-12-28 확인 기준 — 영업시간·휴무·적기는 바뀔 수 있으니 방문 전 확인해줘.</p>';
 }
 function drawDetail(p){
   if(isW(p)){ drawWellDetail(p); return; }
+  if(isA(p)){ drawAiDetail(p); return; }
   var c=catOf(p.cat);
   var d=distTo(p);
   var s=$("#sheet");
@@ -2990,6 +3278,13 @@ function drawDetail(p){
     (badgeHtml?'<div class="pc-badges">'+badgeHtml+'</div>':'')+
     credHtml+
     seasonHtml+
+    (function(){
+      if(coffee) return "";
+      var oa=aiForWish(p), ow=wellForWish(p), h="";
+      if(oa.length) h+='<div class="dnotice" style="background:#FFF4D6;border-color:#E0A93B;color:#6B4300"><b>🤖 AI도 추천!</b> '+esc(oa.map(function(x){return x.name;}).join(", "))+' <button class="abtn" style="flex:none;display:inline-flex;height:27px;margin-left:6px;padding:0 9px;font-size:10.5px" type="button" data-act="openai" data-id="'+esc(oa[0].id)+'">AI 픽 보기</button></div>';
+      if(ow.length) h+='<div class="dnotice" style="background:#E6F6EF;border-color:#3D8B68;color:#1B5E50"><b>🧘 웰니스도 추천!</b> '+esc(ow.map(function(x){return x.name;}).join(", "))+' <button class="abtn" style="flex:none;display:inline-flex;height:27px;margin-left:6px;padding:0 9px;font-size:10.5px" type="button" data-act="openwell" data-id="'+esc(ow[0].id)+'">웰니스 보기</button></div>';
+      return h;
+    })()+
     (ph
       ? '<div class="dphoto" data-act="zoom" data-id="'+esc(p.id)+'">'+ 
           '<img src="'+esc(ph)+'" alt="'+esc(p.name)+' 사진">'+
@@ -3352,23 +3647,23 @@ function syncModeUI(){
     b.classList.toggle("on",b.getAttribute("data-mode")===m);
   });
   var life=$("#lifeSeg"); if(life) life.hidden=(m!=="coffee");
-  var q=$("#q"); if(q) q.placeholder = m==="coffee"?"카페·지역·원두·시그니처 메뉴 검색":(m==="wellness"?"웰니스 숙소·지역·프로그램 검색":"가게·메모·#태그 검색");
-  var fab=$("#fabAdd"); if(fab){ fab.textContent = m==="coffee"?"＋ 카페 추가":"＋ 장소 추가"; fab.hidden=(m==="wellness"); }
+  var q=$("#q"); if(q) q.placeholder = m==="coffee"?"카페·지역·원두·시그니처 메뉴 검색":(m==="wellness"?"웰니스 숙소·지역·프로그램 검색":(m==="ai"?"울산 AI 픽·동네·계절 검색":"가게·메모·#태그 검색"));
+  var fab=$("#fabAdd"); if(fab){ fab.textContent = m==="coffee"?"＋ 카페 추가":"＋ 장소 추가"; fab.hidden=(m==="wellness"||m==="ai"); }
   Array.prototype.forEach.call(document.querySelectorAll("#statSeg button"),function(b){
     b.setAttribute("aria-current",b.getAttribute("data-done")===st.done?"true":"false");
   });
   try{ LS.setItem("wish_mode",m); }catch(e){}
 }
 function setMode(m){
-  if(m!=="wish"&&m!=="coffee"&&m!=="wellness"&&m!=="both") m="wish";
+  if(m!=="wish"&&m!=="coffee"&&m!=="wellness"&&m!=="ai"&&m!=="both") m="wish";
   st.mode=m;
   st.region="전체"; st.area="전체"; st.zone=""; st.flags=[]; st.shopOnly=false; st.favOnly=false; st.visitOnly=false; st.cat="all"; st.done="all";
-  st.wregion="전체"; st.wtype="all";
+  st.wregion="전체"; st.wtype="all"; st.wbudget="all"; st.wcomp="all"; st.aseason="any"; st.aarea="전체";
   syncModeUI();
   renderLegend();
   render();
-  viewKorea();
-  toast(m==="coffee"?("☕ 전국 스페셜티 성지 "+COFFEE_SEEDS.length+"곳"):(m==="wellness"?("🧘 전국 웰니스 숙박 "+WELL.length+"곳"):(m==="both"?"✨ 위시 + 스페셜티 같이 보기":"🗺️ 위시맵")));
+  if(m==="ai") viewPins(); else viewKorea();
+  toast(m==="coffee"?("☕ 전국 스페셜티 성지 "+COFFEE_SEEDS.length+"곳"):(m==="wellness"?("🧘 전국 웰니스 숙박 "+WELL.length+"곳"):(m==="ai"?("🤖 AI 픽 울산 "+AI_PICK.length+"곳"):(m==="both"?"✨ 위시 + 스페셜티 같이 보기":"🗺️ 위시맵"))));
 }
 function removePlace(id){
   var p=getPlace(id);
@@ -3379,6 +3674,34 @@ function removePlace(id){
   if(st.sheet==="detail") closeSheet();
   render();
   toast("지웠어 · 남은 곳은 그대로야");
+}
+function addCatalogToWish(src, id){
+  var it = src==="a" ? AIP_MAP[id] : null;
+  if(src!=="a"){ for(var i=0;i<WELL.length;i++) if(WELL[i].id===id) it=WELL[i]; }
+  if(!it) return;
+  var exist=wishMatchFor(it);
+  if(exist){ toast("✨ 이미 내 위시에 담겨 있어"); closeSheet(); openDetail(exist.id); return; }
+  var nid=(src==="a"?"p-ai-":"p-well-")+String(id).replace(/^[aw]-/,"");
+  var old=getPlace(nid); if(old && !isW(old) && !isA(old)) return;
+  var reg="기타";
+  if(src==="a") reg="울산";
+  else {
+    var r=it.region||"", c=it.city||"";
+    if(r==="강원") reg="강원"; else if(r==="제주") reg="제주";
+    else if(r==="수도권") reg=(c.indexOf("서울")>=0?"서울":(c.indexOf("경기")>=0?"경기":"기타"));
+    else if(r==="경상") reg=(c.indexOf("부산")>=0?"부산":(c.indexOf("경남")>=0?"경남":(c.indexOf("경북")>=0?"경북":"기타")));
+  }
+  var p={
+    id:nid, name:it.name, region:reg, cat:(src==="a"?(it.cat||"spot"):"stay"),
+    addr:it.addr||"", lat:it.lat, lng:it.lng, hours:it.hours||"", park:it.park||"",
+    memo:it.memo||"", fee:it.fee||"", closed:it.closed||"", tips:it.tips||"", cons:it.cons||"",
+    photo:it.photo||"", tags:(it.tags||[]).slice(), official:it.official||"",
+    fromCatalog:(src==="a"?"ai":"wellness"), catalogId:it.id, done:false
+  };
+  savePlace(p);
+  render();
+  if(st.sheet==="detail"&&st.sel===it.id) drawDetail(it);
+  toast("➕ 내 위시맵에 추가했어 · 쿵야 폰에도 같이 떠");
 }
 function openDetail(id){
   st.sel=id;
@@ -3442,6 +3765,20 @@ document.addEventListener("click",function(e){
       closeSheet(); setMode("wish"); openDetail(wid);
       return;
     }
+    if(a==="addwish"){
+      addCatalogToWish(actEl.getAttribute("data-src")||"w", actEl.getAttribute("data-id"));
+      return;
+    }
+    if(a==="openai"){
+      var aid=actEl.getAttribute("data-id"); if(!aid) return;
+      closeSheet(); setMode("ai"); openDetail(aid);
+      return;
+    }
+    if(a==="openwell"){
+      var wid2=actEl.getAttribute("data-id"); if(!wid2) return;
+      closeSheet(); setMode("wellness"); openDetail(wid2);
+      return;
+    }
     if(a==="visitsave"){ saveVisitFromSheet(); return; }
     if(a==="visitdel"){ deleteVisitFromSheet(); return; }
     if(a==="done"){ toggleDone(actEl.getAttribute("data-id")); return; }
@@ -3496,18 +3833,46 @@ document.addEventListener("click",function(e){
   }
   var mb=t.closest?t.closest("#modeSeg [data-mode]"):null;
   if(mb){ setMode(mb.getAttribute("data-mode")); return; }
+  var wb=t.closest?t.closest("[data-wbudget]"):null;
+  if(wb){
+    st.wbudget=wb.getAttribute("data-wbudget")||"all";
+    render();
+    if(st.wregion==="전체"&&st.wtype==="all"&&st.wbudget==="all"&&st.wcomp==="all") viewKorea(); else viewPins();
+    return;
+  }
+  var wc=t.closest?t.closest("[data-wcomp]"):null;
+  if(wc){
+    st.wcomp=wc.getAttribute("data-wcomp")||"all";
+    render();
+    if(st.wregion==="전체"&&st.wtype==="all"&&st.wbudget==="all"&&st.wcomp==="all") viewKorea(); else viewPins();
+    return;
+  }
+  var asn=t.closest?t.closest("[data-aseason]"):null;
+  if(asn){
+    st.aseason=asn.getAttribute("data-aseason")||"any";
+    render();
+    if(st.aseason==="any"&&st.aarea==="전체") viewKorea(); else viewPins();
+    return;
+  }
+  var aar=t.closest?t.closest("[data-aarea]"):null;
+  if(aar){
+    st.aarea=aar.getAttribute("data-aarea")||"전체";
+    render();
+    if(st.aseason==="any"&&st.aarea==="전체") viewKorea(); else viewPins();
+    return;
+  }
   var wr=t.closest?t.closest("[data-wregion]"):null;
   if(wr){
     st.wregion=wr.getAttribute("data-wregion");
     render();
-    if(st.wregion==="전체"&&st.wtype==="all") viewKorea(); else viewPins();
+    if(st.wregion==="전체"&&st.wtype==="all"&&st.wbudget==="all"&&st.wcomp==="all") viewKorea(); else viewPins();
     return;
   }
   var wt=t.closest?t.closest("[data-wtype]"):null;
   if(wt){
     st.wtype=wt.getAttribute("data-wtype")||"all";
     render();
-    if(st.wregion==="전체"&&st.wtype==="all") viewKorea(); else viewPins();
+    if(st.wregion==="전체"&&st.wtype==="all"&&st.wbudget==="all"&&st.wcomp==="all") viewKorea(); else viewPins();
     return;
   }
   var ab=t.closest?t.closest("[data-area]"):null;
@@ -3569,7 +3934,7 @@ $("#photoInput").addEventListener("change",function(e){
   onPhotoChosen(f||null);
 });
 $("#btnKorea").addEventListener("click",function(){
-  st.region="전체"; st.wregion="전체"; st.wtype="all"; render(); viewKorea();
+  st.region="전체"; st.wregion="전체"; st.wtype="all"; st.wbudget="all"; st.wcomp="all"; st.aseason="any"; st.aarea="전체"; st.aarea="전체"; render(); viewKorea();
   toast("전국 지도로 봤어 🇰🇷");
 });
 $("#btnMe").addEventListener("click",function(){
@@ -3605,6 +3970,7 @@ window.PLACEAPP={
   counts:function(){ var a=eachPlace(); return {n:a.length,done:a.filter(function(p){return !!p.done;}).length}; }
 };
 window.PLACEPHOTO={ compress:compressPhoto, photoOf:photoOf };
+window.AIPICK={ list:AI_PICK, seasons:A_SEASONS, budgets:W_BUDGETS, comps:W_COMPS };
 window.PLACES={
   state:st, cats:CATS,
   places:eachPlace, filtered:filtered, fmtDist:fmtDist, hav:hav,
@@ -3619,7 +3985,7 @@ function boot(){
   seedIfNeeded();
   seedCoffeeIfNeeded();
   migrateSeedCats(false);
-  try{ var sm=LS.getItem("wish_mode"); if(sm==="coffee"||sm==="both"||sm==="wish"||sm==="wellness") st.mode=sm; }catch(e){}
+  try{ var sm=LS.getItem("wish_mode"); if(sm==="coffee"||sm==="both"||sm==="wish"||sm==="wellness"||sm==="ai") st.mode=sm; }catch(e){}
   try{ if(LS.getItem("wish_view")==="compact") st.view="compact"; }catch(e){}
   syncModeUI();
   renderLegend();
