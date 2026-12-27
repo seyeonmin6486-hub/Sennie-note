@@ -1,10 +1,11 @@
 /* 센니&쿵야 위시맵 service worker */
-const CACHE = 'senni-places-v45';
+const CACHE = 'senni-places-v46';
 const ASSETS = [
   './',
   './index.html',
   './sync.js?v=5',
   './coffee-data.js?v=4',
+  './wellness-data.js?v=1',
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png',
