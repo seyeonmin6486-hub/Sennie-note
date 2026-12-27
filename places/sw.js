@@ -1,5 +1,5 @@
 /* 센니&쿵야 위시맵 service worker */
-const CACHE = 'senni-places-v44';
+const CACHE = 'senni-places-v45';
 const ASSETS = [
   './',
   './index.html',
@@ -47,6 +47,8 @@ const ASSETS = [
   './img/p-munsterdam.jpg',
   './img/p-chuncheon-museum.jpg',
   './img/p-calvo-tacoman.jpg',
+  './img/p-teaandflow-busan.jpg',
+  './img/p-sparex-gmc.jpg',
   './assets/ag-coffee.jpg',
   './assets/busan-3006.jpg',
   './img/coffee-coffeelibre.jpg',
