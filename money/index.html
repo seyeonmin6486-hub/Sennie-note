@@ -1916,6 +1916,58 @@ textarea,input,select{font-family:"Gowun Dodum",sans-serif}
 .foldline-only:active{transform:scale(.985)}
 .foldbar{display:flex;align-items:center;gap:5px;margin-top:8px}
 .foldbar > .bigdine,.foldbar > .ddstrip,.foldbar > .lwarn{flex:1;width:auto;margin-top:0;min-width:0}
+
+/* =========================================================
+   🆕 v77 — 📸 영수증/결제 캡처 로컬 OCR · ⚡ 한 줄 스마트 입력 · 홈 빠른 버튼
+   ========================================================= */
+/* ⚡ 한 줄 스마트 입력 / 문자 붙여넣기 (지출 시트 최상단) */
+#pasteBox{background:linear-gradient(120deg,var(--brand-soft),var(--card));border:2px solid var(--cocoa);
+  border-radius:16px;padding:10px 11px;box-shadow:0 2px 0 var(--cocoa)}
+.smarthead{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.smarthead .sm-ic{font-size:17px;line-height:1;flex:none}
+.smarthead .sm-tx{flex:1;min-width:0}
+.smarthead .sm-tx b{display:block;font-family:"Jua",sans-serif;font-size:13px;font-weight:400;color:var(--cocoa);letter-spacing:-.02em}
+.smarthead .sm-tx span{display:block;font-size:9.5px;font-weight:700;color:var(--ink2);margin-top:1px;line-height:1.4;word-break:keep-all}
+#pasteBox .pastebody{margin-top:0}
+#pasteBox .pastebody textarea{min-height:78px;max-height:140px;background:var(--card);border:1.5px solid var(--line2);border-radius:12px;padding:9px 11px;font-size:12.5px;line-height:1.5}
+#pasteBox .pasterow{margin-top:7px;gap:5px}
+#pasteBox .pasterow button{height:40px;border-radius:12px;font-size:11.5px;white-space:nowrap}
+#pasteBox .pastego{flex:1.25;border:2px solid var(--cocoa);box-shadow:0 2px 0 var(--cocoa);font-family:"Jua",sans-serif;font-weight:400}
+#pasteBox .smartclip{flex:1;background:var(--card);border:2px solid var(--cocoa);color:var(--cocoa);box-shadow:0 2px 0 var(--cocoa);font-family:"Jua",sans-serif;font-weight:400}
+#pasteBox .pasteclr{width:54px;background:var(--card2);border:1.5px solid var(--line);color:var(--ink2)}
+/* 📸 영수증/캡처 자동 인식 */
+.ocrbox{margin-bottom:10px}
+.ocrbtn{width:100%;display:flex;align-items:center;gap:10px;text-align:left;padding:11px 12px;border-radius:16px;
+  border:2px solid var(--cocoa);background:linear-gradient(120deg,#FFF3F8,#FFFDF9);box-shadow:0 2px 0 var(--cocoa)}
+.ocrbtn:active{transform:scale(.992)}
+.ocrbtn.busy{opacity:.62;pointer-events:none}
+.ocrbtn .ob-ico{font-size:21px;line-height:1;flex:none}
+.ocrbtn .ob-tx{flex:1;min-width:0}
+.ocrbtn .ob-tx b{display:block;font-family:"Jua",sans-serif;font-size:13.5px;font-weight:400;color:var(--cocoa);letter-spacing:-.02em}
+.ocrbtn .ob-tx span{display:block;font-size:9.5px;font-weight:700;color:var(--ink2);margin-top:1px;line-height:1.4;word-break:keep-all}
+.ocrbtn .ob-go{flex:none;font-size:17px;color:var(--cocoa);line-height:1}
+.ocrstat{margin-top:8px;padding:8px 10px;border-radius:12px;background:var(--card2);border:1px solid var(--line)}
+.ocrbar{height:7px;border-radius:99px;background:var(--line);overflow:hidden}
+.ocrbar i{display:block;height:100%;width:0%;border-radius:99px;background:var(--brand);transition:width .22s ease}
+.ocrtx{font-size:10.5px;font-weight:800;color:var(--brand-ink);margin-top:6px;line-height:1.4;word-break:keep-all}
+.ocrres{margin-top:8px}
+.ocrwarn{font-size:10.5px;font-weight:700;color:var(--danger);margin-top:2px;line-height:1.5;word-break:keep-all}
+.ocrmeta{font-size:10px;font-weight:700;color:var(--ink3);margin-top:7px;line-height:1.45}
+.ocrmeta details summary{cursor:pointer;color:var(--ink2);font-weight:800;padding:4px 0}
+.ocrmeta pre{white-space:pre-wrap;word-break:break-word;font:600 10px/1.45 "Pretendard Variable",Pretendard,sans-serif;
+  background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:8px;margin:4px 0 0;max-height:130px;overflow:auto;color:var(--ink2)}
+.insheet #ocrBox[hidden]{display:none!important}
+#inputSheet.editing #ocrBox{display:none!important}
+/* 🏠 홈 빠른 버튼 */
+.homeQuick{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0 2px}
+.hq-btn{display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:0 8px;border-radius:14px;
+  border:2px solid var(--cocoa);background:var(--card);box-shadow:0 2px 0 var(--cocoa);
+  font-family:"Jua",sans-serif;font-size:12px;font-weight:400;color:var(--cocoa);letter-spacing:-.02em;white-space:nowrap;min-width:0}
+.hq-btn:active{transform:scale(.97)}
+.hq-btn.hq-ocr{background:var(--candy)}
+.hq-btn .hq-e{font-size:15px;line-height:1;flex:none}
+/* 앱 버전 표기 */
+.appver{text-align:center;font-size:10px;font-weight:700;color:var(--ink3);padding:10px 0 2px;letter-spacing:-.01em}
 </style>
 </head>
 <body>
@@ -1973,6 +2025,12 @@ textarea,input,select{font-family:"Gowun Dodum",sans-serif}
         <div class="hm-grid" id="heroMoreBody"></div>
       </details>
       <div class="kkomi"><span class="kk">🐾</span><span id="kkomiLine">오늘도 알뜰살뜰하게!</span></div>
+    </div>
+
+    <!-- ⚡📸 v77 홈 빠른 입력 -->
+    <div class="homeQuick" id="homeQuick">
+      <button class="hq-btn hq-ocr" id="homeOcrBtn" type="button" aria-label="영수증·캡처 자동 인식"><span class="hq-e">📸</span><b>영수증·캡처 인식</b></button>
+      <button class="hq-btn" id="homeSmartBtn" type="button" aria-label="한 줄 스마트 입력"><span class="hq-e">⚡</span><b>한 줄 입력</b></button>
     </div>
 
     <!-- 💸 v73 지출 · 입금 합계: 총 지출 · 총 입금 · 합산 지출(총 지출 − 총 입금) -->
@@ -2103,6 +2161,7 @@ textarea,input,select{font-family:"Gowun Dodum",sans-serif}
     </div>
 
     <div id="installTip"></div>
+    <div class="appver" id="appVer">💰 기획재정부 v77 · 📸 영수증 OCR · ⚡ 한 줄 입력</div>
   </section>
 
   <!-- ============ LIST ============ -->
@@ -2304,19 +2363,33 @@ textarea,input,select{font-family:"Gowun Dodum",sans-serif}
   </div>
 
   <div class="pastebox" id="pasteBox">
-    <button class="pastebtn" id="pasteBtn" type="button" aria-expanded="false" aria-controls="pasteBody">
-      <span class="pb-ico">📋</span>
-      <span class="pb-tx"><b>알림·문자 붙여넣기</b><span>카드 결제 문자를 넣으면 금액·카드·분류를 자동으로 채워</span></span>
-      <span class="pb-ar">⌄</span>
-    </button>
-    <div class="pastebody" id="pasteBody" hidden>
-      <textarea id="pasteArea" rows="3" spellcheck="false" placeholder="예) [Web발신] KB국민 쿠팡와우카드 19,460원 쿠팡 12/04 09:59&#10;여러 줄을 넣으면 여러 건을 한 번에 인식해"></textarea>
+    <div class="smarthead">
+      <span class="sm-ic">⚡</span>
+      <span class="sm-tx"><b>한 줄 스마트 입력 / 문자 붙여넣기</b><span>금액과 사용처만 짧게 적거나, 카드 승인 문자를 붙여넣으면 자동으로 채워줘</span></span>
+    </div>
+    <div class="pastebody" id="pasteBody">
+      <textarea id="pasteArea" rows="3" spellcheck="false" placeholder="예) 55710 쿠팡 · 스타벅스 4500 현금 · 12/27 대패목심 55710 쿠팡와우&#10;카드 문자를 붙여넣으면 여러 건도 자동 인식"></textarea>
       <div class="pasterow">
-        <button class="pastego" id="pasteGo" type="button">자동 인식</button>
+        <button class="pastego" id="pasteGo" type="button">⚡ 자동 채우기</button>
+        <button class="smartclip" id="smartClipBtn" type="button">📋 붙여넣기</button>
         <button class="pasteclr" id="pasteClr" type="button">지우기</button>
       </div>
       <div class="pasteres" id="pasteRes"></div>
     </div>
+  </div>
+
+  <div class="ocrbox" id="ocrBox">
+    <button class="ocrbtn" id="ocrPickBtn" type="button">
+      <span class="ob-ico">📸</span>
+      <span class="ob-tx"><b>영수증/캡처 자동 인식</b><span>영수증·주문 캡처를 고르면 금액·날짜·카드·분류를 자동으로 채워줘 (무료 · 폰 안에서 처리)</span></span>
+      <span class="ob-go">›</span>
+    </button>
+    <input type="file" id="ocrFile" accept="image/*" multiple hidden>
+    <div class="ocrstat" id="ocrStat" hidden>
+      <div class="ocrbar"><i id="ocrBarFill"></i></div>
+      <div class="ocrtx" id="ocrStatTx">영수증 읽는 중...</div>
+    </div>
+    <div class="ocrres" id="ocrRes"></div>
   </div>
 
   <div class="card input" id="inputCard">
@@ -6784,7 +6857,7 @@ function setInputMode(mode){
   document.querySelectorAll("#modeSeg button").forEach(function(b){
     b.classList.toggle("on", b.dataset.mode === inputMode);
   });
-  ["#catGrid", "#payRow", "#flagRow", "#pasteBox", "#quickChips", "#tagPick", "#ptsRow", "#vRow"].forEach(function(sel){
+  ["#catGrid", "#payRow", "#flagRow", "#pasteBox", "#ocrBox", "#quickChips", "#tagPick", "#ptsRow", "#vRow"].forEach(function(sel){
     var el = $(sel); if(el) el.hidden = inc;
   });
   var pr = $("#prRow");
@@ -7209,6 +7282,19 @@ function closeInputSheet(){
   /* 상품권 고른 것도 다음 기록에 남지 않게 비운다 */
   curVoucherId = ""; curVoucherUse = 0;
   renderVoucherChips();
+  /* v77: 영수증 OCR 진행·결과 정리 (읽는 중에 닫으면 작업 취소) */
+  try{
+    ocrRunSeq++;
+    if(ocrBusy){
+      ocrBusy = false;
+      if(ocrWorker && ocrWorker.terminate) ocrWorker.terminate();
+      ocrWorker = null;
+    }
+  }catch(e){}
+  var ocrSt = $("#ocrStat"); if(ocrSt) ocrSt.hidden = true;
+  var ocrBar = $("#ocrBarFill"); if(ocrBar) ocrBar.style.width = "0%";
+  var ocrBtn2 = $("#ocrPickBtn"); if(ocrBtn2) ocrBtn2.classList.remove("busy");
+  var ocrResEl = $("#ocrRes"); if(ocrResEl) ocrResEl.innerHTML = "";
 }
 $("#fab").addEventListener("click", function(){ openInputSheet(); });
 $("#inputClose").addEventListener("click", closeInputSheet);
@@ -7218,35 +7304,67 @@ $("#inBackdrop").addEventListener("click", closeInputSheet);
    카드사·페이 결제 알림 문구를 한 줄씩 읽어 금액·날짜·사용처·카드·카테고리를 채운다.
    · 저장은 하지 않는다 — 1건이면 입력 칸에 채우고, 여러 건이면 고른 것만 한 번에 기록한다.
    · 카드사 이름이 여러 개 걸리면 위 목록(PAY_ALIAS)에서 더 구체적인 이름이 이긴다. */
-var CARD_WORDS = ["쿠팡와우","와우카드","카드의정석","구독애","더나은","새마을","현대카드","모니모페이","모니모",
-  "경기지역화폐","지역화폐","의정부사랑카드","울산페이","네이버페이","KB국민","국민카드","신한카드","삼성카드","롯데카드","하나카드",
-  "BC카드","비씨카드","체크카드","토스","카카오페이","카카오뱅크","삼성페이","애플페이"];
+var CARD_WORDS = ["쿠팡와우","와우카드","카드의정석","의정석","구독애","더나은","새마을","현대카드","현대 ZERO","제로카드","모니모페이","모니모",
+  "경기지역화폐","지역화폐","지역사랑상품권","의정부사랑카드","울산페이","네이버페이","KB국민","국민카드","신한카드","삼성카드","롯데카드","하나카드",
+  "BC카드","비씨카드","체크카드","토스","카카오페이","카카오뱅크","삼성페이","애플페이","현금영수증","현금","계좌이체"];
 var PAY_ALIAS = [
-  ["쿠팡와우","coupang_wow"], ["쿠팡 와우","coupang_wow"],
-  ["카드의정석","woori_super"], ["수퍼","woori_super"], ["우리카드","woori_super"],
-  ["더나은","mg_deonaeun"], ["새마을","mg_deonaeun"], ["MG새마을","mg_deonaeun"],
+  ["쿠팡와우","coupang_wow"], ["쿠팡 와우","coupang_wow"], ["와우카드","coupang_wow"],
+  ["카드의정석","woori_super"], ["우리카드","woori_super"], ["우리 카드","woori_super"],
+  ["더나은","mg_deonaeun"], ["MG새마을","mg_deonaeun"], ["새마을금고","mg_deonaeun"], ["새마을","mg_deonaeun"],
   ["구독애","gudokae"], ["신한카드","gudokae"],
   ["모니모페이","samsung_monimo"], ["모니모","samsung_monimo"], ["삼성카드","samsung_monimo"],
-  ["현대카드","hyundai"], ["제로","hyundai"], ["ZERO","hyundai"],
+  ["현대카드","hyundai"], ["현대 ZERO","hyundai"], ["현대ZERO","hyundai"], ["ZERO Ed3","hyundai"], ["제로카드","hyundai"], ["제로에디션","hyundai"],
   ["경기지역화폐","ulsanpay"], ["경기도지역화폐","ulsanpay"], ["의정부사랑카드","ulsanpay"],
-  ["지역화폐","ulsanpay"], ["울산페이","ulsanpay"],
+  ["지역화폐","ulsanpay"], ["지역사랑상품권","ulsanpay"], ["울산페이","ulsanpay"],
   ["네이버페이","naverpay"],
   ["KB국민","coupang_wow"], ["국민카드","coupang_wow"],
-  ["체크카드","check"], ["현금","cash"]
+  ["현금영수증","cash"], ["현금","cash"],
+  ["계좌이체","check"], ["체크카드","check"]
 ];
-var PAY_NOISE = /^(승인|일시불|할부|결제|사용|누적|금액|원|알림|자동|출금|입금|취소|부분취소|정상|카드|체크|신용|등록|완료|주문|가맹점|승인번호|잔액|포인트|적립|이용|내역|일시|시간|합계|결재)$/;
+var PAY_NOISE = /^(어제|그제|그저께|오늘|승인|일시불|할부|결제|결제정보|사용|누적|금액|원|알림|자동|출금|입금|취소|부분취소|정상|카드|체크|신용|등록|완료|주문|주문상세|주문번호|가맹점|승인번호|잔액|포인트|적립|이용|내역|일시|시간|합계|결재|영수증|전표|매출|상품|상품명|품목|배송비|배달비|할인|쿠페이|캐시)$/;
 var CAT_WORDS = [
   ["event", ["축의금","부의금","조의금","축하금","결혼식","예식장","웨딩홀","장례식","장례","근조","화환","청첩장","돌잔치","백일잔치"]],
-  ["grocery", ["로켓프레시","프레시","마켓컬리","컬리","이마트","홈플러스","롯데마트","코스트코","하나로","농협","노브랜드","마트","편의점","GS25","CU","세븐일레븐","정육","청과","반찬"]],
-  ["food", ["쿠팡이츠","배달의민족","배민","요기요","맘스터치","서브웨이","맥도날드","롯데리아","김밥","치킨","피자","버거","국밥","칼국수","초밥","삼겹","고깃","곱창","분식","떡볶이","포차","호프","술집","주점","반점","중국집","냉면","돈까스","식당","한식","일식"]],
-  ["cafe", ["스타벅스","커피","카페","투썸","메가커피","메가엠지씨","이디야","빽다방","컴포즈","파스쿠찌","베이커리","던킨","크리스피","설빙","아이스크림","배스킨","베스킨","디저트","빙수"]],
+  ["grocery", ["로켓프레시","프레시","마켓컬리","컬리","이마트","홈플러스","롯데마트","코스트코","하나로","농협","노브랜드","마트","편의점","GS25","CU","세븐일레븐","정육","청과","반찬","과일","야채","채소","수산","우유","계란","달걀","쌀","생수"]],
+  ["food", ["쿠팡이츠","배달의민족","배민","요기요","땡겨요","맘스터치","서브웨이","맥도날드","롯데리아","김밥","치킨","피자","버거","국밥","칼국수","초밥","삼겹","삼겹살","고깃","고기","대패","목심","목살","갈비","차돌","우삼겹","족발","보쌈","곱창","분식","떡볶이","포차","호프","술집","주점","이자카야","반점","중국집","국수","라면","냉면","돈까스","덮밥","돈부리","규동","마라탕","식당","맛집","해장국","백반","뷔페","레스토랑","한식","일식","중식"]],
+  ["cafe", ["스타벅스","커피","카페","투썸","메가커피","메가엠지씨","이디야","빽다방","컴포즈","파스쿠찌","더벤티","할리스","탐앤탐스","베이커리","던킨","크리스피","설빙","아이스크림","배스킨","베스킨","디저트","빙수","아메리카노","라떼","카푸치노","에스프레소","케이크"]],
   ["run", ["필라테스","요가","헬스","크로스핏","마라톤","러닝","수영","클라이밍","스포츠클럽"]],
-  ["shop", ["쿠팡","다이소","올리브영","무신사","탑텐","아울렛","백화점","인생네컷","문구","생활용품","살림","화장품","의류","신발","스포츠"]],
-  ["car", ["주유","주유소","오일","칼텍스","S-OIL","에너지","주차","하이패스","택시","카카오T","버스","지하철","KTX","코레일","기차","대리운전"]],
-  ["health", ["약국","병원","의원","치과","한의원","클리닉","검진","산부인과","피부과"]]
+  ["shop", ["쿠팡","다이소","올리브영","무신사","탑텐","유니클로","아울렛","백화점","인생네컷","문구","생활용품","살림","화장품","의류","신발","스포츠","아모레"]],
+  ["car", ["주유","주유소","오일","칼텍스","S-OIL","에너지","주차","주차비","하이패스","택시","카카오T","버스","지하철","KTX","코레일","기차","대리운전"]],
+  ["fixed", ["통신비","전기요금","가스요금","수도요금","도시가스","아파트관리비","관리비","넷플릭스","유튜브프리미엄","유튜브 프리미엄","쿠팡플레이","정기구독","멤버십","보험료"]],
+  ["health", ["약국","병원","의원","치과","한의원","클리닉","검진","산부인과","피부과","내과","외과","안과","이비인후과","소아과","정형외과","진료","처방","조제","약제비"]]
 ];
 function hasMethod(id){
   return state.methods.some(function(m){ return m.id === id && !m.hidden; });
+}
+/* v77: 결제수단 키워드 스캔 — 구체적인 별칭이 먼저, ZERO는 단어 경계일 때만 현대카드로 */
+function payMatchesIn(s){
+  var out = [], U = String(s || "").toUpperCase();
+  for(var i = 0; i < PAY_ALIAS.length; i++){
+    var kw = PAY_ALIAS[i][0], id = PAY_ALIAS[i][1];
+    if(U.indexOf(kw.toUpperCase()) > -1) out.push({ kw: kw, id: id });
+  }
+  if(/(^|[^A-Z0-9])ZERO(?:[^A-Z0-9]|$)/.test(U) && !out.some(function(x){ return x.id === "hyundai"; })){
+    out.push({ kw: "ZERO", id: "hyundai" });
+  }
+  return out;
+}
+function detectPay(s){
+  var hits = payMatchesIn(s);
+  for(var i = 0; i < hits.length; i++){
+    if(hasMethod(hits[i].id)) return hits[i].id;
+  }
+  return "";
+}
+function isPayToken(w){
+  var U = String(w || "").toUpperCase();
+  if(PAY_NOISE.test(w)) return true;
+  for(var i = 0; i < PAY_ALIAS.length; i++){
+    if(U.indexOf(PAY_ALIAS[i][0].toUpperCase()) > -1) return true;
+  }
+  for(var j = 0; j < CARD_WORDS.length; j++){
+    if(w.indexOf(CARD_WORDS[j]) > -1) return true;
+  }
+  return /^(ZERO|제로|일시불|할부)$/i.test(w);
 }
 function guessCat(text){
   var t = String(text || "").toLowerCase();
@@ -7271,11 +7389,8 @@ function parsePayLine(line){
   var s = String(line || "").replace(/[\u3010\u3011\[\](){}<>]/g, " ");
   var m, amount = 0, dateStr = "";
   var now = new Date();
-  if((m = s.match(/(\d{1,3}(?:,\d{3})+|\d{3,9})\s*원/))) amount = parseInt(m[1].replace(/,/g, ""), 10);
-  else if((m = s.match(/(\d{1,3}(?:,\d{3})+)/))) amount = parseInt(m[1].replace(/,/g, ""), 10);
-  else if((m = s.match(/(?:^|[^\d:.])(\d{4,9})(?:[^\d:.]|$)/))) amount = parseInt(m[1], 10);
-  if(!amount) return null;
-  if((m = s.match(/(20\d{2})[.\-\/](\d{1,2})[.\-\/](\d{1,2})/))){
+  /* 날짜를 먼저 분리 — 2026-12-27 같은 날짜 줄이 금액 2026으로 잘못 잡히지 않게 */
+  if((m = s.match(/(20\d{2})\s*[.\-\/년]\s*(\d{1,2})\s*[.\-\/월]\s*(\d{1,2})\s*일?/))){
     dateStr = ymdOf(+m[1], +m[2], +m[3], true);
     s = s.replace(m[0], " ");
   }else if((m = s.match(/(\d{1,2})\s*월\s*(\d{1,2})\s*일/))){
@@ -7289,14 +7404,17 @@ function parsePayLine(line){
       s = s.replace(m[0], " ");
     }
   }
-  /* 카드 */
-  var pay = "", cardHit = [];
-  for(var i = 0; i < PAY_ALIAS.length; i++){
-    var kw = PAY_ALIAS[i][0], id = PAY_ALIAS[i][1];
-    if(s.toUpperCase().indexOf(kw.toUpperCase()) < 0) continue;
-    cardHit.push(kw);
-    if(!pay && hasMethod(id)) pay = id;
+  if(!dateStr){
+    if(/그제|그저께/.test(s)){ dateStr = offsetDate(-2); s = s.replace(/그제|그저께/g, " "); }
+    else if(/어제/.test(s)){ dateStr = offsetDate(-1); s = s.replace(/어제/g, " "); }
+    else if(/오늘/.test(s)){ dateStr = todayStr(); s = s.replace(/오늘/g, " "); }
   }
+  if((m = s.match(/(\d{1,3}(?:,\d{3})+|\d{3,9})\s*원/))) amount = parseInt(m[1].replace(/,/g, ""), 10);
+  else if((m = s.match(/(\d{1,3}(?:,\d{3})+)/))) amount = parseInt(m[1].replace(/,/g, ""), 10);
+  else if((m = s.match(/(?:^|[^\d:.])(\d{4,9})(?:[^\d:.]|$)/))) amount = parseInt(m[1], 10);
+  if(!amount || amount <= 0) return null;
+  /* 카드 */
+  var pay = detectPay(s);
   /* 사용처 */
   var words = [];
   s.split(/[\s,·|]+/).forEach(function(tk){
@@ -7305,19 +7423,13 @@ function parsePayLine(line){
     if(/^\d{1,4}[\/.]\d{1,2}$/.test(w)) return;
     if(/^\d{4}-\d{2}-\d{2}$/.test(w)) return;
     if(/^\d{1,2}:\d{2}$/.test(w)) return;
-    if(/^[\d,.₩]+원?$/.test(w)) return;
+    if(/^[\d,.₩-]+원?$/.test(w)) return;
     var low = w.toLowerCase();
     if(low === "web발신" || low === "국제발신" || low === "발신" || low === "광고" || low === "무료") return;
-    if(PAY_NOISE.test(w)) return;
-    var isCard = false;
-    for(var k = 0; k < CARD_WORDS.length; k++){ if(w.indexOf(CARD_WORDS[k]) > -1){ isCard = true; break; } }
-    if(!isCard){
-      for(var q = 0; q < cardHit.length; q++){ if(w.indexOf(cardHit[q]) > -1){ isCard = true; break; } }
-    }
-    if(isCard) return;
+    if(isPayToken(w)) return;
     words.push(w);
   });
-  var memo = words.join(" ").slice(0, 60);
+  var memo = words.join(" ").replace(/\s+/g, " ").trim().slice(0, 60);
   var cat = guessCat(memo) || guessCat(s) || "etc";
   return {
     date: dateStr || todayStr(),
@@ -7325,7 +7437,8 @@ function parsePayLine(line){
     memo: memo,
     cat: cat,
     pay: pay,
-    dining: cat === "food"
+    dining: cat === "food",
+    subCat: (cat === "food" && /배달|배민|배달의민족|쿠팡이츠|요기요|땡겨요/.test(s + " " + memo)) ? "delivery" : (cat === "food" ? "dine" : "")
   };
 }
 function parsePayText(text){
@@ -7339,8 +7452,222 @@ function parsePayText(text){
   return out;
 }
 
-function fillDraft(d){
-  setAmount(d.amount);
+/* ================= 📸 v77 영수증·결제 캡처 OCR 텍스트 파서 =================
+   영수증/주문 캡처 OCR은 줄마다 상품가·할인·배송비·적립·총 결제금액이 뒤섞여 나온다.
+   그래서 한 줄씩 지출로 만들지 않고, '총 결제금액·승인금액·합계'를 우선순위로 골라
+   한 건의 지출 초안(금액·날짜·가맹점/품목·카드·카테고리)으로 만든다. */
+var REC_TOTAL_RE = /(총\s*결[제재]\s*금액|총\s*결[제재]|최종\s*결[제재]|실\s*결[제재](?:\s*금액)?|결[제재]\s*금액|승인\s*금액|총\s*합[계게]|합[계게]\s*금액|합[계게]|받을\s*금액|받은\s*금액|총\s*금액|총액|청구\s*금액|사용\s*금액|TOTAL)/i;
+var REC_TOTAL_TOP_RE = /(총\s*결[제재]\s*금액|총\s*결[제재]|최종\s*결[제재]|실\s*결[제재](?:\s*금액)?|결[제재]\s*금액|승인\s*금액)/i;
+var REC_TOTAL_MID_RE = /(총\s*합[계게]|합[계게]\s*금액|합[계게])/i;
+var REC_TOTAL_DUE_RE = /(받을\s*금액|청구\s*금액|총\s*금액|총액|사용\s*금액)/i;
+var REC_TOTAL_RECV_RE = /(받은\s*금액)/i;
+var REC_TOTAL_EN_RE = /TOTAL/i;
+function receiptTotalScore(line){
+  if(REC_TOTAL_TOP_RE.test(line)) return 100;
+  if(REC_TOTAL_MID_RE.test(line)) return 95;
+  if(REC_TOTAL_DUE_RE.test(line)) return 90;
+  if(REC_TOTAL_EN_RE.test(line)) return 80;
+  if(REC_TOTAL_RECV_RE.test(line)) return 60;
+  return 0;
+}
+var REC_NEG_RE = /(할인|적립|캐시|포인트|배송비|배달비|쿠폰|잔액|거스름돈|과세|면세|부가세|세액|봉사료|절사|단가|수량|주문\s*번호|사업자|승인\s*번호|카드\s*번호|전화|DISCOUNT|CASHBACK|POINT|CHANGE)/i;
+var REC_MID_RE = /(주문\s*금액|상품\s*가격|상품\s*금액|공급\s*가액|물품\s*금액|판매\s*금액)/i;
+var REC_CARD_RE = /(카드|체크|현금|페이|와우|제로|모니모|더나은|수퍼|구독애|지역화폐|울산페이)/;
+var REC_MEMO_STOP_RE = /(카드영수증|거래명세표|주문상세|결제\s*정보|배송|상품준비|적립|할인|승인|영수증\s*보기|안내|문의|고객센터|반품|교환|변경하기|변경불가|도착)/;
+var OCR_BRANDS = [
+  ["쿠팡이츠","쿠팡이츠"], ["로켓프레시","쿠팡 로켓프레시"], ["로켓 프레시","쿠팡 로켓프레시"],
+  ["마켓컬리","마켓컬리"], ["컬리","마켓컬리"],
+  ["스타벅스","스타벅스"], ["투썸","투썸플레이스"], ["메가엠지씨","메가커피"], ["메가커피","메가커피"],
+  ["컴포즈","컴포즈커피"], ["빽다방","빽다방"], ["이디야","이디야"], ["파스쿠찌","파스쿠찌"],
+  ["더벤티","더벤티"], ["할리스","할리스"], ["탐앤탐스","탐앤탐스"], ["던킨","던킨"],
+  ["크리스피","크리스피크림"], ["배스킨","배스킨라빈스"], ["설빙","설빙"],
+  ["이마트24","이마트24"], ["이마트","이마트"], ["홈플러스","홈플러스"], ["롯데마트","롯데마트"],
+  ["코스트코","코스트코"], ["하나로마트","하나로마트"], ["노브랜드","노브랜드"], ["농협","농협"],
+  ["올리브영","올리브영"], ["다이소","다이소"], ["무신사","무신사"], ["탑텐","탑텐"], ["유니클로","유니클로"],
+  ["아모레몰","아모레몰"], ["아모레","아모레"],
+  ["배달의민족","배달의민족"], ["배민","배민"], ["요기요","요기요"], ["땡겨요","땡겨요"],
+  ["맥도날드","맥도날드"], ["롯데리아","롯데리아"], ["맘스터치","맘스터치"], ["서브웨이","서브웨이"],
+  ["김밥천국","김밥천국"], ["교촌","교촌치킨"], ["BHC","BHC"], ["BBQ","BBQ"], ["도미노","도미노피자"], ["파파존스","파파존스"], ["한솥","한솥"],
+  ["스파랜드","스파랜드"], ["인생네컷","인생네컷"], ["GS25","GS25"], ["세븐일레븐","세븐일레븐"]
+];
+function ocrCleanText(raw){
+  return String(raw || "")
+    .replace(/\r/g, "\n")
+    .replace(/[｜]/g, " ")
+    .replace(/[“”]/g, "")
+    .replace(/(\d{1,3})\.(\d{3})(?=\s*원)/g, "$1,$2")
+    .replace(/[ \t]+/g, " ")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+}
+function ocrNumFromToken(tok){
+  return parseInt(String(tok || "").replace(/[, .\s원₩]/g, ""), 10) || 0;
+}
+/* 한 줄에서 원화 금액 후보를 뽑는다 (날짜·시간·전화·주문번호·수량·퍼센트 제외) */
+function ocrAmountsInLine(line){
+  var out = [];
+  var t = String(line || "");
+  var re = /(\d{1,3}(?:,\d{3})+|\d{3,9})(?:\s*원)?/g;
+  var m;
+  while((m = re.exec(t))){
+    var idx = m.index, end = idx + m[0].length;
+    var prev = idx > 0 ? t.charAt(idx - 1) : "";
+    var next = end < t.length ? t.charAt(end) : "";
+    if(/[0-9]/.test(prev)) continue;
+    if(prev === "." || prev === ":" || prev === "/" || prev === "*") continue;
+    var neg = (prev === "-" || prev === "−");
+    if(next === "." || next === ":" || next === "/" || next === "-" || next === "*" || /[0-9]/.test(next)) continue;
+    var after = t.slice(end, end + 4);
+    if(/^\s*(?:%|개|개월|회|번|ml|mL|g|kg|L|년|월|일)/.test(after)) continue;
+    var num = ocrNumFromToken(m[1]);
+    if(!num) continue;
+    out.push({ num: num, neg: neg, hasWon: /원/.test(m[0]), raw: m[0], index: idx });
+  }
+  return out;
+}
+function ocrStripCardNames(text){
+  var t = String(text || "");
+  var ws = ["쿠팡\\s*와우\\s*카드","쿠팡와우","와우카드","카드의정석","우리카드","더나은","새마을금고","새마을","구독애카드","구독애","모니모페이카드","모니모페이","삼성카드","현대카드","KB국민","국민카드","신한카드","지역화폐","울산페이","네이버페이","체크카드"];
+  for(var i = 0; i < ws.length; i++){
+    try{ t = t.replace(new RegExp(ws[i], "gi"), " "); }catch(e){}
+  }
+  return t;
+}
+function extractReceiptDate(text){
+  var m, y = new Date().getFullYear();
+  if((m = text.match(/(20\d{2})\s*[.\-\/년]\s*(\d{1,2})\s*[.\-\/월]\s*(\d{1,2})\s*일?/))){
+    var d1 = ymdOf(+m[1], +m[2], +m[3], true);
+    if(d1) return d1;
+  }
+  if((m = text.match(/(\d{1,2})\s*월\s*(\d{1,2})\s*일/))){
+    var d2 = ymdOf(y, +m[1], +m[2], false);
+    if(d2) return d2;
+  }
+  var m2 = text.match(/(?:^|[^\d])(\d{1,2})\s*[\/.]\s*(\d{1,2})(?![\d\/.])/);
+  if(m2 && +m2[1] >= 1 && +m2[1] <= 12 && +m2[2] >= 1 && +m2[2] <= 31){
+    var d3 = ymdOf(y, +m2[1], +m2[2], false);
+    if(d3) return d3;
+  }
+  return "";
+}
+function guessReceiptMemo(text, noCard){
+  var t = text || "", nc = noCard || text || "";
+  if(/쿠팡이츠/.test(nc)) return "쿠팡이츠";
+  if(/로켓\s*프레시/.test(nc)) return "쿠팡 로켓프레시";
+  if(/쿠팡|마이쿠팡|쿠팡캐시/.test(nc)){
+    return /마이쿠팡|쿠팡\s*캐시|주문상세|주문\s*번호|결제\s*정보|주문/.test(nc) ? "쿠팡 주문" : "쿠팡";
+  }
+  for(var i = 0; i < OCR_BRANDS.length; i++){
+    var kw = OCR_BRANDS[i][0], val = OCR_BRANDS[i][1];
+    if(/^[A-Z0-9]+$/.test(kw)){
+      try{
+        if(new RegExp("(?:^|[^A-Za-z0-9])" + kw + "(?:[^A-Za-z0-9]|$)").test(nc)) return val;
+      }catch(e){}
+    }else if(nc.indexOf(kw) > -1) return val;
+  }
+  /* 가맹점·상호 라벨 */
+  var lm = t.match(/(?:가맹점(?:명)?|상호(?:명)?|매장(?:명)?|판매처|사용처)\s*[:：]?\s*([^\n]{2,30})/);
+  if(lm){
+    var v = lm[1].replace(/\s+/g, " ").trim().replace(/(사업자|대표|주소|전화|TEL|승인|결제|카드).*$/i, "").trim();
+    if(v && v.length >= 2 && !/^\d/.test(v) && !REC_MEMO_STOP_RE.test(v)) return v.slice(0, 24);
+  }
+  /* 매장명 형태의 줄 */
+  var lines = t.split(/\n+/);
+  for(var j = 0; j < lines.length; j++){
+    var ln = lines[j].replace(/^[^가-힣A-Za-z]+/, "").replace(/\s+/g, " ").trim();
+    if(!ln || ln.length > 32 || REC_MEMO_STOP_RE.test(ln)) continue;
+    var sm = ln.match(/([가-힣A-Za-z0-9]+(?:\s+[가-힣A-Za-z0-9]+){0,2}\s*(?:마트|편의점|카페|커피|약국|의원|병원|치과|한의원|클리닉|스토어|매장|식당|분식|치킨|피자|베이커리|정육|수산|청과|주유소)(?:\s*[가-힣A-Za-z0-9]{0,8}점)?)/);
+    if(sm && sm[1].length >= 3 && !REC_MEMO_STOP_RE.test(sm[1])) return sm[1].replace(/\s+/g, " ").trim().slice(0, 24);
+  }
+  /* 상품명 라벨이 있으면 품목 하나 */
+  var pm = t.match(/(?:^|\n)\s*(?:상품명|품목명|품명|메뉴)\s*[:：]?\s*([^\n]{2,30})/);
+  if(pm){
+    var pv = pm[1].replace(/\s+/g, " ").trim().replace(/^[:：\s]+/, "");
+    if(pv && !/^\d/.test(pv) && !REC_MEMO_STOP_RE.test(pv)) return pv.slice(0, 24);
+  }
+  /* 최후 폴백: 금액이 있는 줄에서 의미 있는 한글 품목 이름 하나 (예: 대패목심 55,710) */
+  var stopTok = /^(합계|합게|총액|결제|결재|카드|승인|금액|영수증|전표|매출|주문|상품|가격|수량|단가|부가세|할인|적립|포인트|배송|배달|받을|받은|거스름|잔액|현금|신용|체크|일시불|할부|번호|사업자|대표|주소|전화|시간|일시|날짜|메뉴|품목|내역|확인|감사|감사합니다|안내|보기|요청|도착|준비|정상|사용|쿠폰|적용|제외|포함|결제일|승인번호|카드번호)$/;
+  for(var m0 = 0; m0 < lines.length; m0++){
+    var l2 = lines[m0].replace(/[^가-힣A-Za-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
+    if(!l2 || !/\d/.test(l2) || REC_MEMO_STOP_RE.test(l2) || REC_CARD_RE.test(l2)) continue;
+    if(REC_TOTAL_RE.test(l2) || REC_NEG_RE.test(l2) || REC_MID_RE.test(l2)) continue;
+    if(/광역시|특별시|번길|아파트|도로|\b\d{5}\b/.test(l2)) continue;
+    var toks = l2.split(" ");
+    for(var t0 = 0; t0 < toks.length; t0++){
+      var tk = toks[t0];
+      if(tk.length < 2 || !/^[가-힣]+$/.test(tk) || stopTok.test(tk)) continue;
+      return tk.slice(0, 24);
+    }
+  }
+  return "";
+}
+function parseReceiptText(rawText){
+  var text = ocrCleanText(rawText);
+  if(!text) return { date: "", amount: 0, memo: "", cat: "", pay: "", dining: false, subCat: "", receipt: true, text: "" };
+  var lines = text.split(/\n+/).map(function(x){ return x.replace(/\s+/g, " ").trim(); }).filter(Boolean);
+  var cands = [];
+  lines.forEach(function(line, i){
+    var isNeg = REC_NEG_RE.test(line);
+    var tScore = receiptTotalScore(line);
+    var isTotal = tScore > 0;
+    var isMid = REC_MID_RE.test(line);
+    var hasCard = REC_CARD_RE.test(line);
+    var srcLine = line;
+    var pos = ocrAmountsInLine(line).filter(function(a){ return !a.neg && a.num >= 10; });
+    /* 라벨만 있고 금액이 다음 줄에 있는 경우 (OCR에서 흔함) */
+    if(!pos.length && (isTotal || isMid)){
+      for(var k = 1; k <= 2 && i + k < lines.length; k++){
+        var nl = lines[i + k];
+        if(REC_TOTAL_RE.test(nl) || REC_NEG_RE.test(nl) || REC_MID_RE.test(nl)) break;
+        var nam = ocrAmountsInLine(nl).filter(function(a){ return !a.neg && a.num >= 10; });
+        if(nam.length){ pos = nam; srcLine = line + " " + nl; break; }
+      }
+    }
+    if(!pos.length) return;
+    if(isNeg && !hasCard) return;
+    if(isNeg && hasCard && !isTotal) return;
+    var maxA = pos.reduce(function(a, b){ return b.num > a.num ? b : a; }, pos[0]);
+    var score = isTotal ? tScore : (isMid ? 35 : (hasCard ? 60 : 20));
+    cands.push({ num: maxA.num, score: score, index: i, line: srcLine });
+  });
+  cands.sort(function(a, b){ return (b.score - a.score) || (b.index - a.index) || (b.num - a.num); });
+  var amount = cands.length ? cands[0].num : 0;
+  if(!amount){
+    var fb = [];
+    lines.forEach(function(line, i){
+      if(/할인|적립|캐시|포인트|배송비|배달비|쿠폰|거스름돈|잔액/.test(line)) return;
+      var ps = ocrAmountsInLine(line).filter(function(a){ return !a.neg && a.num >= 100; });
+      if(ps.length){
+        var mx = ps.reduce(function(a, b){ return b.num > a.num ? b : a; }, ps[0]);
+        fb.push({ num: mx.num, index: i });
+      }
+    });
+    if(fb.length){ fb.sort(function(a, b){ return b.num - a.num; }); amount = fb[0].num; }
+  }
+  var date = extractReceiptDate(text);
+  var noCard = ocrStripCardNames(text);
+  var memo = guessReceiptMemo(text, noCard);
+  var cat = guessCat(memo) || guessCat(noCard) || guessCat(text) || "etc";
+  var pay = detectPay(text);
+  var subCat = "";
+  if(cat === "food") subCat = /(배달|배민|배달의민족|쿠팡이츠|요기요|땡겨요)/.test(memo + " " + text) ? "delivery" : "dine";
+  return {
+    date: date, amount: amount, memo: memo, cat: cat, pay: pay,
+    dining: cat === "food", subCat: subCat, receipt: true, text: text
+  };
+}
+function looksLikeReceiptText(t){
+  return /(총\s*결[제재]\s*금액|총\s*결[제재]|결[제재]\s*금액|승인\s*금액|총\s*합[계게]|합[계게]\s*금액|(?:^|\n)\s*합[계게](?:\s|$)|주문상세|상품\s*가격|결[제재]\s*정보|영수증|전표)/.test(String(t || ""));
+}
+function parseAnyText(text){
+  var t = String(text || "").trim();
+  if(!t) return [];
+  if(looksLikeReceiptText(t)) return [parseReceiptText(t)];
+  return parsePayText(t);
+}
+
+function fillDraft(d, opts){
+  if(!(opts && opts.keepAmount)) setAmount(d.amount || 0);
   if(d.date){ selDate = d.date; refreshDateBtn(); }
   if(d.cat && CATMAP[d.cat]) state.lastCat = d.cat;
   if(d.pay && hasMethod(d.pay)) state.lastPay = d.pay;
@@ -7348,8 +7675,10 @@ function fillDraft(d){
   renderChips();
   setDiningFlag(!!d.dining || d.cat === "food");
   setSpecialFlag(false);
+  if(d.cat === "food") setSubCat(d.subCat === "delivery" ? "delivery" : "dine");
   var memoEl = $("#memoInput");
   if(memoEl) memoEl.value = (d.memo || "").slice(0, 60);
+  renderSubCat();
   var card = $("#inputCard .amtRow") || $("#inputCard");
   if(card && card.scrollIntoView) card.scrollIntoView({behavior:"smooth", block:"center"});
 }
@@ -7367,6 +7696,7 @@ function addDrafts(list){
       dining: !!d.dining || d.cat === "food",
       ts: base + i
     };
+    if(e.cat === "food") e.subCat = (d.subCat === "delivery" ? "delivery" : "dine");
     state.expenses.push(e);
     added.push(e);
   });
@@ -7379,11 +7709,11 @@ function addDrafts(list){
     save(); renderAll(); toast("되돌렸어 🐾");
   });
 }
-function pasteOneHTML(d){
+function pasteOneHTML(d, title){
   var c = catOf(d.cat), p = d.pay ? methodOf(d.pay) : null;
   var a = d.date.split("-");
   return '<div class="pasteone">' +
-    '<div class="po-top">✅ 1건 인식 — 아래 칸을 확인해줘</div>' +
+    '<div class="po-top">' + esc(title || "✅ 1건 인식 — 아래 칸을 확인해줘") + '</div>' +
     '<div class="po-mid"><b>' + c.emoji + " " + esc(d.memo || c.name) + '</b><span class="num">' + fmt(d.amount) + '원</span></div>' +
     '<div class="po-sub">' + (+a[1]) + "/" + (+a[2]) + " · " + esc(c.name) +
       (p ? " · " + esc(p.short || p.name) : " · 카드는 직접 골라줘") + '</div>' +
@@ -7404,8 +7734,9 @@ function pasteListHTML(list){
   return '<div class="plist">' + rows +
     '<button class="pall" type="button" id="pasteAll">' + list.length + '건 모두 기록</button></div>';
 }
-function bindPasteList(drafts){
-  var box = $("#pasteRes");
+function bindPasteList(drafts, box){
+  box = box || $("#pasteRes");
+  if(!box) return;
   box.querySelectorAll('input[type="checkbox"]').forEach(function(cb){
     cb.addEventListener("change", function(){
       var row = this.closest(".prow");
@@ -7421,40 +7752,328 @@ function bindPasteList(drafts){
       });
       if(!picked.length){ toast("기록할 건을 골라줘 🐾"); return; }
       addDrafts(picked);
-      $("#pasteArea").value = "";
+      if(box === $("#pasteRes") && $("#pasteArea")) $("#pasteArea").value = "";
       box.innerHTML = "";
       closeInputSheet();
     });
   }
 }
 function runPaste(){
-  var box = $("#pasteRes");
-  var drafts = parsePayText($("#pasteArea").value);
-  if(!drafts.length){
-    box.innerHTML = '<div class="pwarn">💰 금액을 못 찾았어. “스타벅스 5,500원”처럼 금액이 들어간 줄을 넣어줘.</div>';
+  var box = $("#pasteRes"), pa = $("#pasteArea");
+  if(!box || !pa) return;
+  var raw = pa.value;
+  var drafts = parseAnyText(raw);
+  var good = drafts.filter(function(d){ return d && d.amount > 0; });
+  if(!good.length){
+    if(looksLikeReceiptText(raw) && drafts[0]){
+      var d0 = drafts[0];
+      d0.amount = 0;
+      fillDraft(d0, { keepAmount: true });
+      var hints = [];
+      if(d0.date) hints.push("날짜 " + shortDate(d0.date));
+      if(d0.pay){ var pm0 = methodOf(d0.pay); if(pm0) hints.push("결제 " + (pm0.short || pm0.name)); }
+      if(d0.cat && CATMAP[d0.cat] && d0.cat !== "etc") hints.push("분류 " + catOf(d0.cat).short);
+      if(d0.memo) hints.push("메모 " + d0.memo);
+      box.innerHTML = '<div class="pwarn">금액을 못 찾았어.' + (hints.length ? " (" + esc(hints.join(" · ")) + " 자동 입력)" : "") +
+        ' 금액 칸에 숫자만 넣어줘 🐾</div>' +
+        '<div class="ocrmeta"><details><summary>📄 붙여넣은 글자 보기</summary><pre>' + esc(ocrCleanText(raw).slice(0, 1400)) + '</pre></details></div>';
+    }else{
+      box.innerHTML = '<div class="pwarn">💰 금액을 못 찾았어. “스타벅스 5,500원”이나 “55710 쿠팡”처럼 금액이 들어간 줄을 넣어줘.</div>';
+    }
     return;
   }
-  if(drafts.length === 1){
-    fillDraft(drafts[0]);
-    box.innerHTML = pasteOneHTML(drafts[0]);
+  if(good.length === 1){
+    fillDraft(good[0]);
+    box.innerHTML = pasteOneHTML(good[0]);
     return;
   }
-  box.innerHTML = pasteListHTML(drafts);
-  bindPasteList(drafts);
+  box.innerHTML = pasteListHTML(good);
+  bindPasteList(good, box);
 }
-$("#pasteBtn").addEventListener("click", function(){
-  var body = $("#pasteBody");
-  var open = body.hidden;
-  body.hidden = !open;
-  this.setAttribute("aria-expanded", open ? "true" : "false");
-  if(open) setTimeout(function(){ try{ $("#pasteArea").focus(); }catch(e){} }, 70);
-});
 $("#pasteClr").addEventListener("click", function(){
   $("#pasteArea").value = "";
   $("#pasteRes").innerHTML = "";
   $("#pasteArea").focus();
 });
 $("#pasteGo").addEventListener("click", runPaste);
+/* 📋 클립보드 1탭 붙여넣기 (권한 거부 시 직접 붙여넣기 안내) */
+var smartClipBtn = $("#smartClipBtn");
+if(smartClipBtn){
+  smartClipBtn.addEventListener("click", function(){
+    var box = $("#pasteRes"), pa = $("#pasteArea");
+    if(!pa) return;
+    function fail(){
+      if(box) box.innerHTML = '<div class="pwarn">📋 클립보드 권한이 없으면 글자 칸을 길게 눌러 ‘붙여넣기’를 눌러줘 🐾</div>';
+      try{ pa.focus(); }catch(e){}
+      toast("📋 직접 길게 눌러 붙여넣어줘 🐾");
+    }
+    if(navigator.clipboard && navigator.clipboard.readText){
+      navigator.clipboard.readText().then(function(txt){
+        txt = String(txt || "").trim();
+        if(!txt){ if(box) box.innerHTML = '<div class="pwarn">클립보드가 비어 있어 🐾</div>'; return; }
+        pa.value = txt.slice(0, 2000);
+        runPaste();
+      }).catch(fail);
+    }else fail();
+  });
+}
+
+/* ================= 📸 v77 영수증·결제 캡처 로컬 OCR =================
+   Tesseract.js(무료 오픈소스)를 필요할 때 CDN에서 불러와 폰 브라우저 안에서만 읽는다.
+   사진은 어디로도 안 보내고 외부 유료 API도 쓰지 않는다. 처음 한 번만 한글·영문
+   인식 데이터를 받아 캐시해서 다음부터는 빠르게 읽는다. */
+var OCR_CDNS = [
+  "https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js",
+  "https://unpkg.com/tesseract.js@5.1.1/dist/tesseract.min.js"
+];
+var ocrScriptPromise = null;
+var ocrWorker = null;
+var ocrBusy = false;
+var ocrRunSeq = 0;
+var ocrLogFn = null;
+function loadOcrScript(){
+  if(window.Tesseract) return Promise.resolve(window.Tesseract);
+  if(ocrScriptPromise) return ocrScriptPromise;
+  ocrScriptPromise = new Promise(function(resolve, reject){
+    var idx = 0;
+    function next(){
+      if(idx >= OCR_CDNS.length){ reject(new Error("cdn")); return; }
+      var src = OCR_CDNS[idx++];
+      var done = false;
+      var sc = document.createElement("script");
+      sc.src = src; sc.async = true;
+      var tm = setTimeout(function(){
+        if(done) return; done = true;
+        try{ sc.remove(); }catch(e){}
+        next();
+      }, 15000);
+      sc.onload = function(){
+        if(done) return; done = true; clearTimeout(tm);
+        if(window.Tesseract) resolve(window.Tesseract);
+        else next();
+      };
+      sc.onerror = function(){
+        if(done) return; done = true; clearTimeout(tm);
+        try{ sc.remove(); }catch(e){}
+        next();
+      };
+      document.head.appendChild(sc);
+    }
+    next();
+  }).catch(function(err){
+    ocrScriptPromise = null;
+    throw err;
+  });
+  return ocrScriptPromise;
+}
+function ocrProgressUI(show, pct, msg){
+  var st = $("#ocrStat"), bar = $("#ocrBarFill"), tx = $("#ocrStatTx");
+  if(!st) return;
+  if(!show){ st.hidden = true; return; }
+  st.hidden = false;
+  if(bar) bar.style.width = Math.max(0, Math.min(100, Math.round(pct || 0))) + "%";
+  if(tx) tx.textContent = msg || "영수증 읽는 중...";
+}
+function ocrFriendlyStatus(m){
+  var st = (m && m.status) || "";
+  var p = (m && typeof m.progress === "number") ? m.progress : 0;
+  var pc = p > 0 ? " " + Math.round(Math.min(1, p) * 100) + "%" : "";
+  if(st === "loading tesseract core" || st === "initializing tesseract") return "인식 엔진 준비 중...";
+  if(st === "loading language traineddata") return "한글·영문 인식 데이터 불러오는 중..." + pc + " (처음 한 번만)";
+  if(st === "initializing api") return "영수증 읽을 준비 중...";
+  if(st === "recognizing text") return "영수증 읽는 중..." + (pc || " 0%");
+  return "영수증 읽는 중..." + pc;
+}
+function getOcrWorker(){
+  if(ocrWorker) return Promise.resolve(ocrWorker);
+  return loadOcrScript().then(function(T){
+    return T.createWorker("kor+eng", 1, {
+      logger: function(m){ if(ocrLogFn) ocrLogFn(m); },
+      errorHandler: function(e){ try{ console.warn("OCR:", e); }catch(_){} }
+    });
+  }).then(function(w){ ocrWorker = w; return w; });
+}
+function ocrPrepareImage(file){
+  return new Promise(function(resolve, reject){
+    var url = "";
+    try{ url = URL.createObjectURL(file); }catch(e){ reject(e); return; }
+    var img = new Image();
+    img.onload = function(){
+      try{
+        var maxSide = 1600;
+        var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+        if(!w || !h){ try{ URL.revokeObjectURL(url); }catch(e){} reject(new Error("image")); return; }
+        var sc = Math.min(1, maxSide / Math.max(w, h));
+        w = Math.max(1, Math.round(w * sc)); h = Math.max(1, Math.round(h * sc));
+        var c = document.createElement("canvas");
+        c.width = w; c.height = h;
+        var ctx = c.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+        c.toBlob(function(blob){
+          try{ URL.revokeObjectURL(url); }catch(e){}
+          if(blob) resolve(blob); else reject(new Error("canvas"));
+        }, "image/jpeg", 0.92);
+      }catch(err){
+        try{ URL.revokeObjectURL(url); }catch(e){}
+        reject(err);
+      }
+    };
+    img.onerror = function(){
+      try{ URL.revokeObjectURL(url); }catch(e){}
+      reject(new Error("image"));
+    };
+    img.src = url;
+  });
+}
+function showOcrMsg(msg, warn, rawText){
+  var box = $("#ocrRes");
+  if(!box) return;
+  var html = '<div class="' + (warn ? "ocrwarn" : "ocrmeta") + '">' + esc(msg) + '</div>';
+  if(rawText){
+    html += '<div class="ocrmeta"><details><summary>📄 읽은 글자 보기</summary><pre>' + esc(String(rawText).slice(0, 1400)) + '</pre></details></div>';
+  }
+  box.innerHTML = html;
+}
+function finishOcrResult(runId, drafts, texts, failedImgs){
+  if(runId !== ocrRunSeq) return;
+  var box = $("#ocrRes");
+  if(!box) return;
+  var good = [], partial = null;
+  drafts.forEach(function(d){
+    if(!d) return;
+    if(d.amount > 0) good.push(d);
+    else if(!partial) partial = d;
+  });
+  var joined = texts.filter(Boolean).join("\n\n");
+  if(!good.length){
+    if(partial){
+      partial.amount = 0;
+      fillDraft(partial, { keepAmount: true });
+      var hints = [];
+      if(partial.date) hints.push("날짜 " + shortDate(partial.date));
+      if(partial.pay){ var pm = methodOf(partial.pay); if(pm) hints.push("결제 " + (pm.short || pm.name)); }
+      if(partial.cat && CATMAP[partial.cat] && partial.cat !== "etc") hints.push("분류 " + catOf(partial.cat).short);
+      if(partial.memo) hints.push("메모 " + partial.memo);
+      showOcrMsg("영수증 글자는 읽었는데 금액을 못 찾았어." + (hints.length ? " (" + hints.join(" · ") + " 자동 입력)" : "") + " 금액 칸에 숫자만 넣어줘 🐾", true, joined);
+      toast("📸 영수증 글자 인식 완료 · 금액만 직접 넣어줘 🐾");
+    }else{
+      showOcrMsg("영수증에서 금액을 못 찾았어. 캡처를 더 선명하게 다시 올리거나, 아래 금액 칸에 직접 입력해줘 🐾", true, joined);
+      toast("📸 금액을 못 찾았어 · 직접 입력해도 돼 🐾");
+    }
+    return;
+  }
+  if(good.length === 1){
+    var d = good[0];
+    fillDraft(d);
+    box.innerHTML = pasteOneHTML(d, "📸 영수증에서 1건 인식 — 아래 칸을 확인해줘") +
+      (failedImgs > 0 ? '<div class="ocrmeta">' + failedImgs + '장은 읽지 못했어.</div>' : '') +
+      (joined ? '<div class="ocrmeta"><details><summary>📄 인식 글자 보기</summary><pre>' + esc(joined.slice(0, 1400)) + '</pre></details></div>' : '');
+    toast("📸 영수증에서 " + fmt(d.amount) + "원 채웠어 · 확인하고 기록만 눌러줘 🐾");
+    return;
+  }
+  box.innerHTML = pasteListHTML(good) +
+    (failedImgs > 0 ? '<div class="ocrmeta">' + failedImgs + '장은 금액을 못 찾았어.</div>' : '') +
+    (joined ? '<div class="ocrmeta"><details><summary>📄 인식 글자 보기</summary><pre>' + esc(joined.slice(0, 1400)) + '</pre></details></div>' : '');
+  bindPasteList(good, box);
+}
+function runReceiptOcr(files){
+  var list = [];
+  for(var i = 0; i < files.length; i++){
+    var f = files[i];
+    if(!f) continue;
+    if(!/^image\//i.test(f.type || "") && !/\.(jpe?g|png|webp|heic|heif)$/i.test(f.name || "")) continue;
+    list.push(f);
+  }
+  list = list.slice(0, 5);
+  if(!list.length){ showOcrMsg("이미지 파일을 골라줘 🐾", true); return; }
+  if(ocrBusy){ toast("영수증 읽는 중이야 · 조금만 기다려줘 🐾"); return; }
+  var runId = ++ocrRunSeq;
+  ocrBusy = true;
+  var btn = $("#ocrPickBtn"); if(btn) btn.classList.add("busy");
+  var box = $("#ocrRes"); if(box) box.innerHTML = "";
+  var pres = $("#pasteRes"); if(pres) pres.innerHTML = "";
+  var texts = [], drafts = [], failedImgs = 0;
+  ocrProgressUI(true, 0, "영수증 읽는 중...");
+  ocrLogFn = function(m){ ocrProgressUI(true, m && m.progress ? m.progress * 100 : 0, ocrFriendlyStatus(m)); };
+  getOcrWorker().then(function(worker){
+    var chain = Promise.resolve();
+    list.forEach(function(file, i){
+      chain = chain.then(function(){
+        if(runId !== ocrRunSeq) return;
+        ocrProgressUI(true, 0, (list.length > 1 ? "(" + (i + 1) + "/" + list.length + "장) " : "") + "영수증 읽는 중...");
+        return ocrPrepareImage(file).then(function(blob){
+          if(runId !== ocrRunSeq) return null;
+          return worker.recognize(blob);
+        }).then(function(out){
+          if(runId !== ocrRunSeq) return;
+          var txt = ocrCleanText((out && out.data && out.data.text) || "");
+          texts.push(txt);
+          drafts.push(txt ? parseReceiptText(txt) : null);
+        }).catch(function(){
+          failedImgs++;
+          drafts.push(null);
+        });
+      });
+    });
+    return chain;
+  }).then(function(){
+    if(runId !== ocrRunSeq) return;
+    ocrProgressUI(false);
+    ocrBusy = false;
+    if(btn) btn.classList.remove("busy");
+    finishOcrResult(runId, drafts, texts, failedImgs);
+  }).catch(function(err){
+    if(runId === ocrRunSeq){
+      ocrProgressUI(false);
+      ocrBusy = false;
+      if(btn) btn.classList.remove("busy");
+    }
+    try{ if(ocrWorker && ocrWorker.terminate) ocrWorker.terminate(); }catch(e){}
+    ocrWorker = null;
+    if(runId !== ocrRunSeq) return;
+    var isCdn = err && String(err.message || err) === "cdn";
+    var tip = isCdn
+      ? "OCR 엔진을 불러오지 못했어(인터넷 연결 확인). 아래 금액 칸에 직접 입력하거나 📋 붙여넣기를 써줘 🐾"
+      : "영수증을 읽지 못했어. 아래 금액 칸에 직접 입력하거나 다른 캡처로 다시 시도해줘 🐾";
+    showOcrMsg(tip, true);
+    toast("📸 영수증 인식 실패 · 금액은 직접 넣어도 돼 🐾");
+  });
+}
+/* 📸 버튼 (지출 시트 · 홈 빠른 버튼) → 이미지 고르기 */
+var ocrFile = $("#ocrFile");
+function pickReceiptImage(){
+  if(!ocrFile) return;
+  if(ocrBusy){ toast("영수증 읽는 중이야 · 잠시만 기다려줘 🐾"); return; }
+  ocrFile.value = "";
+  ocrFile.click();
+}
+if($("#ocrPickBtn")) $("#ocrPickBtn").addEventListener("click", pickReceiptImage);
+if($("#homeOcrBtn")) $("#homeOcrBtn").addEventListener("click", pickReceiptImage);
+if(ocrFile){
+  ocrFile.addEventListener("change", function(){
+    var files = this.files ? Array.prototype.slice.call(this.files) : [];
+    if(!files.length) return;
+    if(!inputOpen){ openInputSheet(); setInputMode("expense"); }
+    runReceiptOcr(files);
+    try{ this.value = ""; }catch(e){}
+  });
+}
+/* 🏠 홈 한 줄 입력 빠른 버튼 */
+if($("#homeSmartBtn")){
+  $("#homeSmartBtn").addEventListener("click", function(){
+    openInputSheet();
+    setInputMode("expense");
+    setTimeout(function(){
+      var pa = $("#pasteArea");
+      if(pa){
+        try{ pa.scrollIntoView({ behavior: "smooth", block: "center" }); }catch(e){}
+        try{ pa.focus(); }catch(e2){}
+      }
+    }, 160);
+  });
+}
 
 /* ================= budget =================
    · 📅 이 달만: state.monthBudgets[보고 있는 달]에 저장 → 그 달만 따로 적용
