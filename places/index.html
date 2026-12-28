@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>센니&amp;쿵야 위시맵 · 스페셜티·웰니스</title>
-<meta name="description" content="센니&쿵야 위시맵 — 가고 싶은 맛집·카페·쇼핑·놀거리·숙소·온천·마사지·의료·명소를 지도에 꽂아두고, 전국 스페셜티 커피맵·웰니스 숙박 카탈로그·울산 AI 픽까지 함께 보는 위시 리스트">
+<title>센니&amp;쿵야 위시맵 · 스페셜티·웰니스·호텔라운지</title>
+<meta name="description" content="센니&쿵야 위시맵 — 가고 싶은 맛집·카페·쇼핑·놀거리·숙소·온천·마사지·의료·명소를 지도에 꽂아두고, 전국 스페셜티 커피맵·웰니스 숙박·서울 호텔라운지·다이닝 15곳·울산 AI 픽까지 함께 보는 위시 리스트">
 <meta name="theme-color" content="#FFF6F8">
 <meta name="color-scheme" content="light">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -80,8 +80,8 @@ a{text-decoration:none}
 .snav-a:active{transform:translateY(1px);box-shadow:0 1px 0 var(--cocoa)}
 
 /* ── 모드 전환 (위시 / 스페셜티 / 웰니스 / 같이 보기) ── */
-.modeseg{display:flex;gap:2px;margin:10px 0 10px;padding:3px;border-radius:16px;border:2px solid var(--cocoa);background:#FFEFF5;box-shadow:var(--shadow)}
-.modeseg button{flex:1;min-width:0;height:36px;padding:0 1px;border-radius:12px;border:1.5px solid transparent;background:transparent;color:var(--sub);font-family:"Jua",sans-serif;font-size:10.5px;letter-spacing:-.03em;white-space:nowrap}
+.modeseg{display:flex;gap:1px;margin:10px 0 10px;padding:2px;border-radius:16px;border:2px solid var(--cocoa);background:#FFEFF5;box-shadow:var(--shadow)}
+.modeseg button{flex:1;min-width:0;height:36px;padding:0 1px;border-radius:12px;border:1.5px solid transparent;background:transparent;color:var(--sub);font-family:"Jua",sans-serif;font-size:10px;letter-spacing:-.045em;white-space:nowrap}
 .modeseg button.on{background:var(--card);border-color:var(--cocoa);color:var(--cocoa);box-shadow:0 2px 0 var(--cocoa)}
 .modeseg button:active{transform:translateY(1px)}
 body[data-mode="coffee"] .modeseg{background:#FFF3DC}
@@ -97,6 +97,14 @@ body[data-mode="ai"] #seasonBox{display:none}
 body[data-mode="ai"] #catChips{display:none}
 body[data-mode="ai"] #statSeg{display:none}
 body[data-mode="ai"] #lifeSeg{display:none}
+/* ── 🥂 서울 호텔라운지·다이닝 (v49) ── */
+body[data-mode="lounge"] .modeseg{background:#F7EFE2}
+body[data-mode="lounge"] #seasonBox{display:none}
+body[data-mode="lounge"] #catChips{display:none}
+body[data-mode="lounge"] #statSeg{display:none}
+body[data-mode="lounge"] #lifeSeg{display:none}
+.pin.lounge{background:#F4D7B4}
+.pcard.lounge .pc-acts .abtn.wbtn{background:#FBF0DF;border:1.5px solid #8A5A2B;color:#6B4318}
 .pin.well{background:#CDEFE0}
 .pcard.well .pc-meta{margin-top:7px}
 .pcard.well .pc-memo{-webkit-line-clamp:2}
@@ -683,6 +691,7 @@ body[data-mode="ai"] #lifeSeg{display:none}
     <button type="button" data-mode="wish" role="tab" aria-current="true">🗺️ 위시</button>
     <button type="button" data-mode="coffee" role="tab">☕ 스페셜티</button>
     <button type="button" data-mode="wellness" role="tab">🧘 웰니스</button>
+    <button type="button" data-mode="lounge" role="tab">🥂 호텔라운지</button>
     <button type="button" data-mode="ai" role="tab">🤖 AI 픽</button>
     <button type="button" data-mode="both" role="tab">✨ 같이 보기</button>
   </div>
@@ -736,6 +745,7 @@ body[data-mode="ai"] #lifeSeg{display:none}
 <script src="coffee-data.js?v=4"></script>
 <script src="wellness-data.js?v=2"></script>
 <script src="aipick-data.js?v=1"></script>
+<script src="lounge-data.js?v=1"></script>
 <script src="sync.js?v=5"></script>
 <script>
 (function(){
@@ -794,6 +804,17 @@ var AI_PICK=window.AI_PICK_PLACES||[];
 AI_PICK.forEach(function(a){ a.kind="aipick"; });
 function isA(p){ return !!(p&&p.kind==="aipick"); }
 var AIP_MAP={}; AI_PICK.forEach(function(a){ AIP_MAP[a.id]=a; });
+/* 🥂 서울 호텔라운지·다이닝 — 데이터는 lounge-data.js (읽기 전용·localStorage 저장 안 함) */
+var LOUNGE=window.LOUNGE_PLACES||[];
+LOUNGE.forEach(function(x){ x.kind="lounge"; });
+var LOUNGE_AREAS=window.LOUNGE_AREAS||["강남·송파","종로·중구","용산·마포","광진"];
+var LOUNGE_TYPES=window.LOUNGE_TYPES||[];
+var LOUNGE_FEATS=window.LOUNGE_FEATS||[];
+var LTMAP={}; LOUNGE_TYPES.forEach(function(t){ LTMAP[t.k]=t; });
+var LFMAP={}; LOUNGE_FEATS.forEach(function(f){ LFMAP[f.k]=f; });
+var LMAP={}; LOUNGE.forEach(function(x){ LMAP[x.id]=x; });
+function isL(p){ return !!(p&&p.kind==="lounge"); }
+function ltypeOf(k){ return LTMAP[k]||{k:"lounge",n:"라운지·바",e:"🥂",c:"#F4D7B4",chip:"#FBEDDD",ink:"#6B4A2A"}; }
 var A_SEASONS=[
   {k:"all",    n:"🥃 사계절", bg:"#F7F1EE", ink:"#6C5852"},
   {k:"spring", n:"🌸 봄",     bg:"#FDEFF5", ink:"#8A3358"},
@@ -841,11 +862,12 @@ function areaOf(p){
 function modeOf(){ return st.mode||"wish"; }
 function inMode(p){
   var m=modeOf();
-  if(m==="wish") return !isC(p)&&!isW(p)&&!isA(p);
+  if(m==="wish") return !isC(p)&&!isW(p)&&!isA(p)&&!isL(p);
   if(m==="coffee") return isC(p);
   if(m==="wellness") return isW(p);
   if(m==="ai") return isA(p);
-  return !isC(p)&&!isW(p)&&!isA(p) || isC(p);
+  if(m==="lounge") return isL(p);
+  return !isC(p)&&!isW(p)&&!isA(p)&&!isL(p) || isC(p);
 }
 
 var PFX="wish_p_";
@@ -854,6 +876,7 @@ var KOREA=[[33.05,125.45],[38.55,129.65]];
 var st={
   mode:"wish", region:"전체", area:"전체", zone:"", flags:[], shopOnly:false, favOnly:false, visitOnly:false,
   wregion:"전체", wtype:"all", wbudget:"all", wcomp:"all", aseason:"any", aarea:"전체",
+  lzone:"전체", ltype:"all", lfeat:"all",
   view:"card",
   cat:"all", done:"all", q:"",
   sel:null, sheet:"", me:null, track:false, watchId:null,
@@ -889,15 +912,16 @@ function getPlace(id){
   for(var i=0;i<all.length;i++) if(all[i].id===id) return all[i];
   for(var j=0;j<WELL.length;j++) if(WELL[j].id===id) return WELL[j];
   for(var k=0;k<AI_PICK.length;k++) if(AI_PICK[k].id===id) return AI_PICK[k];
+  for(var q=0;q<LOUNGE.length;q++) if(LOUNGE[q].id===id) return LOUNGE[q];
   return null;
 }
 function wishMatchFor(w){
   if(!w) return null;
-  if(w.linkedWishId){ var lp=getPlace(w.linkedWishId); if(lp&&!isC(lp)&&!isW(lp)&&!isA(lp)) return lp; }
+  if(w.linkedWishId){ var lp=getPlace(w.linkedWishId); if(lp&&!isC(lp)&&!isW(lp)&&!isA(lp)&&!isL(lp)) return lp; }
   var nm=String(w.name||"").replace(/\s+/g,"").toLowerCase();
   var all=eachPlace();
   for(var i=0;i<all.length;i++){
-    var p=all[i]; if(isC(p)||isW(p)||isA(p)) continue;
+    var p=all[i]; if(isC(p)||isW(p)||isA(p)||isL(p)) continue;
     var pn=String(p.name||"").replace(/\s+/g,"").toLowerCase();
     if((nm&&pn===nm) || (nm.length>=4&&pn&&(pn.indexOf(nm)>=0||nm.indexOf(pn)>=0))) return p;
     if(typeof w.lat==="number"&&typeof p.lat==="number"&&distM(w,p)<=150) return p;
@@ -906,7 +930,7 @@ function wishMatchFor(w){
 }
 /* ✨ 내 위시 ↔ 🤖 AI 픽 / 🧘 웰니스 겹침 (이름·좌표 150m·명시적 id) */
 function aiForWish(p){
-  if(!p||isC(p)||isW(p)||isA(p)) return [];
+  if(!p||isC(p)||isW(p)||isA(p)||isL(p)) return [];
   var out=[], nm=String(p.name||"").replace(/\s+/g,"").toLowerCase();
   AI_PICK.forEach(function(a){
     var an=String(a.name||"").replace(/\s+/g,"").toLowerCase();
@@ -915,11 +939,21 @@ function aiForWish(p){
   return out;
 }
 function wellForWish(p){
-  if(!p||isC(p)||isW(p)||isA(p)) return [];
+  if(!p||isC(p)||isW(p)||isA(p)||isL(p)) return [];
   var out=[], nm=String(p.name||"").replace(/\s+/g,"").toLowerCase();
   WELL.forEach(function(w){
     var wn=String(w.name||"").replace(/\s+/g,"").toLowerCase();
     if(w.wishId===p.id || (nm&&wn===nm) || (nm.length>=4&&wn.indexOf(nm)>=0) || (wn.length>=4&&nm.indexOf(wn)>=0) || distM(w,p)<=150) out.push(w);
+  });
+  return out;
+}
+/* 🥂 내 위시 ↔ 호텔라운지 겹침 (명시적 id·이름·좌표 150m) */
+function loungeForWish(p){
+  if(!p||isC(p)||isW(p)||isA(p)||isL(p)) return [];
+  var out=[], nm=String(p.name||"").replace(/\s+/g,"").toLowerCase();
+  LOUNGE.forEach(function(l){
+    var ln=String(l.name||"").replace(/\s+/g,"").toLowerCase();
+    if(l.linkedWishId===p.id || (nm&&ln===nm) || (nm.length>=4&&ln.indexOf(nm)>=0) || (ln.length>=4&&nm.indexOf(ln)>=0) || distM(l,p)<=150) out.push(l);
   });
   return out;
 }
@@ -1152,8 +1186,8 @@ var SEED11={
   hours:"매일 09:30~24:00 (라스트오더 23:30 · 라이브재즈 화~일 18:00~21:40 · 02-317-7131)",
   park:"호텔 주차장 라운지 이용 시 3시간 무료 (이후 10분당 1,000원 · 발렛 30,000원)",
   memo:"구 롯데호텔 서울 · 2층 높이 소공연 폭포뷰+샹들리에 라운지 (2026.12 기준)",
-  tips:"• 예약 방법: 네이버 예약(더그랜드롯데 서울 페닌슐라) 또는 캐치테이블·전화(02-317-7131)! 창가석(폭포뷰)과 일반석 가격은 같지만 예약 칸이 분리돼 있으니 꼭 [창가석]으로 선택 (매월 1일 14시 다음달 오픈)\n• 가성비 뽕뽑기: 뷔페(16.5만)·애프터눈티(2인 14만) 대신 평일 낮 단품 커피(1.9~2.1만)만 시켜도 폭포뷰+을지로 3시간 무료주차 다 누림!\n• 따뜻한 아메리카노는 1회 리필 가능 (아이스 불가) · 평일 17시 방문 시 낮 폭포뷰+18시 재즈 라이브 동시 감상\n• 매시 정각 3분간 폭포·숲 사운드 연출(2026.11~) · 겨울 한파 땐 얼어붙은 빙벽 폭포 뷰 감상 가능",
-  cons:"• 아메리카노 약 21,000원·빙수 110,000원대로 가격대가 높음 (분위기·주차값)\n• 오전엔 햇빛 때문에 블라인드를 내려 폭포가 가려짐 (12:30 이후 방문 추천)\n• 금요일 저녁·주말엔 딸기뷔페 위주 운영이라 단품 커피 워크인 대기가 길거나 자리 제한될 수 있음",
+  tips:"• 예약 방법: 네이버 예약(더그랜드롯데 서울 페닌슐라) 또는 캐치테이블·전화(02-317-7131)! 창가석(폭포뷰)과 일반석 가격은 같지만 예약 칸이 분리돼 있으니 꼭 [창가석]으로 선택 (매월 1일 14시 다음달 오픈)\n• 가성비 뽕뽑기: 뷔페(16.5만)·애프터눈티(2인 14만) 대신 평일 낮 단품 커피(2만 원대)만 시켜도 폭포뷰+을지로 3시간 무료주차 다 누림!\n• 2026.12 공식 메뉴: 아메리카노 20,000(핫)·21,000(아이스) · 카페라떼 21,000/22,000원 · 티 20,000~21,000원 · 시그니처 다이닝 세트 2인 180,000원\n• 따뜻한 아메리카노는 1회 리필 가능 (아이스 불가) · 라이브 재즈 1~4부 18:00/19:00/20:00/21:00 (화~일 · 월요일 휴무)\n• 평일 17시 방문 시 낮 폭포뷰+18시 재즈 라이브 동시 감상 · 매시 정각 3분간 폭포·숲 사운드 연출(2026.11~) · 겨울 한파 땐 얼어붙은 빙벽 폭포 뷰 감상 가능",
+  cons:"• 아메리카노 20,000원(핫)·21,000원(아이스)·빙수 110,000원대로 가격대가 높음 (분위기·주차값)\n• 오전엔 햇빛 때문에 블라인드를 내려 폭포가 가려짐 (12:30 이후 방문 추천)\n• 금요일 저녁·주말엔 딸기뷔페 위주 운영이라 단품 커피 워크인 대기가 길거나 자리 제한될 수 있음\n• 라이브 재즈는 월요일 휴무 · 창가석은 예약 경쟁",
   route:"• 🛍️ 지하 직결: 롯데백화점 본점 · 을지로입구역 7·8번 출구\n• 🌃 도보 5분: 청계천 · 명동 성당 야간 산책",
   tags:["서울을지로","폭포뷰","호텔라운지","주차3시간무료","라이브재즈"],
   done:false
@@ -2261,6 +2295,19 @@ function isSeasonBestNow(id){
 function filtered(){
   var q=st.q.trim().toLowerCase();
   var m=modeOf();
+  if(m==="lounge"){
+    return LOUNGE.filter(function(l){
+      if(st.lzone!=="전체" && l.zone!==st.lzone) return false;
+      if(st.ltype!=="all" && l.type!==st.ltype) return false;
+      if(st.lfeat!=="all" && (l.features||[]).indexOf(st.lfeat)<0) return false;
+      if(q){
+        var qql=q.replace(/#/g," ").replace(/\s+/g," ").trim();
+        var hayl=[l.name,l.zone,l.area,l.floor,l.addr,l.memo,l.hours,l.closed,l.fee,l.park,l.booking,l.live,l.tips,l.cons,l.route,(l.tags||[]).join(" "),ltypeOf(l.type).n].join(" ").toLowerCase();
+        if(qql && hayl.indexOf(qql)<0) return false;
+      }
+      return true;
+    });
+  }
   if(m==="wellness"){
     return WELL.filter(function(w){
       if(st.wregion!=="전체" && w.region!==st.wregion) return false;
@@ -2382,10 +2429,12 @@ function pinHTML(p,sel){
   var coffee=isC(p);
   var well=isW(p);
   var ai=isA(p);
+  var lg=isL(p);
   var wt=well?wtypeOf((p.types||[])[0]):null;
-  var bg=well?wt.c:(ai?"#FFE08A":(coffee?"#F6E7D6":c.c));
-  var em=well?wt.e:(ai?"🤖":(coffee?"☕":c.e));
-  var cls="pin"+(p.done?" done":"")+(sel?" sel":"")+(p.fav?" fav":"")+(coffee?" coffee":"")+(coffee&&p.star?" life":"")+(well?" well":"")+(ai?" ai":"");
+  var lt=lg?ltypeOf(p.type):null;
+  var bg=well?wt.c:(ai?"#FFE08A":(coffee?"#F6E7D6":(lg?lt.c:c.c)));
+  var em=well?wt.e:(ai?"🤖":(coffee?"☕":(lg?lt.e:c.e)));
+  var cls="pin"+(p.done?" done":"")+(sel?" sel":"")+(p.fav?" fav":"")+(coffee?" coffee":"")+(coffee&&p.star?" life":"")+(well?" well":"")+(ai?" ai":"")+(lg?" lounge":"");
   return '<div class="'+cls+'" style="background:'+bg+'">'+
     '<span class="pe">'+em+'</span>'+(p.done?'<i class="pchk">✓</i>':'')+
     (p.fav?'<i class="pfav">⭐</i>':'')+(coffee&&p.star?'<i class="plife">★</i>':'')+'</div>';
@@ -2564,6 +2613,11 @@ function paintCounts(all){
   var m=modeOf();
   var sub=$("#subline");
   if(!sub) return;
+  if(m==="lounge"){
+    var lc={}; LOUNGE_TYPES.forEach(function(t){ lc[t.k]=LOUNGE.filter(function(l){ return l.type===t.k; }).length; });
+    sub.innerHTML="🥂 서울 호텔라운지·다이닝 <b>"+LOUNGE.length+"</b>곳 · 🥂 라운지·바 <b>"+(lc.lounge||0)+"</b> · 🍽️ 다이닝 <b>"+(lc.dining||0)+"</b>";
+    return;
+  }
   if(m==="wellness"){
     var tc={}; WELL_TYPES.forEach(function(t){ tc[t.k]=WELL.filter(function(w){ return (w.types||[]).indexOf(t.k)>=0; }).length; });
     sub.innerHTML="전국 웰니스 숙박 <b>"+WELL.length+"</b>곳 · 🧘명상·요가 <b>"+(tc.med||0)+"</b> · ♨️스파·온천 <b>"+(tc.spa||0)+"</b> · 🌲숲치유 <b>"+(tc.forest||0)+"</b>";
@@ -2595,6 +2649,32 @@ function paintCounts(all){
 function renderChips(all){
   var m=modeOf();
   var rc=$("#regionChips"), zc=$("#zoneChips"), cc=$("#coffeeChips"), ct=$("#catChips");
+  if(m==="lounge"){
+    var lh='<button class="chip'+(st.lzone==="전체"?" on":"")+'" type="button" data-lzone="전체">전체 <b>'+LOUNGE.length+'</b></button>';
+    LOUNGE_AREAS.forEach(function(zn){
+      var n=LOUNGE.filter(function(l){ return l.zone===zn; }).length;
+      if(!n && st.lzone!==zn) return;
+      lh+='<button class="chip'+(st.lzone===zn?" on":"")+'" type="button" data-lzone="'+esc(zn)+'">'+esc(zn)+' <b>'+n+'</b></button>';
+    });
+    rc.innerHTML=lh;
+    /* 종류 필터 (zoneChips 재사용) */
+    zc.hidden=false;
+    var lth='<button class="chip'+(st.ltype==="all"?" on":"")+'" type="button" data-ltype="all">종류 전체</button>';
+    LOUNGE_TYPES.forEach(function(t){
+      var n=LOUNGE.filter(function(l){ return l.type===t.k; }).length;
+      lth+='<button class="chip cat'+(st.ltype===t.k?" on":"")+'" type="button" data-ltype="'+t.k+'" style="--catc:'+t.chip+'">'+t.e+' '+t.n+' <b>'+n+'</b></button>';
+    });
+    zc.innerHTML=lth;
+    /* 특징 필터 (coffeeChips 재사용) */
+    var lfh='<button class="chip'+(st.lfeat==="all"?" on":"")+'" type="button" data-lfeat="all">특징 전체</button>';
+    LOUNGE_FEATS.forEach(function(f){
+      var n=LOUNGE.filter(function(l){ return (l.features||[]).indexOf(f.k)>=0; }).length;
+      lfh+='<button class="chip'+(st.lfeat===f.k?" on":"")+'" type="button" data-lfeat="'+f.k+'">'+f.e+' '+f.n+' <b>'+n+'</b></button>';
+    });
+    cc.hidden=false; cc.innerHTML=lfh;
+    ct.hidden=true; ct.innerHTML="";
+    return;
+  }
   if(m==="wellness"){
     var wh='<button class="chip'+(st.wregion==="전체"?" on":"")+'" type="button" data-wregion="전체">전체 <b>'+WELL.length+'</b></button>';
     WELL_REGIONS.forEach(function(r){
@@ -2725,6 +2805,14 @@ function renderLegend(){
   if(!el) return;
   var m=modeOf();
   var h="";
+  if(m==="lounge"){
+    LOUNGE_TYPES.forEach(function(t){
+      h+='<span class="lg"><i style="background:'+t.c+'">'+t.e+'</i>'+t.n+'</span>';
+    });
+    h+='<span class="lg lg-done"><i>✓</i>위시맵 연동</span>';
+    el.innerHTML=h;
+    return;
+  }
   if(m==="wellness"){
     WELL_TYPES.forEach(function(t){
       h+='<span class="lg"><i style="background:'+t.c+'">'+t.e+'</i>'+t.n+'</span>';
@@ -2840,7 +2928,41 @@ function aiCardHTML(a){
     '</div>'+
   '</article>';
 }
+function loungeCardHTML(l){
+  var lt=ltypeOf(l.type);
+  var wm=wishMatchFor(l);
+  var d=distTo(l);
+  var kUrl=mapLink("kakao",l), nUrl=mapLink("naver",l);
+  var ov='<span class="bdg ty" style="background:'+lt.chip+';color:'+lt.ink+'">'+lt.e+' '+lt.n+'</span>'+(wm?'<span class="bdg dbl">✨ 내 위시 × 호텔라운지</span>':'');
+  var featHtml=(l.features||[]).map(function(k){ var f=LFMAP[k]; return f?'<span class="pc-chip">'+f.e+' '+esc(f.n)+'</span>':''; }).join("");
+  return '<article class="pcard well lounge" data-id="'+esc(l.id)+'">'+
+    wPhotoHTML(l, lt.e, lt.chip, ov)+
+    '<div class="wbody">'+
+    '<div class="pc-top">'+
+      '<div class="pc-main">'+
+        '<h3>'+esc(l.name)+(wm?'<span class="dn" style="color:#23407A;background:#E7F0FF;border-color:#B7CFF2">✨ 내 위시에도 있음</span>':'')+'</h3>'+
+        '<p class="pc-sub">'+esc(l.zone)+' · '+esc(l.area)+(l.floor?' · '+esc(l.floor):'')+'</p>'+
+      '</div>'+
+      (d!=null?'<span class="pc-dist">📍 '+fmtDist(d)+'</span>':'')+
+    '</div>'+
+    '<p class="pc-memo">'+esc(l.memo||'')+'</p>'+
+    '<div class="pc-meta">'+(l.feeShort?'<span class="pc-chip warn">💰 '+esc(l.feeShort)+'</span>':'')+featHtml+'</div>'+
+    (l.notice?'<div class="dnotice'+(l.notice.indexOf("⚠")>=0?" alert":"")+'" style="margin-top:7px;font-size:10.5px;padding:6px 9px">'+esc(l.notice)+'</div>':'')+
+    '<div class="pc-acts">'+
+      '<a class="abtn k" href="'+esc(kUrl)+'" target="_blank" rel="noopener">🗺️ 카카오맵</a>'+
+      '<a class="abtn n" href="'+esc(nUrl)+'" target="_blank" rel="noopener">🟢 네이버</a>'+
+      '<a class="abtn wbtn" href="'+esc(l.official||"#")+'" target="_blank" rel="noopener">🔗 공식</a>'+
+      '<button class="abtn d" type="button" data-act="wopen" data-id="'+esc(l.id)+'">📋 자세히</button>'+
+    '</div>'+
+    '<div class="pc-acts">'+
+      (wm?'<button class="abtn" type="button" data-act="openwish" data-id="'+esc(wm.id)+'">🗺️ 내 위시에서 보기</button>'
+         :'<button class="abtn addw" type="button" data-act="addwish" data-src="l" data-id="'+esc(l.id)+'">➕ 내 위시맵에 담기</button>')+
+    '</div>'+
+    '</div>'+
+  '</article>';
+}
 function cardHTML(p){
+  if(isL(p)) return loungeCardHTML(p);
   if(isW(p)) return wellCardHTML(p);
   var c=catOf(p.cat);
   var d=distTo(p);
@@ -2899,9 +3021,10 @@ function cardHTML(p){
   }
   var recBadge="";
   if(!coffee){
-    var oai=aiForWish(p), owell=wellForWish(p);
+    var oai=aiForWish(p), owell=wellForWish(p), olg=loungeForWish(p);
     if(oai.length) recBadge+='<span class="bdg ai">🤖 AI도 추천!</span>';
     if(owell.length) recBadge+='<span class="bdg care">🧘 웰니스도 추천!</span>';
+    if(olg.length) recBadge+='<span class="bdg" style="background:#FBEDDD;border-color:#C99B5C;color:#6B4A2A">🥂 호텔라운지에도!</span>';
   }
   return '<article class="pcard'+(coffee?' coffee':'')+'" data-id="'+esc(p.id)+'">'+
     '<div class="pc-top">'+
@@ -2955,6 +3078,14 @@ function renderList(list){
   var el=$("#list");
   if(!el) return;
   var m=modeOf();
+  if(m==="lounge"){
+    var lwm=LOUNGE.filter(function(l){ return !!wishMatchFor(l); }).length;
+    var lstat='<div class="listtop"><span class="lstat">🥂 호텔라운지·다이닝 <b>'+list.length+'</b>곳</span><span class="lstat done">✨ 내 위시 겹침 <b>'+lwm+'</b>곳</span></div>';
+    var lhead='<div class="listhead">서울 호텔라운지·다이닝 <b>'+list.length+'</b>'+(list.length!==LOUNGE.length?' / 전체 '+LOUNGE.length:'')+'<span class="lh-tag">2026.12 기준 · 방문 전 공식 확인</span></div>';
+    if(!list.length){ el.innerHTML=lstat+lhead+'<div class="empty"><b>조건에 맞는 호텔라운지가 없어 🥲</b>권역·종류·특징 필터를 풀거나 다른 검색어로 찾아봐.</div>'; return; }
+    el.innerHTML=lstat+lhead+list.map(loungeCardHTML).join("");
+    return;
+  }
   if(m==="wellness"){
     var wmCount=WELL.filter(function(w){ return !!wishMatchFor(w); }).length;
     var wstat='<div class="listtop">'+
@@ -3233,7 +3364,58 @@ function drawAiDetail(a){
     '</div>'+
     '<p class="wellnote">🤖 AI 픽 · 2026-12-28 확인 기준 — 영업시간·휴무·적기는 바뀔 수 있으니 방문 전 확인해줘.</p>';
 }
+function drawLoungeDetail(l){
+  var lt=ltypeOf(l.type);
+  var s=$("#sheet"), d=distTo(l), wm=wishMatchFor(l);
+  var featHtml=(l.features||[]).map(function(k){ var f=LFMAP[k]; return f?'<span class="bdg" style="background:'+lt.chip+';color:'+lt.ink+'">'+f.e+' '+esc(f.n)+'</span>':''; }).join("");
+  var rows="";
+  if(l.addr) rows+='<div class="drow"><span class="k">주소</span><span class="v">'+esc(l.addr)+'</span></div>';
+  if(l.hours) rows+='<div class="drow"><span class="k">영업시간</span><span class="v">'+esc(l.hours).replace(/\n/g,'<br>')+'</span></div>';
+  if(l.closed) rows+='<div class="drow"><span class="k">휴무</span><span class="v">'+esc(l.closed)+'</span></div>';
+  if(l.fee) rows+='<div class="drow"><span class="k">메뉴·이용료</span><span class="v">'+esc(l.fee).replace(/\n/g,'<br>')+'</span></div>';
+  if(l.park) rows+='<div class="drow"><span class="k">주차</span><span class="v">'+esc(l.park).replace(/\n/g,'<br>')+'</span></div>';
+  if(l.booking) rows+='<div class="drow"><span class="k">예약·이용</span><span class="v">'+esc(l.booking).replace(/\n/g,'<br>')+'</span></div>';
+  if(d!=null) rows+='<div class="drow"><span class="k">내 위치</span><span class="v"><b>📍 '+fmtDist(d)+'</b> 직선거리</span></div>';
+  if(typeof l.lat==="number") rows+='<div class="drow"><span class="k">좌표</span><span class="v">'+Number(l.lat).toFixed(5)+", "+Number(l.lng).toFixed(5)+'</span></div>';
+  var tipText=String(l.tips==null?"":l.tips).trim(), conText=String(l.cons==null?"":l.cons).trim();
+  var liveText=String(l.live==null?"":l.live).trim(), routeText=String(l.route==null?"":l.route).trim();
+  var ph=l.photo||"";
+  var tags=(l.tags||[]).filter(Boolean).map(function(t){ return '<span class="pc-tag" data-tag="'+esc(tagText(t))+'" role="button" tabindex="0">'+esc(tagLabel(t))+'</span>'; }).join("");
+  s.innerHTML=
+    '<div class="sheet-head"><h2>🥂 호텔라운지·다이닝 자세히</h2><button class="x" type="button" data-act="close" aria-label="닫기">✕</button></div>'+
+    '<div class="dtop">'+
+      '<div class="pc-emo" style="--catc:'+lt.chip+'">'+lt.e+'</div>'+
+      '<div style="flex:1;min-width:0">'+
+        '<h2>'+esc(l.name)+'</h2>'+
+        '<div class="dsub">'+esc(l.zone)+' · '+esc(l.area)+(l.floor?' · '+esc(l.floor):'')+(wm?' · <b style="color:#23407A">✨ 내 위시에도 있음</b>':'')+'</div>'+
+      '</div>'+
+    '</div>'+
+    '<div class="pc-badges"><span class="bdg ty" style="background:'+lt.chip+';color:'+lt.ink+'">'+lt.e+' '+lt.n+'</span>'+featHtml+(wm?'<span class="bdg dbl">✨ 내 위시 × 호텔라운지</span>':'')+'</div>'+
+    (ph
+      ? '<div class="dphoto" data-act="zoom" data-id="'+esc(l.id)+'"><img src="'+esc(ph)+'" alt="'+esc(l.name)+' 사진" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'"><span class="phfall">사진을 불러오지 못했어요 🥲</span><span class="zoomhint">🔍 크게 보기</span></div>'
+      : '<div class="dphoto empty"><span>대표사진이 아직 없어요</span></div>')+
+    (l.notice?'<div class="dnotice'+(l.notice.indexOf("⚠")>=0?" alert":"")+'"><b>'+(l.notice.indexOf("⚠")>=0?"⚠ 꼭 확인!":"⏰ 꼭 확인!")+'</b> '+esc(l.notice.replace(/^[⚠⏰]\s*/,""))+'</div>':'')+
+    (wm?'<div class="dnotice" style="background:#E7F0FF;border-color:#4A6FB5;color:#23407A"><b>✨ 내 위시에도 있어!</b> '+esc(wm.name)+' — 이미 내 위시에 담겨 있어 (중복 추가 안 함)</div>':'')+
+    (l.memo?'<div class="dmemobox"><b>📝 한 줄 요약</b>'+esc(l.memo)+'</div>':'')+
+    (liveText?'<div class="dbox book"><b><span class="e">🎷</span>라이브·공연</b><span class="tx">'+esc(liveText)+'</span></div>':'')+
+    (tipText?'<div class="dbox tips"><b><span class="e">💡</span>실제 찐 꿀팁</b><span class="tx">'+esc(tipText)+'</span></div>':'')+
+    (conText?'<div class="dbox cons"><b><span class="e">👎</span>솔직 주의·비추</b><span class="tx">'+esc(conText)+'</span></div>':'')+
+    (routeText?'<div class="dbox route"><b><span class="e">🧭</span>같이 도는 보조 동선</b><span class="tx">'+esc(routeText)+'</span></div>':'')+
+    (rows?'<div class="drows">'+rows+'</div>':'')+
+    (tags?'<div class="dtags">'+tags+'</div>':'')+
+    '<div class="dacts">'+
+      (wm?'<button class="btn ghost" type="button" data-act="openwish" data-id="'+esc(wm.id)+'">🗺️ 내 위시맵에서 이 장소 보기</button>'
+         :'<button class="btn" type="button" data-act="addwish" data-src="l" data-id="'+esc(l.id)+'">➕ 내 위시맵에 담기</button>')+
+      '<div class="btnrow">'+
+        '<a class="btn kbtn" href="'+esc(mapLink("kakao",l))+'" target="_blank" rel="noopener">🗺️ 카카오맵</a>'+
+        '<a class="btn nbtn" href="'+esc(mapLink("naver",l))+'" target="_blank" rel="noopener">🟢 네이버지도</a>'+
+      '</div>'+
+      (l.official?'<a class="btn nbtn" href="'+esc(l.official)+'" target="_blank" rel="noopener">🔗 공식 홈페이지</a>':'')+
+    '</div>'+
+    '<p class="wellnote">2026-12-28 확인 기준 · 가격·영업시간·라이브 공연은 시즌·호텔 사정에 따라 바뀌니 방문 전 공식 채널·전화로 다시 확인해줘.</p>';
+}
 function drawDetail(p){
+  if(isL(p)){ drawLoungeDetail(p); return; }
   if(isW(p)){ drawWellDetail(p); return; }
   if(isA(p)){ drawAiDetail(p); return; }
   var c=catOf(p.cat);
@@ -3280,9 +3462,10 @@ function drawDetail(p){
     seasonHtml+
     (function(){
       if(coffee) return "";
-      var oa=aiForWish(p), ow=wellForWish(p), h="";
+      var oa=aiForWish(p), ow=wellForWish(p), ol=loungeForWish(p), h="";
       if(oa.length) h+='<div class="dnotice" style="background:#FFF4D6;border-color:#E0A93B;color:#6B4300"><b>🤖 AI도 추천!</b> '+esc(oa.map(function(x){return x.name;}).join(", "))+' <button class="abtn" style="flex:none;display:inline-flex;height:27px;margin-left:6px;padding:0 9px;font-size:10.5px" type="button" data-act="openai" data-id="'+esc(oa[0].id)+'">AI 픽 보기</button></div>';
       if(ow.length) h+='<div class="dnotice" style="background:#E6F6EF;border-color:#3D8B68;color:#1B5E50"><b>🧘 웰니스도 추천!</b> '+esc(ow.map(function(x){return x.name;}).join(", "))+' <button class="abtn" style="flex:none;display:inline-flex;height:27px;margin-left:6px;padding:0 9px;font-size:10.5px" type="button" data-act="openwell" data-id="'+esc(ow[0].id)+'">웰니스 보기</button></div>';
+      if(ol.length) h+='<div class="dnotice" style="background:#FBF0DF;border-color:#C99B5C;color:#6B4A2A"><b>🥂 호텔라운지에도 있어!</b> '+esc(ol.map(function(x){return x.name;}).join(", "))+' <button class="abtn" style="flex:none;display:inline-flex;height:27px;margin-left:6px;padding:0 9px;font-size:10.5px" type="button" data-act="openlounge" data-id="'+esc(ol[0].id)+'">호텔라운지 보기</button></div>';
       return h;
     })()+
     (ph
@@ -3647,23 +3830,24 @@ function syncModeUI(){
     b.classList.toggle("on",b.getAttribute("data-mode")===m);
   });
   var life=$("#lifeSeg"); if(life) life.hidden=(m!=="coffee");
-  var q=$("#q"); if(q) q.placeholder = m==="coffee"?"카페·지역·원두·시그니처 메뉴 검색":(m==="wellness"?"웰니스 숙소·지역·프로그램 검색":(m==="ai"?"울산 AI 픽·동네·계절 검색":"가게·메모·#태그 검색"));
-  var fab=$("#fabAdd"); if(fab){ fab.textContent = m==="coffee"?"＋ 카페 추가":"＋ 장소 추가"; fab.hidden=(m==="wellness"||m==="ai"); }
+  var q=$("#q"); if(q) q.placeholder = m==="coffee"?"카페·지역·원두·시그니처 메뉴 검색":(m==="wellness"?"웰니스 숙소·지역·프로그램 검색":(m==="lounge"?"호텔라운지·지역·메뉴·#태그 검색":(m==="ai"?"울산 AI 픽·동네·계절 검색":"가게·메모·#태그 검색")));
+  var fab=$("#fabAdd"); if(fab){ fab.textContent = m==="coffee"?"＋ 카페 추가":"＋ 장소 추가"; fab.hidden=(m==="wellness"||m==="ai"||m==="lounge"); }
   Array.prototype.forEach.call(document.querySelectorAll("#statSeg button"),function(b){
     b.setAttribute("aria-current",b.getAttribute("data-done")===st.done?"true":"false");
   });
   try{ LS.setItem("wish_mode",m); }catch(e){}
 }
 function setMode(m){
-  if(m!=="wish"&&m!=="coffee"&&m!=="wellness"&&m!=="ai"&&m!=="both") m="wish";
+  if(m!=="wish"&&m!=="coffee"&&m!=="wellness"&&m!=="lounge"&&m!=="ai"&&m!=="both") m="wish";
   st.mode=m;
   st.region="전체"; st.area="전체"; st.zone=""; st.flags=[]; st.shopOnly=false; st.favOnly=false; st.visitOnly=false; st.cat="all"; st.done="all";
   st.wregion="전체"; st.wtype="all"; st.wbudget="all"; st.wcomp="all"; st.aseason="any"; st.aarea="전체";
+  st.lzone="전체"; st.ltype="all"; st.lfeat="all";
   syncModeUI();
   renderLegend();
   render();
-  if(m==="ai") viewPins(); else viewKorea();
-  toast(m==="coffee"?("☕ 전국 스페셜티 성지 "+COFFEE_SEEDS.length+"곳"):(m==="wellness"?("🧘 전국 웰니스 숙박 "+WELL.length+"곳"):(m==="ai"?("🤖 AI 픽 울산 "+AI_PICK.length+"곳"):(m==="both"?"✨ 위시 + 스페셜티 같이 보기":"🗺️ 위시맵"))));
+  if(m==="ai"||m==="lounge") viewPins(); else viewKorea();
+  toast(m==="coffee"?("☕ 전국 스페셜티 성지 "+COFFEE_SEEDS.length+"곳"):(m==="wellness"?("🧘 전국 웰니스 숙박 "+WELL.length+"곳"):(m==="lounge"?("🥂 서울 호텔라운지·다이닝 "+LOUNGE.length+"곳"):(m==="ai"?("🤖 AI 픽 울산 "+AI_PICK.length+"곳"):(m==="both"?"✨ 위시 + 스페셜티 같이 보기":"🗺️ 위시맵")))));
 }
 function removePlace(id){
   var p=getPlace(id);
@@ -3676,27 +3860,31 @@ function removePlace(id){
   toast("지웠어 · 남은 곳은 그대로야");
 }
 function addCatalogToWish(src, id){
-  var it = src==="a" ? AIP_MAP[id] : null;
-  if(src!=="a"){ for(var i=0;i<WELL.length;i++) if(WELL[i].id===id) it=WELL[i]; }
+  var it = src==="a" ? AIP_MAP[id] : (src==="l" ? LMAP[id] : null);
+  if(src==="w"){ for(var i=0;i<WELL.length;i++) if(WELL[i].id===id) it=WELL[i]; }
   if(!it) return;
   var exist=wishMatchFor(it);
   if(exist){ toast("✨ 이미 내 위시에 담겨 있어"); closeSheet(); openDetail(exist.id); return; }
-  var nid=(src==="a"?"p-ai-":"p-well-")+String(id).replace(/^[aw]-/,"");
-  var old=getPlace(nid); if(old && !isW(old) && !isA(old)) return;
+  var baseId=src==="l"?String(id).replace(/^l-/,""):String(id).replace(/^[aw]-/,"");
+  var nid=(src==="a"?"p-ai-":(src==="l"?"p-lounge-":"p-well-"))+baseId;
+  var old=getPlace(nid); if(old && !isW(old) && !isA(old) && !isL(old)) return;
   var reg="기타";
   if(src==="a") reg="울산";
+  else if(src==="l") reg="서울";
   else {
     var r=it.region||"", c=it.city||"";
     if(r==="강원") reg="강원"; else if(r==="제주") reg="제주";
     else if(r==="수도권") reg=(c.indexOf("서울")>=0?"서울":(c.indexOf("경기")>=0?"경기":"기타"));
     else if(r==="경상") reg=(c.indexOf("부산")>=0?"부산":(c.indexOf("경남")>=0?"경남":(c.indexOf("경북")>=0?"경북":"기타")));
   }
+  var ltips=it.tips||"";
+  if(src==="l" && it.booking) ltips="• 예약·이용: "+it.booking.replace(/\n/g," / ")+"\n"+ltips;
   var p={
-    id:nid, name:it.name, region:reg, cat:(src==="a"?(it.cat||"spot"):"stay"),
+    id:nid, name:it.name, region:reg, cat:(src==="a"?(it.cat||"spot"):(src==="l"?(it.type==="dining"?"food":"cafe"):"stay")),
     addr:it.addr||"", lat:it.lat, lng:it.lng, hours:it.hours||"", park:it.park||"",
-    memo:it.memo||"", fee:it.fee||"", closed:it.closed||"", tips:it.tips||"", cons:it.cons||"",
+    memo:it.memo||"", fee:it.fee||"", closed:it.closed||"", tips:ltips, cons:it.cons||"", route:it.route||"",
     photo:it.photo||"", tags:(it.tags||[]).slice(), official:it.official||"",
-    fromCatalog:(src==="a"?"ai":"wellness"), catalogId:it.id, done:false
+    fromCatalog:(src==="a"?"ai":(src==="l"?"lounge":"wellness")), catalogId:it.id, done:false
   };
   savePlace(p);
   render();
@@ -3779,6 +3967,11 @@ document.addEventListener("click",function(e){
       closeSheet(); setMode("wellness"); openDetail(wid2);
       return;
     }
+    if(a==="openlounge"){
+      var lid2=actEl.getAttribute("data-id"); if(!lid2) return;
+      closeSheet(); setMode("lounge"); openDetail(lid2);
+      return;
+    }
     if(a==="visitsave"){ saveVisitFromSheet(); return; }
     if(a==="visitdel"){ deleteVisitFromSheet(); return; }
     if(a==="done"){ toggleDone(actEl.getAttribute("data-id")); return; }
@@ -3840,6 +4033,12 @@ document.addEventListener("click",function(e){
     if(st.wregion==="전체"&&st.wtype==="all"&&st.wbudget==="all"&&st.wcomp==="all") viewKorea(); else viewPins();
     return;
   }
+  var lz=t.closest?t.closest("[data-lzone]"):null;
+  if(lz){ st.lzone=lz.getAttribute("data-lzone")||"전체"; render(); viewPins(); return; }
+  var lty=t.closest?t.closest("[data-ltype]"):null;
+  if(lty){ st.ltype=lty.getAttribute("data-ltype")||"all"; render(); viewPins(); return; }
+  var lf=t.closest?t.closest("[data-lfeat]"):null;
+  if(lf){ st.lfeat=lf.getAttribute("data-lfeat")||"all"; render(); viewPins(); return; }
   var wc=t.closest?t.closest("[data-wcomp]"):null;
   if(wc){
     st.wcomp=wc.getAttribute("data-wcomp")||"all";
@@ -3934,7 +4133,7 @@ $("#photoInput").addEventListener("change",function(e){
   onPhotoChosen(f||null);
 });
 $("#btnKorea").addEventListener("click",function(){
-  st.region="전체"; st.wregion="전체"; st.wtype="all"; st.wbudget="all"; st.wcomp="all"; st.aseason="any"; st.aarea="전체"; st.aarea="전체"; render(); viewKorea();
+  st.region="전체"; st.wregion="전체"; st.wtype="all"; st.wbudget="all"; st.wcomp="all"; st.aseason="any"; st.aarea="전체"; st.lzone="전체"; st.ltype="all"; st.lfeat="all"; render(); viewKorea();
   toast("전국 지도로 봤어 🇰🇷");
 });
 $("#btnMe").addEventListener("click",function(){
@@ -3985,7 +4184,7 @@ function boot(){
   seedIfNeeded();
   seedCoffeeIfNeeded();
   migrateSeedCats(false);
-  try{ var sm=LS.getItem("wish_mode"); if(sm==="coffee"||sm==="both"||sm==="wish"||sm==="wellness"||sm==="ai") st.mode=sm; }catch(e){}
+  try{ var sm=LS.getItem("wish_mode"); if(sm==="coffee"||sm==="both"||sm==="wish"||sm==="wellness"||sm==="ai"||sm==="lounge") st.mode=sm; }catch(e){}
   try{ if(LS.getItem("wish_view")==="compact") st.view="compact"; }catch(e){}
   syncModeUI();
   renderLegend();

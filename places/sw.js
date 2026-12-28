@@ -1,5 +1,5 @@
 /* 센니&쿵야 위시맵 service worker */
-const CACHE = 'senni-places-v48';
+const CACHE = 'senni-places-v49';
 const ASSETS = [
   './',
   './index.html',
@@ -7,6 +7,7 @@ const ASSETS = [
   './coffee-data.js?v=4',
   './wellness-data.js?v=2',
   './aipick-data.js?v=1',
+  './lounge-data.js?v=1',
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png',
@@ -96,6 +97,21 @@ const ASSETS = [
   './assets/aipick/a-rosegarden.jpg',
   './assets/aipick/a-taehwagarden.jpg',
   './assets/aipick/a-ungokdoga.jpg',
+  './assets/lounge/l-1914.jpg',
+  './assets/lounge/l-signiel.jpg',
+  './assets/lounge/l-lattitude32.jpg',
+  './assets/lounge/l-naru.jpg',
+  './assets/lounge/l-jw.jpg',
+  './assets/lounge/l-mercato.jpg',
+  './assets/lounge/l-mortons.jpg',
+  './assets/lounge/l-ninthgate.jpg',
+  './assets/lounge/l-boccalino.jpg',
+  './assets/lounge/l-josunlounge.jpg',
+  './assets/lounge/l-library.jpg',
+  './assets/lounge/l-gallery.jpg',
+  './assets/lounge/l-lobbylounge.jpg',
+  './assets/lounge/l-peninsula.jpg',
+  './assets/lounge/l-pavilion.jpg',
   './assets/ag-coffee.jpg',
   './assets/busan-3006.jpg',
   './img/coffee-coffeelibre.jpg',
