@@ -1,13 +1,13 @@
 /* 센니&쿵야 위시맵 service worker */
-const CACHE = 'senni-places-v49';
+const CACHE = 'senni-places-v50';
 const ASSETS = [
   './',
   './index.html',
   './sync.js?v=5',
-  './coffee-data.js?v=4',
-  './wellness-data.js?v=2',
-  './aipick-data.js?v=1',
-  './lounge-data.js?v=1',
+  './coffee-data.js?v=5',
+  './wellness-data.js?v=3',
+  './aipick-data.js?v=2',
+  './lounge-data.js?v=2',
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png',
@@ -112,6 +112,7 @@ const ASSETS = [
   './assets/lounge/l-lobbylounge.jpg',
   './assets/lounge/l-peninsula.jpg',
   './assets/lounge/l-pavilion.jpg',
+  './assets/jinmi-mandu.jpg',
   './assets/ag-coffee.jpg',
   './assets/busan-3006.jpg',
   './img/coffee-coffeelibre.jpg',
