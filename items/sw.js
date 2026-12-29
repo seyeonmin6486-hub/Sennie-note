@@ -1,5 +1,5 @@
 /* 센니&쿵야 위시템 service worker */
-const CACHE = 'senni-items-v9';
+const CACHE = 'senni-items-v10';
 const ASSETS = [
   './',
   './index.html',
@@ -28,7 +28,7 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => k !== CACHE && k.indexOf('senni-items-') === 0).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });

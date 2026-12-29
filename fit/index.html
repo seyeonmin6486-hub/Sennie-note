@@ -6354,5 +6354,16 @@ bkHandleHash();
   else paint();
 })();
 </script>
+<script>
+/* 상단 전환 바 — 390px 모바일에서도 지금 앱 알약이 화면 가운데 보이게 */
+(function(){
+  function centerSnav(){
+    var a=document.querySelector('.snav-in .snav-a.on')||document.querySelector('.snav-in [aria-current="page"]');
+    if(a&&a.scrollIntoView){try{a.scrollIntoView({inline:'center',block:'nearest'});}catch(e){}}
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',centerSnav);else centerSnav();
+  window.addEventListener('load',centerSnav);
+})();
+</script>
 </body>
 </html>

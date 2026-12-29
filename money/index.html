@@ -3794,11 +3794,17 @@ function ddDays(dateStr){
   return Math.round((t1 - t0) / 86400000);
 }
 function ddBadgeText(d){ return d === 0 ? "D-DAY" : (d > 0 ? "D-" + d : "D+" + (-d)); }
-function ddBadgeCls(d, done){ return done ? "ok" : (d <= 7 ? "hot" : "mint"); }
+function ddBadgeCls(d, done){ return done ? "ok" : (d < 0 ? "exp" : (d <= 7 ? "hot" : "mint")); }
 function ddSorted(done){
   return Object.keys(dd.items).map(function(k){ return dd.items[k]; })
     .filter(function(x){ return x && /^\d{4}-\d{2}-\d{2}$/.test(x.date) && (!!x.done === !!done); })
     .sort(function(a, b){ return a.date < b.date ? -1 : (a.date > b.date ? 1 : (a.at || 0) - (b.at || 0)); });
+}
+/* v78 — 기한이 지난 미완료 항목은 '진행 중'에서 빼서 '지난 일정'으로 자동 분리한다 */
+function ddSortedOpen(){ return ddSorted(false).filter(function(x){ return ddDays(x.date) >= 0; }); }
+function ddSortedPast(){
+  return ddSorted(false).filter(function(x){ return ddDays(x.date) < 0; })
+    .sort(function(a, b){ return a.date > b.date ? -1 : (a.date < b.date ? 1 : (b.at || 0) - (a.at || 0)); });
 }
 
 /* 🎟️ 만료 임박 기프티콘(D-7 이내 · 오늘 · 만료)을 D-day 보드의 가상 일정으로 합친다 (v69) */
@@ -3816,7 +3822,7 @@ function ddVouchersSoon(){
 }
 /* 날짜 순으로 합친 목록: { k:"dd", it } 또는 { k:"v", v } */
 function ddCombinedOpen(){
-  var open = ddSorted(false), vs = ddVouchersSoon(), all = [];
+  var open = ddSortedOpen(), vs = ddVouchersSoon(), all = [];
   open.forEach(function(it){ all.push({ k:"dd", it:it, date:it.date, at:it.at || 0 }); });
   vs.forEach(function(v){ all.push({ k:"v", v:v, date:v.date, at:0 }); });
   all.sort(function(a, b){
@@ -3831,18 +3837,23 @@ function ddCombinedOpen(){
 function renderDDStrip(){
   var el = $("#ddStrip");
   if(!el) return;
-  var all = ddCombinedOpen();
+  var all = ddCombinedOpen(), past = ddSortedPast();
   if(!Object.keys(dd.items).length && !all.length){ el.innerHTML = ""; return; }
   if(isFolded("dd")){
     var v0 = all.length ? (all[0].k === "v" ? (all[0].v.name + " " + vDdayInfo(all[0].v.date).text)
-      : ((all[0].it.short || all[0].it.title) + " " + ddBadgeText(ddDays(all[0].it.date)))) : "모두 완료";
-    el.innerHTML = foldLineOnlyHTML("dd", "📌 환급·마감 D-day " + (all.length ? all.length + "건" : ""), esc(v0));
+      : ((all[0].it.short || all[0].it.title) + " " + ddBadgeText(ddDays(all[0].it.date)))) : (past.length ? "지난 일정 " + past.length + "건" : "모두 완료");
+    el.innerHTML = foldLineOnlyHTML("dd", "📌 환급·마감 D-day " + (all.length ? all.length + "건" : (past.length ? "지난 " + past.length + "건" : "")), esc(v0));
     return;
   }
   var stripHTML;
   if(!all.length){
-    stripHTML = '<button class="ddstrip okd" type="button" id="ddOpen">' +
-      '<span class="pin">📌</span><span class="dd-st">환급·마감 일정 모두 완료</span><span class="go">✓</span></button>';
+    if(past.length){
+      stripHTML = '<button class="ddstrip" type="button" id="ddOpen">' +
+        '<span class="pin">📌</span><span class="dd-st">지난 일정 ' + past.length + '건은 접어 뒀어</span><span class="go">›</span></button>';
+    }else{
+      stripHTML = '<button class="ddstrip okd" type="button" id="ddOpen">' +
+        '<span class="pin">📌</span><span class="dd-st">환급·마감 일정 모두 완료</span><span class="go">✓</span></button>';
+    }
   }else{
     var f = all[0], rest = all.length - 1, badge, cls, label;
     /* D-7 이내(오늘 포함) 기프티콘이 있으면 그걸 먼저 띄워 놓치지 않게 */
@@ -3877,7 +3888,7 @@ function ddItemHTML(it){
   if(it.amt) sub.push("+" + fmt(it.amt) + "원");
   sub.push(shortDate(it.date));
   if(it.memo) sub.push(it.memo);
-  return '<div class="dd-item' + (done ? " done" : (d <= 7 ? " soon" : "")) + '">' +
+  return '<div class="dd-item' + (done ? " done" : (d >= 0 && d <= 7 ? " soon" : "")) + '">' +
     '<div class="dd-row">' +
       '<span class="dd-b ' + ddBadgeCls(d, done) + '">' + (done ? "✓" : ddBadgeText(d)) + '</span>' +
       '<span class="dd-main"><b class="dd-tt">' + esc(it.title) + '</b>' +
@@ -3925,6 +3936,7 @@ function ddConfirmHTML(){
 }
 function ddSheetHTML(){
   var done = ddSorted(true);
+  var past = ddSortedPast();
   var all = ddCombinedOpen();
   var openHtml = all.map(function(x){ return x.k === "v" ? ddVoucherItemHTML(x.v) : ddItemHTML(x.it); }).join("");
   return '<div class="ddsheet">' +
@@ -3935,6 +3947,8 @@ function ddSheetHTML(){
     '<div class="dd-list">' + (openHtml ? openHtml : '<div class="dd-empty">남은 일정이 없어 ✓</div>') + '</div>' +
     '<button class="dd-addbtn' + (ddFormOn ? " on" : "") + '" type="button" data-dd-add="1">' + (ddFormOn ? "− 접기" : "＋ 일정 추가") + '</button>' +
     (ddFormOn ? ddFormHTML() : "") +
+    (past.length ? '<details class="dd-done dd-past"><summary>🕑 지난 일정 <b>' + past.length + '</b></summary>' +
+      '<div class="dd-list">' + past.map(ddItemHTML).join("") + '</div></details>' : "") +
     (done.length ? '<details class="dd-done"><summary>✅ 완료됨 <b>' + done.length + '</b></summary>' +
       '<div class="dd-list">' + done.map(ddItemHTML).join("") + '</div></details>' : "") +
   '</div>';
@@ -3942,7 +3956,8 @@ function ddSheetHTML(){
 function ddDraw(){
   var body = $("#sheetBody");
   if(!body || !body.querySelector(".ddsheet")) return;
-  var det = body.querySelector(".dd-done"), wasOpen = !!(det && det.open);
+  var det = body.querySelector(".dd-done:not(.dd-past)"), wasOpen = !!(det && det.open);
+  var detP = body.querySelector(".dd-past"), wasPastOpen = !!(detP && detP.open);
   var focusId = document.activeElement && document.activeElement.id;
   /* ＋ 일정 추가 폼에 적던 내용은 다시 그려도 안 지워지게 값만 옮겨둔다 */
   var keep = null;
@@ -3953,8 +3968,10 @@ function ddDraw(){
     }
   }
   body.innerHTML = ddSheetHTML();
-  var nd = body.querySelector(".dd-done");
+  var nd = body.querySelector(".dd-done:not(.dd-past)");
   if(nd && wasOpen) nd.open = true;
+  var np = body.querySelector(".dd-past");
+  if(np && wasPastOpen) np.open = true;
   if(keep){
     var t1 = $("#ddTitle"), d1 = $("#ddDate"), a1 = $("#ddAmt"), m1 = $("#ddMemo");
     if(t1) t1.value = keep.t;
@@ -9882,6 +9899,17 @@ window.SMNotify = null;
   else paint();
   /* v69: 방에서 받아 둔 기프티콘 사진이 있으면 목록 썸네일도 이때 그린다 */
   try{ if(typeof window.VOUCHER_PHOTO_CHANGED === "function") window.VOUCHER_PHOTO_CHANGED(); }catch(e){}
+})();
+</script>
+<script>
+/* 상단 전환 바 — 390px 모바일에서도 지금 앱 알약이 화면 가운데 보이게 */
+(function(){
+  function centerSnav(){
+    var a=document.querySelector('.snav-in .snav-a.on')||document.querySelector('.snav-in [aria-current="page"]');
+    if(a&&a.scrollIntoView){try{a.scrollIntoView({inline:'center',block:'nearest'});}catch(e){}}
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',centerSnav);else centerSnav();
+  window.addEventListener('load',centerSnav);
 })();
 </script>
 </body>

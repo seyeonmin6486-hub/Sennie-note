@@ -98,7 +98,7 @@
 
     <div class="view-switch" id="viewSwitch" role="tablist" aria-label="노트 · 서재 전환">
       <button type="button" id="vsNotes" role="tab" aria-selected="true">
-        <span class="e" aria-hidden="true">📝</span>노트 <span class="n" id="vsNoteCount">39</span>
+        <span class="e" aria-hidden="true">📝</span>노트 <span class="n" id="vsNoteCount">41</span>
       </button>
       <button type="button" id="vsLibrary" role="tab" aria-selected="false">
         <span class="e" aria-hidden="true">📚</span>서재
@@ -377,5 +377,16 @@
 <script src="./assets/data.js?v=16"></script>
 <script src="./assets/app.js?v=11"></script>
 <script src="./assets/library.js?v=6"></script>
+<script>
+/* 상단 전환 바 — 390px 모바일에서도 지금 앱 알약이 화면 가운데 보이게 */
+(function(){
+  function centerSnav(){
+    var a=document.querySelector('.snav-in .snav-a.on')||document.querySelector('.snav-in [aria-current="page"]');
+    if(a&&a.scrollIntoView){try{a.scrollIntoView({inline:'center',block:'nearest'});}catch(e){}}
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',centerSnav);else centerSnav();
+  window.addEventListener('load',centerSnav);
+})();
+</script>
 </body>
 </html>

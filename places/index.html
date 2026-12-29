@@ -2098,10 +2098,12 @@ function renderChips(all){
       var n=pool.filter(function(p){ return catOf(p.cat).k===c.k; }).length;
       h2+='<button class="chip cat'+(st.cat===c.k?" on":"")+'" type="button" data-cat="'+c.k+'" style="--catc:'+c.chip+'">'+c.e+" "+c.n+' <b>'+n+'</b></button>';
     });
-    /* 🎄 #크리스마스 퀵필터는 분류 줄 맨 끝에 붙인다 */
+    /* 🎄 #크리스마스 퀵필터는 분류 줄 맨 끝에 — 12월 시즌에만 노출 (v54) */
     var xmasN=pool.filter(function(p){ return hasTag(p,"크리스마스"); }).length;
     var xmasChip="";
-    if(xmasN){ var xo=tagQueryOn("크리스마스"); xmasChip='<button class="chip xmaschip'+(xo?' on':'')+'" type="button" data-tagq="크리스마스" aria-pressed="'+(xo?'true':'false')+'">🎄 #크리스마스 <b>'+xmasN+'</b></button>'; }
+    var xmasSeason=(new Date().getMonth()===11);
+    var xo=tagQueryOn("크리스마스");
+    if(xmasN && (xmasSeason || xo)){ xmasChip='<button class="chip xmaschip'+(xo?' on':'')+'" type="button" data-tagq="크리스마스" aria-pressed="'+(xo?'true':'false')+'">🎄 #크리스마스 <b>'+xmasN+'</b></button>'; }
     ct.innerHTML=h2+favChip+visitChip+xmasChip;
   }else if(m==="both"){
     ct.hidden=false;
@@ -3626,7 +3628,7 @@ function boot(){
     }
   });
   var sn=$("#snavIn");
-  if(sn) sn.scrollLeft=sn.scrollWidth;
+  if(sn){ var onA=sn.querySelector(".snav-a.on"); if(onA&&onA.scrollIntoView){ try{ onA.scrollIntoView({inline:"center",block:"nearest"}); }catch(e){} } else sn.scrollLeft=sn.scrollWidth; }
   if("serviceWorker" in navigator && location.protocol==="https:"){
     window.addEventListener("load",function(){
       navigator.serviceWorker.register("./sw.js",{scope:"./"}).catch(function(){});

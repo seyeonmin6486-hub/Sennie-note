@@ -442,7 +442,7 @@ footer{margin:14px 4px 0;text-align:center;font-size:9.5px;color:#9BB09E;line-he
 
         <div class="card">
           <div class="card-head">
-            <div class="card-title">💿 집중 타이머 BGM</div>
+            <div class="card-title">⏱️ 집중 타이머</div>
             <span class="card-note" id="timerNote">25분 집중</span>
           </div>
           <div class="timer">
@@ -455,7 +455,7 @@ footer{margin:14px 4px 0;text-align:center;font-size:9.5px;color:#9BB09E;line-he
         <a class="note-link" href="https://seyeonmin6486-hub.github.io/Sennie-note/" target="_blank" rel="noopener">
           <span class="bul">🍳</span>
           <span class="txt">
-            <span class="t1">센니 요리·꿀팁 노트 (39건)</span>
+            <span class="t1">센니 요리·꿀팁 노트 (41건)</span>
             <span class="t2">저장해 둔 레시피 · 살림 · 미용 노트로 바로가기</span>
           </span>
           <span class="arw">↗</span>
@@ -464,8 +464,8 @@ footer{margin:14px 4px 0;text-align:center;font-size:9.5px;color:#9BB09E;line-he
         <button class="chat" id="chatBox">
           <span class="bul">💬</span>
           <span class="txt">
-            <span class="t1">해줭이랑 채팅하기</span>
-            <span class="t2">궁금한 거 바로 물어보기</span>
+            <span class="t1">해줭 부르는 방법</span>
+            <span class="t2">피클 앱 채팅방에서 불러요</span>
           </span>
           <span class="arw">→</span>
         </button>
@@ -958,7 +958,7 @@ document.getElementById('pado').addEventListener('change', e => {
 
 /* ---------- 채팅 박스 ---------- */
 document.getElementById('chatBox').addEventListener('click', () => {
-  toast('피클 앱 채팅방에서 저를 불러 주세요 💬');
+  toast('피클 앱 채팅방에서 해줭이라고 불러 주세요 💬');
 });
 
 /* ---------- 출산 혜택 시뮬레이터 ---------- */
@@ -1079,9 +1079,20 @@ function toast(msg){
 }
 
 /* ---------- PWA ---------- */
-if ('serviceWorker' in navigator && !/\/dashboard\/?$/.test(location.pathname.replace(/index\.html$/, ''))) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js', { scope: './' }).catch(() => {}));
 }
+</script>
+<script>
+/* 상단 전환 바 — 390px 모바일에서도 지금 앱 알약이 화면 가운데 보이게 */
+(function(){
+  function centerSnav(){
+    var a=document.querySelector('.snav-in .snav-a.on')||document.querySelector('.snav-in [aria-current="page"]');
+    if(a&&a.scrollIntoView){try{a.scrollIntoView({inline:'center',block:'nearest'});}catch(e){}}
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',centerSnav);else centerSnav();
+  window.addEventListener('load',centerSnav);
+})();
 </script>
 </body>
 </html>

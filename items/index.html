@@ -192,6 +192,7 @@ a{text-decoration:none}
   border:1.5px solid var(--cocoa);background:var(--candy);color:var(--cocoa);
 }
 .abtn.buy{background:var(--candy)}
+.abtn.buy.none{background:var(--card);border:1.5px dashed var(--line2);color:var(--sub);opacity:.85;cursor:default}
 .abtn:active{transform:translateY(1px)}
 /* 다이소 카드 한 줄 동작 */
 .dcard-acts{display:flex;gap:5px;margin-top:7px}
@@ -957,7 +958,7 @@ function cardHTML(p){
           return '<button type="button" data-status="'+s.k+'" data-id="'+esc(p.id)+'" aria-pressed="'+(p.status===s.k?"true":"false")+'" aria-label="'+s.e+' '+s.n+'">'+s.e+'</button>';
         }).join("")+
       '</div>'+
-      '<a class="abtn buy" href="'+esc(p.url||"#")+'" target="_blank" rel="noopener">🛒 판매처</a>'+
+      (p.url?'<a class="abtn buy" href="'+esc(p.url)+'" target="_blank" rel="noopener">🛒 판매처</a>':'<span class="abtn buy none" aria-disabled="true">판매처 정보 없음</span>')+
     '</div>'+
     dActs+
   '</article>';
@@ -1624,7 +1625,7 @@ function boot(){
   render();
   st.ready=true;
   var sn=$("#snavIn");
-  if(sn) sn.scrollLeft=sn.scrollWidth;
+  if(sn){ var onA=sn.querySelector(".snav-a.on"); if(onA&&onA.scrollIntoView){ try{ onA.scrollIntoView({inline:"center",block:"nearest"}); }catch(e){} } else sn.scrollLeft=sn.scrollWidth; }
   if("serviceWorker" in navigator && location.protocol==="https:"){
     window.addEventListener("load",function(){
       navigator.serviceWorker.register("./sw.js",{scope:"./"}).catch(function(){});

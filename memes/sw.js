@@ -1,5 +1,5 @@
 /* 😂 짤방 창고 service worker — 오프라인에서도 열리고, 새 배포는 다음 실행에 바로 반영 */
-var CACHE = 'senni-memes-v1';
+var CACHE = 'senni-memes-v2';
 var ASSETS = [
   './',
   './index.html',
@@ -24,7 +24,8 @@ self.addEventListener('activate', function (e) {
   e.waitUntil(
     caches.keys().then(function (keys) {
       return Promise.all(keys.map(function (k) {
-        return k === CACHE ? null : caches.delete(k);
+        /* 이 앱(짤방 창고)의 옛 캐시만 지운다 — 같은 출처의 다른 앱 캐시는 건드리지 않는다 */
+        return (k !== CACHE && k.indexOf('senni-memes-') === 0) ? caches.delete(k) : null;
       }));
     }).then(function () { return self.clients.claim(); })
   );

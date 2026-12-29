@@ -1,5 +1,5 @@
 /* 센니&쿵야 위시맵 service worker */
-const CACHE = 'senni-places-v53';
+const CACHE = 'senni-places-v54';
 const ASSETS = [
   './',
   './index.html',
@@ -134,7 +134,7 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => k !== CACHE && k.indexOf('senni-places-') === 0).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
