@@ -24,7 +24,7 @@
 | `index.html` | 화면 뼈대 |
 | `assets/style.css` | 디자인 |
 | `assets/app.js` | 검색·필터·상세·메모 저장 로직 |
-| `assets/data.js` | **기본 내장 노트(41개) + 카테고리 정의** |
+| `assets/data.js` | **기본 내장 노트(42개) + 카테고리 정의** |
 | `assets/library.css` | 📚 서재(나무 책장) 디자인 |
 | `assets/library.js` | 📚 서재 — 책 등록·읽기 상태·문장 기록 (localStorage) |
 | `manifest.json` | PWA 설치 정보 |

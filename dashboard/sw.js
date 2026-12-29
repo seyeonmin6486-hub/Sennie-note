@@ -1,5 +1,5 @@
 /* 센니 비서실 미니홈피 — offline shell cache */
-const CACHE = 'senni-care-v24';
+const CACHE = 'senni-care-v25';
 const ASSETS = [
   './',
   './index.html',
