@@ -25,7 +25,8 @@ window.AI_PICK_PLACES = [
    "울주군",
    "벚꽃",
    "드라이브",
-   "봄"
+   "봄",
+   "엄마랑"
   ],
   "kind": "aipick"
  },
@@ -53,7 +54,8 @@ window.AI_PICK_PLACES = [
    "중구",
    "벚꽃",
    "야경",
-   "산책"
+   "산책",
+   "엄마랑"
   ],
   "kind": "aipick"
  },
@@ -82,7 +84,8 @@ window.AI_PICK_PLACES = [
    "울주군",
    "벚꽃",
    "계곡",
-   "야경"
+   "야경",
+   "엄마랑"
   ],
   "kind": "aipick"
  },
@@ -110,7 +113,8 @@ window.AI_PICK_PLACES = [
    "남구",
    "장미",
    "산책",
-   "5월"
+   "5월",
+   "엄마랑"
   ],
   "kind": "aipick"
  },
@@ -139,7 +143,8 @@ window.AI_PICK_PLACES = [
    "중구",
    "국가정원",
    "봄꽃",
-   "가을"
+   "가을",
+   "엄마랑"
   ],
   "kind": "aipick"
  },
@@ -196,7 +201,8 @@ window.AI_PICK_PLACES = [
    "북구",
    "동구",
    "대게",
-   "해안드라이브"
+   "해안드라이브",
+   "엄마랑"
   ],
   "kind": "aipick"
  },
@@ -224,7 +230,8 @@ window.AI_PICK_PLACES = [
    "울주군",
    "온천",
    "가족탕",
-   "겨울"
+   "겨울",
+   "엄마랑"
   ],
   "kind": "aipick"
  },
@@ -336,7 +343,8 @@ window.AI_PICK_PLACES = [
    "중구",
    "도자기",
    "원데이",
-   "커플"
+   "커플",
+   "엄마랑"
   ],
   "kind": "aipick"
  },
@@ -448,7 +456,8 @@ window.AI_PICK_PLACES = [
    "산림휴양관",
    "숙소",
    "중구민할인",
-   "가성비숙소"
+   "가성비숙소",
+   "엄마랑"
   ],
   "kind": "aipick"
  }

@@ -110,7 +110,8 @@ window.LOUNGE_PLACES = [
    "79층",
    "뷰맛집",
    "애프터눈티",
-   "커피리필"
+   "커피리필",
+   "엄마랑"
   ],
   "official": "https://www.lottehotel.com/seoul-signiel/ko/dining/the-lounge",
   "features": [
@@ -189,7 +190,8 @@ window.LOUNGE_PLACES = [
    "뷰런치",
    "브런치",
    "밤섬",
-   "인피니티풀"
+   "인피니티풀",
+   "엄마랑"
   ],
   "official": "https://www.hotelnaruseoul.com/restaurants-bars/lounge-deck/",
   "features": [
@@ -226,7 +228,8 @@ window.LOUNGE_PLACES = [
    "성곽길",
    "낙산공원",
    "무료주차",
-   "JW메리어트"
+   "JW메리어트",
+   "엄마랑"
   ],
   "official": "https://thelounge.jwmarriottdongdaemun.com/",
   "features": [
@@ -265,7 +268,8 @@ window.LOUNGE_PLACES = [
    "파르나스",
    "베이커리",
    "화덕피자",
-   "커피할인"
+   "커피할인",
+   "엄마랑"
   ],
   "official": "https://seoul.intercontinental.com/ko/dining/restaurants/mercato521",
   "features": [
@@ -381,7 +385,8 @@ window.LOUNGE_PLACES = [
    "포시즌스",
    "야경",
    "런치딜라이트",
-   "페스티브"
+   "페스티브",
+   "엄마랑"
   ],
   "official": "https://www.fourseasons.com/kr/seoul/dining/restaurants/boccalino/",
   "features": [
@@ -421,7 +426,8 @@ window.LOUNGE_PLACES = [
    "황궁우",
    "웨스틴조선",
    "야경",
-   "라이브"
+   "라이브",
+   "엄마랑"
   ],
   "official": "https://www.marriott.com/ko/hotels/selwi-the-westin-josun-seoul/dining/",
   "features": [
@@ -460,7 +466,8 @@ window.LOUNGE_PLACES = [
    "재즈라이브",
    "하프공연",
    "북카페",
-   "남산뷰"
+   "남산뷰",
+   "엄마랑"
   ],
   "official": "https://www.shillahotels.com/ko/theshilla/seoul/dining/loungeBar/theLibrary.do",
   "features": [
@@ -500,7 +507,8 @@ window.LOUNGE_PLACES = [
    "선셋",
    "재즈라이브",
    "그랜드하얏트",
-   "애프터눈티"
+   "애프터눈티",
+   "엄마랑"
   ],
   "official": "https://www.hyatt.com/grand-hyatt/ko-KR/selrs-grand-hyatt-seoul/dining",
   "features": [
@@ -539,7 +547,8 @@ window.LOUNGE_PLACES = [
    "파르나스",
    "재즈라이브",
    "빛의기둥",
-   "크리스마스"
+   "크리스마스",
+   "엄마랑"
   ],
   "official": "https://seoul.intercontinental.com/ko/dining/restaurants/lobby-lounge-bar",
   "features": [
@@ -619,7 +628,8 @@ window.LOUNGE_PLACES = [
    "한강뷰",
    "무료주차6시간",
    "딸기",
-   "산책"
+   "산책",
+   "엄마랑"
   ],
   "official": "https://www.walkerhill.com/grandwalkerhillseoul/m/kr/dining/ThePavilion",
   "features": [

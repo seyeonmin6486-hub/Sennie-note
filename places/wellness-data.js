@@ -83,7 +83,8 @@ window.WELLNESS_PLACES = [
    "숲치유",
    "명상",
    "산림욕",
-   "마운틴하우스"
+   "마운틴하우스",
+   "엄마랑"
   ],
   "kind": "wellness",
   "photo": "assets/wellness/w-romyzian.jpg",
@@ -168,7 +169,8 @@ window.WELLNESS_PLACES = [
    "온천",
    "면역공방",
    "클라리스파",
-   "프리미엄"
+   "프리미엄",
+   "엄마랑"
   ],
   "kind": "wellness",
   "photo": "assets/wellness/w-seolhaeone.jpg",
@@ -208,7 +210,8 @@ window.WELLNESS_PLACES = [
    "오색",
    "탄산온천",
    "암반파동욕",
-   "가성비온천"
+   "가성비온천",
+   "엄마랑"
   ],
   "kind": "wellness",
   "photo": "assets/wellness/w-osaek.jpg",
@@ -252,7 +255,8 @@ window.WELLNESS_PLACES = [
    "일출요가",
    "다도",
    "템플리트리트",
-   "오션뷰"
+   "오션뷰",
+   "엄마랑"
   ],
   "kind": "wellness",
   "photo": "assets/wellness/w-potalaka.jpg",
@@ -419,7 +423,8 @@ window.WELLNESS_PLACES = [
    "아쿠아스파",
    "찜질방",
    "정원",
-   "가성비"
+   "가성비",
+   "엄마랑"
   ],
   "kind": "wellness",
   "photo": "assets/wellness/w-thestay.jpg",
@@ -463,7 +468,8 @@ window.WELLNESS_PLACES = [
    "인피니티풀",
    "사상체질",
    "스파",
-   "리조트"
+   "리조트",
+   "엄마랑"
   ],
   "kind": "wellness",
   "photo": "assets/wellness/w-forestresom.jpg",
@@ -504,7 +510,8 @@ window.WELLNESS_PLACES = [
    "덕산온천",
    "워터파크",
    "스파",
-   "리조트"
+   "리조트",
+   "엄마랑"
   ],
   "kind": "wellness",
   "photo": "assets/wellness/w-splas.jpg",
@@ -594,7 +601,8 @@ window.WELLNESS_PLACES = [
    "가성비",
    "수치유",
    "찜질",
-   "공립"
+   "공립",
+   "엄마랑"
   ],
   "kind": "wellness",
   "photo": "assets/wellness/w-supaeseo.jpg",
@@ -638,7 +646,8 @@ window.WELLNESS_PLACES = [
    "오션뷰",
    "루프탑요가",
    "스파",
-   "비욘드사이트"
+   "비욘드사이트",
+   "엄마랑"
   ],
   "kind": "wellness",
   "photo": "assets/wellness/w-ananticove.jpg",
@@ -680,7 +689,8 @@ window.WELLNESS_PLACES = [
    "기장",
    "스프링팰리스",
    "히노끼탕",
-   "웰니스페스티벌"
+   "웰니스페스티벌",
+   "엄마랑"
   ],
   "kind": "wellness",
   "photo": "assets/wellness/w-village.jpg",
@@ -723,7 +733,8 @@ window.WELLNESS_PLACES = [
    "한방",
    "한방족욕",
    "왕뜸",
-   "휴양림"
+   "휴양림",
+   "엄마랑"
   ],
   "kind": "wellness",
   "photo": "assets/wellness/w-sancheong.jpg",
@@ -767,7 +778,8 @@ window.WELLNESS_PLACES = [
    "국립",
    "수치유",
    "숲해먹",
-   "싱잉볼"
+   "싱잉볼",
+   "엄마랑"
   ],
   "kind": "wellness",
   "photo": "assets/wellness/w-sooperang.jpg",
@@ -811,7 +823,8 @@ window.WELLNESS_PLACES = [
    "한옥",
    "차담",
    "걷기명상",
-   "모닥불"
+   "모닥불",
+   "엄마랑"
   ],
   "kind": "wellness",
   "photo": "assets/wellness/w-naong.jpg",
@@ -896,7 +909,8 @@ window.WELLNESS_PLACES = [
    "편백",
    "편백소금집",
    "산림치유",
-   "펜션"
+   "펜션",
+   "엄마랑"
   ],
   "kind": "wellness",
   "photo": "assets/wellness/w-jangheung.jpg",
@@ -1024,7 +1038,8 @@ window.WELLNESS_PLACES = [
    "싱잉볼",
    "아쿠아카밍",
    "숲에서",
-   "메디컬스파"
+   "메디컬스파",
+   "엄마랑"
   ],
   "kind": "wellness",
   "photo": "assets/wellness/w-wehotel.jpg",
@@ -1067,7 +1082,8 @@ window.WELLNESS_PLACES = [
    "차명상",
    "다도",
    "싱잉볼",
-   "올인클루시브"
+   "올인클루시브",
+   "엄마랑"
   ],
   "kind": "wellness",
   "photo": "assets/wellness/w-chuidasun.jpg",
@@ -1153,7 +1169,8 @@ window.WELLNESS_PLACES = [
    "건축",
    "요가",
    "디아넥스",
-   "아라고나이트온천"
+   "아라고나이트온천",
+   "엄마랑"
   ],
   "kind": "wellness",
   "photo": "assets/wellness/w-podo.jpg",
@@ -1239,7 +1256,8 @@ window.WELLNESS_PLACES = [
    "아쿠아모닝요가",
    "굿볼",
    "명상",
-   "5성급"
+   "5성급",
+   "엄마랑"
   ],
   "kind": "wellness",
   "photo": "assets/wellness/w-shilla.jpg",
