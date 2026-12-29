@@ -1900,11 +1900,11 @@ function paintCounts(all){
   var m=modeOf();
   var sub=$("#subline");
   if(!sub) return;
+  var mcntAll=$("#momCount"); if(mcntAll) mcntAll.textContent=momPool().length;
   if(m==="mom"){
     var mp=momPool(), ms={wish:0,ai:0,coffee:0,lounge:0,wellness:0};
     mp.forEach(function(p){ ms[momSrcOf(p)]++; });
     sub.innerHTML="💐 엄마랑 <b>"+mp.length+"</b>곳 · 🗺️ 위시 <b>"+ms.wish+"</b> · ☕ 스페셜티 <b>"+ms.coffee+"</b> · 🤖 AI 픽 <b>"+ms.ai+"</b> · 🥂 호텔라운지 <b>"+ms.lounge+"</b> · 🧘 웰니스 <b>"+ms.wellness+"</b>";
-    var mcnt=$("#momCount"); if(mcnt) mcnt.textContent=mp.length;
     return;
   }
   if(m==="lounge"){
