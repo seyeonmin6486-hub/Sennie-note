@@ -143,6 +143,8 @@ const ASSETS = [
   './assets/ulsan-bookbang.jpg',
   './assets/silla-seogo.jpg',
   './assets/red-tomato.jpg',
+  './assets/naeum-lasagna.jpg',
+  './assets/gil-sashimi.jpg',
   './assets/ag-coffee.jpg',
   './assets/busan-3006.jpg',
   './img/coffee-coffeelibre.jpg',
