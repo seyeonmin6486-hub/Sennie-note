@@ -1,5 +1,5 @@
 /* 센니&쿵야 위시맵 service worker */
-const CACHE = 'senni-places-v60';
+const CACHE = 'senni-places-v61';
 const ASSETS = [
   './',
   './index.html',
@@ -7,7 +7,7 @@ const ASSETS = [
   './coffee-data.js?v=6',
   './wellness-data.js?v=4',
   './aipick-data.js?v=4',
-  './govpick-data.js?v=1',
+  './govpick-data.js?v=2',
   './lounge-data.js?v=3',
   './manifest.json',
   './icons/icon-192.png',
@@ -233,7 +233,42 @@ const ASSETS = [
   './assets/gov/gc-02.jpg',
   './assets/gov/gc-03.jpg',
   './assets/gov/gc-04.jpg',
-  './assets/gov/gc-05.jpg'
+  './assets/gov/gc-05.jpg',
+  './assets/gov-ujb/uj-01.jpg',
+  './assets/gov-ujb/uj-02.jpg',
+  './assets/gov-ujb/uj-03.jpg',
+  './assets/gov-ujb/uj-04.jpg',
+  './assets/gov-ujb/uj-05.jpg',
+  './assets/gov-ujb/uj-06.jpg',
+  './assets/gov-ujb/uj-07.jpg',
+  './assets/gov-ujb/uj-08.jpg',
+  './assets/gov-ujb/uj-09.jpg',
+  './assets/gov-ujb/uj-10.jpg',
+  './assets/gov-ujb/uj-11.jpg',
+  './assets/gov-ujb/uj-12.jpg',
+  './assets/gov-ujb/uj-13.jpg',
+  './assets/gov-ujb/uj-14.jpg',
+  './assets/gov-ujb/uj-15.jpg',
+  './assets/gov-ujb/uj-16.jpg',
+  './assets/gov-ujb/uj-17.jpg',
+  './assets/gov-ujb/uj-18.jpg',
+  './assets/gov-ujb/uj-19.jpg',
+  './assets/gov-ujb/uj-20.jpg',
+  './assets/gov-ujb/uj-21.jpg',
+  './assets/gov-ujb/uj-22.jpg',
+  './assets/gov-ujb/uj-23.jpg',
+  './assets/gov-ujb/uj-24.jpg',
+  './assets/gov-ujb/uj-25.jpg',
+  './assets/gov-ujb/uj-26.jpg',
+  './assets/gov-ujb/uj-27.jpg',
+  './assets/gov-ujb/uj-28.jpg',
+  './assets/gov-ujb/uj-29.jpg',
+  './assets/gov-ujb/uj-30.jpg',
+  './assets/gov-ujb/ujc-01.jpg',
+  './assets/gov-ujb/ujc-02.jpg',
+  './assets/gov-ujb/ujc-03.jpg',
+  './assets/gov-ujb/ujc-04.jpg',
+  './assets/gov-ujb/ujc-05.jpg'
 ];
 
 self.addEventListener('install', e => {

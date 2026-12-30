@@ -784,6 +784,14 @@ body[data-mode="gov"] .govbar{display:block}
 .ginst span{background:#fff;border:1px solid #D5DEEA;border-radius:8px;padding:2px 7px;font-size:11.5px;color:#3A4A66;font-weight:700}
 .govsec{margin:10px 0 2px;font-size:13px;color:#2B4C7E;font-weight:800}
 
+/* ── 🏛️ 관공서 픽 지역 칩 울산 | 의정부 (v61) ── */
+.govreg{display:flex;gap:6px;margin:2px 0 8px}
+.gregbtn{flex:1 1 0;min-width:0;height:34px;display:flex;align-items:center;justify-content:center;gap:4px;border:1.5px solid #C9D6EA;background:#F7FAFE;color:#3B5478;border-radius:12px;font-family:inherit;font-size:12.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;cursor:pointer;padding:0 4px}
+.gregbtn b{font-size:10.5px;font-weight:800;opacity:.75}
+.gregbtn[aria-current="true"]{background:#2B4C7E;border-color:#2B4C7E;color:#fff;box-shadow:0 2px 0 rgba(43,76,126,.28)}
+.gregbtn[aria-current="true"] b{color:#fff;opacity:.9}
+.govlist .gmeta{flex:1 1 0;min-width:0}
+
 </style>
 </head>
 <body>
@@ -854,6 +862,7 @@ body[data-mode="gov"] .govbar{display:block}
   </section>
 
   <section class="govbar" id="govBar" hidden>
+    <div class="govreg" id="govRegions" role="tablist" aria-label="관공서 픽 지역"></div>
     <div class="govhead">
       <span class="govttl" id="govHeadline">🏛️ 2026년 기준 · 6개 기관 7,005건</span>
       <button type="button" class="govcov" id="govCovBtn" aria-expanded="false">기관별 수집 범위 ▾</button>
@@ -882,7 +891,7 @@ body[data-mode="gov"] .govbar{display:block}
 <script src="coffee-data.js?v=6"></script>
 <script src="wellness-data.js?v=4"></script>
 <script src="aipick-data.js?v=4"></script>
-<script src="govpick-data.js?v=1"></script>
+<script src="govpick-data.js?v=2"></script>
 <script src="lounge-data.js?v=3"></script>
 <script src="sync.js?v=5"></script>
 <script>
@@ -939,8 +948,18 @@ function wtypeOf(k){ return WTMAP[k]||WTMAP.med||{k:"med",n:"웰니스",e:"🧘"
 function wtypeName(k){ return wtypeOf(k).n; }
 /* 🤖 AI 픽 — 울산 찐 스팟 + 찐맛집 카탈로그 (2026-12-31 · 총 34곳) */
 var AI_PICK=window.AI_PICK_PLACES||[];
-var GOVPICK=window.GOVPICK||{list:[],headline:"",coverage:"",note:""};
-var GOV_LIST=GOVPICK.list||[];
+var GOVPICK=window.GOVPICK||{list:[],regions:{},headline:"",coverage:"",note:""};
+var GOV_REGIONS=GOVPICK.regions||{};
+var GOV_CUR=GOVPICK.defaultRegion||"울산";
+var GOV_LIST=[];
+var GOV_CHIPS=[];
+function govLoadRegion(k){
+  if(k && GOV_REGIONS[k]) GOV_CUR=k;
+  var r=GOV_REGIONS[GOV_CUR]||null;
+  if(r){ GOV_LIST=r.list||[]; GOV_CHIPS=r.chips||[]; }
+  else { GOV_LIST=GOVPICK.list||[]; }
+}
+govLoadRegion(GOV_CUR);
 AI_PICK.forEach(function(a){ a.kind="aipick"; });
 function isA(p){ return !!(p&&p.kind==="aipick"); }
 var AIP_MAP={}; AI_PICK.forEach(function(a){ AIP_MAP[a.id]=a; });
@@ -1100,7 +1119,7 @@ var st={
   sel:null, sheet:"", me:null, track:false, watchId:null,
   pick:false, draft:null, firstFix:true, ready:false,
   seasonTab:"month",
-  gfilter:"전체", gsort:"visit", govcov:false
+  gfilter:"전체", gsort:"visit", govcov:false, gregion:"울산"
 };
 
 /* ================= 저장 ================= */
@@ -2042,7 +2061,7 @@ function paintCounts(all){
     return;
   }
   if(m==="gov"){
-    sub.innerHTML="🏛️ 관공서 픽 <b>"+GOV_LIST.length+"</b>곳 · 🍽️ 식당 <b>"+GOV_LIST.filter(function(g){ return g.kind==="food"; }).length+"</b> · ☕ 카페 <b>"+GOV_LIST.filter(function(g){ return g.kind==="cafe"; }).length+"</b>";
+    sub.innerHTML="🏛️ "+esc(GOV_CUR)+" 픽 <b>"+GOV_LIST.length+"</b>곳 · 🍽️ 식당 <b>"+GOV_LIST.filter(function(g){ return g.kind==="food"; }).length+"</b> · ☕ 카페 <b>"+GOV_LIST.filter(function(g){ return g.kind==="cafe"; }).length+"</b>";
     return;
   }
   if(m==="coffee"){
@@ -2548,7 +2567,7 @@ function renderList(list){
   if(m==="gov"){
     var gFood=GOV_LIST.filter(function(g){ return g.kind==="food"; }).length;
     var gCafe=GOV_LIST.filter(function(g){ return g.kind==="cafe"; }).length;
-    var gstat='<div class="listtop"><span class="lstat">🏛️ 관공서 픽 <b>'+list.length+'</b>곳</span><span class="lstat done">🍽️ 식당 '+gFood+' · ☕ 카페 '+gCafe+'</span></div>';
+    var gstat='<div class="listtop"><span class="lstat">🏛️ '+esc(GOV_CUR)+' 관공서 픽 <b>'+list.length+'</b>곳</span><span class="lstat done">🍽️ 식당 '+gFood+' · ☕ 카페 '+gCafe+'</span></div>';
     if(!list.length){ el.innerHTML='<div class="empty"><b>조건에 맞는 곳이 없어 🥲</b>필터를 풀거나 다른 검색어로 찾아봐.</div>'; return; }
     el.innerHTML='<div class="govlist">'+list.map(govCardHTML).join("")+'</div>';
     return;
@@ -2645,7 +2664,7 @@ function mapLink(kind,p){
 
 /* ================= 시트 ================= */
 /* ================= 🏛️ 관공서 픽 (v60) ================= */
-var GOV_CHIPS=[{k:"전체",l:"전체"},{k:"카페",l:"☕ 카페"},{k:"울산시청",l:"시청"},{k:"울산시의회",l:"시의회"},{k:"중구청",l:"중구청"},{k:"남구청",l:"남구청"},{k:"북구청",l:"북구청"},{k:"동구청",l:"동구청"},{k:"1만대",l:"1만대"},{k:"2~3만대",l:"2~3만대"},{k:"4만↑접대",l:"4만↑"}];
+/* GOV_CHIPS — 지역(region) 데이터의 chips 목록을 govLoadRegion() 이 채운다 (v61) */
 var GOV_SORTS=[{k:"visit",l:"방문순"},{k:"cheap",l:"싼순"},{k:"cross",l:"교차기관순"}];
 function govMatchFilter(g,k){
   if(k==="전체") return true;
@@ -2701,7 +2720,7 @@ function gRankBadge(g){
 function govCardHTML(g){
   var ph=g.photo||"";
   var em=g.kind==="cafe"?"☕":"🍽️";
-  var line3=g.menuLine||(g.inst||[]).map(function(x){return String(x[0]).replace("울산","");}).join(" · ");
+  var line3=g.menuLine||(g.inst||[]).map(function(x){return String(x[0]).replace("울산","").replace("의정부","");}).join(" · ");
   var meta=g.cat+" · "+g.area+(g.dup?(" · "+(g.dupLabel||"연계")):"");
   return '<article class="gcard" data-gid="'+esc(g.id)+'" role="button" tabindex="0" aria-label="'+esc(g.name)+' 자세히 보기">'+
     '<div class="gthumb">'+(ph?'<img src="'+esc(ph)+'" alt="" loading="lazy" decoding="async" onerror="this.style.display=\'none\'">':em)+gRankBadge(g)+'</div>'+
@@ -2716,13 +2735,20 @@ function renderGovBar(){
   var bar=$("#govBar"); if(!bar) return;
   if(modeOf()!=="gov"){ bar.hidden=true; return; }
   bar.hidden=false;
-  var hl=$("#govHeadline"); if(hl) hl.textContent=("🏛️ "+(GOVPICK.headline||"2026년 기준"));
-  var cb=$("#govCovBox");
-  if(cb && !cb.getAttribute("data-filled")){
-    cb.textContent="기관별 수집 범위 — "+(GOVPICK.coverage||"")+" / "+(GOVPICK.note||"");
-    cb.setAttribute("data-filled","1");
+  var r=GOV_REGIONS[GOV_CUR]||{};
+  var rg=$("#govRegions");
+  if(rg){
+    rg.innerHTML=Object.keys(GOV_REGIONS).map(function(k){
+      var rr=GOV_REGIONS[k]||{};
+      return '<button class="gregbtn" type="button" role="tab" data-gregion="'+esc(k)+'" aria-current="'+(k===GOV_CUR?"true":"false")+'" aria-selected="'+(k===GOV_CUR?"true":"false")+'">'+esc(rr.city||k)+' <b>'+((rr.list||[]).length)+'</b></button>';
+    }).join("");
   }
-  if(cb) cb.hidden=!st.govcov;
+  var hl=$("#govHeadline"); if(hl) hl.textContent=("🏛️ "+(r.headline||GOVPICK.headline||"2026년 기준"));
+  var cb=$("#govCovBox");
+  if(cb){
+    cb.textContent="기관별 수집 범위 — "+(r.coverage||"")+" / "+(r.note||"");
+    cb.hidden=!st.govcov;
+  }
   var cbtn=$("#govCovBtn");
   if(cbtn){ cbtn.setAttribute("aria-expanded", st.govcov?"true":"false"); cbtn.textContent=st.govcov?"기관별 수집 범위 ▴":"기관별 수집 범위 ▾"; }
   var ch=$("#govChips");
@@ -2750,7 +2776,7 @@ function drawGovDetail(g){
   var ph=g.photo||"";
   var kUrl=(typeof g.lat==="number"&&typeof g.lng==="number")
     ? ("https://map.kakao.com/link/to/"+encodeURIComponent(g.name)+","+g.lat+","+g.lng)
-    : ("https://map.kakao.com/link/search/"+encodeURIComponent(g.name+" 울산"));
+    : ("https://map.kakao.com/link/search/"+encodeURIComponent(g.name+" "+(g.city||"울산")));
   var nUrl="https://map.naver.com/p/search/"+encodeURIComponent(g.name+" "+(g.addr||"울산"));
   var sec="";
   sec+='<div class="gsum"><div class="big">'+gWon(g.count)+'건 · '+(Number(g.months)||0)+'개월 · 1인 평균 약 '+gWon(g.per)+'원</div>';
@@ -2771,7 +2797,7 @@ function drawGovDetail(g){
     if(g.dupLabel && g.dupLabel.indexOf("AI")>=0) dup='<button class="btn" type="button" data-act="openai" data-id="'+esc(g.dup)+'">🤖 AI 픽 카드에서 보기</button>';
     else dup='<button class="btn" type="button" data-act="openwish" data-id="'+esc(g.dup)+'">🗺️ 내 위시 카드에서 보기</button>';
   }
-  s.innerHTML='<div class="sheet-head"><h2>🏛️ 관공서 픽</h2><button class="x" type="button" data-act="close" aria-label="닫기">✕</button></div>'+
+  s.innerHTML='<div class="sheet-head"><h2>🏛️ 관공서 픽 · '+esc(g.city||"울산")+'</h2><button class="x" type="button" data-act="close" aria-label="닫기">✕</button></div>'+
     '<div class="dtop">'+
       '<div class="pc-emo" style="--catc:'+(g.kind==="cafe"?"#F6E7D6":"#DCE8F8")+'">'+(g.kind==="cafe"?"☕":"🏛️")+'</div>'+
       '<div style="flex:1;min-width:0"><h2>'+esc(g.name)+'</h2><div class="dsub">'+esc((g.cat||"")+" · "+(g.area||""))+(g.rating?(' · ⭐ '+esc(g.rating)):'')+'</div></div>'+
@@ -3528,7 +3554,7 @@ function syncModeUI(){
     b.classList.toggle("on",b.getAttribute("data-mode")===m);
   });
   var life=$("#lifeSeg"); if(life) life.hidden=(m!=="coffee");
-  var q=$("#q"); if(q) q.placeholder = m==="mom"?"💐 엄마랑 장소·지역·#태그 검색":(m==="coffee"?"카페·지역·원두·시그니처 메뉴 검색":(m==="wellness"?"웰니스 숙소·지역·프로그램 검색":(m==="lounge"?"호텔라운지·지역·메뉴·#태그 검색":(m==="ai"?"울산 AI 픽·동네·계절 검색":(m==="gov"?"관공서 픽: 가게·기관(시청·남구청)·메뉴 검색":"가게·메모·#태그 검색")))));
+  var q=$("#q"); if(q) q.placeholder = m==="mom"?"💐 엄마랑 장소·지역·#태그 검색":(m==="coffee"?"카페·지역·원두·시그니처 메뉴 검색":(m==="wellness"?"웰니스 숙소·지역·프로그램 검색":(m==="lounge"?"호텔라운지·지역·메뉴·#태그 검색":(m==="ai"?"울산 AI 픽·동네·계절 검색":(m==="gov"?"관공서 픽: 가게·기관(시청·도청북부)·메뉴 검색":"가게·메모·#태그 검색")))));
   var fab=$("#fabAdd"); if(fab){ fab.textContent = m==="coffee"?"＋ 카페 추가":"＋ 장소 추가"; fab.hidden=(m==="wellness"||m==="ai"||m==="lounge"||m==="mom"||m==="gov"); }
   var gbar=$("#govBar"); if(gbar) gbar.hidden=(m!=="gov");
   Array.prototype.forEach.call(document.querySelectorAll("#statSeg button"),function(b){
@@ -3543,11 +3569,12 @@ function setMode(m){
   st.wregion="전체"; st.wtype="all"; st.wbudget="all"; st.wcomp="all"; st.aseason="any"; st.aarea="전체";
   st.lzone="전체"; st.ltype="all"; st.lfeat="all";
   st.gfilter="전체"; st.gsort="visit"; st.govcov=false;
+  if(m==="gov") govLoadRegion(st.gregion||GOVPICK.defaultRegion||"울산");
   syncModeUI();
   renderLegend();
   render();
   if(m==="ai"||m==="lounge"||m==="mom") viewPins(); else if(m!=="gov") viewKorea();
-  toast(m==="gov"?("🏛️ 관공서 픽 2026 — "+GOV_LIST.length+"곳 · 업추비 7,005건"):m==="mom"?("💐 엄마랑 같이 가기 좋은 곳 "+momPool().length+"곳 · 겹치는 곳은 1건만"):(m==="coffee"?("☕ 전국 스페셜티 성지 "+COFFEE_SEEDS.length+"곳"):(m==="wellness"?("🧘 전국 웰니스 숙박 "+WELL.length+"곳"):(m==="lounge"?("🥂 서울 호텔라운지·다이닝 "+LOUNGE.length+"곳"):(m==="ai"?("🤖 AI 픽 울산 "+AI_PICK.length+"곳"):(m==="both"?"✨ 위시 + 스페셜티 같이 보기":"🗺️ 위시맵"))))));
+  toast(m==="gov"?("🏛️ 관공서 픽 2026 — "+GOV_CUR+" "+GOV_LIST.length+"곳 · "+((GOV_REGIONS[GOV_CUR]||{}).short||"")):m==="mom"?("💐 엄마랑 같이 가기 좋은 곳 "+momPool().length+"곳 · 겹치는 곳은 1건만"):(m==="coffee"?("☕ 전국 스페셜티 성지 "+COFFEE_SEEDS.length+"곳"):(m==="wellness"?("🧘 전국 웰니스 숙박 "+WELL.length+"곳"):(m==="lounge"?("🥂 서울 호텔라운지·다이닝 "+LOUNGE.length+"곳"):(m==="ai"?("🤖 AI 픽 울산 "+AI_PICK.length+"곳"):(m==="both"?"✨ 위시 + 스페셜티 같이 보기":"🗺️ 위시맵"))))));
 }
 function removePlace(id){
   var p=getPlace(id);
@@ -3725,6 +3752,12 @@ document.addEventListener("click",function(e){
     });
     return;
   }
+  var grg=t.closest?t.closest("[data-gregion]"):null;
+  if(grg){
+    var grk=grg.getAttribute("data-gregion")||"울산";
+    if(grk!==GOV_CUR){ govLoadRegion(grk); st.gregion=GOV_CUR; st.gfilter="전체"; render(); }
+    return;
+  }
   var gcf=t.closest?t.closest("[data-gfilter]"):null;
   if(gcf){ st.gfilter=gcf.getAttribute("data-gfilter")||"전체"; render(); return; }
   var gso=t.closest?t.closest("[data-gsort]"):null;
@@ -3894,6 +3927,7 @@ function boot(){
   seedCoffeeIfNeeded();
   migrateSeedCats(false);
   try{ var sm=LS.getItem("wish_mode"); if(sm==="coffee"||sm==="both"||sm==="wish"||sm==="wellness"||sm==="ai"||sm==="lounge"||sm==="mom"||sm==="gov") st.mode=sm; }catch(e){}
+  if(st.mode==="gov"){ govLoadRegion(st.gregion||GOVPICK.defaultRegion||"울산"); }
   try{ if(LS.getItem("wish_view")==="compact") st.view="compact"; }catch(e){}
   syncModeUI();
   renderLegend();
