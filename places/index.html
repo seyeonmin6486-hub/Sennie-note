@@ -820,7 +820,7 @@ body[data-mode="mom"] #lifeSeg{display:none}
 
 <script src="coffee-data.js?v=6"></script>
 <script src="wellness-data.js?v=4"></script>
-<script src="aipick-data.js?v=3"></script>
+<script src="aipick-data.js?v=4"></script>
 <script src="lounge-data.js?v=3"></script>
 <script src="sync.js?v=5"></script>
 <script>
@@ -875,7 +875,7 @@ var WTMAP={}; WELL_TYPES.forEach(function(t){ WTMAP[t.k]=t; });
 function isW(p){ return !!(p&&p.kind==="wellness"); }
 function wtypeOf(k){ return WTMAP[k]||WTMAP.med||{k:"med",n:"웰니스",e:"🧘",c:"#B8E6D2",chip:"#DFF5EC",ink:"#1B5E50"}; }
 function wtypeName(k){ return wtypeOf(k).n; }
-/* 🤖 AI 픽 — 울산 찐 스팟 카탈로그 (2026-12-28) */
+/* 🤖 AI 픽 — 울산 찐 스팟 + 찐맛집 카탈로그 (2026-12-31 · 총 34곳) */
 var AI_PICK=window.AI_PICK_PLACES||[];
 AI_PICK.forEach(function(a){ a.kind="aipick"; });
 function isA(p){ return !!(p&&p.kind==="aipick"); }
@@ -1078,7 +1078,7 @@ function wishMatchFor(w){
     var p=all[i]; if(isC(p)||isW(p)||isA(p)||isL(p)) continue;
     var pn=String(p.name||"").replace(/\s+/g,"").toLowerCase();
     if((nm&&pn===nm) || (nm.length>=4&&pn&&(pn.indexOf(nm)>=0||nm.indexOf(pn)>=0))) return p;
-    if(typeof w.lat==="number"&&typeof p.lat==="number"&&distM(w,p)<=150) return p;
+    if(!w.noNear&&typeof w.lat==="number"&&typeof p.lat==="number"&&distM(w,p)<=150) return p;
   }
   return null;
 }
@@ -1088,7 +1088,7 @@ function aiForWish(p){
   var out=[], nm=String(p.name||"").replace(/\s+/g,"").toLowerCase();
   AI_PICK.forEach(function(a){
     var an=String(a.name||"").replace(/\s+/g,"").toLowerCase();
-    if(a.wishId===p.id || (nm&&an===nm) || (nm.length>=4&&an.indexOf(nm)>=0) || (an.length>=4&&nm.indexOf(an)>=0) || distM(a,p)<=150) out.push(a);
+    if(a.wishId===p.id || (nm&&an===nm) || (nm.length>=4&&an.indexOf(nm)>=0) || (an.length>=4&&nm.indexOf(an)>=0) || (!a.noNear&&distM(a,p)<=150)) out.push(a);
   });
   return out;
 }
@@ -2830,7 +2830,7 @@ function drawAiDetail(a){
       (wm?'<button class="btn ghost" type="button" data-act="openwish" data-id="'+esc(wm.id)+'">🗺️ 내 위시맵에서 이 장소 보기</button>'
          :'<button class="btn" type="button" data-act="addwish" data-src="a" data-id="'+esc(a.id)+'">➕ 내 위시맵에 담기</button>')+
     '</div>'+
-    '<p class="wellnote">🤖 AI 픽 · 2026-12-28 확인 기준 — 영업시간·휴무·적기는 바뀔 수 있으니 방문 전 확인해줘.</p>';
+    '<p class="wellnote">🤖 AI 픽 · 2026-12-31 확인 기준 — 영업시간·휴무·적기는 바뀔 수 있으니 방문 전 확인해줘.</p>';
 }
 function drawLoungeDetail(l){
   var lt=ltypeOf(l.type);
