@@ -1,4 +1,4 @@
-/* 🏛️ 관공서 픽 (v63) — 2026 지자체 공무원 업무추진비(업추비) 다녀간 식당·카페
+/* 🏛️ 관공서 픽 (v64) — 2026 지자체 공무원 업무추진비(업추비) 다녀간 식당·카페 · 189곳 cuisine(한식·고기·해산물·중식·일식·양식·기타·카페) 분류 추가
    · 울산: 시청·시의회·중구청·남구청·북구청·동구청 2026년 업추비 공개분 7,005건 (식당 77 + 카페 5 = 82곳)
    · 의정부: 의정부시청·의정부시의회·경기도청 북부청사 2026년 업추비 공개분 10,069행 중
      교차 방문 ≥2개 기관 또는 3개월↑ 반복 TOP 30 식당 + 단골 로컬 카페 5곳 = 35곳
@@ -7,7 +7,8 @@
      + 단골 로컬 카페 5곳 = 35곳
    · 경주: 경주시청·경주시의회·경주교육지원청 2026년 업추비 공개분 1,528건(3억 2,835만 원) 중
      교차 방문 ≥2개 기관 또는 3개월↑ 반복 TOP 30 식당 + 단골 로컬 카페 7곳(황남빵 제외) = 37곳 · 2026-12-31 기준
-   지역별 데이터는 regions[지역].list · 탭의 "울산 | 의정부 | 송파구 | 경주" 지역 칩으로 전환 */
+   지역별 데이터는 regions[지역].list · 탭의 "울산 | 의정부 | 송파구 | 경주" 지역 칩으로 전환
+   · v64: 각 아이템에 cuisine(업종 7대 분류) 추가 — kind===cafe 전부 + 카페/브런치/커피 카테고리 식당 6곳(레비보·두다·그라운드30·벤자마스가든·사유적정원·위스)도 카페로 분류 */
 window.GOVPICK = {
   year: 2026,
   defaultRegion: "울산",
@@ -68,6 +69,7 @@ window.GOVPICK = {
   "list": [
    {
     "id": "g-01",
+    "cuisine": "고기",
     "rank": 1,
     "kind": "food",
     "year": 2026,
@@ -127,6 +129,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-02",
+    "cuisine": "한식",
     "rank": 2,
     "kind": "food",
     "year": 2026,
@@ -202,6 +205,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-03",
+    "cuisine": "해산물",
     "rank": 3,
     "kind": "food",
     "year": 2026,
@@ -277,6 +281,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-04",
+    "cuisine": "고기",
     "rank": 4,
     "kind": "food",
     "year": 2026,
@@ -334,6 +339,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-05",
+    "cuisine": "해산물",
     "rank": 5,
     "kind": "food",
     "year": 2026,
@@ -401,6 +407,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-06",
+    "cuisine": "고기",
     "rank": 6,
     "kind": "food",
     "year": 2026,
@@ -468,6 +475,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-07",
+    "cuisine": "해산물",
     "rank": 7,
     "kind": "food",
     "year": 2026,
@@ -529,6 +537,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-08",
+    "cuisine": "해산물",
     "rank": 8,
     "kind": "food",
     "year": 2026,
@@ -582,6 +591,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-09",
+    "cuisine": "한식",
     "rank": 9,
     "kind": "food",
     "year": 2026,
@@ -641,6 +651,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-10",
+    "cuisine": "일식",
     "rank": 10,
     "kind": "food",
     "year": 2026,
@@ -704,6 +715,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-11",
+    "cuisine": "카페",
     "rank": 11,
     "kind": "food",
     "year": 2026,
@@ -767,6 +779,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-12",
+    "cuisine": "고기",
     "rank": 12,
     "kind": "food",
     "year": 2026,
@@ -836,6 +849,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-13",
+    "cuisine": "해산물",
     "rank": 13,
     "kind": "food",
     "year": 2026,
@@ -896,6 +910,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-14",
+    "cuisine": "고기",
     "rank": 14,
     "kind": "food",
     "year": 2026,
@@ -952,6 +967,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-15",
+    "cuisine": "한식",
     "rank": 15,
     "kind": "food",
     "year": 2026,
@@ -1007,6 +1023,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-16",
+    "cuisine": "한식",
     "rank": 16,
     "kind": "food",
     "year": 2026,
@@ -1062,6 +1079,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-17",
+    "cuisine": "일식",
     "rank": 17,
     "kind": "food",
     "year": 2026,
@@ -1120,6 +1138,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-18",
+    "cuisine": "중식",
     "rank": 18,
     "kind": "food",
     "year": 2026,
@@ -1180,6 +1199,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-19",
+    "cuisine": "고기",
     "rank": 19,
     "kind": "food",
     "year": 2026,
@@ -1240,6 +1260,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-20",
+    "cuisine": "한식",
     "rank": 20,
     "kind": "food",
     "year": 2026,
@@ -1304,6 +1325,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-21",
+    "cuisine": "한식",
     "rank": 21,
     "kind": "food",
     "year": 2026,
@@ -1359,6 +1381,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-22",
+    "cuisine": "한식",
     "rank": 22,
     "kind": "food",
     "year": 2026,
@@ -1420,6 +1443,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-23",
+    "cuisine": "해산물",
     "rank": 23,
     "kind": "food",
     "year": 2026,
@@ -1488,6 +1512,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-24",
+    "cuisine": "해산물",
     "rank": 24,
     "kind": "food",
     "year": 2026,
@@ -1562,6 +1587,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-25",
+    "cuisine": "한식",
     "rank": 25,
     "kind": "food",
     "year": 2026,
@@ -1613,6 +1639,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-26",
+    "cuisine": "해산물",
     "rank": 26,
     "kind": "food",
     "year": 2026,
@@ -1667,6 +1694,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-27",
+    "cuisine": "일식",
     "rank": 27,
     "kind": "food",
     "year": 2026,
@@ -1730,6 +1758,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-28",
+    "cuisine": "한식",
     "rank": 28,
     "kind": "food",
     "year": 2026,
@@ -1798,6 +1827,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-29",
+    "cuisine": "고기",
     "rank": 29,
     "kind": "food",
     "year": 2026,
@@ -1855,6 +1885,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-30",
+    "cuisine": "한식",
     "rank": 30,
     "kind": "food",
     "year": 2026,
@@ -1922,6 +1953,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-31",
+    "cuisine": "고기",
     "rank": 31,
     "kind": "food",
     "year": 2026,
@@ -1987,6 +2019,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-32",
+    "cuisine": "일식",
     "rank": 32,
     "kind": "food",
     "year": 2026,
@@ -2053,6 +2086,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-33",
+    "cuisine": "한식",
     "rank": 33,
     "kind": "food",
     "year": 2026,
@@ -2119,6 +2153,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-34",
+    "cuisine": "카페",
     "rank": 34,
     "kind": "food",
     "year": 2026,
@@ -2177,6 +2212,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-35",
+    "cuisine": "고기",
     "rank": 35,
     "kind": "food",
     "year": 2026,
@@ -2233,6 +2269,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-36",
+    "cuisine": "한식",
     "rank": 36,
     "kind": "food",
     "year": 2026,
@@ -2291,6 +2328,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-37",
+    "cuisine": "한식",
     "rank": 37,
     "kind": "food",
     "year": 2026,
@@ -2353,6 +2391,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-38",
+    "cuisine": "고기",
     "rank": 38,
     "kind": "food",
     "year": 2026,
@@ -2413,6 +2452,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-39",
+    "cuisine": "고기",
     "rank": 39,
     "kind": "food",
     "year": 2026,
@@ -2477,6 +2517,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-40",
+    "cuisine": "한식",
     "rank": 40,
     "kind": "food",
     "year": 2026,
@@ -2539,6 +2580,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-41",
+    "cuisine": "고기",
     "rank": 41,
     "kind": "food",
     "year": 2026,
@@ -2587,6 +2629,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-42",
+    "cuisine": "해산물",
     "rank": 42,
     "kind": "food",
     "year": 2026,
@@ -2642,6 +2685,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-43",
+    "cuisine": "해산물",
     "rank": 43,
     "kind": "food",
     "year": 2026,
@@ -2704,6 +2748,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-44",
+    "cuisine": "한식",
     "rank": 44,
     "kind": "food",
     "year": 2026,
@@ -2761,6 +2806,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-45",
+    "cuisine": "한식",
     "rank": 45,
     "kind": "food",
     "year": 2026,
@@ -2814,6 +2860,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-46",
+    "cuisine": "고기",
     "rank": 46,
     "kind": "food",
     "year": 2026,
@@ -2883,6 +2930,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-47",
+    "cuisine": "한식",
     "rank": 47,
     "kind": "food",
     "year": 2026,
@@ -2945,6 +2993,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-48",
+    "cuisine": "한식",
     "rank": 48,
     "kind": "food",
     "year": 2026,
@@ -3007,6 +3056,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-49",
+    "cuisine": "한식",
     "rank": 49,
     "kind": "food",
     "year": 2026,
@@ -3069,6 +3119,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-50",
+    "cuisine": "중식",
     "rank": 50,
     "kind": "food",
     "year": 2026,
@@ -3137,6 +3188,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-51",
+    "cuisine": "고기",
     "rank": 51,
     "kind": "food",
     "year": 2026,
@@ -3199,6 +3251,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-52",
+    "cuisine": "고기",
     "rank": 52,
     "kind": "food",
     "year": 2026,
@@ -3248,6 +3301,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-53",
+    "cuisine": "한식",
     "rank": 53,
     "kind": "food",
     "year": 2026,
@@ -3304,6 +3358,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-54",
+    "cuisine": "고기",
     "rank": 54,
     "kind": "food",
     "year": 2026,
@@ -3360,6 +3415,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-55",
+    "cuisine": "해산물",
     "rank": 55,
     "kind": "food",
     "year": 2026,
@@ -3413,6 +3469,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-56",
+    "cuisine": "고기",
     "rank": 56,
     "kind": "food",
     "year": 2026,
@@ -3475,6 +3532,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-57",
+    "cuisine": "해산물",
     "rank": 57,
     "kind": "food",
     "year": 2026,
@@ -3533,6 +3591,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-58",
+    "cuisine": "해산물",
     "rank": 58,
     "kind": "food",
     "year": 2026,
@@ -3595,6 +3654,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-59",
+    "cuisine": "해산물",
     "rank": 59,
     "kind": "food",
     "year": 2026,
@@ -3654,6 +3714,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-60",
+    "cuisine": "해산물",
     "rank": 60,
     "kind": "food",
     "year": 2026,
@@ -3722,6 +3783,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-61",
+    "cuisine": "해산물",
     "rank": 61,
     "kind": "food",
     "year": 2026,
@@ -3789,6 +3851,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-62",
+    "cuisine": "카페",
     "rank": 62,
     "kind": "food",
     "year": 2026,
@@ -3845,6 +3908,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-63",
+    "cuisine": "한식",
     "rank": 63,
     "kind": "food",
     "year": 2026,
@@ -3894,6 +3958,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-64",
+    "cuisine": "고기",
     "rank": 64,
     "kind": "food",
     "year": 2026,
@@ -3944,6 +4009,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-65",
+    "cuisine": "양식·기타",
     "rank": 65,
     "kind": "food",
     "year": 2026,
@@ -4001,6 +4067,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-66",
+    "cuisine": "고기",
     "rank": 66,
     "kind": "food",
     "year": 2026,
@@ -4059,6 +4126,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-67",
+    "cuisine": "고기",
     "rank": 67,
     "kind": "food",
     "year": 2026,
@@ -4117,6 +4185,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-68",
+    "cuisine": "해산물",
     "rank": 68,
     "kind": "food",
     "year": 2026,
@@ -4187,6 +4256,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-69",
+    "cuisine": "고기",
     "rank": 69,
     "kind": "food",
     "year": 2026,
@@ -4249,6 +4319,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-70",
+    "cuisine": "고기",
     "rank": 70,
     "kind": "food",
     "year": 2026,
@@ -4311,6 +4382,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-71",
+    "cuisine": "고기",
     "rank": 71,
     "kind": "food",
     "year": 2026,
@@ -4373,6 +4445,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-72",
+    "cuisine": "일식",
     "rank": 72,
     "kind": "food",
     "year": 2026,
@@ -4422,6 +4495,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-73",
+    "cuisine": "고기",
     "rank": 73,
     "kind": "food",
     "year": 2026,
@@ -4484,6 +4558,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-74",
+    "cuisine": "한식",
     "rank": 74,
     "kind": "food",
     "year": 2026,
@@ -4540,6 +4615,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-75",
+    "cuisine": "해산물",
     "rank": 75,
     "kind": "food",
     "year": 2026,
@@ -4596,6 +4672,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-76",
+    "cuisine": "해산물",
     "rank": 76,
     "kind": "food",
     "year": 2026,
@@ -4652,6 +4729,7 @@ window.GOVPICK = {
    },
    {
     "id": "g-77",
+    "cuisine": "고기",
     "rank": 77,
     "kind": "food",
     "year": 2026,
@@ -4700,6 +4778,7 @@ window.GOVPICK = {
    },
    {
     "id": "gc-01",
+    "cuisine": "카페",
     "rank": 1,
     "kind": "cafe",
     "year": 2026,
@@ -4757,6 +4836,7 @@ window.GOVPICK = {
    },
    {
     "id": "gc-02",
+    "cuisine": "카페",
     "rank": 2,
     "kind": "cafe",
     "year": 2026,
@@ -4820,6 +4900,7 @@ window.GOVPICK = {
    },
    {
     "id": "gc-03",
+    "cuisine": "카페",
     "rank": 3,
     "kind": "cafe",
     "year": 2026,
@@ -4877,6 +4958,7 @@ window.GOVPICK = {
    },
    {
     "id": "gc-04",
+    "cuisine": "카페",
     "rank": 4,
     "kind": "cafe",
     "year": 2026,
@@ -4929,6 +5011,7 @@ window.GOVPICK = {
    },
    {
     "id": "gc-05",
+    "cuisine": "카페",
     "rank": 5,
     "kind": "cafe",
     "year": 2026,
@@ -5036,6 +5119,7 @@ window.GOVPICK = {
   "list": [
    {
     "id": "uj-01",
+    "cuisine": "중식",
     "rank": 1,
     "kind": "food",
     "year": 2026,
@@ -5105,6 +5189,7 @@ window.GOVPICK = {
    },
    {
     "id": "uj-02",
+    "cuisine": "고기",
     "rank": 2,
     "kind": "food",
     "year": 2026,
@@ -5167,6 +5252,7 @@ window.GOVPICK = {
    },
    {
     "id": "uj-03",
+    "cuisine": "한식",
     "rank": 3,
     "kind": "food",
     "year": 2026,
@@ -5231,6 +5317,7 @@ window.GOVPICK = {
    },
    {
     "id": "uj-04",
+    "cuisine": "중식",
     "rank": 4,
     "kind": "food",
     "year": 2026,
@@ -5301,6 +5388,7 @@ window.GOVPICK = {
    },
    {
     "id": "uj-05",
+    "cuisine": "고기",
     "rank": 5,
     "kind": "food",
     "year": 2026,
@@ -5361,6 +5449,7 @@ window.GOVPICK = {
    },
    {
     "id": "uj-06",
+    "cuisine": "고기",
     "rank": 6,
     "kind": "food",
     "year": 2026,
@@ -5430,6 +5519,7 @@ window.GOVPICK = {
    },
    {
     "id": "uj-07",
+    "cuisine": "한식",
     "rank": 7,
     "kind": "food",
     "year": 2026,
@@ -5496,6 +5586,7 @@ window.GOVPICK = {
    },
    {
     "id": "uj-08",
+    "cuisine": "해산물",
     "rank": 8,
     "kind": "food",
     "year": 2026,
@@ -5553,6 +5644,7 @@ window.GOVPICK = {
    },
    {
     "id": "uj-09",
+    "cuisine": "한식",
     "rank": 9,
     "kind": "food",
     "year": 2026,
@@ -5622,6 +5714,7 @@ window.GOVPICK = {
    },
    {
     "id": "uj-10",
+    "cuisine": "고기",
     "rank": 10,
     "kind": "food",
     "year": 2026,
@@ -5684,6 +5777,7 @@ window.GOVPICK = {
    },
    {
     "id": "uj-11",
+    "cuisine": "한식",
     "rank": 11,
     "kind": "food",
     "year": 2026,
@@ -5747,6 +5841,7 @@ window.GOVPICK = {
    },
    {
     "id": "uj-12",
+    "cuisine": "해산물",
     "rank": 12,
     "kind": "food",
     "year": 2026,
@@ -5805,6 +5900,7 @@ window.GOVPICK = {
    },
    {
     "id": "uj-13",
+    "cuisine": "한식",
     "rank": 13,
     "kind": "food",
     "year": 2026,
@@ -5861,6 +5957,7 @@ window.GOVPICK = {
    },
    {
     "id": "uj-14",
+    "cuisine": "고기",
     "rank": 14,
     "kind": "food",
     "year": 2026,
@@ -5924,6 +6021,7 @@ window.GOVPICK = {
    },
    {
     "id": "uj-15",
+    "cuisine": "해산물",
     "rank": 15,
     "kind": "food",
     "year": 2026,
@@ -5991,6 +6089,7 @@ window.GOVPICK = {
    },
    {
     "id": "uj-16",
+    "cuisine": "한식",
     "rank": 16,
     "kind": "food",
     "year": 2026,
@@ -6057,6 +6156,7 @@ window.GOVPICK = {
    },
    {
     "id": "uj-17",
+    "cuisine": "한식",
     "rank": 17,
     "kind": "food",
     "year": 2026,
@@ -6123,6 +6223,7 @@ window.GOVPICK = {
    },
    {
     "id": "uj-18",
+    "cuisine": "고기",
     "rank": 18,
     "kind": "food",
     "year": 2026,
@@ -6186,6 +6287,7 @@ window.GOVPICK = {
    },
    {
     "id": "uj-19",
+    "cuisine": "한식",
     "rank": 19,
     "kind": "food",
     "year": 2026,
@@ -6256,6 +6358,7 @@ window.GOVPICK = {
    },
    {
     "id": "uj-20",
+    "cuisine": "한식",
     "rank": 20,
     "kind": "food",
     "year": 2026,
@@ -6308,6 +6411,7 @@ window.GOVPICK = {
    },
    {
     "id": "uj-21",
+    "cuisine": "한식",
     "rank": 21,
     "kind": "food",
     "year": 2026,
@@ -6363,6 +6467,7 @@ window.GOVPICK = {
    },
    {
     "id": "uj-22",
+    "cuisine": "해산물",
     "rank": 22,
     "kind": "food",
     "year": 2026,
@@ -6426,6 +6531,7 @@ window.GOVPICK = {
    },
    {
     "id": "uj-23",
+    "cuisine": "해산물",
     "rank": 23,
     "kind": "food",
     "year": 2026,
@@ -6485,6 +6591,7 @@ window.GOVPICK = {
    },
    {
     "id": "uj-24",
+    "cuisine": "한식",
     "rank": 24,
     "kind": "food",
     "year": 2026,
@@ -6548,6 +6655,7 @@ window.GOVPICK = {
    },
    {
     "id": "uj-25",
+    "cuisine": "한식",
     "rank": 25,
     "kind": "food",
     "year": 2026,
@@ -6597,6 +6705,7 @@ window.GOVPICK = {
    },
    {
     "id": "uj-26",
+    "cuisine": "고기",
     "rank": 26,
     "kind": "food",
     "year": 2026,
@@ -6667,6 +6776,7 @@ window.GOVPICK = {
    },
    {
     "id": "uj-27",
+    "cuisine": "고기",
     "rank": 27,
     "kind": "food",
     "year": 2026,
@@ -6727,6 +6837,7 @@ window.GOVPICK = {
    },
    {
     "id": "uj-28",
+    "cuisine": "한식",
     "rank": 28,
     "kind": "food",
     "year": 2026,
@@ -6775,6 +6886,7 @@ window.GOVPICK = {
    },
    {
     "id": "uj-29",
+    "cuisine": "일식",
     "rank": 29,
     "kind": "food",
     "year": 2026,
@@ -6839,6 +6951,7 @@ window.GOVPICK = {
    },
    {
     "id": "uj-30",
+    "cuisine": "고기",
     "rank": 30,
     "kind": "food",
     "year": 2026,
@@ -6901,6 +7014,7 @@ window.GOVPICK = {
    },
    {
     "id": "ujc-01",
+    "cuisine": "카페",
     "rank": 1,
     "kind": "cafe",
     "year": 2026,
@@ -6965,6 +7079,7 @@ window.GOVPICK = {
    },
    {
     "id": "ujc-02",
+    "cuisine": "카페",
     "rank": 2,
     "kind": "cafe",
     "year": 2026,
@@ -7029,6 +7144,7 @@ window.GOVPICK = {
    },
    {
     "id": "ujc-03",
+    "cuisine": "카페",
     "rank": 3,
     "kind": "cafe",
     "year": 2026,
@@ -7087,6 +7203,7 @@ window.GOVPICK = {
    },
    {
     "id": "ujc-04",
+    "cuisine": "카페",
     "rank": 4,
     "kind": "cafe",
     "year": 2026,
@@ -7150,6 +7267,7 @@ window.GOVPICK = {
    },
    {
     "id": "ujc-05",
+    "cuisine": "카페",
     "rank": 5,
     "kind": "cafe",
     "year": 2026,
@@ -7259,6 +7377,7 @@ window.GOVPICK = {
   "list": [
    {
     "id": "sp-01",
+    "cuisine": "고기",
     "rank": 1,
     "kind": "food",
     "year": 2026,
@@ -7322,6 +7441,7 @@ window.GOVPICK = {
    },
    {
     "id": "sp-02",
+    "cuisine": "해산물",
     "rank": 2,
     "kind": "food",
     "year": 2026,
@@ -7379,6 +7499,7 @@ window.GOVPICK = {
    },
    {
     "id": "sp-03",
+    "cuisine": "한식",
     "rank": 3,
     "kind": "food",
     "year": 2026,
@@ -7436,6 +7557,7 @@ window.GOVPICK = {
    },
    {
     "id": "sp-04",
+    "cuisine": "한식",
     "rank": 4,
     "kind": "food",
     "year": 2026,
@@ -7493,6 +7615,7 @@ window.GOVPICK = {
    },
    {
     "id": "sp-05",
+    "cuisine": "한식",
     "rank": 5,
     "kind": "food",
     "year": 2026,
@@ -7543,6 +7666,7 @@ window.GOVPICK = {
    },
    {
     "id": "sp-06",
+    "cuisine": "고기",
     "rank": 6,
     "kind": "food",
     "year": 2026,
@@ -7600,6 +7724,7 @@ window.GOVPICK = {
    },
    {
     "id": "sp-07",
+    "cuisine": "한식",
     "rank": 7,
     "kind": "food",
     "year": 2026,
@@ -7662,6 +7787,7 @@ window.GOVPICK = {
    },
    {
     "id": "sp-08",
+    "cuisine": "고기",
     "rank": 8,
     "kind": "food",
     "year": 2026,
@@ -7720,6 +7846,7 @@ window.GOVPICK = {
    },
    {
     "id": "sp-09",
+    "cuisine": "양식·기타",
     "rank": 9,
     "kind": "food",
     "year": 2026,
@@ -7777,6 +7904,7 @@ window.GOVPICK = {
    },
    {
     "id": "sp-10",
+    "cuisine": "해산물",
     "rank": 10,
     "kind": "food",
     "year": 2026,
@@ -7834,6 +7962,7 @@ window.GOVPICK = {
    },
    {
     "id": "sp-11",
+    "cuisine": "해산물",
     "rank": 11,
     "kind": "food",
     "year": 2026,
@@ -7890,6 +8019,7 @@ window.GOVPICK = {
    },
    {
     "id": "sp-12",
+    "cuisine": "한식",
     "rank": 12,
     "kind": "food",
     "year": 2026,
@@ -7953,6 +8083,7 @@ window.GOVPICK = {
    },
    {
     "id": "sp-13",
+    "cuisine": "한식",
     "rank": 13,
     "kind": "food",
     "year": 2026,
@@ -8010,6 +8141,7 @@ window.GOVPICK = {
    },
    {
     "id": "sp-14",
+    "cuisine": "중식",
     "rank": 14,
     "kind": "food",
     "year": 2026,
@@ -8067,6 +8199,7 @@ window.GOVPICK = {
    },
    {
     "id": "sp-15",
+    "cuisine": "고기",
     "rank": 15,
     "kind": "food",
     "year": 2026,
@@ -8124,6 +8257,7 @@ window.GOVPICK = {
    },
    {
     "id": "sp-16",
+    "cuisine": "해산물",
     "rank": 16,
     "kind": "food",
     "year": 2026,
@@ -8194,6 +8328,7 @@ window.GOVPICK = {
    },
    {
     "id": "sp-17",
+    "cuisine": "한식",
     "rank": 17,
     "kind": "food",
     "year": 2026,
@@ -8252,6 +8387,7 @@ window.GOVPICK = {
    },
    {
     "id": "sp-18",
+    "cuisine": "일식",
     "rank": 18,
     "kind": "food",
     "year": 2026,
@@ -8309,6 +8445,7 @@ window.GOVPICK = {
    },
    {
     "id": "sp-19",
+    "cuisine": "해산물",
     "rank": 19,
     "kind": "food",
     "year": 2026,
@@ -8361,6 +8498,7 @@ window.GOVPICK = {
    },
    {
     "id": "sp-20",
+    "cuisine": "일식",
     "rank": 20,
     "kind": "food",
     "year": 2026,
@@ -8418,6 +8556,7 @@ window.GOVPICK = {
    },
    {
     "id": "sp-21",
+    "cuisine": "한식",
     "rank": 21,
     "kind": "food",
     "year": 2026,
@@ -8477,6 +8616,7 @@ window.GOVPICK = {
    },
    {
     "id": "sp-22",
+    "cuisine": "한식",
     "rank": 22,
     "kind": "food",
     "year": 2026,
@@ -8534,6 +8674,7 @@ window.GOVPICK = {
    },
    {
     "id": "sp-23",
+    "cuisine": "양식·기타",
     "rank": 23,
     "kind": "food",
     "year": 2026,
@@ -8599,6 +8740,7 @@ window.GOVPICK = {
    },
    {
     "id": "sp-24",
+    "cuisine": "양식·기타",
     "rank": 24,
     "kind": "food",
     "year": 2026,
@@ -8656,6 +8798,7 @@ window.GOVPICK = {
    },
    {
     "id": "sp-25",
+    "cuisine": "일식",
     "rank": 25,
     "kind": "food",
     "year": 2026,
@@ -8715,6 +8858,7 @@ window.GOVPICK = {
    },
    {
     "id": "sp-26",
+    "cuisine": "고기",
     "rank": 26,
     "kind": "food",
     "year": 2026,
@@ -8770,6 +8914,7 @@ window.GOVPICK = {
    },
    {
     "id": "sp-27",
+    "cuisine": "한식",
     "rank": 27,
     "kind": "food",
     "year": 2026,
@@ -8827,6 +8972,7 @@ window.GOVPICK = {
    },
    {
     "id": "sp-28",
+    "cuisine": "한식",
     "rank": 28,
     "kind": "food",
     "year": 2026,
@@ -8884,6 +9030,7 @@ window.GOVPICK = {
    },
    {
     "id": "sp-29",
+    "cuisine": "한식",
     "rank": 29,
     "kind": "food",
     "year": 2026,
@@ -8938,6 +9085,7 @@ window.GOVPICK = {
    },
    {
     "id": "sp-30",
+    "cuisine": "한식",
     "rank": 30,
     "kind": "food",
     "year": 2026,
@@ -8995,6 +9143,7 @@ window.GOVPICK = {
    },
    {
     "id": "spc-01",
+    "cuisine": "카페",
     "rank": 1,
     "kind": "cafe",
     "year": 2026,
@@ -9053,6 +9202,7 @@ window.GOVPICK = {
    },
    {
     "id": "spc-02",
+    "cuisine": "카페",
     "rank": 2,
     "kind": "cafe",
     "year": 2026,
@@ -9111,6 +9261,7 @@ window.GOVPICK = {
    },
    {
     "id": "spc-03",
+    "cuisine": "카페",
     "rank": 3,
     "kind": "cafe",
     "year": 2026,
@@ -9168,6 +9319,7 @@ window.GOVPICK = {
    },
    {
     "id": "spc-04",
+    "cuisine": "카페",
     "rank": 4,
     "kind": "cafe",
     "year": 2026,
@@ -9232,6 +9384,7 @@ window.GOVPICK = {
    },
    {
     "id": "spc-05",
+    "cuisine": "카페",
     "rank": 5,
     "kind": "cafe",
     "year": 2026,
@@ -9327,6 +9480,7 @@ window.GOVPICK = {
   "list": [
    {
     "id": "gj-01",
+    "cuisine": "해산물",
     "rank": 1,
     "kind": "food",
     "year": 2026,
@@ -9396,6 +9550,7 @@ window.GOVPICK = {
    },
    {
     "id": "gj-02",
+    "cuisine": "고기",
     "rank": 2,
     "kind": "food",
     "year": 2026,
@@ -9459,6 +9614,7 @@ window.GOVPICK = {
    },
    {
     "id": "gj-03",
+    "cuisine": "해산물",
     "rank": 3,
     "kind": "food",
     "year": 2026,
@@ -9523,6 +9679,7 @@ window.GOVPICK = {
    },
    {
     "id": "gj-04",
+    "cuisine": "일식",
     "rank": 4,
     "kind": "food",
     "year": 2026,
@@ -9592,6 +9749,7 @@ window.GOVPICK = {
    },
    {
     "id": "gj-05",
+    "cuisine": "한식",
     "rank": 5,
     "kind": "food",
     "year": 2026,
@@ -9658,6 +9816,7 @@ window.GOVPICK = {
    },
    {
     "id": "gj-06",
+    "cuisine": "카페",
     "rank": 6,
     "kind": "food",
     "year": 2026,
@@ -9716,6 +9875,7 @@ window.GOVPICK = {
    },
    {
     "id": "gj-07",
+    "cuisine": "중식",
     "rank": 7,
     "kind": "food",
     "year": 2026,
@@ -9779,6 +9939,7 @@ window.GOVPICK = {
    },
    {
     "id": "gj-08",
+    "cuisine": "해산물",
     "rank": 8,
     "kind": "food",
     "year": 2026,
@@ -9838,6 +9999,7 @@ window.GOVPICK = {
    },
    {
     "id": "gj-09",
+    "cuisine": "일식",
     "rank": 9,
     "kind": "food",
     "year": 2026,
@@ -9907,6 +10069,7 @@ window.GOVPICK = {
    },
    {
     "id": "gj-10",
+    "cuisine": "해산물",
     "rank": 10,
     "kind": "food",
     "year": 2026,
@@ -9976,6 +10139,7 @@ window.GOVPICK = {
    },
    {
     "id": "gj-11",
+    "cuisine": "한식",
     "rank": 11,
     "kind": "food",
     "year": 2026,
@@ -10036,6 +10200,7 @@ window.GOVPICK = {
    },
    {
     "id": "gj-12",
+    "cuisine": "해산물",
     "rank": 12,
     "kind": "food",
     "year": 2026,
@@ -10093,6 +10258,7 @@ window.GOVPICK = {
    },
    {
     "id": "gj-13",
+    "cuisine": "고기",
     "rank": 13,
     "kind": "food",
     "year": 2026,
@@ -10154,6 +10320,7 @@ window.GOVPICK = {
    },
    {
     "id": "gj-14",
+    "cuisine": "한식",
     "rank": 14,
     "kind": "food",
     "year": 2026,
@@ -10217,6 +10384,7 @@ window.GOVPICK = {
    },
    {
     "id": "gj-15",
+    "cuisine": "고기",
     "rank": 15,
     "kind": "food",
     "year": 2026,
@@ -10278,6 +10446,7 @@ window.GOVPICK = {
    },
    {
     "id": "gj-16",
+    "cuisine": "카페",
     "rank": 16,
     "kind": "food",
     "year": 2026,
@@ -10336,6 +10505,7 @@ window.GOVPICK = {
    },
    {
     "id": "gj-17",
+    "cuisine": "고기",
     "rank": 17,
     "kind": "food",
     "year": 2026,
@@ -10388,6 +10558,7 @@ window.GOVPICK = {
    },
    {
     "id": "gj-18",
+    "cuisine": "한식",
     "rank": 18,
     "kind": "food",
     "year": 2026,
@@ -10446,6 +10617,7 @@ window.GOVPICK = {
    },
    {
     "id": "gj-19",
+    "cuisine": "해산물",
     "rank": 19,
     "kind": "food",
     "year": 2026,
@@ -10499,6 +10671,7 @@ window.GOVPICK = {
    },
    {
     "id": "gj-20",
+    "cuisine": "고기",
     "rank": 20,
     "kind": "food",
     "year": 2026,
@@ -10558,6 +10731,7 @@ window.GOVPICK = {
    },
    {
     "id": "gj-21",
+    "cuisine": "해산물",
     "rank": 21,
     "kind": "food",
     "year": 2026,
@@ -10621,6 +10795,7 @@ window.GOVPICK = {
    },
    {
     "id": "gj-22",
+    "cuisine": "해산물",
     "rank": 22,
     "kind": "food",
     "year": 2026,
@@ -10684,6 +10859,7 @@ window.GOVPICK = {
    },
    {
     "id": "gj-23",
+    "cuisine": "중식",
     "rank": 23,
     "kind": "food",
     "year": 2026,
@@ -10748,6 +10924,7 @@ window.GOVPICK = {
    },
    {
     "id": "gj-24",
+    "cuisine": "해산물",
     "rank": 24,
     "kind": "food",
     "year": 2026,
@@ -10806,6 +10983,7 @@ window.GOVPICK = {
    },
    {
     "id": "gj-25",
+    "cuisine": "한식",
     "rank": 25,
     "kind": "food",
     "year": 2026,
@@ -10875,6 +11053,7 @@ window.GOVPICK = {
    },
    {
     "id": "gj-26",
+    "cuisine": "카페",
     "rank": 26,
     "kind": "food",
     "year": 2026,
@@ -10921,6 +11100,7 @@ window.GOVPICK = {
    },
    {
     "id": "gj-27",
+    "cuisine": "고기",
     "rank": 27,
     "kind": "food",
     "year": 2026,
@@ -10974,6 +11154,7 @@ window.GOVPICK = {
    },
    {
     "id": "gj-28",
+    "cuisine": "중식",
     "rank": 28,
     "kind": "food",
     "year": 2026,
@@ -11037,6 +11218,7 @@ window.GOVPICK = {
    },
    {
     "id": "gj-29",
+    "cuisine": "양식·기타",
     "rank": 29,
     "kind": "food",
     "year": 2026,
@@ -11101,6 +11283,7 @@ window.GOVPICK = {
    },
    {
     "id": "gj-30",
+    "cuisine": "고기",
     "rank": 30,
     "kind": "food",
     "year": 2026,
@@ -11156,6 +11339,7 @@ window.GOVPICK = {
    },
    {
     "id": "gjc-01",
+    "cuisine": "카페",
     "rank": 1,
     "kind": "cafe",
     "year": 2026,
@@ -11224,6 +11408,7 @@ window.GOVPICK = {
    },
    {
     "id": "gjc-02",
+    "cuisine": "카페",
     "rank": 2,
     "kind": "cafe",
     "year": 2026,
@@ -11281,6 +11466,7 @@ window.GOVPICK = {
    },
    {
     "id": "gjc-03",
+    "cuisine": "카페",
     "rank": 3,
     "kind": "cafe",
     "year": 2026,
@@ -11338,6 +11524,7 @@ window.GOVPICK = {
    },
    {
     "id": "gjc-04",
+    "cuisine": "카페",
     "rank": 4,
     "kind": "cafe",
     "year": 2026,
@@ -11401,6 +11588,7 @@ window.GOVPICK = {
    },
    {
     "id": "gjc-05",
+    "cuisine": "카페",
     "rank": 5,
     "kind": "cafe",
     "year": 2026,
@@ -11464,6 +11652,7 @@ window.GOVPICK = {
    },
    {
     "id": "gjc-06",
+    "cuisine": "카페",
     "rank": 6,
     "kind": "cafe",
     "year": 2026,
@@ -11534,6 +11723,7 @@ window.GOVPICK = {
    },
    {
     "id": "gjc-07",
+    "cuisine": "카페",
     "rank": 7,
     "kind": "cafe",
     "year": 2026,

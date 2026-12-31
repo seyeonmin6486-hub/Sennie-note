@@ -793,6 +793,66 @@ body[data-mode="gov"] .govbar{display:block}
 .gregbtn[aria-current="true"] b{color:#fff;opacity:.9}
 .govlist .gmeta{flex:1 1 0;min-width:0}
 
+/* ── v64 상단 2줄 다이어트 · 통합 [필터 ▾] 시트 ── */
+.phead{padding:4px 2px 4px;gap:8px}
+.plogo{width:34px;height:34px;font-size:18px;border-radius:11px}
+.pttl h1{font-size:16px;margin:0}
+.pttl p{margin-top:1px;font-size:10px}
+.syncpill{height:28px;padding:0 8px}
+.modeseg{display:flex;flex-wrap:nowrap;gap:5px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;position:relative;
+  margin:2px -2px 4px;padding:2px 2px 5px;border:0;border-radius:0;background:transparent;box-shadow:none}
+.modeseg::-webkit-scrollbar{display:none}
+body[data-mode] .modeseg{background:transparent;border:0;box-shadow:none}
+.modeseg button{flex:0 0 auto;height:32px;padding:0 12px;border-radius:999px;border:1.5px solid #E4CDD5;background:var(--card);color:var(--sub);
+  font-family:"Jua",sans-serif;font-size:12px;letter-spacing:-.03em;white-space:nowrap;box-shadow:0 1.5px 0 rgba(61,44,41,.16)}
+.modeseg button.on{background:var(--candy);border:2px solid var(--cocoa);color:var(--cocoa);box-shadow:0 2px 0 var(--cocoa);padding:0 11px}
+.modeseg button b{font-size:10px}
+body[data-mode="gov"] .filterbox{display:none}
+.govbar{margin-top:2px}
+.govrow1{display:flex;align-items:center;gap:6px}
+.govrow1 .govreg{flex:1 1 auto;min-width:0;margin:0}
+.govreg{display:flex;gap:5px;margin:0}
+.gregbtn{flex:1 1 0;min-width:0;height:32px;border-radius:11px;font-size:12px;padding:0 4px}
+.gregbtn b{font-size:10px}
+.gicon{flex:none;width:32px;height:32px;display:grid;place-items:center;border-radius:11px;border:1.5px solid #C9D6EA;background:#F7FAFE;color:#3B5478;font-size:14px;font-weight:800;line-height:1}
+.gicon[aria-expanded="true"]{background:#2B4C7E;border-color:#2B4C7E;color:#fff}
+.govsearch{display:flex;align-items:center;gap:5px;margin-top:6px}
+.govsearch .searchbox{flex:1;height:32px}
+.govsearch .gclr{flex:none;width:32px;height:32px;border-radius:11px;border:1.5px solid #D5DCE8;background:#fff;color:#7A879C;font-size:12px}
+.govrow2{display:flex;align-items:center;gap:6px;margin-top:6px}
+.gctl{display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 11px;border-radius:11px;border:1.5px solid #C9D6EA;background:#F7FAFE;color:#2B4C7E;font-size:12px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;font-family:inherit}
+.gctl .car{font-size:9px;opacity:.7}
+.gctl[aria-expanded="true"]{background:#E3ECFA;border-color:#2B4C7E}
+.gctl.on{background:#2B4C7E;border-color:#2B4C7E;color:#fff}
+.gcnt{display:inline-grid;place-items:center;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:#E8683F;color:#fff;font-style:normal;font-size:10px;font-weight:900;line-height:1}
+.gctl.on .gcnt{background:#FFE08A;color:#6B4300}
+.govrow2 .gspacer{flex:1}
+.govsortpop{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap}
+.gsort{height:30px;border-radius:999px;padding:0 11px;font-size:11.5px}
+.govcovbox{margin:6px 0 0}
+.govcovbox .govttl{display:block;margin-bottom:3px;font-size:12px}
+.govchips{margin-top:6px}
+.govchips .grm{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 9px;border-radius:999px;border:1.5px solid #2B4C7E;background:#E9F0FB;color:#2B4C7E;font-size:11px;font-weight:800;white-space:nowrap;flex:none;font-family:inherit}
+.govchips .grm i{font-style:normal;font-size:10px;opacity:.7}
+.govchips .gresetx{border-color:#D5DCE8;background:#fff;color:#6B778B;border-style:dashed}
+.gcu{position:absolute;left:4px;bottom:4px;padding:1px 5px 2px;border-radius:7px;background:rgba(255,253,249,.94);color:#2B4C7E;font-family:"Jua",sans-serif;font-size:9.5px;line-height:1.2;letter-spacing:-.02em;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+/* 통합 [필터 ▾] 바텀시트 */
+.gfhead{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.gfhead h2{flex:1;min-width:0;font-size:15px;letter-spacing:-.03em}
+.gfhead .x{flex:none;width:30px;height:30px;border-radius:50%;background:var(--card2);border:1.5px solid var(--line2);color:var(--sub);font-size:13px;display:grid;place-items:center}
+.gfsec{margin-top:11px}
+.gflabel{font-family:"Jua",sans-serif;font-size:12.5px;color:#2B4C7E;letter-spacing:-.02em;margin-bottom:5px}
+.gfopts{display:flex;flex-wrap:wrap;gap:6px}
+.gfopt{display:inline-flex;align-items:center;gap:4px;height:34px;padding:0 12px;border-radius:999px;border:1.5px solid #D5DCE8;background:#fff;color:#44506a;font-size:12.5px;font-weight:800;letter-spacing:-.02em;font-family:inherit;white-space:nowrap}
+.gfopt b{font-family:"Jua",sans-serif;font-weight:400;font-size:10.5px;color:#8794AA}
+.gfopt[aria-pressed="true"]{background:#2B4C7E;border-color:#2B4C7E;color:#fff;box-shadow:0 2px 0 rgba(43,76,126,.28)}
+.gfopt[aria-pressed="true"] b{color:#D6E3F7}
+.gfopt[disabled]{opacity:.35}
+.gffoot{position:sticky;bottom:0;display:flex;gap:8px;margin-top:14px;padding:10px 0 calc(6px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(255,253,249,0),var(--card) 30%)}
+.gfreset{flex:0 0 auto;height:44px;padding:0 16px;border-radius:14px;border:2px solid var(--line2);background:var(--card);color:var(--sub);font-size:13px;font-weight:800;font-family:inherit}
+.gfapply{flex:1;height:44px;border-radius:14px;border:2px solid var(--cocoa);background:var(--candy);color:var(--cocoa);font-family:"Jua",sans-serif;font-size:15px;letter-spacing:-.02em;box-shadow:0 3px 0 var(--cocoa)}
+.gfapply:active{transform:translateY(2px);box-shadow:0 1px 0 var(--cocoa)}
+
 </style>
 </head>
 <body>
@@ -822,12 +882,12 @@ body[data-mode="gov"] .govbar{display:block}
   </header>
 
   <div class="modeseg" id="modeSeg" role="tablist" aria-label="보기 모드">
-    <button type="button" data-mode="wish" role="tab" aria-current="true">🗺️ 위시</button>
+    <button type="button" data-mode="wish" role="tab" aria-current="true">🗺️ 내 위시</button>
+    <button type="button" data-mode="gov" role="tab">🏛️ 관공서 픽</button>
+    <button type="button" data-mode="ai" role="tab">🤖 AI 픽</button>
     <button type="button" data-mode="coffee" role="tab">☕ 스페셜티</button>
     <button type="button" data-mode="wellness" role="tab">🧘 웰니스</button>
     <button type="button" data-mode="lounge" role="tab">🥂 호텔라운지</button>
-    <button type="button" data-mode="ai" role="tab">🤖 AI 픽</button>
-    <button type="button" data-mode="gov" role="tab">🏛️ 관공서 픽</button>
     <button type="button" data-mode="both" role="tab">✨ 같이 보기</button>
     <button type="button" data-mode="mom" role="tab">💐 엄마랑 <b id="momCount">0</b></button>
   </div>
@@ -863,14 +923,26 @@ body[data-mode="gov"] .govbar{display:block}
   </section>
 
   <section class="govbar" id="govBar" hidden>
-    <div class="govreg" id="govRegions" role="tablist" aria-label="관공서 픽 지역"></div>
-    <div class="govhead">
-      <span class="govttl" id="govHeadline">🏛️ 2026년 기준 · 6개 기관 7,005건</span>
-      <button type="button" class="govcov" id="govCovBtn" aria-expanded="false">기관별 수집 범위 ▾</button>
+    <div class="govrow1">
+      <div class="govreg" id="govRegions" role="tablist" aria-label="관공서 픽 지역"></div>
+      <button type="button" class="gicon" id="govSearchBtn" aria-label="관공서 픽 검색" aria-expanded="false">🔍</button>
     </div>
-    <div class="govcovbox" id="govCovBox" hidden></div>
-    <div class="chiprow govchips" id="govChips" role="tablist" aria-label="관공서 픽 필터"></div>
-    <div class="govsort" id="govSort" role="group" aria-label="관공서 픽 정렬"></div>
+    <div class="govsearch" id="govSearchRow" hidden>
+      <div class="searchbox"><span>🔍</span><input id="gq" type="search" placeholder="관공서 픽: 가게·기관·메뉴 검색" autocomplete="off" aria-label="관공서 픽 검색"></div>
+      <button type="button" class="gclr" id="govSearchClear" aria-label="검색어 지우기">✕</button>
+    </div>
+    <div class="govrow2">
+      <button type="button" class="gctl" id="govFilterBtn" aria-haspopup="dialog" aria-expanded="false"><span>필터</span><i class="gcnt" id="govFilterCnt" hidden>0</i><span class="car">▾</span></button>
+      <button type="button" class="gctl" id="govSortBtn" aria-haspopup="listbox" aria-expanded="false"><span class="car">⇅</span><span id="govSortLabel">방문순</span><span class="car">▾</span></button>
+      <span class="gspacer"></span>
+      <button type="button" class="gicon" id="govCovBtn" aria-label="2026년 기준 · 기관별 수집 범위" aria-expanded="false">ⓘ</button>
+    </div>
+    <div class="govsortpop" id="govSortPop" role="listbox" aria-label="관공서 픽 정렬" hidden></div>
+    <div class="govcovbox" id="govCovBox" hidden>
+      <div class="govttl" id="govHeadline"></div>
+      <div id="govCovText"></div>
+    </div>
+    <div class="chiprow govchips" id="govChips" role="tablist" aria-label="적용된 관공서 픽 필터" hidden></div>
   </section>
 
   <div id="list" class="plist"></div>
@@ -881,6 +953,8 @@ body[data-mode="gov"] .govbar{display:block}
 
 <div class="backdrop" id="backdrop" hidden></div>
 <div class="sheet" id="sheet" hidden></div>
+<div class="backdrop" id="gfBackdrop" hidden></div>
+<section class="sheet gf" id="gfSheet" role="dialog" aria-modal="true" aria-label="관공서 픽 필터" hidden></section>
 <div class="lb" id="lightbox" hidden>
   <button class="lbx" type="button" data-act="lbclose" aria-label="닫기">✕</button>
   <img id="lbImg" alt="장소 사진 크게 보기">
@@ -892,7 +966,7 @@ body[data-mode="gov"] .govbar{display:block}
 <script src="coffee-data.js?v=6"></script>
 <script src="wellness-data.js?v=4"></script>
 <script src="aipick-data.js?v=4"></script>
-<script src="govpick-data.js?v=4"></script>
+<script src="govpick-data.js?v=5"></script>
 <script src="lounge-data.js?v=3"></script>
 <script src="sync.js?v=5"></script>
 <script>
@@ -1120,7 +1194,8 @@ var st={
   sel:null, sheet:"", me:null, track:false, watchId:null,
   pick:false, draft:null, firstFix:true, ready:false,
   seasonTab:"month",
-  gfilter:"전체", gsort:"visit", govcov:false, gregion:"울산"
+  gfilter:"전체", gsort:"visit", govcov:false, gregion:"울산",
+  gf:{inst:"전체",price:"전체",cuisine:"전체"}, gpend:null, gsortOpen:false, gsearch:false, gfsheet:false
 };
 
 /* ================= 저장 ================= */
@@ -2570,7 +2645,7 @@ function renderList(list){
     var gFood=GOV_LIST.filter(function(g){ return g.kind==="food"; }).length;
     var gCafe=GOV_LIST.filter(function(g){ return g.kind==="cafe"; }).length;
     var gstat='<div class="listtop"><span class="lstat">🏛️ '+esc(GOV_CUR)+' 관공서 픽 <b>'+list.length+'</b>곳</span><span class="lstat done">🍽️ 식당 '+gFood+' · ☕ 카페 '+gCafe+'</span></div>';
-    if(!list.length){ el.innerHTML='<div class="empty"><b>조건에 맞는 곳이 없어 🥲</b>필터를 풀거나 다른 검색어로 찾아봐.</div>'; return; }
+    if(!list.length){ el.innerHTML='<div class="empty"><b>조건에 맞는 곳이 없어 🥲</b>[필터 ▾]에서 조건을 바꾸거나 다른 검색어로 찾아봐.</div>'; return; }
     el.innerHTML='<div class="govlist">'+list.map(govCardHTML).join("")+'</div>';
     return;
   }
@@ -2667,21 +2742,39 @@ function mapLink(kind,p){
 /* ================= 시트 ================= */
 /* ================= 🏛️ 관공서 픽 (v60) ================= */
 /* GOV_CHIPS — 지역(region) 데이터의 chips 목록을 govLoadRegion() 이 채운다 (v61) */
+/* v64 — 업종 7대 분류(한식/고기/해산물/중식/일식/양식·기타/카페) + 통합 [필터 ▾] 바텀시트 */
 var GOV_SORTS=[{k:"visit",l:"방문순"},{k:"cheap",l:"싼순"},{k:"cross",l:"교차기관순"}];
+var GOV_PRICE_FILTERS={"1만대":1,"2~3만대":1,"4만↑접대":1};
+var GOV_PRICE_OPTS=[{k:"1만대",l:"1만대"},{k:"2~3만대",l:"2~3만대"},{k:"4만↑접대",l:"4만↑ 접대"}];
+var GOV_CUISINES=[
+  {k:"한식",l:"한식",e:"🍚"},{k:"고기",l:"고기",e:"🥩"},{k:"해산물",l:"해산물",e:"🐟"},
+  {k:"중식",l:"중식",e:"🥟"},{k:"일식",l:"일식",e:"🍣"},{k:"양식·기타",l:"양식·기타",e:"🍝"},{k:"카페",l:"카페",e:"☕"}
+];
+var GOV_CUISINE_MAP={}; GOV_CUISINES.forEach(function(c){ GOV_CUISINE_MAP[c.k]=c; });
+function govGF(){ if(!st.gf) st.gf={inst:"전체",price:"전체",cuisine:"전체"}; return st.gf; }
+function govGFCopy(f){ return {inst:(f&&f.inst)||"전체",price:(f&&f.price)||"전체",cuisine:(f&&f.cuisine)||"전체"}; }
+function govIsAnyFilter(f){ f=f||govGF(); return f.inst!=="전체"||f.price!=="전체"||f.cuisine!=="전체"; }
+function govFilterCount(f){ f=f||govGF(); return (f.inst!=="전체"?1:0)+(f.price!=="전체"?1:0)+(f.cuisine!=="전체"?1:0); }
+function govMatchInst(g,inst){ if(!inst||inst==="전체") return true; for(var i=0;i<(g.inst||[]).length;i++) if(g.inst[i][0]===inst) return true; return false; }
+function govMatchPrice(g,p){ if(!p||p==="전체") return true; return g.kind==="food" && g.priceLabel===p; }
+function govMatchCuisine(g,c){ if(!c||c==="전체") return true; return g.cuisine===c; }
+function govMatchGF(g,f){ f=f||govGF(); return govMatchInst(g,f.inst)&&govMatchPrice(g,f.price)&&govMatchCuisine(g,f.cuisine); }
+/* v63 호환 — 단일 키(기관/단가/카페) 매칭 헬퍼 */
 function govMatchFilter(g,k){
-  if(k==="전체") return true;
-  if(k==="카페") return g.kind==="cafe";
-  if(k==="1만대"||k==="2~3만대"||k==="4만↑접대") return g.kind==="food" && g.priceLabel===k;
+  if(!k||k==="전체") return true;
+  if(k==="카페") return govMatchCuisine(g,"카페")||g.kind==="cafe";
+  if(GOV_PRICE_FILTERS[k]) return g.kind==="food" && g.priceLabel===k;
   for(var i=0;i<(g.inst||[]).length;i++) if(g.inst[i][0]===k) return true;
-  return false;
+  return !!GOV_CUISINE_MAP[k] && govMatchCuisine(g,k);
 }
-function govByFilter(q,k){
+function govByFilter(q,f){
+  f=f||govGF();
   return GOV_LIST.filter(function(g){
-    if(!govMatchFilter(g,k)) return false;
+    if(!govMatchGF(g,f)) return false;
     if(q){
       var qq=q.replace(/#/g," ").replace(/\s+/g," ").trim().toLowerCase();
       if(qq){
-        var hay=[g.name,g.alias,g.area,g.cat,g.addr,g.note,(g.tags||[]).join(" "),(g.menus||[]).join(" "),g.priceLabel,(g.inst||[]).map(function(x){var s=String(x[0]);for(var ci=0;ci<GOV_CHIPS.length;ci++){if(GOV_CHIPS[ci].k===s)s+=" "+GOV_CHIPS[ci].l;}return s;}).join(" "),String(g.count)+"건"].join(" ").toLowerCase();
+        var hay=[g.name,g.alias,g.area,g.cat,g.cuisine,g.addr,g.note,(g.tags||[]).join(" "),(g.menus||[]).join(" "),g.priceLabel,(g.inst||[]).map(function(x){var s=String(x[0]);for(var ci=0;ci<GOV_CHIPS.length;ci++){if(GOV_CHIPS[ci].k===s)s+=" "+GOV_CHIPS[ci].l;}return s;}).join(" "),String(g.count)+"건"].join(" ").toLowerCase();
         var toks=qq.split(" ");
         for(var i=0;i<toks.length;i++){ if(toks[i] && hay.indexOf(toks[i])<0) return false; }
       }
@@ -2689,11 +2782,10 @@ function govByFilter(q,k){
     return true;
   });
 }
-/* v63 — 기관/가격 필터 판별 + 기관별 집계 항목([기관명, 건수, 개월]) 반환 */
-var GOV_PRICE_FILTERS={"1만대":1,"2~3만대":1,"4만↑접대":1};
-function govIsInstFilter(k){ return !!k && k!=="전체" && k!=="카페" && !GOV_PRICE_FILTERS[k]; }
+/* v63 — 기관별 집계 항목([기관명, 건수, 개월]) 반환 */
+function govIsInstFilter(k){ return !!k && k!=="전체" && !GOV_PRICE_FILTERS[k] && !GOV_CUISINE_MAP[k]; }
 function govInstEntry(g,k){
-  if(!govIsInstFilter(k)||!g) return null;
+  if(!k||k==="전체"||!g) return null;
   var a=g.inst||[];
   for(var i=0;i<a.length;i++) if(a[i][0]===k) return a[i];
   return null;
@@ -2704,12 +2796,12 @@ function govChipLabel(k){
 }
 function govSorted(){
   var q=(st.q||"").trim();
-  var f=st.gfilter||"전체";
+  var f=govGF();
   var out=govByFilter(q, f);
   var s=st.gsort||"visit";
-  var instF=govIsInstFilter(f);
-  function ic(g){ var e=instF?govInstEntry(g,f):null; return e?(Number(e[1])||0):0; }
-  function im(g){ var e=instF?govInstEntry(g,f):null; return e?(Number(e[2])||0):0; }
+  var instF=f.inst!=="전체";
+  function ic(g){ var e=instF?govInstEntry(g,f.inst):null; return e?(Number(e[1])||0):0; }
+  function im(g){ var e=instF?govInstEntry(g,f.inst):null; return e?(Number(e[2])||0):0; }
   out.sort(function(a,b){
     if(s==="cheap"){
       return (a.per||1e9)-(b.per||1e9)
@@ -2739,9 +2831,9 @@ function gPerStr(per){
   if(v>=10) return "약 "+Math.round(v)+"만";
   return "약 "+v.toFixed(1).replace(/\.0$/,"")+"만";
 }
-function gRankBadge(g,n){
+function gRankBadge(g,n,allCafe){
   var num=(n===undefined||n===null)?g.rank:n;
-  if(g.kind==="cafe") return '<span class="grank">☕ '+num+'</span>';
+  if(g.kind==="cafe"||allCafe) return '<span class="grank">☕ '+num+'</span>';
   if(num===1) return '<span class="grank r1">🥇 1</span>';
   if(num===2) return '<span class="grank r2">🥈 2</span>';
   if(num===3) return '<span class="grank r3">🥉 3</span>';
@@ -2752,27 +2844,37 @@ function govCardHTML(g,i){
   var em=g.kind==="cafe"?"☕":"🍽️";
   var line3=g.menuLine||(g.inst||[]).map(function(x){return String(x[0]).replace("울산","").replace("의정부","").replace("강동송파교육지원청","교육청").replace("송파구청","구청").replace("송파구의회","구의회").replace("경주시청","시청").replace("경주시의회","시의회").replace("경주교육지원청","교육청");}).join(" · ");
   var meta=g.cat+" · "+g.area+(g.dup?(" · "+(g.dupLabel||"연계")):"");
-  /* v63 — 필터(기관·가격·카페)가 켜지면 현재 필터+정렬 순서로 뱃지 번호를 다시 매긴다 */
-  var filt=st.gfilter||"전체";
-  var filtered=(filt!=="전체");
+  /* v64 — 기관·단가·업종 필터 중 하나라도 켜지면 현재 필터+정렬 순서로 뱃지를 1..N으로 다시 매긴다 */
+  var filt=govGF();
+  var filtered=govIsAnyFilter(filt);
   var bnum=(filtered && typeof i==="number") ? (i+1) : null;
-  /* v63 — 기관 칩이면 그 기관 건수·개월을 2째 줄에 (전체 건수와 다를 때만 작게 '(전체 N)') */
-  var ent=govInstEntry(g,filt);
+  /* v63 — 기관 필터가 켜지면 그 기관 건수·개월을 2째 줄에 (전체 건수와 다를 때만 작게 '(전체 N)') */
+  var ent=govInstEntry(g,filt.inst);
   var row2;
   if(ent){
     var tot=Number(g.count)||0, cnt=Number(ent[1])||0, mon=Number(ent[2])||0;
-    row2=esc(govChipLabel(filt))+' '+gWon(cnt)+'건 · '+mon+'개월'+(cnt!==tot?(' <span class="gtot">(전체 '+gWon(tot)+')</span>'):'')+' · '+gPerStr(g.per);
+    row2=esc(govChipLabel(filt.inst))+' '+gWon(cnt)+'건 · '+mon+'개월'+(cnt!==tot?(' <span class="gtot">(전체 '+gWon(tot)+')</span>'):'')+' · '+gPerStr(g.per);
   } else {
     row2=(g.kind==="cafe"?"☕ ":"")+gWon(g.count)+'건 · '+(Number(g.months)||0)+'개월 · '+gPerStr(g.per);
   }
   return '<article class="gcard" data-gid="'+esc(g.id)+'" role="button" tabindex="0" aria-label="'+esc(g.name)+' 자세히 보기">'+
-    '<div class="gthumb">'+(ph?'<img src="'+esc(ph)+'" alt="" loading="lazy" decoding="async" onerror="this.style.display=\'none\'">':em)+gRankBadge(g,bnum)+'</div>'+
+    '<div class="gthumb">'+(ph?'<img src="'+esc(ph)+'" alt="" loading="lazy" decoding="async" onerror="this.style.display=\'none\'">':em)+gRankBadge(g,bnum,filt.cuisine==="카페")+(g.cuisine?'<span class="gcu">'+esc(g.cuisine)+'</span>':'')+'</div>'+
     '<div class="gbody">'+
       '<div class="grow1"><b class="gname">'+esc(g.name)+'</b><span class="gmeta">'+esc(meta)+'</span></div>'+
       '<div class="grow2">'+row2+'</div>'+
       '<div class="grow3">'+esc(line3||"")+'</div>'+
     '</div>'+
   '</article>';
+}
+function govSortLabel(k){ for(var i=0;i<GOV_SORTS.length;i++) if(GOV_SORTS[i].k===k) return GOV_SORTS[i].l; return "방문순"; }
+function govRegionInsts(){
+  var out=[];
+  for(var i=0;i<GOV_CHIPS.length;i++){
+    var c=GOV_CHIPS[i];
+    if(c.k==="전체"||c.k==="카페"||GOV_PRICE_FILTERS[c.k]||GOV_CUISINE_MAP[c.k]) continue;
+    out.push(c);
+  }
+  return out;
 }
 function renderGovBar(){
   var bar=$("#govBar"); if(!bar) return;
@@ -2786,27 +2888,109 @@ function renderGovBar(){
       return '<button class="gregbtn" type="button" role="tab" data-gregion="'+esc(k)+'" aria-current="'+(k===GOV_CUR?"true":"false")+'" aria-selected="'+(k===GOV_CUR?"true":"false")+'">'+esc(rr.city||k)+' <b>'+((rr.list||[]).length)+'</b></button>';
     }).join("");
   }
+  var f=govGF();
   var hl=$("#govHeadline"); if(hl) hl.textContent=("🏛️ "+(r.headline||GOVPICK.headline||"2026년 기준"));
-  var cb=$("#govCovBox");
-  if(cb){
-    cb.textContent="기관별 수집 범위 — "+(r.coverage||"")+" / "+(r.note||"");
-    cb.hidden=!st.govcov;
+  var ct=$("#govCovText"); if(ct) ct.textContent="기관별 수집 범위 — "+(r.coverage||"")+" / "+(r.note||"");
+  var cb=$("#govCovBox"); if(cb) cb.hidden=!st.govcov;
+  var cbtn=$("#govCovBtn"); if(cbtn) cbtn.setAttribute("aria-expanded", st.govcov?"true":"false");
+  /* [필터 ▾] 버튼 + 활성 필터 배지 */
+  var fb=$("#govFilterBtn");
+  if(fb){
+    var n=govFilterCount(f);
+    fb.classList.toggle("on", n>0);
+    fb.setAttribute("aria-expanded", st.gfsheet?"true":"false");
+    var cnt=$("#govFilterCnt"); if(cnt){ cnt.hidden=!(n>0); cnt.textContent=String(n); }
   }
-  var cbtn=$("#govCovBtn");
-  if(cbtn){ cbtn.setAttribute("aria-expanded", st.govcov?"true":"false"); cbtn.textContent=st.govcov?"기관별 수집 범위 ▴":"기관별 수집 범위 ▾"; }
+  /* [정렬 ▾] 버튼 + 3옵션 팝오버 */
+  var sb=$("#govSortBtn"); if(sb){ sb.setAttribute("aria-expanded", st.gsortOpen?"true":"false"); sb.classList.toggle("on", !!st.gsortOpen); }
+  var sl=$("#govSortLabel"); if(sl) sl.textContent=govSortLabel(st.gsort||"visit");
+  var sp=$("#govSortPop");
+  if(sp){
+    sp.hidden=!st.gsortOpen;
+    sp.innerHTML=st.gsortOpen?GOV_SORTS.map(function(s){
+      return '<button class="gsort" type="button" role="option" data-gsort="'+s.k+'" aria-current="'+(st.gsort===s.k?"true":"false")+'">'+s.l+'</button>';
+    }).join(""):"";
+  }
+  /* 검색은 🔍 아이콘 토글(기본 접힘) */
+  var sbtn=$("#govSearchBtn"); if(sbtn) sbtn.setAttribute("aria-expanded", st.gsearch?"true":"false");
+  var srow=$("#govSearchRow"); if(srow) srow.hidden=!st.gsearch;
+  var gq=$("#gq");
+  if(gq){
+    gq.placeholder=r.hint||"관공서 픽: 가게·기관·메뉴 검색";
+    if(document.activeElement!==gq && gq.value!==(st.q||"")) gq.value=st.q||"";
+  }
+  /* 활성 필터만 해제 가능한 칩 1줄 */
   var ch=$("#govChips");
   if(ch){
-    var q=(st.q||"").trim();
-    ch.innerHTML=GOV_CHIPS.map(function(c){
-      var n=govByFilter(q,c.k).length;
-      if(!n && c.k!=="전체") return "";
-      return '<button class="gchip" type="button" data-gfilter="'+esc(c.k)+'" aria-current="'+(st.gfilter===c.k?"true":"false")+'">'+esc(c.l)+' <b>'+n+'</b></button>';
-    }).join("");
+    var chips=[];
+    if(f.inst!=="전체") chips.push('<button class="grm" type="button" data-grm="inst" aria-label="'+esc(govChipLabel(f.inst))+' 필터 해제">'+esc(govChipLabel(f.inst))+' <i>✕</i></button>');
+    if(f.price!=="전체") chips.push('<button class="grm" type="button" data-grm="price" aria-label="'+esc(f.price)+' 필터 해제">'+esc(f.price==="4만↑접대"?"4만↑ 접대":f.price)+' <i>✕</i></button>');
+    if(f.cuisine!=="전체") chips.push('<button class="grm" type="button" data-grm="cuisine" aria-label="'+esc(f.cuisine)+' 필터 해제">'+esc((GOV_CUISINE_MAP[f.cuisine]||{}).e||"")+' '+esc(f.cuisine)+' <i>✕</i></button>');
+    ch.hidden=!chips.length;
+    ch.innerHTML=chips.length?(chips.join("")+'<button class="grm gresetx" type="button" data-greset="1">전체 해제</button>'):"";
   }
-  var so=$("#govSort");
-  if(so) so.innerHTML=GOV_SORTS.map(function(s){
-    return '<button class="gsort" type="button" data-gsort="'+s.k+'" aria-current="'+(st.gsort===s.k?"true":"false")+'">'+s.l+'</button>';
-  }).join("");
+}
+/* ── v64 통합 [필터 ▾] 바텀시트 ── */
+function govPending(){ if(!st.gpend) st.gpend=govGFCopy(govGF()); return st.gpend; }
+function renderGovFilterSheet(){
+  var s=$("#gfSheet"); if(!s) return;
+  var p=govPending();
+  var q=(st.q||"").trim();
+  function cntWith(dim,val){
+    var f={inst:p.inst,price:p.price,cuisine:p.cuisine};
+    f[dim]=val;
+    return govByFilter(q,f).length;
+  }
+  var total=govByFilter(q,p).length;
+  var h='<div class="gfhead"><h2>🏛️ '+esc(GOV_CUR)+' 필터</h2><button class="x" type="button" data-gfclose="1" aria-label="닫기">✕</button></div>';
+  /* 기관 */
+  var instOpts='<button class="gfopt" type="button" data-gfdim="inst" data-gfv="전체" aria-pressed="'+(p.inst==="전체")+'">전체 <b>'+cntWith("inst","전체")+'</b></button>';
+  govRegionInsts().forEach(function(c){
+    var n=cntWith("inst",c.k); if(!n && p.inst!==c.k) return;
+    instOpts+='<button class="gfopt" type="button" data-gfdim="inst" data-gfv="'+esc(c.k)+'" aria-pressed="'+(p.inst===c.k)+'">'+esc(c.l)+' <b>'+n+'</b></button>';
+  });
+  h+='<div class="gfsec"><div class="gflabel">🏛️ 기관</div><div class="gfopts">'+instOpts+'</div></div>';
+  /* 1인 평균 단가 (해당 지역에 0곳이면 숨김) */
+  var priceOpts='<button class="gfopt" type="button" data-gfdim="price" data-gfv="전체" aria-pressed="'+(p.price==="전체")+'">전체 <b>'+cntWith("price","전체")+'</b></button>';
+  GOV_PRICE_OPTS.forEach(function(o){
+    var n=cntWith("price",o.k); if(!n && p.price!==o.k) return;
+    priceOpts+='<button class="gfopt" type="button" data-gfdim="price" data-gfv="'+esc(o.k)+'" aria-pressed="'+(p.price===o.k)+'">'+esc(o.l)+' <b>'+n+'</b></button>';
+  });
+  h+='<div class="gfsec"><div class="gflabel">💸 1인 평균 단가</div><div class="gfopts">'+priceOpts+'</div></div>';
+  /* 업종 7대 분류 (해당 지역에 0곳이면 숨김) */
+  var cuOpts='<button class="gfopt" type="button" data-gfdim="cuisine" data-gfv="전체" aria-pressed="'+(p.cuisine==="전체")+'">전체 <b>'+cntWith("cuisine","전체")+'</b></button>';
+  GOV_CUISINES.forEach(function(c){
+    var n=cntWith("cuisine",c.k); if(!n && p.cuisine!==c.k) return;
+    cuOpts+='<button class="gfopt" type="button" data-gfdim="cuisine" data-gfv="'+esc(c.k)+'" aria-pressed="'+(p.cuisine===c.k)+'">'+c.e+' '+esc(c.l)+' <b>'+n+'</b></button>';
+  });
+  h+='<div class="gfsec"><div class="gflabel">🍽️ 업종</div><div class="gfopts">'+cuOpts+'</div></div>';
+  h+='<div class="gffoot"><button class="gfreset" type="button" data-gfreset="1">초기화</button><button class="gfapply" type="button" data-gfapply="1">적용 ('+total+'곳)</button></div>';
+  s.innerHTML=h;
+}
+function openGovFilter(){
+  st.gpend=govGFCopy(govGF());
+  st.gfsheet=true;
+  var s=$("#gfSheet"), b=$("#gfBackdrop");
+  renderGovFilterSheet();
+  s.hidden=false; b.hidden=false;
+  document.body.classList.add("noscroll");
+  s.scrollTop=0;
+  var fb=$("#govFilterBtn"); if(fb) fb.setAttribute("aria-expanded","true");
+}
+function closeGovFilter(){
+  st.gfsheet=false; st.gpend=null;
+  var s=$("#gfSheet"), b=$("#gfBackdrop");
+  if(s){ s.hidden=true; s.innerHTML=""; }
+  if(b) b.hidden=true;
+  if(!st.sheet) document.body.classList.remove("noscroll");
+  var fb=$("#govFilterBtn"); if(fb) fb.setAttribute("aria-expanded","false");
+}
+function applyGovFilter(){
+  if(st.gpend) st.gf=govGFCopy(st.gpend);
+  var f=st.gf;
+  st.gfilter=(f.inst!=="전체")?f.inst:((f.price!=="전체")?f.price:((f.cuisine!=="전체")?f.cuisine:"전체"));
+  closeGovFilter();
+  render();
 }
 function openGov(id){
   var g=null;
@@ -2825,7 +3009,7 @@ function drawGovDetail(g){
   sec+='<div class="gsum"><div class="big">'+gWon(g.count)+'건 · '+(Number(g.months)||0)+'개월 · 1인 평균 약 '+gWon(g.per)+'원</div>';
   sec+='<div class="sub">'+(g.kind==="cafe"?"☕ 단골 로컬 카페":"🍽️ 식당")+' · 1인 평균은 업추비 집행액÷인원 추정치</div>';
   sec+='<div class="ginst">'+(g.inst||[]).map(function(x){ return '<span>'+esc(x[0])+' '+x[1]+'건 / '+x[2]+'개월</span>'; }).join("")+'</div>';
-  sec+='<div class="ginst">'+['🏛️ 관공서 픽'].concat((g.tags||[]).filter(function(t){return t!=="🏛️ 관공서 픽";})).map(function(t){ return '<span style="background:#EEF3FB">'+esc(t)+'</span>'; }).join("")+'</div>';
+  sec+='<div class="ginst">'+(g.cuisine?('<span style="background:#E9F0FB">'+esc(g.cuisine)+'</span>'):'')+['🏛️ 관공서 픽'].concat((g.tags||[]).filter(function(t){return t!=="🏛️ 관공서 픽";})).map(function(t){ return '<span style="background:#EEF3FB">'+esc(t)+'</span>'; }).join("")+'</div>';
   sec+='</div>';
   if(g.menus && g.menus.length) sec+=_v50Block("🍽️","대표 추천메뉴 · 가격", g.menus.map(function(m){ return "• "+m; }), "menu", "");
   var hh=(g.hours||[]).map(function(x){ return "• "+x; });
@@ -2843,7 +3027,7 @@ function drawGovDetail(g){
   s.innerHTML='<div class="sheet-head"><h2>🏛️ 관공서 픽 · '+esc(g.city||"울산")+'</h2><button class="x" type="button" data-act="close" aria-label="닫기">✕</button></div>'+
     '<div class="dtop">'+
       '<div class="pc-emo" style="--catc:'+(g.kind==="cafe"?"#F6E7D6":"#DCE8F8")+'">'+(g.kind==="cafe"?"☕":"🏛️")+'</div>'+
-      '<div style="flex:1;min-width:0"><h2>'+esc(g.name)+'</h2><div class="dsub">'+esc((g.cat||"")+" · "+(g.area||""))+(g.rating?(' · ⭐ '+esc(g.rating)):'')+'</div></div>'+
+      '<div style="flex:1;min-width:0"><h2>'+esc(g.name)+'</h2><div class="dsub">'+esc((g.cuisine?(g.cuisine+" · "):"")+(g.cat||"")+" · "+(g.area||""))+(g.rating?(' · ⭐ '+esc(g.rating)):'')+'</div></div>'+
     '</div>'+
     (ph?'<div class="dphoto"><img src="'+esc(ph)+'" alt="'+esc(g.name)+' 대표 사진"></div>':'<div class="dphoto empty"><span>대표 사진이 아직 없어요</span></div>')+
     '<h3 class="govsec">📊 2026년 업추비 집계</h3>'+
@@ -3596,6 +3780,13 @@ function syncModeUI(){
     b.setAttribute("aria-current",b.getAttribute("data-mode")===m?"true":"false");
     b.classList.toggle("on",b.getAttribute("data-mode")===m);
   });
+  /* v64 — 선택된 탭이 자동으로 가운데로 */
+  var seg=$("#modeSeg"), onb=seg?seg.querySelector("button.on"):null;
+  if(seg&&onb){
+    var stl=onb.offsetLeft-(seg.clientWidth-onb.offsetWidth)/2;
+    if(stl<0) stl=0;
+    try{ seg.scrollTo({left:stl,behavior:"smooth"}); }catch(e){ seg.scrollLeft=stl; }
+  }
   var life=$("#lifeSeg"); if(life) life.hidden=(m!=="coffee");
   var q=$("#q"); if(q) q.placeholder = m==="mom"?"💐 엄마랑 장소·지역·#태그 검색":(m==="coffee"?"카페·지역·원두·시그니처 메뉴 검색":(m==="wellness"?"웰니스 숙소·지역·프로그램 검색":(m==="lounge"?"호텔라운지·지역·메뉴·#태그 검색":(m==="ai"?"울산 AI 픽·동네·계절 검색":(m==="gov"?((GOV_REGIONS[GOV_CUR]||{}).hint||"관공서 픽: 가게·기관·메뉴 검색"):"가게·메모·#태그 검색")))));
   var fab=$("#fabAdd"); if(fab){ fab.textContent = m==="coffee"?"＋ 카페 추가":"＋ 장소 추가"; fab.hidden=(m==="wellness"||m==="ai"||m==="lounge"||m==="mom"||m==="gov"); }
@@ -3612,6 +3803,8 @@ function setMode(m){
   st.wregion="전체"; st.wtype="all"; st.wbudget="all"; st.wcomp="all"; st.aseason="any"; st.aarea="전체";
   st.lzone="전체"; st.ltype="all"; st.lfeat="all";
   st.gfilter="전체"; st.gsort="visit"; st.govcov=false;
+  st.gf={inst:"전체",price:"전체",cuisine:"전체"}; st.gpend=null; st.gsortOpen=false; st.gsearch=false;
+  if(st.gfsheet) closeGovFilter();
   if(m==="gov") govLoadRegion(st.gregion||GOVPICK.defaultRegion||"울산");
   syncModeUI();
   renderLegend();
@@ -3798,15 +3991,49 @@ document.addEventListener("click",function(e){
   var grg=t.closest?t.closest("[data-gregion]"):null;
   if(grg){
     var grk=grg.getAttribute("data-gregion")||"울산";
-    if(grk!==GOV_CUR){ govLoadRegion(grk); st.gregion=GOV_CUR; st.gfilter="전체"; syncModeUI(); render(); }
+    if(grk!==GOV_CUR){ govLoadRegion(grk); st.gregion=GOV_CUR; st.gfilter="전체"; st.gf={inst:"전체",price:"전체",cuisine:"전체"}; st.gsortOpen=false; syncModeUI(); render(); }
     return;
   }
   var gcf=t.closest?t.closest("[data-gfilter]"):null;
   if(gcf){ st.gfilter=gcf.getAttribute("data-gfilter")||"전체"; render(); return; }
   var gso=t.closest?t.closest("[data-gsort]"):null;
-  if(gso){ st.gsort=gso.getAttribute("data-gsort")||"visit"; render(); return; }
+  if(gso){ st.gsort=gso.getAttribute("data-gsort")||"visit"; st.gsortOpen=false; render(); return; }
   var gcv=t.closest?t.closest("#govCovBtn"):null;
   if(gcv){ st.govcov=!st.govcov; renderGovBar(); return; }
+  /* v64 — 상단 2줄 컨트롤 + 통합 필터 시트 */
+  var gfb=t.closest?t.closest("#govFilterBtn"):null;
+  if(gfb){ if(st.gfsheet) closeGovFilter(); else openGovFilter(); return; }
+  var gsb=t.closest?t.closest("#govSortBtn"):null;
+  if(gsb){ st.gsortOpen=!st.gsortOpen; renderGovBar(); return; }
+  var gsbtn=t.closest?t.closest("#govSearchBtn"):null;
+  if(gsbtn){
+    st.gsearch=!st.gsearch; renderGovBar();
+    if(st.gsearch){ var gqi=$("#gq"); if(gqi) setTimeout(function(){ try{ gqi.focus(); }catch(e){} },30); }
+    return;
+  }
+  var gsclr=t.closest?t.closest("#govSearchClear"):null;
+  if(gsclr){
+    st.q="";
+    var q0=$("#q"); if(q0) q0.value="";
+    var gq0=$("#gq"); if(gq0) gq0.value="";
+    render(); return;
+  }
+  var grm=t.closest?t.closest("[data-grm]"):null;
+  if(grm){
+    var dim=grm.getAttribute("data-grm");
+    if(dim==="inst"||dim==="price"||dim==="cuisine"){ govGF()[dim]="전체"; st.gfilter="전체"; render(); }
+    return;
+  }
+  var grs=t.closest?t.closest("[data-greset]"):null;
+  if(grs){ st.gf={inst:"전체",price:"전체",cuisine:"전체"}; st.gfilter="전체"; render(); return; }
+  var gfo=t.closest?t.closest("[data-gfdim]"):null;
+  if(gfo){ var gp=govPending(); gp[gfo.getAttribute("data-gfdim")]=gfo.getAttribute("data-gfv")||"전체"; renderGovFilterSheet(); return; }
+  var gfa=t.closest?t.closest("[data-gfapply]"):null;
+  if(gfa){ applyGovFilter(); return; }
+  var gfr=t.closest?t.closest("[data-gfreset]"):null;
+  if(gfr){ st.gpend={inst:"전체",price:"전체",cuisine:"전체"}; renderGovFilterSheet(); return; }
+  var gfc=t.closest?t.closest("[data-gfclose]"):null;
+  if(gfc){ closeGovFilter(); return; }
   var gcard=t.closest?t.closest(".gcard[data-gid]"):null;
   if(gcard){ openGov(gcard.getAttribute("data-gid")); return; }
   var mb=t.closest?t.closest("#modeSeg [data-mode]"):null;
@@ -3927,11 +4154,20 @@ $("#btnMe").addEventListener("click",function(){
 });
 $("#q").addEventListener("input",function(e){
   st.q=$("#q").value||"";
+  var gq1=$("#gq"); if(gq1 && gq1.value!==st.q) gq1.value=st.q;
   render();
 });
+$("#gq").addEventListener("input",function(e){
+  st.q=$("#gq").value||"";
+  var q1=$("#q"); if(q1 && q1.value!==st.q) q1.value=st.q;
+  render();
+});
+$("#gfBackdrop").addEventListener("click",closeGovFilter);
 document.addEventListener("keydown",function(e){
   if(e.key==="Escape"){
     if($("#lightbox")&&!$("#lightbox").hidden){ closeLightbox(); return; }
+    if(st.gfsheet){ closeGovFilter(); return; }
+    if(st.gsortOpen){ st.gsortOpen=false; renderGovBar(); return; }
     if(st.pick){ st.pick=false; $("#pickhint").hidden=true; $("#map").classList.remove("picking"); }
     else if(st.sheet) closeSheet();
   }else if(e.key==="Enter"||e.key===" "){
