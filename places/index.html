@@ -811,8 +811,9 @@ body[data-mode="gov"] .filterbox{display:none}
 .govbar{margin-top:2px}
 .govrow1{display:flex;align-items:center;gap:6px}
 .govrow1 .govreg{flex:1 1 auto;min-width:0;margin:0}
-.govreg{display:flex;gap:5px;margin:0}
-.gregbtn{flex:1 1 0;min-width:0;height:32px;border-radius:11px;font-size:12px;padding:0 4px}
+.govreg{display:flex;gap:5px;margin:0;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:0}
+.govreg::-webkit-scrollbar{display:none}
+.gregbtn{flex:0 0 auto;min-width:0;height:32px;border-radius:11px;font-size:12px;padding:0 10px}
 .gregbtn b{font-size:10px}
 .gicon{flex:none;width:32px;height:32px;display:grid;place-items:center;border-radius:11px;border:1.5px solid #C9D6EA;background:#F7FAFE;color:#3B5478;font-size:14px;font-weight:800;line-height:1}
 .gicon[aria-expanded="true"]{background:#2B4C7E;border-color:#2B4C7E;color:#fff}
@@ -966,7 +967,7 @@ body[data-mode="gov"] .filterbox{display:none}
 <script src="coffee-data.js?v=6"></script>
 <script src="wellness-data.js?v=4"></script>
 <script src="aipick-data.js?v=4"></script>
-<script src="govpick-data.js?v=5"></script>
+<script src="govpick-data.js?v=6"></script>
 <script src="lounge-data.js?v=3"></script>
 <script src="sync.js?v=5"></script>
 <script>
@@ -2842,7 +2843,7 @@ function gRankBadge(g,n,allCafe){
 function govCardHTML(g,i){
   var ph=g.photo||"";
   var em=g.kind==="cafe"?"☕":"🍽️";
-  var line3=g.menuLine||(g.inst||[]).map(function(x){return String(x[0]).replace("울산","").replace("의정부","").replace("강동송파교육지원청","교육청").replace("송파구청","구청").replace("송파구의회","구의회").replace("경주시청","시청").replace("경주시의회","시의회").replace("경주교육지원청","교육청");}).join(" · ");
+  var line3=g.menuLine||(g.inst||[]).map(function(x){return String(x[0]).replace("울산","").replace("의정부","").replace("강동송파교육지원청","교육청").replace("송파구청","구청").replace("송파구의회","구의회").replace("경주시청","시청").replace("경주시의회","시의회").replace("경주교육지원청","교육청").replace("노원구청","구청").replace("북부교육지원청","교육지원청").replace("동대문구청","구청").replace("동대문구의회","구의회").replace("동부교육지원청","교육청");}).join(" · ");
   var meta=g.cat+" · "+g.area+(g.dup?(" · "+(g.dupLabel||"연계")):"");
   /* v64 — 기관·단가·업종 필터 중 하나라도 켜지면 현재 필터+정렬 순서로 뱃지를 1..N으로 다시 매긴다 */
   var filt=govGF();
@@ -2887,6 +2888,15 @@ function renderGovBar(){
       var rr=GOV_REGIONS[k]||{};
       return '<button class="gregbtn" type="button" role="tab" data-gregion="'+esc(k)+'" aria-current="'+(k===GOV_CUR?"true":"false")+'" aria-selected="'+(k===GOV_CUR?"true":"false")+'">'+esc(rr.city||k)+' <b>'+((rr.list||[]).length)+'</b></button>';
     }).join("");
+    /* v65 — 지역 칩 6개: 선택 지역이 가로 스크롤 안 가운데로 오게 */
+    var gon=rg.querySelector('.gregbtn[aria-current="true"]');
+    if(gon && rg.scrollWidth>rg.clientWidth+1){
+      var gsl=gon.offsetLeft-(rg.clientWidth-gon.offsetWidth)/2;
+      if(gsl<0) gsl=0;
+      var gmx=rg.scrollWidth-rg.clientWidth;
+      if(gsl>gmx) gsl=gmx;
+      rg.scrollLeft=gsl;
+    }
   }
   var f=govGF();
   var hl=$("#govHeadline"); if(hl) hl.textContent=("🏛️ "+(r.headline||GOVPICK.headline||"2026년 기준"));
