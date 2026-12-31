@@ -891,7 +891,7 @@ body[data-mode="gov"] .govbar{display:block}
 <script src="coffee-data.js?v=6"></script>
 <script src="wellness-data.js?v=4"></script>
 <script src="aipick-data.js?v=4"></script>
-<script src="govpick-data.js?v=2"></script>
+<script src="govpick-data.js?v=3"></script>
 <script src="lounge-data.js?v=3"></script>
 <script src="sync.js?v=5"></script>
 <script>
@@ -2679,7 +2679,7 @@ function govByFilter(q,k){
     if(q){
       var qq=q.replace(/#/g," ").replace(/\s+/g," ").trim().toLowerCase();
       if(qq){
-        var hay=[g.name,g.alias,g.area,g.cat,g.addr,g.note,(g.tags||[]).join(" "),(g.menus||[]).join(" "),g.priceLabel,(g.inst||[]).map(function(x){return x[0];}).join(" "),String(g.count)+"건"].join(" ").toLowerCase();
+        var hay=[g.name,g.alias,g.area,g.cat,g.addr,g.note,(g.tags||[]).join(" "),(g.menus||[]).join(" "),g.priceLabel,(g.inst||[]).map(function(x){var s=String(x[0]);for(var ci=0;ci<GOV_CHIPS.length;ci++){if(GOV_CHIPS[ci].k===s)s+=" "+GOV_CHIPS[ci].l;}return s;}).join(" "),String(g.count)+"건"].join(" ").toLowerCase();
         var toks=qq.split(" ");
         for(var i=0;i<toks.length;i++){ if(toks[i] && hay.indexOf(toks[i])<0) return false; }
       }
@@ -2720,7 +2720,7 @@ function gRankBadge(g){
 function govCardHTML(g){
   var ph=g.photo||"";
   var em=g.kind==="cafe"?"☕":"🍽️";
-  var line3=g.menuLine||(g.inst||[]).map(function(x){return String(x[0]).replace("울산","").replace("의정부","");}).join(" · ");
+  var line3=g.menuLine||(g.inst||[]).map(function(x){return String(x[0]).replace("울산","").replace("의정부","").replace("강동송파교육지원청","교육청").replace("송파구청","구청").replace("송파구의회","구의회");}).join(" · ");
   var meta=g.cat+" · "+g.area+(g.dup?(" · "+(g.dupLabel||"연계")):"");
   return '<article class="gcard" data-gid="'+esc(g.id)+'" role="button" tabindex="0" aria-label="'+esc(g.name)+' 자세히 보기">'+
     '<div class="gthumb">'+(ph?'<img src="'+esc(ph)+'" alt="" loading="lazy" decoding="async" onerror="this.style.display=\'none\'">':em)+gRankBadge(g)+'</div>'+
@@ -3554,7 +3554,7 @@ function syncModeUI(){
     b.classList.toggle("on",b.getAttribute("data-mode")===m);
   });
   var life=$("#lifeSeg"); if(life) life.hidden=(m!=="coffee");
-  var q=$("#q"); if(q) q.placeholder = m==="mom"?"💐 엄마랑 장소·지역·#태그 검색":(m==="coffee"?"카페·지역·원두·시그니처 메뉴 검색":(m==="wellness"?"웰니스 숙소·지역·프로그램 검색":(m==="lounge"?"호텔라운지·지역·메뉴·#태그 검색":(m==="ai"?"울산 AI 픽·동네·계절 검색":(m==="gov"?"관공서 픽: 가게·기관(시청·도청북부)·메뉴 검색":"가게·메모·#태그 검색")))));
+  var q=$("#q"); if(q) q.placeholder = m==="mom"?"💐 엄마랑 장소·지역·#태그 검색":(m==="coffee"?"카페·지역·원두·시그니처 메뉴 검색":(m==="wellness"?"웰니스 숙소·지역·프로그램 검색":(m==="lounge"?"호텔라운지·지역·메뉴·#태그 검색":(m==="ai"?"울산 AI 픽·동네·계절 검색":(m==="gov"?((GOV_REGIONS[GOV_CUR]||{}).hint||"관공서 픽: 가게·기관·메뉴 검색"):"가게·메모·#태그 검색")))));
   var fab=$("#fabAdd"); if(fab){ fab.textContent = m==="coffee"?"＋ 카페 추가":"＋ 장소 추가"; fab.hidden=(m==="wellness"||m==="ai"||m==="lounge"||m==="mom"||m==="gov"); }
   var gbar=$("#govBar"); if(gbar) gbar.hidden=(m!=="gov");
   Array.prototype.forEach.call(document.querySelectorAll("#statSeg button"),function(b){
@@ -3755,7 +3755,7 @@ document.addEventListener("click",function(e){
   var grg=t.closest?t.closest("[data-gregion]"):null;
   if(grg){
     var grk=grg.getAttribute("data-gregion")||"울산";
-    if(grk!==GOV_CUR){ govLoadRegion(grk); st.gregion=GOV_CUR; st.gfilter="전체"; render(); }
+    if(grk!==GOV_CUR){ govLoadRegion(grk); st.gregion=GOV_CUR; st.gfilter="전체"; syncModeUI(); render(); }
     return;
   }
   var gcf=t.closest?t.closest("[data-gfilter]"):null;

@@ -1,5 +1,5 @@
 /* 센니&쿵야 위시맵 service worker */
-const CACHE = 'senni-places-v61';
+const CACHE = 'senni-places-v62';
 const ASSETS = [
   './',
   './index.html',
@@ -7,7 +7,7 @@ const ASSETS = [
   './coffee-data.js?v=6',
   './wellness-data.js?v=4',
   './aipick-data.js?v=4',
-  './govpick-data.js?v=2',
+  './govpick-data.js?v=3',
   './lounge-data.js?v=3',
   './manifest.json',
   './icons/icon-192.png',
@@ -268,7 +268,42 @@ const ASSETS = [
   './assets/gov-ujb/ujc-02.jpg',
   './assets/gov-ujb/ujc-03.jpg',
   './assets/gov-ujb/ujc-04.jpg',
-  './assets/gov-ujb/ujc-05.jpg'
+  './assets/gov-ujb/ujc-05.jpg',
+  './assets/gov-songpa/sp-01.jpg',
+  './assets/gov-songpa/sp-02.jpg',
+  './assets/gov-songpa/sp-03.jpg',
+  './assets/gov-songpa/sp-04.jpg',
+  './assets/gov-songpa/sp-05.jpg',
+  './assets/gov-songpa/sp-06.jpg',
+  './assets/gov-songpa/sp-07.jpg',
+  './assets/gov-songpa/sp-08.jpg',
+  './assets/gov-songpa/sp-09.jpg',
+  './assets/gov-songpa/sp-10.jpg',
+  './assets/gov-songpa/sp-11.jpg',
+  './assets/gov-songpa/sp-12.jpg',
+  './assets/gov-songpa/sp-13.jpg',
+  './assets/gov-songpa/sp-14.jpg',
+  './assets/gov-songpa/sp-15.jpg',
+  './assets/gov-songpa/sp-16.jpg',
+  './assets/gov-songpa/sp-17.jpg',
+  './assets/gov-songpa/sp-18.jpg',
+  './assets/gov-songpa/sp-19.jpg',
+  './assets/gov-songpa/sp-20.jpg',
+  './assets/gov-songpa/sp-21.jpg',
+  './assets/gov-songpa/sp-22.jpg',
+  './assets/gov-songpa/sp-23.jpg',
+  './assets/gov-songpa/sp-24.jpg',
+  './assets/gov-songpa/sp-25.jpg',
+  './assets/gov-songpa/sp-26.jpg',
+  './assets/gov-songpa/sp-27.jpg',
+  './assets/gov-songpa/sp-28.jpg',
+  './assets/gov-songpa/sp-29.jpg',
+  './assets/gov-songpa/sp-30.jpg',
+  './assets/gov-songpa/spc-01.jpg',
+  './assets/gov-songpa/spc-02.jpg',
+  './assets/gov-songpa/spc-03.jpg',
+  './assets/gov-songpa/spc-04.jpg',
+  './assets/gov-songpa/spc-05.jpg'
 ];
 
 self.addEventListener('install', e => {
