@@ -947,7 +947,7 @@ body[data-mode="gov"] .filterbox{display:none}
   </section>
 
   <div id="list" class="plist"></div>
-  <p class="footnote">지도 © OpenStreetMap · openstreetmap.de · 주소 찾기 Photon<br>핀을 누르면 자세히 볼 수 있어 🗺️</p>
+  <p class="footnote">지도 © Google Maps · 주소 찾기 Photon<br>핀을 누르면 자세히 볼 수 있어 🗺️</p>
 </div>
 
 <button class="fab" id="fabAdd" type="button">＋ 장소 추가</button>
@@ -1948,11 +1948,14 @@ function initMap(){
   if(!box||!window.L) return false;
   map=window.L.map(box,{zoomControl:false,scrollWheelZoom:false,attributionControl:true,
     worldCopyJump:false,minZoom:5,maxZoom:19});
-  /* v63 — OSM 기본 타일이 GitHub Pages Referer에 차단(x-blocked)돼 OSM Germany 타일로 교체 (키 불필요·한국어 라벨) */
-  window.L.tileLayer("https://tile.openstreetmap.de/{z}/{x}/{y}.png",{
+  /* v66 — OSM Germany 타일이 한국 모바일 LTE에서 독일 단일 서버·HTTP/1.1 병목으로 일부만 뜸 → Google Maps 타일(mt0~3, 한국어 라벨 hl=ko)로 교체 */
+  window.L.tileLayer("https://mt{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}&hl=ko",{
+    subdomains:['0','1','2','3'],
     maxZoom:19, minZoom:5,
-    attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors · <a href="https://www.openstreetmap.de/" target="_blank" rel="noopener">OSM Germany</a>'
+    crossOrigin:true,
+    attribution:'&copy; Google Maps'
   }).addTo(map);
+  setTimeout(function(){ if(map) map.invalidateSize(); }, 200);
   layer=window.L.layerGroup().addTo(map);
   map.on("click",function(e){
     if(!st.pick) return;
@@ -3819,6 +3822,7 @@ function setMode(m){
   syncModeUI();
   renderLegend();
   render();
+  setTimeout(function(){ if(map) map.invalidateSize(); }, 200);
   if(m==="ai"||m==="lounge"||m==="mom") viewPins(); else if(m!=="gov") viewKorea();
   toast(m==="gov"?("🏛️ 관공서 픽 2026 — "+GOV_CUR+" "+GOV_LIST.length+"곳 · "+((GOV_REGIONS[GOV_CUR]||{}).short||"")):m==="mom"?("💐 엄마랑 같이 가기 좋은 곳 "+momPool().length+"곳 · 겹치는 곳은 1건만"):(m==="coffee"?("☕ 전국 스페셜티 성지 "+COFFEE_SEEDS.length+"곳"):(m==="wellness"?("🧘 전국 웰니스 숙박 "+WELL.length+"곳"):(m==="lounge"?("🥂 서울 호텔라운지·다이닝 "+LOUNGE.length+"곳"):(m==="ai"?("🤖 AI 픽 울산 "+AI_PICK.length+"곳"):(m==="both"?"✨ 위시 + 스페셜티 같이 보기":"🗺️ 위시맵"))))));
 }
