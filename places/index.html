@@ -776,6 +776,7 @@ body[data-mode="gov"] .govbar{display:block}
 .gname{font-size:15px;font-weight:800;color:var(--cocoa);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}
 .gmeta{font-size:11px;color:#8A8172;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1 1 auto}
 .grow2{font-size:12.5px;color:#2B4C7E;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grow2 .gtot{font-size:10.5px;font-weight:700;color:#7F8EA6;letter-spacing:-.02em}
 .grow3{font-size:11.5px;color:#6C6458;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gsum{background:#F4F7FC;border:1px solid #DCE5F2;border-radius:12px;padding:10px 12px;margin:6px 0 10px}
 .gsum .big{font-size:15px;font-weight:900;color:#2B4C7E}
@@ -873,7 +874,7 @@ body[data-mode="gov"] .govbar{display:block}
   </section>
 
   <div id="list" class="plist"></div>
-  <p class="footnote">지도·주소 찾기 © OpenStreetMap · Photon<br>핀을 누르면 자세히 볼 수 있어 🗺️</p>
+  <p class="footnote">지도 © OpenStreetMap · openstreetmap.de · 주소 찾기 Photon<br>핀을 누르면 자세히 볼 수 있어 🗺️</p>
 </div>
 
 <button class="fab" id="fabAdd" type="button">＋ 장소 추가</button>
@@ -891,7 +892,7 @@ body[data-mode="gov"] .govbar{display:block}
 <script src="coffee-data.js?v=6"></script>
 <script src="wellness-data.js?v=4"></script>
 <script src="aipick-data.js?v=4"></script>
-<script src="govpick-data.js?v=3"></script>
+<script src="govpick-data.js?v=4"></script>
 <script src="lounge-data.js?v=3"></script>
 <script src="sync.js?v=5"></script>
 <script>
@@ -1871,9 +1872,10 @@ function initMap(){
   if(!box||!window.L) return false;
   map=window.L.map(box,{zoomControl:false,scrollWheelZoom:false,attributionControl:true,
     worldCopyJump:false,minZoom:5,maxZoom:19});
-  window.L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{
+  /* v63 — OSM 기본 타일이 GitHub Pages Referer에 차단(x-blocked)돼 OSM Germany 타일로 교체 (키 불필요·한국어 라벨) */
+  window.L.tileLayer("https://tile.openstreetmap.de/{z}/{x}/{y}.png",{
     maxZoom:19, minZoom:5,
-    attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OSM</a>'
+    attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors · <a href="https://www.openstreetmap.de/" target="_blank" rel="noopener">OSM Germany</a>'
   }).addTo(map);
   layer=window.L.layerGroup().addTo(map);
   map.on("click",function(e){
@@ -2687,15 +2689,42 @@ function govByFilter(q,k){
     return true;
   });
 }
+/* v63 — 기관/가격 필터 판별 + 기관별 집계 항목([기관명, 건수, 개월]) 반환 */
+var GOV_PRICE_FILTERS={"1만대":1,"2~3만대":1,"4만↑접대":1};
+function govIsInstFilter(k){ return !!k && k!=="전체" && k!=="카페" && !GOV_PRICE_FILTERS[k]; }
+function govInstEntry(g,k){
+  if(!govIsInstFilter(k)||!g) return null;
+  var a=g.inst||[];
+  for(var i=0;i<a.length;i++) if(a[i][0]===k) return a[i];
+  return null;
+}
+function govChipLabel(k){
+  for(var i=0;i<GOV_CHIPS.length;i++) if(GOV_CHIPS[i].k===k) return GOV_CHIPS[i].l;
+  return k;
+}
 function govSorted(){
   var q=(st.q||"").trim();
-  var out=govByFilter(q, st.gfilter||"전체");
+  var f=st.gfilter||"전체";
+  var out=govByFilter(q, f);
   var s=st.gsort||"visit";
+  var instF=govIsInstFilter(f);
+  function ic(g){ var e=instF?govInstEntry(g,f):null; return e?(Number(e[1])||0):0; }
+  function im(g){ var e=instF?govInstEntry(g,f):null; return e?(Number(e[2])||0):0; }
   out.sort(function(a,b){
-    if(s==="cheap") return (a.per||1e9)-(b.per||1e9) || (b.count||0)-(a.count||0);
+    if(s==="cheap"){
+      return (a.per||1e9)-(b.per||1e9)
+        || (instF?(ic(b)-ic(a)):0)
+        || (b.count||0)-(a.count||0);
+    }
     if(s==="cross"){
       var ca=(a.inst||[]).length, cb=(b.inst||[]).length;
       if(ca!==cb) return cb-ca;
+      if(instF && ic(b)!==ic(a)) return ic(b)-ic(a);
+      return (b.count||0)-(a.count||0);
+    }
+    if(instF){
+      if(ic(b)!==ic(a)) return ic(b)-ic(a);
+      if(im(b)!==im(a)) return im(b)-im(a);
       return (b.count||0)-(a.count||0);
     }
     var d=(b.count||0)-(a.count||0);
@@ -2710,23 +2739,37 @@ function gPerStr(per){
   if(v>=10) return "약 "+Math.round(v)+"만";
   return "약 "+v.toFixed(1).replace(/\.0$/,"")+"만";
 }
-function gRankBadge(g){
-  if(g.kind==="cafe") return '<span class="grank">☕ '+g.rank+'</span>';
-  if(g.rank===1) return '<span class="grank r1">🥇 1</span>';
-  if(g.rank===2) return '<span class="grank r2">🥈 2</span>';
-  if(g.rank===3) return '<span class="grank r3">🥉 3</span>';
-  return '<span class="grank">#'+g.rank+'</span>';
+function gRankBadge(g,n){
+  var num=(n===undefined||n===null)?g.rank:n;
+  if(g.kind==="cafe") return '<span class="grank">☕ '+num+'</span>';
+  if(num===1) return '<span class="grank r1">🥇 1</span>';
+  if(num===2) return '<span class="grank r2">🥈 2</span>';
+  if(num===3) return '<span class="grank r3">🥉 3</span>';
+  return '<span class="grank">#'+num+'</span>';
 }
-function govCardHTML(g){
+function govCardHTML(g,i){
   var ph=g.photo||"";
   var em=g.kind==="cafe"?"☕":"🍽️";
-  var line3=g.menuLine||(g.inst||[]).map(function(x){return String(x[0]).replace("울산","").replace("의정부","").replace("강동송파교육지원청","교육청").replace("송파구청","구청").replace("송파구의회","구의회");}).join(" · ");
+  var line3=g.menuLine||(g.inst||[]).map(function(x){return String(x[0]).replace("울산","").replace("의정부","").replace("강동송파교육지원청","교육청").replace("송파구청","구청").replace("송파구의회","구의회").replace("경주시청","시청").replace("경주시의회","시의회").replace("경주교육지원청","교육청");}).join(" · ");
   var meta=g.cat+" · "+g.area+(g.dup?(" · "+(g.dupLabel||"연계")):"");
+  /* v63 — 필터(기관·가격·카페)가 켜지면 현재 필터+정렬 순서로 뱃지 번호를 다시 매긴다 */
+  var filt=st.gfilter||"전체";
+  var filtered=(filt!=="전체");
+  var bnum=(filtered && typeof i==="number") ? (i+1) : null;
+  /* v63 — 기관 칩이면 그 기관 건수·개월을 2째 줄에 (전체 건수와 다를 때만 작게 '(전체 N)') */
+  var ent=govInstEntry(g,filt);
+  var row2;
+  if(ent){
+    var tot=Number(g.count)||0, cnt=Number(ent[1])||0, mon=Number(ent[2])||0;
+    row2=esc(govChipLabel(filt))+' '+gWon(cnt)+'건 · '+mon+'개월'+(cnt!==tot?(' <span class="gtot">(전체 '+gWon(tot)+')</span>'):'')+' · '+gPerStr(g.per);
+  } else {
+    row2=(g.kind==="cafe"?"☕ ":"")+gWon(g.count)+'건 · '+(Number(g.months)||0)+'개월 · '+gPerStr(g.per);
+  }
   return '<article class="gcard" data-gid="'+esc(g.id)+'" role="button" tabindex="0" aria-label="'+esc(g.name)+' 자세히 보기">'+
-    '<div class="gthumb">'+(ph?'<img src="'+esc(ph)+'" alt="" loading="lazy" decoding="async" onerror="this.style.display=\'none\'">':em)+gRankBadge(g)+'</div>'+
+    '<div class="gthumb">'+(ph?'<img src="'+esc(ph)+'" alt="" loading="lazy" decoding="async" onerror="this.style.display=\'none\'">':em)+gRankBadge(g,bnum)+'</div>'+
     '<div class="gbody">'+
       '<div class="grow1"><b class="gname">'+esc(g.name)+'</b><span class="gmeta">'+esc(meta)+'</span></div>'+
-      '<div class="grow2">'+(g.kind==="cafe"?"☕ ":"")+gWon(g.count)+'건 · '+(Number(g.months)||0)+'개월 · '+gPerStr(g.per)+'</div>'+
+      '<div class="grow2">'+row2+'</div>'+
       '<div class="grow3">'+esc(line3||"")+'</div>'+
     '</div>'+
   '</article>';

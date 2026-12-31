@@ -1,5 +1,5 @@
 /* 센니&쿵야 위시맵 service worker */
-const CACHE = 'senni-places-v62';
+const CACHE = 'senni-places-v63';
 const ASSETS = [
   './',
   './index.html',
@@ -7,7 +7,7 @@ const ASSETS = [
   './coffee-data.js?v=6',
   './wellness-data.js?v=4',
   './aipick-data.js?v=4',
-  './govpick-data.js?v=3',
+  './govpick-data.js?v=4',
   './lounge-data.js?v=3',
   './manifest.json',
   './icons/icon-192.png',
@@ -303,7 +303,44 @@ const ASSETS = [
   './assets/gov-songpa/spc-02.jpg',
   './assets/gov-songpa/spc-03.jpg',
   './assets/gov-songpa/spc-04.jpg',
-  './assets/gov-songpa/spc-05.jpg'
+  './assets/gov-songpa/spc-05.jpg',
+  './assets/gov-gyeongju/gj-01.jpg',
+  './assets/gov-gyeongju/gj-02.jpg',
+  './assets/gov-gyeongju/gj-03.jpg',
+  './assets/gov-gyeongju/gj-04.jpg',
+  './assets/gov-gyeongju/gj-05.jpg',
+  './assets/gov-gyeongju/gj-06.jpg',
+  './assets/gov-gyeongju/gj-07.jpg',
+  './assets/gov-gyeongju/gj-08.jpg',
+  './assets/gov-gyeongju/gj-09.jpg',
+  './assets/gov-gyeongju/gj-10.jpg',
+  './assets/gov-gyeongju/gj-11.jpg',
+  './assets/gov-gyeongju/gj-12.jpg',
+  './assets/gov-gyeongju/gj-13.jpg',
+  './assets/gov-gyeongju/gj-14.jpg',
+  './assets/gov-gyeongju/gj-15.jpg',
+  './assets/gov-gyeongju/gj-16.jpg',
+  './assets/gov-gyeongju/gj-17.jpg',
+  './assets/gov-gyeongju/gj-18.jpg',
+  './assets/gov-gyeongju/gj-19.jpg',
+  './assets/gov-gyeongju/gj-20.jpg',
+  './assets/gov-gyeongju/gj-21.jpg',
+  './assets/gov-gyeongju/gj-22.jpg',
+  './assets/gov-gyeongju/gj-23.jpg',
+  './assets/gov-gyeongju/gj-24.jpg',
+  './assets/gov-gyeongju/gj-25.jpg',
+  './assets/gov-gyeongju/gj-26.jpg',
+  './assets/gov-gyeongju/gj-27.jpg',
+  './assets/gov-gyeongju/gj-28.jpg',
+  './assets/gov-gyeongju/gj-29.jpg',
+  './assets/gov-gyeongju/gj-30.jpg',
+  './assets/gov-gyeongju/gjc-01.jpg',
+  './assets/gov-gyeongju/gjc-02.jpg',
+  './assets/gov-gyeongju/gjc-03.jpg',
+  './assets/gov-gyeongju/gjc-04.jpg',
+  './assets/gov-gyeongju/gjc-05.jpg',
+  './assets/gov-gyeongju/gjc-06.jpg',
+  './assets/gov-gyeongju/gjc-07.jpg'
 ];
 
 self.addEventListener('install', e => {
